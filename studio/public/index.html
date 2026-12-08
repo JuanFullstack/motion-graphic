@@ -79,6 +79,7 @@
       .btn-stop { color: #fda4af; }
       .btn-stop:hover:not(:disabled) { background: rgba(244, 63, 94, 0.25); }
       .btn-cyan { background: linear-gradient(135deg, #0284c7, #0369a1); border-color: rgba(56, 189, 248, 0.55); }
+      .btn-violet { background: linear-gradient(135deg, #7c3aed, #4f46e5); border-color: rgba(167, 139, 250, 0.6); color: #f5f3ff; }
       .btn-danger { color: #fda4af; }
       .btn-danger:hover:not(:disabled) { background: rgba(244, 63, 94, 0.2); }
 
@@ -487,6 +488,79 @@
         color: var(--muted);
       }
 
+      /* Modal Generador de Pedido / Prompt Externo */
+      .prompt-shell {
+        width: min(1180px, 100%);
+        max-height: 90vh;
+        background: #0b1220;
+        border: 1px solid rgba(167, 139, 250, 0.38);
+        border-radius: 18px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.78);
+      }
+      .prompt-grid {
+        display: grid;
+        grid-template-columns: minmax(320px, 0.95fr) minmax(360px, 1.05fr);
+        gap: 16px;
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+      @media (max-width: 920px) {
+        .prompt-grid { grid-template-columns: 1fr; }
+      }
+      .prompt-col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+      }
+      .prompt-row2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .skill-chip {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        padding: 7px 9px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #10192d;
+        font-size: 11.5px;
+        cursor: pointer;
+        user-select: none;
+      }
+      .skill-chip.primary {
+        grid-column: 1 / -1;
+        background: rgba(124, 58, 237, 0.16);
+        border-color: rgba(167, 139, 250, 0.55);
+      }
+      .skill-chip input { margin-top: 2px; accent-color: #8b5cf6; flex-shrink: 0; }
+      .skill-chip strong { display: block; font-size: 11.5px; color: #f8fafc; }
+      .skill-chip span { display: block; font-size: 10.5px; color: var(--muted); line-height: 1.3; }
+      .prompt-output {
+        flex: 1;
+        min-height: 360px;
+        resize: vertical;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.5;
+        background: #060a14;
+        border: 1px solid rgba(167, 139, 250, 0.3);
+        border-radius: 12px;
+        padding: 12px;
+        color: #e2e8f0;
+      }
+
       .stage-header {
         display: flex;
         justify-content: space-between;
@@ -684,6 +758,7 @@
         </div>
       </div>
 
+      <button id="btnPromptBuilder" class="btn btn-violet" title="Crear orden con repo + habilidades para tu chat externo">✨ Pedido IA</button>
       <button id="btnSync" class="btn">🔄 Sincronizar</button>
       <button id="btnRender" class="btn btn-cyan">🎬 Renderizar MP4</button>
     </header>
@@ -769,6 +844,88 @@
       </div>
     </div>
 
+    <!-- Modal Generador de Pedido / Prompt Externo -->
+    <div id="promptModal" class="gallery-modal">
+      <div class="prompt-shell">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <strong style="font-size:15px;">✨ Generador de Orden para Chat Externo</strong>
+            <span style="font-size:11.5px; color:var(--muted); margin-left:8px;">Arma el texto completo con tu pedido + repo pública + habilidades + instrucciones</span>
+          </div>
+          <button id="btnClosePrompt" class="btn" style="padding:5px 10px;">✕ Cerrar</button>
+        </div>
+
+        <div class="prompt-grid">
+          <div class="prompt-col">
+            <div>
+              <label class="field-label">¿Qué querés crear o corregir?</label>
+              <textarea id="pbRequest" rows="4" placeholder="Ej: Quiero un video explicativo de 45s sobre cómo funciona DNS paso a paso, con animación de paquetes, voz didáctica y gráficos claros..."></textarea>
+            </div>
+
+            <div class="prompt-row2">
+              <div>
+                <label class="field-label">Tipo de tarea</label>
+                <select id="pbMode">
+                  <option value="new">🎬 Video nuevo desde cero</option>
+                  <option value="clone">🎨 Clonar estilo de un proyecto</option>
+                  <option value="fix">🛠️ Corregir / mejorar un proyecto</option>
+                  <option value="deck">📊 Video + Web Deck / PPTX</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Proyecto de referencia</label>
+                <select id="pbRefProject"></select>
+              </div>
+            </div>
+
+            <div class="prompt-row2">
+              <div>
+                <label class="field-label">Formato</label>
+                <select id="pbAspect">
+                  <option value="1920x1080 (16:9 Horizontal)">1920×1080 (16:9 Horizontal)</option>
+                  <option value="1080x1920 (9:16 Vertical Reels/Shorts)">1080×1920 (9:16 Vertical)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Duración y Voz sugerida</label>
+                <select id="pbDuration">
+                  <option value="15-24 segundos · Spot rápido (Voz Fenrir / Aoede)">15–24s · Spot rápido (Fenrir/Aoede)</option>
+                  <option value="35-60 segundos · Explicativo ágil (Voz Charon / Puck)" selected>35–60s · Explicativo (Charon/Puck)</option>
+                  <option value="60-120 segundos · Clase / Tutorial (Voz Charon / Kore)">60–120s · Clase (Charon/Kore)</option>
+                  <option value="Duración libre según guion">Duración libre según guion</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label">Habilidades del Estudio a Incluir</label>
+              <div id="pbSkillsGrid" class="skills-grid"></div>
+            </div>
+
+            <label class="skill-chip" style="background:rgba(16,185,129,0.1); border-color:rgba(16,185,129,0.4);">
+              <input id="pbCheapExecutor" type="checkbox" checked />
+              <div>
+                <strong>Modo Arquitecto → Ejecutor Económico (Ahorro de Tokens)</strong>
+                <span>Exige entrega cerrada (archivos completos + marcas /* @SYNC: "palabra" */ + comandos PowerShell literales) para que una IA básica local ejecute sin improvisar.</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="prompt-col">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <label class="field-label" style="margin:0;">Texto Generado (Listo para copiar en Gemini / Chat externo)</label>
+              <span id="pbStats" style="font-size:11px; color:#a78bfa; font-family:monospace;">0 caracteres</span>
+            </div>
+            <textarea id="pbOutput" class="prompt-output" spellcheck="false"></textarea>
+            <div style="display:flex; gap:8px; justify-content:flex-end;">
+              <button id="btnClearPrompt" class="btn">🧹 Limpiar pedido</button>
+              <button id="btnCopyPrompt" class="btn btn-violet">📋 Copiar Prompt Completo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script>
       const Shared = window.MotionGraphyTts;
 
@@ -827,6 +984,20 @@
         btnCloseGallery: document.getElementById('btnCloseGallery'),
         galleryModal: document.getElementById('galleryModal'),
         galleryGrid: document.getElementById('galleryGrid'),
+        btnPromptBuilder: document.getElementById('btnPromptBuilder'),
+        promptModal: document.getElementById('promptModal'),
+        btnClosePrompt: document.getElementById('btnClosePrompt'),
+        pbRequest: document.getElementById('pbRequest'),
+        pbMode: document.getElementById('pbMode'),
+        pbRefProject: document.getElementById('pbRefProject'),
+        pbAspect: document.getElementById('pbAspect'),
+        pbDuration: document.getElementById('pbDuration'),
+        pbSkillsGrid: document.getElementById('pbSkillsGrid'),
+        pbCheapExecutor: document.getElementById('pbCheapExecutor'),
+        pbOutput: document.getElementById('pbOutput'),
+        pbStats: document.getElementById('pbStats'),
+        btnCopyPrompt: document.getElementById('btnCopyPrompt'),
+        btnClearPrompt: document.getElementById('btnClearPrompt'),
         btnRefreshProjects: document.getElementById('btnRefreshProjects'),
         stageTitle: document.getElementById('stageTitle'),
         stageDims: document.getElementById('stageDims'),
@@ -1824,6 +1995,228 @@
         if (e.target === el.galleryModal) el.galleryModal.classList.remove('open');
       };
 
+      // ============================================================
+      // Generador de Orden / Prompt Completo para Chat Externo
+      // ============================================================
+      const REPO_URL = 'https://github.com/JuanFullstack/motion-graphic';
+      const RAW_BASE = 'https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main';
+
+      const STUDIO_SKILLS = [
+        {
+          id: 'motion-graphics-studio',
+          name: '★ motion-graphics-studio (Habilidad Principal)',
+          desc: 'Orquestador maestro obligatorio: orden exacto de fases, audio-first, sync por palabra y QA.',
+          url: `${RAW_BASE}/.agents/skills/motion-graphics-studio/SKILL.md`,
+          primary: true,
+          checked: true
+        },
+        {
+          id: 'narracion_tts',
+          name: 'narracion_tts',
+          desc: 'Guiones .tts en español, cláusulas 10–15 palabras, fonética y voz según público.',
+          url: `${RAW_BASE}/.agents/skills/narracion_tts/SKILL.md`,
+          checked: true
+        },
+        {
+          id: 'hyperframes',
+          name: 'hyperframes + registry + cli',
+          desc: 'Contrato <template>, #root scoped CSS, ~450 bloques listos y check/snapshot/render.',
+          url: `${RAW_BASE}/.agents/skills/hyperframes/SKILL.md (y hyperframes-registry/SKILL.md)`,
+          checked: true
+        },
+        {
+          id: 'google-flow-hybrid',
+          name: 'google-flow-hybrid',
+          desc: 'Escenarios + props aislados en chroma #00FF00/#0000FF para recorte local a PNG.',
+          url: `${RAW_BASE}/.agents/skills/google-flow-hybrid/SKILL.md`,
+          checked: true
+        },
+        {
+          id: 'motion-design',
+          name: 'motion-design + lemo-opuscar + pixelfx',
+          desc: 'Curvas de física LottieFiles, 100 estilos de arte y shaders visuales.',
+          url: `${RAW_BASE}/.agents/skills/motion-design/SKILL.md | github.com/lemomo-ai/lemo-opuscar | github.com/patch-gg/pixelfx`,
+          checked: true
+        },
+        {
+          id: 'earshot',
+          name: 'earshot (SFX locales CPU)',
+          desc: 'Diseño de efectos sonoros (.wav) nivelados y clavados a palabras clave.',
+          url: `${RAW_BASE}/.agents/skills/earshot/SKILL.md`,
+          checked: true
+        },
+        {
+          id: 'video-to-presentation',
+          name: 'video-to-presentation',
+          desc: 'Exportar a Web Deck GSAP portátil (.html + .zip) o PowerPoint (.pptx).',
+          url: `${RAW_BASE}/.agents/skills/video-to-presentation/SKILL.md`,
+          checked: false
+        },
+        {
+          id: 'style-sampling',
+          name: 'style-sampling / reverse-any-video',
+          desc: 'Replicar o muestrear un estilo audiovisual específico frame a frame.',
+          url: `${RAW_BASE}/.agents/skills/style-sampling/SKILL.md`,
+          checked: false
+        },
+        {
+          id: 'real-sound',
+          name: 'real-sound',
+          desc: 'Soundtracks y foley con grabaciones reales licenciadas, mezcla y mastering.',
+          url: `${RAW_BASE}/.agents/skills/real-sound/SKILL.md`,
+          checked: false
+        }
+      ];
+
+      function initPromptBuilder() {
+        el.pbSkillsGrid.innerHTML = '';
+        STUDIO_SKILLS.forEach(sk => {
+          const lbl = document.createElement('label');
+          lbl.className = `skill-chip ${sk.primary ? 'primary' : ''}`;
+          lbl.innerHTML = `
+            <input type="checkbox" data-skill-id="${sk.id}" ${sk.checked ? 'checked' : ''} ${sk.primary ? 'disabled' : ''} />
+            <div>
+              <strong>${sk.name}</strong>
+              <span>${sk.desc}</span>
+            </div>
+          `;
+          lbl.querySelector('input').addEventListener('change', buildExternalPrompt);
+          el.pbSkillsGrid.appendChild(lbl);
+        });
+      }
+
+      function populatePromptProjectSelect() {
+        const currentVal = el.pbRefProject.value;
+        el.pbRefProject.innerHTML = `<option value="">(Ninguno · Diseño nuevo)</option>` +
+          state.projects.map(p => `<option value="${p.slug}">${p.slug} — ${p.title}</option>`).join('');
+        if (currentVal && state.projects.some(p => p.slug === currentVal)) {
+          el.pbRefProject.value = currentVal;
+        } else if (state.activeProject?.slug) {
+          el.pbRefProject.value = state.activeProject.slug;
+        }
+      }
+
+      function buildExternalPrompt() {
+        const userReq = (el.pbRequest.value || '').trim() || '[ESCRIBÍ ACÁ TU PEDIDO ESPECÍFICO DE VIDEO O CORRECCIÓN]';
+        const mode = el.pbMode.value;
+        const refSlug = el.pbRefProject.value;
+        const refProj = state.projects.find(p => p.slug === refSlug) || null;
+        const aspect = el.pbAspect.value;
+        const dur = el.pbDuration.value;
+        const cheapExec = el.pbCheapExecutor.checked;
+
+        const selectedSkills = STUDIO_SKILLS.filter(sk => {
+          if (sk.primary) return true;
+          const cb = el.pbSkillsGrid.querySelector(`input[data-skill-id="${sk.id}"]`);
+          return cb ? cb.checked : false;
+        });
+
+        const modeLabelMap = {
+          new: 'Crear un proyecto de video nuevo desde cero',
+          clone: 'Crear un video nuevo clonando/inspirado en la estética y arquitectura de un proyecto existente',
+          fix: 'Corregir / mejorar escenas o guion de un proyecto existente',
+          deck: 'Crear el video completo y dejar listo el plan para exportarlo a Web Deck / PPTX interactivo'
+        };
+
+        const lines = [];
+        lines.push('Actuá como Arquitecto Senior de Motion Graphics para el estudio local **Motion Graphy Studio**.');
+        lines.push('');
+        lines.push('## 1. PEDIDO ESPECÍFICO DEL USUARIO');
+        lines.push(`- **Objetivo:** ${modeLabelMap[mode] || mode}`);
+        lines.push(`- **Formato y Resolución:** ${aspect}`);
+        lines.push(`- **Duración y Voz:** ${dur}`);
+        lines.push(`- **Detalle solicitado:**`);
+        lines.push(userReq);
+        lines.push('');
+        lines.push('## 2. REPOSITORIO PÚBLICO Y CONTEXTO OBLIGATORIO');
+        lines.push('Leé primero estas URLs públicas antes de escribir código:');
+        lines.push(`- **Repositorio:** ${REPO_URL}`);
+        lines.push(`- **Contrato Técnico Público:** ${RAW_BASE}/PUBLIC_CONTEXT.md`);
+        lines.push(`- **Catálogo Actualizado de Proyectos (llms.txt):** ${RAW_BASE}/llms.txt`);
+        lines.push('');
+
+        if (refProj) {
+          lines.push(`## 3. PROYECTO DE REFERENCIA (${refProj.slug})`);
+          lines.push(`Revisá este proyecto real como base (${refProj.title}):`);
+          lines.push(`- \`project.json\`: ${RAW_BASE}/projects/${refProj.slug}/project.json`);
+          lines.push(`- \`script.tts\`: ${RAW_BASE}/projects/${refProj.slug}/script.tts`);
+          lines.push(`- \`index.html\`: ${RAW_BASE}/projects/${refProj.slug}/index.html`);
+          lines.push(`- Carpeta de escenas/código en GitHub: ${REPO_URL}/tree/main/projects/${refProj.slug}`);
+          lines.push('');
+        }
+
+        lines.push(`## ${refProj ? '4' : '3'}. HABILIDAD PRINCIPAL Y HABILIDADES DISPONIBLES`);
+        lines.push('Debés respetar **obligatoriamente** el pipeline de la habilidad principal y apoyarte en las habilidades seleccionadas:');
+        selectedSkills.forEach(sk => {
+          lines.push(`- **${sk.name}:** ${sk.desc} → ${sk.url}`);
+        });
+        lines.push('- **Arsenal JS/Python ya instalado localmente (úsalos antes que improvisar):** `three`, `echarts`, `katex`, `roughjs`, `shiki`, `lucide`, `faster-whisper` (`scripts/transcribe_word_timestamps.py`), `rembg` (`scripts/remove_bg_ai.py`), `FFmpeg` (`scripts/remove_greenscreen.py`), `earshot` (`.venv\\Scripts\\earshot.exe`).');
+        lines.push('');
+
+        const secNum = refProj ? 5 : 4;
+        lines.push(`## ${secNum}. REGLAS CRÍTICAS DE DISEÑO Y SINCRONIZACIÓN`);
+        lines.push('1. **Audio-First y Sync por Palabra:** Nunca inventes segundos fijos a ojo ni uses solo silencios RMS. La animación debe dispararse según las palabras del audio.');
+        lines.push('2. **Reglas GSAP / HyperFrames:** Usá `compositions/scene_XX.html` empezando con `<template>`, CSS prefijado con `#root `, `gsap.set(...)` inicial, `tl.fromTo(...)` (nunca `tl.from`), `immediateRender: false` al ocultar props, texto legible `>= 28px`, y bloque fallback de `Canvas Vivo` en `index.html`.');
+        lines.push('3. **Guion `.tts`:** Sin saludos, títulos naturales (`### ...`), cláusulas de 10–15 palabras, cero Markdown/LaTeX crudo y siglas 100% fonéticas en español.');
+        lines.push('4. **Google Flow Híbrido:** Si hacen falta imágenes/personajes/props, pedilos aislados sobre `#00FF00` (o `#0000FF` si el objeto es verde) o fondos oscurecidos, con nombre exacto de guardado en `projects/<slug>/assets/`.');
+        lines.push('');
+
+        lines.push(`## ${secNum + 1}. FORMATO DE ENTREGA ESPERADO`);
+        if (cheapExec) {
+          lines.push('**IMPORTANTE (Modo Arquitecto → Ejecutor Económico):** Un modelo local más chico y económico va a ejecutar tus instrucciones para ahorrar tokens. Entregame todo **cerrado, completo y sin ambigüedades** en estos bloques exactos:');
+          lines.push('1. **Prompts limpios para Google Flow** (si aplica) + rutas exactas en `assets/`.');
+          lines.push('2. **`projects/<slug>/project.json`** completo.');
+          lines.push('3. **`projects/<slug>/script.tts`** validado en fonética española.');
+          lines.push('4. **`projects/<slug>/compositions/scene_XX.html` + `index.html`** completos y listos, dejando marcas claras `/* @SYNC: "palabra" */ 0.0` donde la IA local solo tenga que poner el segundo exacto leído de `word_timestamps_guia.txt`.');
+          lines.push('5. **Comandos de `earshot` (`sfx_spec.json` o `--spec`) y Runbook PowerShell paso a paso** (`pregenerate_natural_audios.js` → `transcribe_word_timestamps.py` → reemplazar `@SYNC` → `hyperframes check` → `snapshot` → `render`).');
+        } else {
+          lines.push('Entregame los archivos listos (`project.json`, `script.tts`, prompts de Google Flow si hacen falta, `compositions/scene_XX.html` e `index.html`) listos para guardar en `projects/<slug>/`, sintetizar audio y renderizar con HyperFrames.');
+        }
+
+        const finalText = lines.join('\n');
+        el.pbOutput.value = finalText;
+        el.pbStats.textContent = `${finalText.length} chars · ~${Math.ceil(finalText.length / 4)} tokens`;
+      }
+
+      el.btnPromptBuilder.onclick = () => {
+        populatePromptProjectSelect();
+        el.promptModal.classList.add('open');
+        buildExternalPrompt();
+      };
+      el.btnClosePrompt.onclick = () => el.promptModal.classList.remove('open');
+      el.promptModal.onclick = e => {
+        if (e.target === el.promptModal) el.promptModal.classList.remove('open');
+      };
+      [el.pbRequest, el.pbMode, el.pbRefProject, el.pbAspect, el.pbDuration, el.pbCheapExecutor].forEach(ctrl => {
+        ctrl.addEventListener('input', buildExternalPrompt);
+        ctrl.addEventListener('change', buildExternalPrompt);
+      });
+      el.pbMode.addEventListener('change', () => {
+        const deckCb = el.pbSkillsGrid.querySelector('input[data-skill-id="video-to-presentation"]');
+        if (deckCb) {
+          deckCb.checked = el.pbMode.value === 'deck';
+          buildExternalPrompt();
+        }
+      });
+      el.btnClearPrompt.onclick = () => {
+        el.pbRequest.value = '';
+        buildExternalPrompt();
+        el.pbRequest.focus();
+      };
+      el.btnCopyPrompt.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(el.pbOutput.value);
+          el.btnCopyPrompt.textContent = '✓ ¡Copiado!';
+          setTimeout(() => { el.btnCopyPrompt.textContent = '📋 Copiar Prompt Completo'; }, 1800);
+        } catch {
+          el.pbOutput.select();
+          document.execCommand('copy');
+          el.btnCopyPrompt.textContent = '✓ Copiado';
+          setTimeout(() => { el.btnCopyPrompt.textContent = '📋 Copiar Prompt Completo'; }, 1800);
+        }
+      };
+
+      initPromptBuilder();
       initVoiceControls();
       loadProjects(true);
     </script>
