@@ -76,9 +76,9 @@ Cada escena del video lleva su ancla `<!-- SCENE:scene_01 -->` y un encabezado `
      * `FPS` -> `efe pe ese` | `MP4` -> `eme pe cuatro` | `3D` -> `tres de`
    * **Caso 2 (Híbridas):** `GPON` -> `gi pon`, `DSLAM` -> `de eslam`.
    * **Caso 3 (Acrónimos pronunciables):** Dejar como palabra corrida (`pixel`, `codec`, `pon`).
-6. **Duración objetivo:**
-   * Publicidad/Reels: **15 a 24 segundos totales** (~70–95 caracteres por escena en 3 escenas).
-   * Explicativos/Facultad: **25 a 60 segundos** con ritmo activo; evitar discursos estáticos largos.
+6. **Duración según género (NO recortar contenido educativo):**
+   * **Publicidad / Reels comerciales breves:** **15 a 24 segundos totales** (~70–95 caracteres por escena en 3 escenas), salvo que el usuario pida otra duración.
+   * **Explicativos / Facultad / Clases / Documentales:** **SIN LÍMITE FIJO DE DURACIÓN.** Pueden durar 2, 10, 15, 30 minutos o más, divididos en todas las escenas necesarias (por ejemplo 10, 15 o 25+ escenas en `compositions/scene_XX.html`) para cubrir el **100% del tema sin resumir ni recortar**. Mantener ritmo visual activo dentro de cada escena, sin pantallas estáticas largas.
 
 ---
 

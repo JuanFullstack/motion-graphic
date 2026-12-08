@@ -859,7 +859,7 @@
           <div class="prompt-col">
             <div>
               <label class="field-label">¿Qué querés crear o corregir?</label>
-              <textarea id="pbRequest" rows="4" placeholder="Ej: Quiero un video explicativo de 45s sobre cómo funciona DNS paso a paso, con animación de paquetes, voz didáctica y gráficos claros..."></textarea>
+              <textarea id="pbRequest" rows="4" placeholder="Ej: Quiero una clase completa explicando DNS paso a paso con analogías, tablas comparativas, ejemplos reales y preguntas de examen..."></textarea>
             </div>
 
             <div class="prompt-row2">
@@ -887,14 +887,26 @@
                 </select>
               </div>
               <div>
-                <label class="field-label">Duración y Voz sugerida</label>
+                <label class="field-label">Duración objetivo</label>
                 <select id="pbDuration">
-                  <option value="15-24 segundos · Spot rápido (Voz Fenrir / Aoede)">15–24s · Spot rápido (Fenrir/Aoede)</option>
-                  <option value="35-60 segundos · Explicativo ágil (Voz Charon / Puck)" selected>35–60s · Explicativo (Charon/Puck)</option>
-                  <option value="60-120 segundos · Clase / Tutorial (Voz Charon / Kore)">60–120s · Clase (Charon/Kore)</option>
-                  <option value="Duración libre según guion">Duración libre según guion</option>
+                  <option value="SIN LÍMITE DE TIEMPO (lo que haga falta para explicar el 100% del contenido: 5, 15, 30+ min)" selected>♾️ Sin límite · Todo el contenido al 100% (5, 15, 30+ min)</option>
+                  <option value="Clase / Masterclass extensa (10 a 30+ minutos, múltiples escenas profundas)">🎓 Clase larga / Masterclass (10 a 30+ min)</option>
+                  <option value="Explicativo medio (2 a 8 minutos)">📘 Explicativo medio (2 a 8 min)</option>
+                  <option value="Spot / Reel corto (15 a 30 segundos · solo publicidad breve)">⚡ Spot / Reel corto (15–30s)</option>
                 </select>
               </div>
+            </div>
+
+            <div>
+              <label class="field-label">Voz y Estilo de locución</label>
+              <select id="pbVoice">
+                <option value="Automática según el género (Charon/Kore facultad, Fenrir/Puck comercial/tech, Aoede estética)" selected>🎙️ Automática según el tipo de video</option>
+                <option value="Charon (serena, clara y didáctica para facultad/clases)">Charon · Docente claro / Facultad</option>
+                <option value="Kore (femenina docente clara)">Kore · Docente femenina clara</option>
+                <option value="Fenrir (enérgica de alto impacto para publicidad)">Fenrir · Comercial / Alto impacto</option>
+                <option value="Puck (moderna, ágil y entusiasta para tech/3D)">Puck · Tech / Dinámica</option>
+                <option value="Aoede / Zephyr (cálida para estética y lifestyle)">Aoede / Zephyr · Estética / Lifestyle</option>
+              </select>
             </div>
 
             <div>
@@ -992,6 +1004,7 @@
         pbRefProject: document.getElementById('pbRefProject'),
         pbAspect: document.getElementById('pbAspect'),
         pbDuration: document.getElementById('pbDuration'),
+        pbVoice: document.getElementById('pbVoice'),
         pbSkillsGrid: document.getElementById('pbSkillsGrid'),
         pbCheapExecutor: document.getElementById('pbCheapExecutor'),
         pbOutput: document.getElementById('pbOutput'),
@@ -2103,7 +2116,9 @@
         const refProj = state.projects.find(p => p.slug === refSlug) || null;
         const aspect = el.pbAspect.value;
         const dur = el.pbDuration.value;
+        const voicePref = el.pbVoice.value;
         const cheapExec = el.pbCheapExecutor.checked;
+        const isUnlimited = dur.startsWith('SIN LÍMITE') || dur.startsWith('Clase');
 
         const selectedSkills = STUDIO_SKILLS.filter(sk => {
           if (sk.primary) return true;
@@ -2124,7 +2139,8 @@
         lines.push('## 1. PEDIDO ESPECÍFICO DEL USUARIO');
         lines.push(`- **Objetivo:** ${modeLabelMap[mode] || mode}`);
         lines.push(`- **Formato y Resolución:** ${aspect}`);
-        lines.push(`- **Duración y Voz:** ${dur}`);
+        lines.push(`- **Duración:** ${dur}${isUnlimited ? ' — PROHIBIDO recortar, resumir o achicar el tema por un tope de segundos; usá todas las escenas y minutos necesarios (5, 15, 30+ min si hace falta) para cubrir el 100% del contenido pedido.' : ''}`);
+        lines.push(`- **Voz y Estilo:** ${voicePref}`);
         lines.push(`- **Detalle solicitado:**`);
         lines.push(userReq);
         lines.push('');
@@ -2187,7 +2203,7 @@
       el.promptModal.onclick = e => {
         if (e.target === el.promptModal) el.promptModal.classList.remove('open');
       };
-      [el.pbRequest, el.pbMode, el.pbRefProject, el.pbAspect, el.pbDuration, el.pbCheapExecutor].forEach(ctrl => {
+      [el.pbRequest, el.pbMode, el.pbRefProject, el.pbAspect, el.pbDuration, el.pbVoice, el.pbCheapExecutor].forEach(ctrl => {
         ctrl.addEventListener('input', buildExternalPrompt);
         ctrl.addEventListener('change', buildExternalPrompt);
       });
