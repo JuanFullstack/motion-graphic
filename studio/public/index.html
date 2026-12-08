@@ -2194,13 +2194,13 @@
         lines.push(`## ${secNum + 1}. FORMATO DE ENTREGA ESPERADO`);
         if (cheapExec) {
           lines.push('**IMPORTANTE (Modo Arquitecto → Ejecutor Económico):** Un modelo local más chico y económico va a ejecutar tus instrucciones para ahorrar tokens. Entregame todo **cerrado, completo y sin ambigüedades** en estos bloques exactos:');
-          lines.push('1. **Prompts limpios para Google Flow** (si aplica) + rutas exactas en `assets/`.');
+          lines.push('1. **Prompts limpios para Google Flow** (si aplica) + rutas exactas en `assets/`. **Regla de Flow:** si hacen falta más de 24 imágenes, dividilas obligatoriamente en **tandas de máximo 24 prompts cada una** (`Tanda 1: 1–24`, `Tanda 2: 25–48`, etc.).');
           lines.push('2. **`projects/<slug>/project.json`** completo.');
           lines.push('3. **`projects/<slug>/script.tts`** validado en fonética española.');
           lines.push('4. **`projects/<slug>/compositions/scene_XX.html` + `index.html`** completos y listos, dejando marcas claras `/* @SYNC: "palabra" */ 0.0` donde la IA local solo tenga que poner el segundo exacto leído de `word_timestamps_guia.txt`.');
           lines.push('5. **Comandos de `earshot` (`sfx_spec.json` o `--spec`) y Runbook PowerShell paso a paso** (`pregenerate_natural_audios.js` → `transcribe_word_timestamps.py` → reemplazar `@SYNC` → `hyperframes check` → `snapshot` → `render`).');
         } else {
-          lines.push('Entregame los archivos listos (`project.json`, `script.tts`, prompts de Google Flow si hacen falta, `compositions/scene_XX.html` e `index.html`) listos para guardar en `projects/<slug>/`, sintetizar audio y renderizar con HyperFrames.');
+          lines.push('Entregame los archivos listos (`project.json`, `script.tts`, prompts de Google Flow si hacen falta — divididos en **tandas de máximo 24 prompts por tanda** si superan 24 —, `compositions/scene_XX.html` e `index.html`) listos para guardar en `projects/<slug>/`, sintetizar audio y renderizar con HyperFrames.');
         }
 
         const finalText = lines.join('\n');

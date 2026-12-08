@@ -192,7 +192,7 @@ Para que el video pase `hyperframes lint`, sincronice audio-driven timing autom�
 ## 5. Formato de Entrega Esperado del Chat Externo (Handoff de Cero Fricción)
 
 Cuando el usuario te pida crear un video nuevo usando este contexto, entregale siempre estos **4 bloques exactos** para que el agente local solo guarde y renderice:
-1. **Prompts de Google Flow** (si hacen falta PNGs/sprites nuevos sobre `#000000` o `#00FF00` indicando exactamente con qué nombre guardarlos en `assets/`).
+1. **Prompts de Google Flow** (si hacen falta PNGs/sprites nuevos sobre `#000000` o `#00FF00` indicando exactamente con qué nombre guardarlos en `assets/`). **Límite de Flow:** si hacen falta más de 24 imágenes, dividir obligatoriamente en **tandas de hasta 24 prompts por tanda** (`Tanda 1: 1–24`, `Tanda 2: 25–48`, etc.).
 2. **`projects/<slug>/project.json`** completo.
 3. **`projects/<slug>/script.tts`** validado con fonética española y duración acorde al género.
 4. **`projects/<slug>/index.html`** completo, autocontenido, con animaciones proporcionales continuas y los marcadores `TTS_AUDIO_TRACKS` y `TTS_TIMELINE_DATA`.

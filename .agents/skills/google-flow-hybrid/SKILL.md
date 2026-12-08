@@ -30,6 +30,7 @@ El usuario cuenta con **Google Flow con generación ilimitada de imágenes**. Es
 Entregá siempre los prompts en un archivo `.txt` dentro de:
 `D:\1\MOTION GRAPHY\Recursos provisorios\Promt imagenes\<tema>_google_flow.txt`
 **REGLA ESTRICTA DE FORMATO DEL `.txt`:** el archivo `.txt` debe contener **EXCLUSIVAMENTE los prompts limpios listos para copiar y pegar en Google Flow** (separados por línea en blanco, sin encabezados largos, sin explicaciones técnicas ni instrucciones para el usuario; cualquier explicación o nombre de archivo sugerido se envía únicamente por el chat).
+**LÍMITE POR TANDA (MÁX. 24 EN FLOW):** Google Flow solo procesa hasta **24 imágenes por tanda**. Si el video requiere más de 24 prompts, dividí obligatoriamente los prompts en tandas numeradas de máximo 24 (`<tema>_tanda_01.txt`, `<tema>_tanda_02.txt`, etc., 1–24, 25–48...).
 
 ### Tipo A — Escenas / Fondos Completos (`16:9` o `9:16`)
 - **Regla de Storytelling Publicitario (CRÍTICA):** en anuncios de tratamientos, servicios o productos, **NO usar solo renders abstractos**. Estructurar siempre la secuencia narrativa en imágenes concretas que el cliente reconozca:
