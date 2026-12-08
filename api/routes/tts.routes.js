@@ -188,6 +188,22 @@ router.put('/api/projects/:slug/script', (req, res) => {
     return res.json({ ok: true, slug });
 });
 
+// DELETE /api/projects/:slug - Elimina un proyecto y su render MP4 si existe
+router.delete('/api/projects/:slug', (req, res) => {
+    const slug = String(req.params.slug || '').replace(/[^a-zA-Z0-9_-]/g, '');
+    if (!slug) return res.status(400).json({ error: 'slug inválido' });
+    const projectDir = path.join(PROJECTS_DIR, slug);
+    if (!fs.existsSync(projectDir)) {
+        return res.status(404).json({ error: `Proyecto no encontrado: ${slug}` });
+    }
+    fs.rmSync(projectDir, { recursive: true, force: true });
+    const renderMp4 = path.join(ROOT_DIR, 'renders', `${slug}.mp4`);
+    if (fs.existsSync(renderMp4)) {
+        fs.rmSync(renderMp4, { force: true });
+    }
+    return res.json({ ok: true, slug });
+});
+
 // POST /api/tts/natural/project-timeline
 router.post('/api/tts/natural/project-timeline', async (req, res) => {
     try {

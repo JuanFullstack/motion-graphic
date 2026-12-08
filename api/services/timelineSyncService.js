@@ -18,6 +18,29 @@ function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+function findProjectThumbnailUrl(projectDir, slug) {
+    const isImg = f => /\.(png|jpe?g|webp)$/i.test(f);
+    const snapDir = path.join(projectDir, 'snapshots');
+    if (fs.existsSync(snapDir)) {
+        const files = fs.readdirSync(snapDir).filter(isImg).sort();
+        const frame0 = files.find(f => /^frame-00/i.test(f));
+        const anyFrame = files.find(f => !/contact-sheet/i.test(f));
+        const pick = frame0 || anyFrame || files[0];
+        if (pick) return `/projects/${slug}/snapshots/${encodeURIComponent(pick)}`;
+    }
+    const bgDir = path.join(projectDir, 'assets', 'bg');
+    if (fs.existsSync(bgDir)) {
+        const bgs = fs.readdirSync(bgDir).filter(isImg).sort();
+        if (bgs[0]) return `/projects/${slug}/assets/bg/${encodeURIComponent(bgs[0])}`;
+    }
+    const assetsDir = path.join(projectDir, 'assets');
+    if (fs.existsSync(assetsDir)) {
+        const direct = fs.readdirSync(assetsDir).filter(isImg).sort();
+        if (direct[0]) return `/projects/${slug}/assets/${encodeURIComponent(direct[0])}`;
+    }
+    return null;
+}
+
 function getProjectMeta(slug) {
     const projectDir = path.join(PROJECTS_DIR, slug);
     const metaPath = path.join(projectDir, 'project.json');
@@ -38,6 +61,7 @@ function getProjectMeta(slug) {
             renderPath: renderFile,
             renderUrl: `/${renderFile.replace(/\\/g, '/')}`,
             renderExists,
+            thumbnailUrl: findProjectThumbnailUrl(projectDir, meta.slug || slug),
             totalDurationSec: timeline?.totalDurationSec || meta.durationSec || 0,
             sectionsCount: timeline?.scenes?.length || meta.sectionsCount || 0
         };
