@@ -1,0 +1,406 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: radial-gradient(circle at 22% 25%, #16223b 0%, #0b1120 72%);
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .safe {
+      position: absolute;
+      inset: 52px 88px;
+      display: flex;
+      flex-direction: column;
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-family: "Space Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #22d3ee;
+      margin-bottom: 8px;
+    }
+    .heading {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 44px;
+      line-height: 1.08;
+      color: #ffffff;
+    }
+    .formula-box {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(34, 211, 238, 0.48);
+      border-radius: 18px;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+    .formula-eq {
+      font-family: "Space Mono", monospace;
+      font-size: 42px;
+      font-weight: 700;
+      color: #22d3ee;
+      white-space: nowrap;
+    }
+    .formula-scales {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 16px;
+      color: #cbd5e1;
+    }
+    .scale-pill {
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.85);
+      border-left: 4px solid #64748b;
+    }
+    .scale-pill.active-p { border-left-color: #22d3ee; background: rgba(6, 182, 212, 0.16); color: #ffffff; }
+    .scale-pill.active-c { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.16); color: #ffffff; }
+
+    .main-split {
+      display: grid;
+      grid-template-columns: 740px 1fr;
+      gap: 40px;
+      flex: 1;
+      align-items: start;
+    }
+    .matrix-panel {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 22px;
+      padding: 26px;
+    }
+    .panel-title {
+      font-family: "Space Mono", monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 70px repeat(5, 1fr);
+      gap: 8px;
+      align-items: center;
+    }
+    .m-axis {
+      font-family: "Space Mono", monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-align: center;
+    }
+    .m-cell {
+      height: 82px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: "Space Mono", monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      opacity: 0.55;
+    }
+    .c-low { background: rgba(16, 185, 129, 0.25); border: 1px solid rgba(16, 185, 129, 0.45); color: #a7f3d0; }
+    .c-mod { background: rgba(245, 158, 11, 0.26); border: 1px solid rgba(245, 158, 11, 0.5); color: #fde68a; }
+    .c-high { background: rgba(239, 68, 68, 0.35); border: 1px solid rgba(239, 68, 68, 0.65); color: #fecaca; }
+
+    .m-cell.lit-high { opacity: 1; background: #ef4444; border: 3px solid #ffffff; color: #ffffff; box-shadow: 0 0 26px rgba(239, 68, 68, 0.9); }
+    .m-cell.lit-mod { opacity: 1; background: #d97706; border: 3px solid #fde68a; color: #ffffff; box-shadow: 0 0 20px rgba(245, 158, 11, 0.75); }
+    .m-cell.lit-sev { opacity: 1; background: rgba(239, 68, 68, 0.65); border: 3px solid #f59e0b; color: #ffffff; box-shadow: 0 0 22px rgba(245, 158, 11, 0.85); }
+    .m-cell.lit-low { opacity: 1; background: #059669; border: 3px solid #a7f3d0; color: #ffffff; box-shadow: 0 0 18px rgba(16, 185, 129, 0.75); }
+
+    .legend-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .leg-pill {
+      padding: 9px 10px;
+      border-radius: 10px;
+    }
+    .ranking-panel {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 22px;
+      padding: 26px 32px;
+    }
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .bar-score {
+      font-family: "Space Mono", monospace;
+      font-size: 18px;
+    }
+    .bar-track {
+      height: 22px;
+      width: 100%;
+      background: rgba(30, 41, 59, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .fill-high { background: linear-gradient(90deg, #dc2626, #f87171); }
+    .fill-mod { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .fill-sev { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+    .fill-low { background: linear-gradient(90deg, #059669, #34d399); }
+  </style>
+
+  <div id="root" data-composition-id="scene_03_matriz" data-width="1920" data-height="1080">
+    <div class="grid-bg"></div>
+    <div class="safe">
+      <div class="header-row">
+        <div>
+          <div id="s3-eyebrow" class="eyebrow">PARTE II · LO QUE INVESTIGAMOS</div>
+          <h2 id="s3-heading" class="heading">Evaluación con Matriz 5×5 (Tabla 2)</h2>
+        </div>
+
+        <div id="s3-formula" class="formula-box">
+          <div class="formula-eq">R = P × C</div>
+          <div class="formula-scales">
+            <div id="s3-sp" class="scale-pill"><strong>P (Probabilidad):</strong> 1 Excepcional → 5 Diario</div>
+            <div id="s3-sc" class="scale-pill"><strong>C (Consecuencia):</strong> 1 Leve → 5 Catastrófico / Mortal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-split">
+        <div id="s3-matrix-box" class="matrix-panel">
+          <div class="panel-title">MATRIZ DE SIGNIFICANCIA (P × C)</div>
+          <div class="matrix-grid">
+            <div class="m-axis">P=5</div>
+            <div class="m-cell c-low">5</div>
+            <div class="m-cell c-mod">10</div>
+            <div id="s3-cell-15" class="m-cell c-high">15</div>
+            <div class="m-cell c-high">20</div>
+            <div class="m-cell c-high">25</div>
+
+            <div class="m-axis">P=4</div>
+            <div class="m-cell c-low">4</div>
+            <div id="s3-cell-8" class="m-cell c-mod">8</div>
+            <div id="s3-cell-12" class="m-cell c-mod">12</div>
+            <div class="m-cell c-high">16</div>
+            <div class="m-cell c-high">20</div>
+
+            <div class="m-axis">P=3</div>
+            <div class="m-cell c-low">3</div>
+            <div class="m-cell c-mod">6</div>
+            <div id="s3-cell-9" class="m-cell c-mod">9</div>
+            <div class="m-cell c-mod">12</div>
+            <div class="m-cell c-high">15</div>
+
+            <div class="m-axis">P=2</div>
+            <div class="m-cell c-low">2</div>
+            <div id="s3-cell-4" class="m-cell c-low">4</div>
+            <div class="m-cell c-mod">6</div>
+            <div class="m-cell c-mod">8</div>
+            <div class="m-cell c-mod">10</div>
+
+            <div class="m-axis">P=1</div>
+            <div class="m-cell c-low">1</div>
+            <div class="m-cell c-low">2</div>
+            <div class="m-cell c-low">3</div>
+            <div class="m-cell c-low">4</div>
+            <div id="s3-cell-5" class="m-cell c-low">5</div>
+
+            <div></div>
+            <div class="m-axis">C=1</div>
+            <div class="m-axis">C=2</div>
+            <div class="m-axis">C=3</div>
+            <div class="m-axis">C=4</div>
+            <div class="m-axis">C=5</div>
+          </div>
+
+          <div class="legend-row">
+            <span id="s3-leg-low" class="leg-pill c-low">Bajo (1–5)</span>
+            <span id="s3-leg-mod" class="leg-pill c-mod">Moderado (6–12)</span>
+            <span id="s3-leg-high" class="leg-pill c-high">Alto Crítico (15–25)</span>
+          </div>
+        </div>
+
+        <div id="s3-rank-box" class="ranking-panel">
+          <div class="panel-title">RANKING DE LOS 7 FACTORES EVALUADOS</div>
+          <div class="bar-list">
+            <div id="s3-b1" class="bar-item">
+              <div class="bar-top">
+                <span style="color: #fca5a5">1. Humos de fundente (Colofonia · P=5, C=3)</span>
+                <span class="bar-score" style="color: #f87171">R = 15 · CRÍTICO</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-high" style="width: 100%"></div></div>
+            </div>
+
+            <div id="s3-b2" class="bar-item">
+              <div class="bar-top">
+                <span>2. Sobrecarga eléctrica (P=4, C=3)</span>
+                <span class="bar-score" style="color: #fbbf24">R = 12 · Moderado</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-mod" style="width: 80%"></div></div>
+            </div>
+
+            <div id="s3-b3" class="bar-item">
+              <div class="bar-top">
+                <span>3. Baterías UPS y RAEE (P=3, C=3)</span>
+                <span class="bar-score" style="color: #fbbf24">R = 9 · Moderado</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-mod" style="width: 60%"></div></div>
+            </div>
+
+            <div id="s3-b4" class="bar-item">
+              <div class="bar-top">
+                <span>4. Quemaduras y partículas (P=4, C=2)</span>
+                <span class="bar-score" style="color: #fbbf24">R = 8 · Moderado</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-mod" style="width: 53%"></div></div>
+            </div>
+
+            <div id="s3-b5" class="bar-item">
+              <div class="bar-top">
+                <span>5. Posturas forzadas y fatiga visual (P=4, C=2)</span>
+                <span class="bar-score" style="color: #fbbf24">R = 8 · Moderado</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-mod" style="width: 53%"></div></div>
+            </div>
+
+            <div id="s3-b6" class="bar-item">
+              <div class="bar-top">
+                <span style="color: #fde68a">6. Incendio eléctrico Clase C (P=1, C=5)</span>
+                <span class="bar-score" style="color: #f59e0b">R = 5 · CRÍTICO POR SEVERIDAD</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-sev" style="width: 34%"></div></div>
+            </div>
+
+            <div id="s3-b7" class="bar-item">
+              <div class="bar-top">
+                <span>7. Alcohol isopropílico (P=2, C=2)</span>
+                <span class="bar-score" style="color: #34d399">R = 4 · Bajo</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-low" style="width: 27%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.currentScript.closest("template")
+        ? document.currentScript.parentElement
+        : document.getElementById("scene_03_matriz");
+      const q = (id) => (root ? root.querySelector("#" + id) : document.getElementById(id));
+
+      const eyebrow = q("s3-eyebrow");
+      const heading = q("s3-heading");
+      const formula = q("s3-formula");
+      const sp = q("s3-sp");
+      const sc = q("s3-sc");
+      const matrixBox = q("s3-matrix-box");
+      const rankBox = q("s3-rank-box");
+      const legLow = q("s3-leg-low");
+      const legMod = q("s3-leg-mod");
+      const legHigh = q("s3-leg-high");
+
+      const c15 = q("s3-cell-15");
+      const c12 = q("s3-cell-12");
+      const c9 = q("s3-cell-9");
+      const c8 = q("s3-cell-8");
+      const c5 = q("s3-cell-5");
+      const c4 = q("s3-cell-4");
+
+      const bars = [q("s3-b1"), q("s3-b2"), q("s3-b3"), q("s3-b4"), q("s3-b5"), q("s3-b6"), q("s3-b7")];
+
+      gsap.set([eyebrow, heading, formula, matrixBox, rankBox], { opacity: 0, y: 24 });
+      gsap.set(bars, { opacity: 0, x: 24 });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(eyebrow, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.1);
+      tl.fromTo(heading, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 0.25);
+
+      // 4.98s: Matriz de riesgo 5x5
+      tl.fromTo(matrixBox, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, 5.0);
+
+      // 11.70s: Fórmula R = P x C
+      tl.fromTo(formula, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.4)" }, 11.7);
+
+      // 20.72s: Probabilidad P | 28.08s: Consecuencia C
+      tl.add(() => sp.classList.add("active-p"), 20.7);
+      tl.add(() => sc.classList.add("active-c"), 28.1);
+
+      // 37.40s: Rangos Bajo (1-5), Moderado (6-12), Alto (15-25)
+      tl.fromTo(legLow, { scale: 1 }, { scale: 1.08, duration: 0.35, yoyo: true, repeat: 1 }, 38.5);
+      tl.fromTo(legMod, { scale: 1 }, { scale: 1.08, duration: 0.35, yoyo: true, repeat: 1 }, 41.2);
+      tl.fromTo(legHigh, { scale: 1 }, { scale: 1.08, duration: 0.35, yoyo: true, repeat: 1 }, 43.8);
+
+      // 47.10s: Ranking + 15 puntos Colofonia
+      tl.fromTo(rankBox, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 47.1);
+      tl.fromTo(bars[0], { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out" }, 51.0);
+      tl.add(() => c15.classList.add("lit-high"), 51.5);
+      tl.fromTo(c15, { scale: 1 }, { scale: 1.12, duration: 0.35, ease: "back.out(1.8)" }, 51.5);
+
+      // 59.44s: Sobrecarga eléctrica (12) y Baterías UPS (9)
+      tl.fromTo(bars[1], { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 59.5);
+      tl.add(() => c12.classList.add("lit-mod"), 61.5);
+      tl.fromTo(bars[2], { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 63.8);
+      tl.add(() => c9.classList.add("lit-mod"), 64.5);
+
+      // 67.34s: Quemaduras y ergonomía (8)
+      tl.fromTo(bars[3], { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 67.4);
+      tl.fromTo(bars[4], { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 68.5);
+      tl.add(() => c8.classList.add("lit-mod"), 69.5);
+
+      // 72.90s: Incendio clase C (5 puntos, crítico por severidad)
+      tl.fromTo(bars[5], { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 72.9);
+      tl.add(() => c5.classList.add("lit-sev"), 74.5);
+
+      // 79.48s: Alcohol isopropílico (4 puntos)
+      tl.fromTo(bars[6], { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 79.5);
+      tl.add(() => c4.classList.add("lit-low"), 82.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene_03_matriz"] = tl;
+    })();
+  </script>
+</template>

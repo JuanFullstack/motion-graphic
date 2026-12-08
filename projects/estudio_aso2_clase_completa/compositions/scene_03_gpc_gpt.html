@@ -1,0 +1,78 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(820px 520px at 25% 50%, rgba(56,189,248,0.12), transparent 65%), radial-gradient(820px 520px at 78% 50%, rgba(16,185,129,0.12), transparent 65%), #0b1220; }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.9); border: 1px solid rgba(56,189,248,0.45); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; letter-spacing: 0.08em; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #94a3b8; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 23.1%; height: 100%; background: #38bdf8; }
+    .stage { position: absolute; top: 124px; left: 88px; right: 88px; bottom: 60px; display: flex; flex-direction: column; justify-content: space-between; }
+    .h1 { font-family: "Archivo Black", sans-serif; font-size: 54px; line-height: 1.06; }
+    .cols { display: grid; grid-template-columns: 1fr 140px 1fr; gap: 24px; align-items: center; }
+    .panel { background: rgba(15,23,42,0.92); border: 2px solid rgba(56,189,248,0.45); border-radius: 24px; padding: 34px; display: flex; flex-direction: column; gap: 16px; }
+    .panel-gpt { border-color: rgba(16,185,129,0.5); }
+    .pk { font-family: "Space Mono", monospace; font-size: 16px; font-weight: 700; color: #38bdf8; }
+    .panel-gpt .pk { color: #34d399; }
+    .ph { font-family: "Archivo Black", sans-serif; font-size: 36px; }
+    .path { font-family: "Space Mono", monospace; font-size: 16px; background: #070b14; padding: 12px 16px; border-radius: 10px; color: #bae6fd; border: 1px solid rgba(148,163,184,0.2); }
+    .panel-gpt .path { color: #a7f3d0; }
+    .row { font-size: 21px; color: #cbd5e1; padding: 10px 14px; background: rgba(30,41,59,0.65); border-radius: 10px; }
+    .sync-mid { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+    .sync-badge { padding: 16px 14px; border-radius: 16px; background: rgba(16,185,129,0.18); border: 2px solid #10b981; font-family: "Space Mono", monospace; font-size: 20px; font-weight: 700; color: #6ee7b7; }
+    .ex-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .ex-ok { background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.5); border-radius: 16px; padding: 20px 24px; font-size: 22px; color: #d1fae5; }
+    .ex-err { background: rgba(185,28,28,0.2); border: 1px solid rgba(248,113,113,0.55); border-radius: 16px; padding: 20px 24px; font-size: 22px; color: #fecaca; }
+  </style>
+  <div id="root" data-composition-id="scene_03_gpc_gpt" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 03 / 13</div>
+      <div class="prog-wrap"><span>ARQUITECTURA DUAL: GPC + GPT</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <h1 class="h1">UNA GPO SE DIVIDE EN <span style="color:#38bdf8">2 MITADES SINCRONIZADAS</span></h1>
+      <div class="cols">
+        <div id="s3-gpc" class="panel">
+          <div class="pk">MITAD 1 · BASE DE DATOS AD (ntds.dit)</div>
+          <div class="ph">GPC (Container)</div>
+          <div class="path">CN=Policies,CN=System,DC=aasoCANOJUAN,DC=com</div>
+          <div id="s3-r1" class="row">• Metadatos y <strong>GUID</strong> único</div>
+          <div id="s3-r2" class="row">• Lista de control de acceso (<strong>DACL</strong>)</div>
+          <div id="s3-r3" class="row">• Número de versión: <strong style="color:#38bdf8">v14</strong></div>
+        </div>
+        <div id="s3-mid" class="sync-mid">
+          <div class="sync-badge">v14 == v14<br />SYNC</div>
+        </div>
+        <div id="s3-gpt" class="panel panel-gpt">
+          <div class="pk">MITAD 2 · CARPETA COMPARTIDA (SYSVOL)</div>
+          <div class="ph">GPT (Template)</div>
+          <div class="path">\\aasoCANOJUAN.com\SYSVOL\...\Policies\{GUID}</div>
+          <div id="s3-r4" class="row">• Plantillas administrativas (<strong>.admx</strong>) y scripts</div>
+          <div id="s3-r5" class="row">• Políticas de seguridad (<strong>GptTmpl.inf</strong>)</div>
+          <div id="s3-r6" class="row">• Archivo de versión <strong>GPT.INI</strong>: <strong style="color:#34d399">v14</strong></div>
+        </div>
+      </div>
+      <div class="ex-row">
+        <div id="s3-ok" class="ex-ok"><strong>✅ Coinciden (v14 == v14):</strong> El cliente confirma que la directiva está sana y la aplica.</div>
+        <div id="s3-err" class="ex-err"><strong>⚠ No coinciden (v14 != v12):</strong> Fallo de replicación → el cliente detecta inconsistencia.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-gpc", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out" }, 6.7);
+    tl.fromTo("#s3-r1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 19.2);
+    tl.fromTo("#s3-r2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 22.0);
+    tl.fromTo("#s3-r3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 25.0);
+    tl.fromTo("#s3-gpt", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out" }, 27.8);
+    tl.fromTo("#s3-r4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 38.1);
+    tl.fromTo("#s3-r5", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 42.5);
+    tl.fromTo("#s3-r6", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 47.0);
+    tl.fromTo("#s3-mid", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 48.0);
+    tl.fromTo("#s3-ok", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 58.3);
+    tl.fromTo("#s3-err", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 65.9);
+    window.__timelines["scene_03_gpc_gpt"] = tl;
+  </script>
+</template>

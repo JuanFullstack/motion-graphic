@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,13,24,0.86) 0%, rgba(8,13,24,0.72) 50%, rgba(8,13,24,0.92) 100%); }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.92); border: 1px solid rgba(56,189,248,0.5); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #cbd5e1; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 20%; height: 100%; background: #38bdf8; }
+    .stage { position: absolute; top: 124px; left: 88px; right: 88px; bottom: 56px; display: flex; flex-direction: column; justify-content: space-between; z-index: 20; }
+    .h1 { font-family: "Archivo Black", sans-serif; font-size: 52px; }
+    .grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .tcard { background: rgba(15,23,42,0.92); border: 2px solid rgba(56,189,248,0.45); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .tk { font-family: "Space Mono", monospace; font-size: 15px; color: #38bdf8; font-weight: 700; }
+    .th { font-family: "Archivo Black", sans-serif; font-size: 27px; }
+    .tp { font-size: 19px; color: #cbd5e1; line-height: 1.38; }
+  </style>
+  <div id="root" data-composition-id="scene_03_herramientas_server" data-width="1920" data-height="1080">
+    <img id="s3-bg1" class="bg-img" src="assets/bg/01_gpmc_server2012.jpg" alt="GPMC y GPOE" />
+    <img id="s3-bg2" class="bg-img" src="assets/bg/02_dsa_adac_tools.jpg" alt="dsa.msc y herramientas" />
+    <div class="scrim"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 03 / 15</div>
+      <div class="prog-wrap"><span>6 HERRAMIENTAS DE ADMINISTRACIÓN</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <h1 class="h1">HERRAMIENTAS REALES EN <span style="color:#38bdf8">WINDOWS SERVER 2012 R2</span></h1>
+      <div class="grid6">
+        <div id="s3-1" class="tcard"><div class="tk">01 · GPMC (gpmc.msc)</div><div class="th">Administración GPO</div><div class="tp">Crear GPOs, vincularlas (<em>link</em>) a OUs, delegar permisos y aplicar filtros de seguridad.</div></div>
+        <div id="s3-2" class="tcard"><div class="tk">02 · GPOE (Editor)</div><div class="th">Editor de Directivas</div><div class="tp">Se abre al pulsar <em>Edit</em>: navega por <strong>Computer</strong> y <strong>User Configuration</strong>.</div></div>
+        <div id="s3-3" class="tcard"><div class="tk">03 · dsa.msc + ADAC</div><div class="th">Usuarios y Equipos</div><div class="tp">Organizar OUs, cuentas y grupos (ADAC añade gestión multi-dominio).</div></div>
+        <div id="s3-4" class="tcard" style="border-color:#10b981"><div class="tk" style="color:#34d399">04 · rsop.msc (Cliente)</div><div class="th">Conjunto Resultante</div><div class="tp">Muestra gráficamente en el cliente qué directivas terminaron ganando.</div></div>
+        <div id="s3-5" class="tcard" style="border-color:#f59e0b"><div class="tk" style="color:#fbbf24">05 · Event Viewer</div><div class="th">Visor de Sucesos</div><div class="tp">Audita logins exitosos (ID <strong>4624</strong>) y fallidos (ID <strong>4771</strong>).</div></div>
+        <div id="s3-6" class="tcard" style="border-color:#a78bfa"><div class="tk" style="color:#c4b5fd">06 · PowerShell + CMD</div><div class="th">Consola y Diagnóstico</div><div class="tp">Automatizar objetos AD + diagnosticar con <code>gpupdate /force</code> y <code>gpresult</code>.</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s3-bg2, #s3-1, #s3-2, #s3-3, #s3-4, #s3-5, #s3-6", { opacity: 0 });
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-bg1", { scale: 1.0 }, { scale: 1.06, duration: 43.8, ease: "none" }, 0);
+    tl.fromTo("#s3-1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45 }, 11.0);
+    tl.fromTo("#s3-2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45 }, 21.98);
+    tl.fromTo("#s3-3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45 }, 31.06);
+    tl.fromTo("#s3-bg2", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1.0, duration: 40.9, ease: "none" }, 43.84);
+    tl.fromTo("#s3-4", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45 }, 46.14);
+    tl.fromTo("#s3-5", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45 }, 52.8);
+    tl.fromTo("#s3-6", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45 }, 64.2);
+    window.__timelines["scene_03_herramientas_server"] = tl;
+  </script>
+</template>

@@ -1,0 +1,57 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(880px 580px at 78% 22%, rgba(245,158,11,0.12), transparent 65%), #0b1220; }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.9); border: 1px solid rgba(56,189,248,0.45); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #94a3b8; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 33.3%; height: 100%; background: #38bdf8; }
+    .stage { position: absolute; top: 120px; left: 88px; right: 88px; bottom: 56px; display: flex; flex-direction: column; justify-content: space-between; }
+    .h1 { font-family: "Archivo Black", sans-serif; font-size: 52px; }
+    .ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: end; height: 360px; }
+    .step { border-radius: 18px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; border: 2px solid; }
+    .st1 { height: 210px; background: rgba(30,41,59,0.88); border-color: #64748b; }
+    .st2 { height: 250px; background: rgba(30,41,59,0.92); border-color: #38bdf8; }
+    .st3 { height: 295px; background: rgba(15,23,42,0.95); border-color: #10b981; }
+    .st4 { height: 345px; background: rgba(245,158,11,0.18); border-color: #f59e0b; }
+    .ltr { font-family: "Archivo Black", sans-serif; font-size: 42px; }
+    .nm { font-weight: 700; font-size: 24px; }
+    .ds { font-size: 18px; color: #cbd5e1; line-height: 1.35; }
+    .bot { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; }
+    .gold-box { background: rgba(245,158,11,0.16); border: 2px solid #f59e0b; border-radius: 18px; padding: 22px 26px; font-size: 22px; color: #fef3c7; }
+    .ex-box { background: rgba(15,23,42,0.94); border: 2px solid #38bdf8; border-radius: 18px; padding: 22px 26px; font-size: 21px; color: #e0f2fe; }
+  </style>
+  <div id="root" data-composition-id="scene_05_lsdou_detallado" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 05 / 15</div>
+      <div class="prog-wrap"><span>ORDEN DE PROCESAMIENTO LSDOU</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <h1 class="h1">JERARQUÍA ESTRICTA: <span style="color:#f59e0b">L → S → D → OU</span></h1>
+      <div class="ladder">
+        <div id="s5-1" class="step st1"><div class="ltr" style="color:#94a3b8">1 · L</div><div><div class="nm">Local (PC)</div><div class="ds">Disco propio de cada PC (Admin / No Admin / Usuario).</div></div></div>
+        <div id="s5-2" class="step st2"><div class="ltr" style="color:#38bdf8">2 · S</div><div><div class="nm">Sitio (Site)</div><div class="ds">Estructura física de red: subredes IP / sucursal.</div></div></div>
+        <div id="s5-3" class="step st3"><div class="ltr" style="color:#34d399">3 · D</div><div><div class="nm">Dominio</div><div class="ds">Contenedor lógico global (<code>aasoCANOJUAN.com</code>).</div></div></div>
+        <div id="s5-4" class="step st4"><div class="ltr" style="color:#fbbf24">4 · OU</div><div><div class="nm">Unidad Org.</div><div class="ds"><code>EmpresaNOA → Ventas</code> (hija más cercana <strong>GANA</strong>).</div></div></div>
+      </div>
+      <div class="bot">
+        <div id="s5-gold" class="gold-box"><strong>Regla de Oro:</strong> Ante conflicto directo, la <strong>última directiva en procesarse gana</strong> y sobrescribe a las anteriores.</div>
+        <div id="s5-ex" class="ex-box"><strong>Ejemplo práctico (<code>cgomez</code>):</strong><br />Dominio: Panel <em>Sin configurar</em> → <strong>OU=Ventas:</strong> Panel <em>Prohibido (Enabled)</em> → <strong style="color:#fbbf24">GANA VENTAS ✔</strong></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s5-1, #s5-2, #s5-3, #s5-4, #s5-gold, #s5-ex", { opacity: 0, y: 24 });
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-1", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 13.64);
+    tl.fromTo("#s5-2", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 23.02);
+    tl.fromTo("#s5-3", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 32.2);
+    tl.fromTo("#s5-4", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 38.86);
+    tl.fromTo("#s5-gold", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 51.14);
+    tl.fromTo("#s5-ex", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 60.08);
+    window.__timelines["scene_05_lsdou_detallado"] = tl;
+  </script>
+</template>

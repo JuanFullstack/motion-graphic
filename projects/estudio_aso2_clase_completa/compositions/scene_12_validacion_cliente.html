@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(850px 550px at 22% 55%, rgba(56,189,248,0.12), transparent 65%), #0b1220; }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.9); border: 1px solid rgba(56,189,248,0.45); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; letter-spacing: 0.08em; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #94a3b8; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 92.3%; height: 100%; background: #38bdf8; }
+    .stage { position: absolute; top: 124px; left: 88px; right: 88px; bottom: 60px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: stretch; }
+    .cmd-win { background: #0c0c0c; border: 2px solid #64748b; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+    .cmd-bar { height: 40px; background: #e2e8f0; color: #0f172a; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-weight: 700; font-size: 15px; }
+    .cmd-body { padding: 26px; font-family: "Space Mono", monospace; font-size: 18px; line-height: 1.55; color: #e2e8f0; display: flex; flex-direction: column; gap: 18px; }
+    .ok { color: #4ade80; }
+    .right { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .test-card { background: rgba(15,23,42,0.92); border: 2px solid rgba(56,189,248,0.4); border-radius: 18px; padding: 24px 26px; font-size: 21px; line-height: 1.4; }
+  </style>
+  <div id="root" data-composition-id="scene_12_validacion_cliente" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 12 / 13</div>
+      <div class="prog-wrap"><span>VALIDACIÓN EN CLIENTE WINDOWS 8</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <div class="cmd-win">
+        <div class="cmd-bar"><span>Command Prompt — windows8 (192.168.1.30 · cgomez)</span><span>CMD</span></div>
+        <div class="cmd-body">
+          <div id="s12-c1">
+            <div>C:\Users\cgomez&gt; <strong style="color:#fde047">gpupdate /force</strong></div>
+            <div class="ok">Computer Policy update has completed successfully.<br />User Policy update has completed successfully.</div>
+          </div>
+          <div id="s12-c2">
+            <div>C:\Users\cgomez&gt; <strong style="color:#fde047">gpresult /r</strong></div>
+            <div>Applied Group Policy Objects:<br />&nbsp;&nbsp;<span class="ok">GPO_Ventas_Desktop</span><br />&nbsp;&nbsp;Default Domain Policy</div>
+          </div>
+          <div id="s12-c3" style="padding:12px 14px;background:#1e293b;border-radius:8px;color:#7dd3fc">
+            Consola gráfica equivalente: <strong>rsop.msc</strong> (Resultant Set of Policy)
+          </div>
+        </div>
+      </div>
+      <div class="right">
+        <div id="s12-t1" class="test-card" style="border-color:rgba(16,185,129,0.5)">
+          <strong style="color:#34d399">1. Fondo institucional (cgomez):</strong><br />Cargado automáticamente desde <code>\\versionGui\Recursos</code>.
+        </div>
+        <div id="s12-t2" class="test-card" style="border-color:rgba(248,113,113,0.55)">
+          <strong style="color:#f87171">2. control.exe (cgomez):</strong><br />"Esta operación ha sido cancelada debido a las restricciones..."
+        </div>
+        <div id="s12-t3" class="test-card" style="border-color:rgba(245,158,11,0.55)">
+          <strong style="color:#fbbf24">3. Excepción técnica (tuser):</strong><br />Panel de Control abre con normalidad (Deny en <code>GG_IT_Users</code> ✅).
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s12-c1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }, 5.55);
+    tl.fromTo("#s12-c2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }, 15.05);
+    tl.fromTo("#s12-c3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }, 20.0);
+    tl.fromTo("#s12-t1", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45 }, 25.55);
+    tl.fromTo("#s12-t2", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45 }, 31.0);
+    tl.fromTo("#s12-t3", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45 }, 37.85);
+    window.__timelines["scene_12_validacion_cliente"] = tl;
+  </script>
+</template>

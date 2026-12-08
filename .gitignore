@@ -1,0 +1,25 @@
+# Secretos y claves (NUNCA subir a repositorios publicos)
+.env
+.env.*
+keys.json
+.antigravity/
+
+# Archivos pesados / binarios generados / caches locales
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+audio_cache/
+renders/
+scratch/
+.hyperframes/
+Recursos provisorios/
+projects/**/assets/**/*.mp4
+projects/**/assets/**/*.mov
+projects/**/assets/**/*.wav
+projects/**/assets/**/*.mp3
+projects/**/assets/voice/
+projects/**/assets/sfx/
+*.mp4
+*.mov
+*.wav

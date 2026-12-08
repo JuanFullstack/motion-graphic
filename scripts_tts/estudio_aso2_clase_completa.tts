@@ -1,0 +1,104 @@
+<!-- SCENE:scene_01_problema_ad -->
+### El problema de administrar equipos aislados y qué es Active Directory
+Imaginá entrar a trabajar en una empresa con cincuenta computadoras que no están conectadas a ningún servidor central.
+Si necesitás cambiar una regla de seguridad o instalar un fondo institucional, tendrías que sentarte en las cincuenta máquinas una por una.
+Peor aún: cada empleado podría usar una clave débil como uno dos tres cuatro y guardar planillas importantes en su disco local sin respaldo.
+Active Directory Domain Services resuelve ese caos creando una base de datos jerárquica centralizada en un Controlador de Dominio.
+En tu trabajo práctico de cátedra ese servidor corre Windows Server dos mil doce erre dos, se llama versionGui, tiene la dirección i pe ciento noventa y dos punto ciento sesenta y ocho punto uno punto diez, y administra el dominio aasoCANOJUAN punto com.
+
+<!-- SCENE:scene_02_ou_vs_grupos -->
+### Unidades Organizativas frente a Grupos de Seguridad en Active Directory
+Dentro de la consola dsa punto msc de Windows Server, el primer paso es ordenar la empresa mediante Unidades Organizativas.
+En tu proyecto creamos una Unidad Organizativa raíz llamada EmpresaNOA, con tres subcarpetas: Administración, Ventas y Tecnología.
+Acá aparece una pregunta clásica de examen: cuál es la diferencia entre una Unidad Organizativa y un Grupo de Seguridad.
+La Unidad Organizativa es un contenedor lógico que cumple dos funciones: delegar administración por sector y enlazar Directivas de Grupo.
+En cambio, un Grupo de Seguridad como ge ge Ventas o ge ge i te Users sirve para asignar permisos sobre carpetas compartidas o filtrar directivas.
+Por ejemplo, el usuario ce gomez vive dentro de la Unidad Organizativa Ventas, y además es miembro del grupo global ge ge Ventas.
+
+<!-- SCENE:scene_03_gpc_gpt -->
+### Cómo se guarda una Directiva de Grupo por dentro: GPC y GPT
+Cuando creás una Directiva de Grupo, Windows no guarda todo en un solo archivo, sino en dos mitades que deben mantenerse sincronizadas.
+La primera mitad es el Contenedor de Directiva de Grupo, o ge pe ce, guardado en la base de datos ntds punto dit bajo el contenedor Policies y System del dominio.
+El ge pe ce almacena los metadatos, el identificador único global, la lista de control de acceso de a ce ele y el número de versión de la directiva.
+La segunda mitad es la Plantilla de Directiva de Grupo, o ge pe te, que vive en la carpeta compartida SYSVOL del servidor.
+Allí se guardan las plantillas administrativas punto a de eme equis, los scripts, y los archivos de seguridad como GptTmpl punto i ene efe.
+Ejemplo práctico: cuando un cliente inicia sesión, compara la versión del ge pe ce contra el archivo ge pe te punto ini en SYSVOL.
+Si ambos números coinciden, la directiva está sana y se aplica; si no coinciden por un fallo de replicación, el cliente detecta inconsistencia.
+
+<!-- SCENE:scene_04_regla_lsdou -->
+### Orden de procesamiento LSDOU y cómo se resuelven conflictos
+En una empresa real suelen coexistir varias directivas al mismo tiempo, por eso Windows sigue una regla determinista llamada ele ese de o u.
+Primero se procesa la directiva Local del equipo, segundo la del Sitio, tercero la del Dominio y cuarto la de las Unidades Organizativas de arriba hacia abajo.
+La regla de oro para el examen es simple: ante un conflicto directo entre dos directivas, siempre gana la última que se aplicó.
+Mirá un ejemplo práctico: si la directiva del Dominio pone un fondo azul, pero la Unidad Organizativa Ventas define un fondo naranja, el vendedor verá el fondo naranja porque la Unidad Organizativa se procesa al final.
+Además, recordá el momento exacto de ejecución: las políticas de Computadora se aplican al encender el equipo, mientras que las de Usuario se aplican al iniciar sesión.
+
+<!-- SCENE:scene_05_politica_contrasenas -->
+### Políticas de contraseñas a nivel dominio y el rol PDC Emulator
+Ahora pasemos al endurecimiento de cuentas, empezando por las políticas de contraseñas en Default Domain Policy.
+Un error muy común es intentar configurar la longitud mínima de clave dentro de una Unidad Organizativa específica, pero eso no funciona con directivas estándar.
+Las políticas de cuenta van obligatoriamente en la raíz del dominio porque el protocolo Kerberos y el rol Emulador de Controlador de Dominio Principal exigen un criterio unificado.
+En tu laboratorio definimos tres reglas claras: longitud mínima de diez caracteres, complejidad habilitada y vigencia máxima de cuarenta y dos días.
+Ejemplo práctico: si un usuario intenta poner la clave ventas dos mil veintiséis, Windows la rechaza porque falta una mayúscula y un símbolo especial; en cambio, una clave robusta con diez caracteres mixtos sí es aceptada.
+
+<!-- SCENE:scene_06_bloqueo_cuentas -->
+### Bloqueo automático de cuentas frente a ataques de fuerza bruta
+Junto a las contraseñas robustas, configuramos la Directiva de Bloqueo de Cuentas dentro de Default Domain Policy en gpmc punto msc.
+El objetivo es frenar ataques automatizados de diccionario o fuerza bruta donde alguien prueba cientos de claves por minuto.
+En tu proyecto establecimos un umbral de bloqueo de tres intentos fallidos consecutivos y una duración de bloqueo de treinta minutos.
+Mirá el ejemplo práctico en pantalla: un atacante intenta entrar como ce gomez y falla el primer intento, falla el segundo y falla el tercero.
+Al intentar una cuarta vez, incluso con la clave correcta, Windows muestra el mensaje literal: la cuenta a la que se hace referencia está bloqueada y no se puede usar para iniciar sesión durante treinta minutos.
+
+<!-- SCENE:scene_07_fondo_unc -->
+### Personalización del escritorio en Ventas y por qué usar rutas UNC
+Una vez aseguradas las cuentas del dominio, creamos una directiva exclusiva para el equipo comercial llamada GPO Ventas Desktop, enlazada a la Unidad Organizativa Ventas.
+Su primer pilar es imponer un fondo de pantalla institucional inalterable desde Plantillas Administrativas, Escritorio y Tapiz del escritorio.
+Fijate en la ruta configurada: doble barra invertida versionGui barra Recursos barra fondo institucional punto jota pe ge, con estilo expandido.
+Por qué es clave usar una ruta de red u ene ce en lugar de una ruta local como disco ce.
+Porque si usaras una carpeta local tendrías que copiar la imagen en cada computadora cliente; en cambio, con la ruta u ene ce todas las máquinas descargan el mismo fondo desde el servidor central.
+
+<!-- SCENE:scene_08_bloqueo_panel -->
+### Restricción del Panel de Control y Configuración del sistema
+El segundo pilar de GPO Ventas Desktop busca evitar que usuarios estándar alteren la red, desinstalen programas o rompan la configuración del equipo.
+Dentro del editor de directivas de usuario, en la sección Panel de Control, habilitamos la regla que prohíbe el acceso al Panel de Control y a la Configuración de pe ce.
+En la práctica, esto bloquea tanto el comando clásico control punto exe como la aplicación moderna de configuración en Windows ocho.
+Ejemplo práctico: si un vendedor intenta cambiar la dirección i pe o desactivar el firewall por error, el sistema corta el acceso de inmediato, reduciendo drásticamente los reclamos de soporte técnico.
+
+<!-- SCENE:scene_09_redireccion_carpetas -->
+### Redirección de carpetas hacia almacenamiento centralizado
+El tercer pilar de tu proyecto es la Redirección de Carpetas, configurada sobre la carpeta Documentos del usuario.
+En vez de guardar los archivos en el disco duro local de la estación cliente, la directiva redirige Documentos hacia una carpeta personal protegida en el servidor versionGui.
+Fijate en la ruta con variable dinámica: doble barra versionGui barra OficinaXCarpetasPersonales barra porcentaje username porcentaje barra Documents.
+Mirá qué práctico es esto en la vida real: el usuario ce gomez guarda un presupuesto en Documentos desde la máquina uno; si al día siguiente esa computadora se rompe y ce gomez inicia sesión en la máquina dos, sus archivos aparecen intactos automáticamente y además entran en la copia de seguridad diaria del servidor.
+
+<!-- SCENE:scene_10_excepcion_deny -->
+### Excepción para soporte técnico mediante Filtrado de Seguridad y Deny
+Al bloquear el Panel de Control surge un escenario real muy importante: qué pasa cuando un técnico de soporte, como tuser, necesita iniciar sesión en una máquina de Ventas para diagnosticar un problema.
+Si la directiva se le aplicara también al técnico, quedaría con las manos atadas sin poder abrir las herramientas del sistema.
+La solución profesional es usar Filtrado de Seguridad desde la pestaña Delegación y botón Avanzadas de GPO Ventas Desktop.
+Allí agregamos al grupo de soporte ge ge i te Users y marcamos explícitamente la casilla Denegar en el permiso Aplicar Directiva de Grupo.
+Regla clave de seguridad en Windows: un permiso de Denegar siempre prevalece sobre cualquier permiso de Permitir, así que los técnicos omiten la restricción mientras los vendedores siguen protegidos.
+
+<!-- SCENE:scene_11_powershell -->
+### Automatización del despliegue con scripts de Windows PowerShell
+Crear decenas de carpetas, grupos y cuentas con clics en ventanas gráficas es lento y propenso a errores humanos.
+Por eso tu trabajo automatiza toda la provisión en cuatro etapas usando Windows PowerShell en el servidor versionGui.
+Primero, New guion ADOrganizationalUnit crea EmpresaNOA y sus tres áreas, usando ProtectedFromAccidentalDeletion en falso para poder reorganizar el laboratorio si hace falta.
+Segundo, New guion ADGroup crea los grupos globales de seguridad ge ge Ventas y ge ge i te Users dentro de cada Unidad Organizativa.
+Tercero, definimos la clave segura a punto cero uno dos tres cuatro cinco seis siete, de diez caracteres con complejidad, y con New guion ADUser creamos a Carlos Gomez como ce gomez, junto a auser y tuser.
+Cuarto, Add guion ADGroupMember asocia cada cuenta a su grupo en segundos, logrando una infraestructura reproducible sin errores manuales.
+
+<!-- SCENE:scene_12_validacion_cliente -->
+### Validación experimental en la estación cliente Windows ocho
+Por último, toda configuración de servidor debe probarse en una estación cliente real, en tu caso la máquina virtual windows ocho con i pe uno punto treinta.
+Iniciando sesión como ce gomez, abrimos la consola de comandos y ejecutamos ge pe update barra force para obligar al equipo a descargar las directivas al instante.
+A continuación ejecutamos ge pe result barra erre, y también podemos abrir la consola gráfica erre sop punto msc, confirmando que GPO Ventas Desktop quedó aplicada.
+Después verificamos tres pruebas en vivo: vemos el fondo institucional cargado, al ejecutar control punto exe sale el mensaje de operación cancelada por restricciones, y al iniciar sesión con tuser comprobamos que el técnico sí conserva acceso libre al Panel de Control.
+
+<!-- SCENE:scene_13_recomendaciones_resumen -->
+### Matriz de resultados, recomendaciones de producción y cierre
+En pantalla tenés la matriz experimental completa del informe con las cinco pruebas verificadas: seguridad de cuentas, fondo, bloqueo del panel, excepción para soporte y redirección de Documentos.
+Para una defensa excelente, sumá estas dos recomendaciones clave de producción cuando trabajes con empresas reales.
+Primero, si existen varios Controladores de Dominio, creá un Almacén Central dentro de SYSVOL en Policies barra PolicyDefinitions para unificar las plantillas a de eme equis y a de eme ele sin conflictos de versión.
+Segundo, evitá fragmentar demasiadas directivas pequeñas en un mismo contenedor; consolidarlas reduce consultas de red y acelera el inicio de sesión.
+Para cerrar, retené estos seis pilares del trabajo de cátedra basado en los módulos tres y seis: OUs para delegar y enlazar, almacenamiento dual ge pe ce y ge pe te, prevalencia ele ese de o u, políticas de cuenta en Default Domain Policy por Kerberos, Denegar sobre Permitir para soporte, y auditoría con ge pe update, ge pe result y erre sop punto msc.

@@ -1,0 +1,18 @@
+{
+  "slug": "florence_beauty_mandelico_916",
+  "order": -5,
+  "title": "Florence Beauty · Peeling Ácido Mandélico (Reel 9:16 · 15s Antes/Después)",
+  "category": "Publicidad · Estética",
+  "description": "Reel vertical 9:16 de 15s con voz femenina cálida Aoede, Problema real (Antes), aplicación con pincel, slider animado Antes → Después sincronizado palabra por palabra y cierre Florence Beauty.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "voice": "Aoede",
+  "style": "Lee en español neutro latinoamericano con voz femenina cálida, elegante y ágil de publicidad de estética: ritmo dinámico y natural",
+  "mode": "tts",
+  "introPadSec": 0.2,
+  "tailPauseSec": 0.3,
+  "compositionPath": "projects/florence_beauty_mandelico_916/index.html",
+  "ttsPath": "projects/florence_beauty_mandelico_916/script.tts",
+  "renderPath": "renders/florence_beauty_mandelico_916.mp4"
+}

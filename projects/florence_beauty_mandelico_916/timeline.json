@@ -1,0 +1,41 @@
+{
+  "docSlug": "florence_beauty_mandelico_916",
+  "voice": "Aoede",
+  "style": "Lee en español neutro latinoamericano con voz femenina cálida, elegante y ágil de publicidad de estética: ritmo dinámico y natural",
+  "fps": 30,
+  "introPadSec": 0.2,
+  "tailPauseSec": 0.3,
+  "totalDurationSec": 13.82,
+  "totalDurationMs": 13820,
+  "totalFrames": 415,
+  "allCached": true,
+  "updatedAt": "2026-12-07T21:17:49.889Z",
+  "scenes": [
+    {
+      "index": 0,
+      "id": "scene_01_florence_mandelico",
+      "sceneAnchor": "scene_01_florence_mandelico",
+      "title": "¿Notás tu piel opaca, con manchas o poros dilatados?",
+      "phoneticText": "¿Notás tu piel opaca, con manchas o poros dilatados?. El peeling de ácido mandélico renueva tu rostro sin irritar, logrando un tono luminoso y parejo. Reservá tu turno en Florence Beauty.",
+      "rawText": "¿Notás tu piel opaca, con manchas o poros dilatados?.\nEl peeling de ácido mandélico renueva tu rostro sin irritar, logrando un tono luminoso y parejo.\nReservá tu turno en Florence Beauty.",
+      "charCount": 187,
+      "cached": true,
+      "estimated": false,
+      "contentHash": "f82d289ad968",
+      "usedModel": "gemini-3.1-flash-tts-preview",
+      "audioDurationMs": 13320,
+      "audioDurationSec": 13.32,
+      "sceneDurationSec": 13.62,
+      "startSec": 0.2,
+      "endSec": 13.82,
+      "startTimeMs": 200,
+      "durationMs": 13620,
+      "startFrame": 6,
+      "durationFrames": 409,
+      "audioRelPath": "audio_cache/florence_beauty_mandelico_916__s0__aoede__f82d289ad968.wav",
+      "mp3RelPath": "audio_cache/florence_beauty_mandelico_916__s0__aoede__f82d289ad968.mp3",
+      "wavRelPath": "audio_cache/florence_beauty_mandelico_916__s0__aoede__f82d289ad968.wav",
+      "audioUrl": "/audio_cache/florence_beauty_mandelico_916__s0__aoede__f82d289ad968.mp3"
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+<template>
+  <style>#root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0b1120;
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+    }#root .bg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+    }#root .scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 72% 52%, rgba(11, 17, 32, 0.72) 0%, rgba(11, 17, 32, 0.94) 70%);
+    }#root .safe {
+      position: absolute;
+      inset: 58px 88px;
+      display: grid;
+      grid-template-columns: 790px 1fr;
+      gap: 56px;
+      align-items: center;
+    }#root .left-col {
+      display: flex;
+      flex-direction: column;
+    }#root .eyebrow {
+      font-family: "Space Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #f87171;
+      margin-bottom: 10px;
+    }#root .heading {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 46px;
+      line-height: 1.08;
+      color: #ffffff;
+      margin-bottom: 24px;
+    }#root .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }#root .foco-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-left: 6px solid #ef4444;
+      border-radius: 14px;
+      padding: 16px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }#root .foco-card.warn {
+      border-left-color: #f59e0b;
+    }#root .num-badge {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }#root .warn .num-badge {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+    }#root .foco-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }#root .foco-desc {
+      font-size: 17px;
+      line-height: 1.38;
+      color: #cbd5e1;
+    }#root .right-stage {
+      position: relative;
+      height: 820px;
+      border-radius: 28px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }#root .prop-slide {
+      position: absolute;
+      inset: 40px 40px 100px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }#root .prop-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.72));
+    }#root .prop-caption {
+      position: absolute;
+      left: 32px;
+      right: 32px;
+      bottom: 28px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      background: rgba(11, 17, 32, 0.92);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      font-family: "Space Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fecaca;
+      text-align: center;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_02_problema" data-width="1920" data-height="1080">
+    <img id="s2-bg-bench" class="bg-layer" src="assets/bg/bg_02_banco_antes.jpg" alt="Banco Laboratorio" />
+    <div class="scrim"></div>
+
+    <div class="safe">
+      <div class="left-col">
+        <div id="s2-eyebrow" class="eyebrow">PARTE I · EL PROBLEMA</div>
+        <h2 id="s2-heading" class="heading">5 Focos Críticos del<br />Relevamiento Diario</h2>
+
+        <div class="cards">
+          <div id="s2-f1" class="foco-card">
+            <div class="num-badge">1</div>
+            <div>
+              <div class="foco-title">Humos de soldadura y solventes</div>
+              <div class="foco-desc">Vapores de fundente y alcohol isopropílico en zona respiratoria sin extracción.</div>
+            </div>
+          </div>
+
+          <div id="s2-f2" class="foco-card">
+            <div class="num-badge">2</div>
+            <div>
+              <div class="foco-title">Riesgo eléctrico e incendio Clase C</div>
+              <div class="foco-desc">Regletas en cascada, cables dañados y líquidos inflamables junto a tensión.</div>
+            </div>
+          </div>
+
+          <div id="s2-f3" class="foco-card warn">
+            <div class="num-badge">3</div>
+            <div>
+              <div class="foco-title">Riesgos térmicos (300–400 °C) y mecánicos</div>
+              <div class="foco-desc">Quemaduras por cautín, cortes de chasis y proyección de pines sin gafas.</div>
+            </div>
+          </div>
+
+          <div id="s2-f4" class="foco-card">
+            <div class="num-badge">4</div>
+            <div>
+              <div class="foco-title">Acopio inseguro de RAEE y baterías UPS</div>
+              <div class="foco-desc">Bordes filosos, riesgo de fuga de ácido sulfúrico y cortocircuito en bornes.</div>
+            </div>
+          </div>
+
+          <div id="s2-f5" class="foco-card warn">
+            <div class="num-badge">5</div>
+            <div>
+              <div class="foco-title">Ergonomía y fatiga visual</div>
+              <div class="foco-desc">Pantallas mal ubicadas, mobiliario fijo y reflejos en puestos de cómputo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s2-stage" class="right-stage">
+        <div id="s2-p1" class="prop-slide">
+          <img class="prop-img" src="assets/props/prop_01_humo_respiratorio.png" alt="Humo en zona respiratoria" />
+        </div>
+        <div id="s2-c1" class="prop-caption">FOCO 01 · HUMO DIRECTO A ZONA RESPIRATORIA</div>
+
+        <div id="s2-p2" class="prop-slide">
+          <img class="prop-img" src="assets/props/prop_02_regletas_alcohol.png" alt="Regletas en cascada y alcohol abierto" />
+        </div>
+        <div id="s2-c2" class="prop-caption">FOCO 02 · REGLETAS EN CASCADA + ALCOHOL ABIERTO</div>
+
+        <div id="s2-p3" class="prop-slide">
+          <img class="prop-img" src="assets/props/prop_03_cautin_alicate.png" alt="Cautín caliente y alicate" />
+        </div>
+        <div id="s2-c3" class="prop-caption">FOCO 03 · CAUTÍN A 400 °C Y PROYECCIÓN DE PINES</div>
+
+        <div id="s2-p4" class="prop-slide">
+          <img class="prop-img" src="assets/props/prop_04_baterias_apiladas.png" alt="Baterías UPS apiladas" />
+        </div>
+        <div id="s2-c4" class="prop-caption">FOCO 04 · BATERÍAS UPS AGOTADAS APILADAS</div>
+
+        <div id="s2-p5" class="prop-slide">
+          <img class="prop-img" src="assets/props/prop_05_monitor_ergonomia.png" alt="Monitor mal ubicado" />
+        </div>
+        <div id="s2-c5" class="prop-caption">FOCO 05 · PANTALLA BAJA Y SOBRECARGA CERVICAL</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.currentScript.closest("template")
+        ? document.currentScript.parentElement
+        : document.getElementById("scene_02_problema");
+      const q = (id) => (root ? root.querySelector("#" + id) : document.getElementById(id));
+
+      const bgBench = q("s2-bg-bench");
+      const eyebrow = q("s2-eyebrow");
+      const heading = q("s2-heading");
+      const stage = q("s2-stage");
+      const cards = [q("s2-f1"), q("s2-f2"), q("s2-f3"), q("s2-f4"), q("s2-f5")];
+      const props = [q("s2-p1"), q("s2-p2"), q("s2-p3"), q("s2-p4"), q("s2-p5")];
+      const caps = [q("s2-c1"), q("s2-c2"), q("s2-c3"), q("s2-c4"), q("s2-c5")];
+
+      gsap.set(bgBench, { scale: 1.0 });
+      gsap.set(cards, { opacity: 0, x: -30 });
+      
+      gsap.set(props, { opacity: 0, scale: 0.88, y: 24 });
+      gsap.set(caps, { opacity: 0, y: 14 });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(bgBench, { scale: 1.0 }, { scale: 1.06, duration: 55.621, ease: "none" }, 0);
+
+      const times = [11.6, 19.9, 29.5, 38.3, 47.6];
+      times.forEach((t, i) => {
+        if (i > 0) {
+          tl.fromTo(props[i - 1], { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.94, duration: 0.35, ease: "power2.in", immediateRender: false }, t - 0.35);
+          tl.fromTo(caps[i - 1], { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, t - 0.35);
+        }
+        tl.fromTo(cards[i], { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out" }, t);
+        tl.fromTo(props[i], { opacity: 0, scale: 0.88, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(1.3)" }, t + 0.15);
+        tl.fromTo(caps[i], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, t + 0.25);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene_02_problema"] = tl;
+    })();
+  </script>
+</template>

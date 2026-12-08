@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>ASOII Estudio (Demo Piloto) · Active Directory, OU y dsa.msc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0b1220;
+        color: #f8fafc;
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0b1220;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="65.6"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="scene_01_demo"
+        class="clip"
+        data-composition-id="scene_01_demo"
+        data-composition-src="compositions/scene_01_demo.html"
+        data-start="0"
+        data-duration="65.6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- LOCUCIÓN DIDÁCTICA CHARON (100% intacta) -->
+      <audio
+        id="voice-01"
+        class="clip"
+        src="assets/voice/voice_01.wav"
+        data-start="0.2"
+        data-duration="64.92"
+        data-volume="1"
+        data-track-index="2"
+      ></audio>
+
+      <!-- EARSHOT SFX SUTILES (clics, transiciones y tarjetas) -->
+      <audio
+        id="sfx-start"
+        class="clip"
+        src="assets/sfx/card_pop.wav"
+        data-start="0.1"
+        data-duration="0.2"
+        data-volume="0.35"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-to-ad"
+        class="clip"
+        src="assets/sfx/scene_cut.wav"
+        data-start="18.1"
+        data-duration="0.42"
+        data-volume="0.38"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-to-dsa"
+        class="clip"
+        src="assets/sfx/scene_cut.wav"
+        data-start="32.55"
+        data-duration="0.42"
+        data-volume="0.38"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-click-ou"
+        class="clip"
+        src="assets/sfx/ui_click.wav"
+        data-start="43.6"
+        data-duration="0.13"
+        data-volume="0.55"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-exam-1"
+        class="clip"
+        src="assets/sfx/card_pop.wav"
+        data-start="53.7"
+        data-duration="0.2"
+        data-volume="0.4"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-exam-2"
+        class="clip"
+        src="assets/sfx/check_ok.wav"
+        data-start="59.7"
+        data-duration="0.36"
+        data-volume="0.4"
+        data-track-index="3"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.to({}, { duration: 65.6 }, 0);
+      window.__timelines["main"] = mainTl;
+
+      // Fallback automático para Canvas Vivo en localhost:3100
+      if (!window.__hyperframes) {
+        (async () => {
+          const hosts = Array.from(document.querySelectorAll("[data-composition-src]"));
+          const loaded = [];
+          for (const host of hosts) {
+            const src = host.getAttribute("data-composition-src");
+            const compId = host.getAttribute("data-composition-id");
+            const start = parseFloat(host.getAttribute("data-start") || "0");
+            const duration = parseFloat(host.getAttribute("data-duration") || "5");
+            host.style.position = "absolute";
+            host.style.inset = "0";
+            host.style.display = "none";
+            const res = await fetch(src);
+            const html = await res.text();
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const tpl = doc.querySelector("template");
+            if (!tpl) continue;
+            const frag = tpl.content.cloneNode(true);
+            const styleEl = frag.querySelector("style");
+            if (styleEl) {
+              styleEl.textContent = styleEl.textContent.replace(/#root\b/g, `#${compId}`);
+              host.appendChild(styleEl);
+            }
+            const innerRoot = frag.querySelector("#root");
+            if (innerRoot) {
+              innerRoot.removeAttribute("id");
+              innerRoot.style.position = "absolute";
+              innerRoot.style.inset = "0";
+              host.appendChild(innerRoot);
+            }
+            const scriptEl = frag.querySelector("script");
+            if (scriptEl) {
+              const run = document.createElement("script");
+              run.textContent = `(function(){${scriptEl.textContent}})();`;
+              document.body.appendChild(run);
+            }
+            loaded.push({ host, compId, start, duration });
+          }
+          const syncScenes = () => {
+            const t = mainTl.time();
+            for (const s of loaded) {
+              const active = t >= s.start && t < s.start + s.duration;
+              s.host.style.display = active ? "block" : "none";
+              const subTl = window.__timelines[s.compId];
+              if (active && subTl) subTl.time(Math.max(0, Math.min(s.duration, t - s.start)), false);
+            }
+          };
+          mainTl.to({ t: 0 }, { t: 65.6, duration: 65.6, ease: "none", onUpdate: syncScenes }, 0);
+          const origTime = mainTl.time.bind(mainTl);
+          mainTl.time = function (...args) {
+            const r = origTime(...args);
+            if (args.length > 0) syncScenes();
+            return r;
+          };
+          const origSeek = mainTl.seek.bind(mainTl);
+          mainTl.seek = function (...args) {
+            const r = origSeek(...args);
+            syncScenes();
+            return r;
+          };
+          syncScenes();
+        })();
+      }
+    </script>
+  </body>
+</html>

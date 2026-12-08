@@ -1,0 +1,306 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: radial-gradient(circle at 25% 50%, #15253f 0%, #0b1120 72%);
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(6, 182, 212, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .safe {
+      position: absolute;
+      inset: 58px 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .eyebrow {
+      font-family: "Space Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #22d3ee;
+      margin-bottom: 8px;
+    }
+    .heading {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 46px;
+      color: #ffffff;
+    }
+    .middle-grid {
+      display: grid;
+      grid-template-columns: 540px 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .lev-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .prop-lev {
+      width: 450px;
+      height: auto;
+      filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.65));
+    }
+    .dist-badge {
+      margin-top: 14px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.18);
+      border: 2px solid #22d3ee;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #67e8f9;
+    }
+    .right-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .stages-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .stage-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      border-top: 5px solid #06b6d4;
+      border-radius: 18px;
+      padding: 24px 22px;
+    }
+    .st-step {
+      font-family: "Space Mono", monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #22d3ee;
+      margin-bottom: 8px;
+    }
+    .st-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .st-desc {
+      font-size: 17px;
+      line-height: 1.4;
+      color: #cbd5e1;
+    }
+    .ban-bar {
+      background: rgba(239, 68, 68, 0.16);
+      border: 2px solid rgba(239, 68, 68, 0.7);
+      border-radius: 18px;
+      padding: 16px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: 20px;
+      color: #fecaca;
+    }
+    .ban-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .ban-tag {
+      flex-shrink: 0;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: #ef4444;
+      color: #ffffff;
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+      font-size: 17px;
+    }
+    .fan-wrap {
+      position: relative;
+      flex-shrink: 0;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .prop-fan {
+      max-height: 104px;
+      width: auto;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
+    }
+    .ban-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.25fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .up-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-left: 6px solid #10b981;
+      border-radius: 16px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .up-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .up-desc {
+      font-size: 16px;
+      color: #cbd5e1;
+    }
+    .mini-prop {
+      height: 84px;
+      width: auto;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_07_ingenieria" data-width="1920" data-height="1080">
+    <div class="grid-bg"></div>
+    <div class="safe">
+      <div>
+        <div id="s7-eyebrow" class="eyebrow">PARTE III · CONTROLES DE INGENIERÍA (MEDIANO PLAZO)</div>
+        <h2 id="s7-heading" class="heading">Extracción en Origen y Sustitución Segura</h2>
+      </div>
+
+      <div class="middle-grid">
+        <div class="lev-stage">
+          <img id="s7-prop-lev" class="prop-lev" src="assets/props/prop_extractor_lev.png" alt="Extractor LEV" />
+          <div id="s7-dist" class="dist-badge">BRAZO LEV A &lt; 15 cm DEL PUNTO</div>
+        </div>
+
+        <div class="right-flow">
+          <div class="stages-row">
+            <div id="s7-st1" class="stage-card">
+              <div class="st-step">ETAPA 01</div>
+              <div class="st-title">Prefiltro</div>
+              <div class="st-desc">Retiene partículas gruesas y residuos sólidos en suspensión.</div>
+            </div>
+            <div id="s7-st2" class="stage-card">
+              <div class="st-step">ETAPA 02</div>
+              <div class="st-title">Filtro HEPA</div>
+              <div class="st-desc">Captura micropartículas finas generadas durante la soldadura.</div>
+            </div>
+            <div id="s7-st3" class="stage-card">
+              <div class="st-step">ETAPA 03</div>
+              <div class="st-title">Carbón Activado</div>
+              <div class="st-desc">Adsorbe vapores orgánicos tóxicos de la colofonia.</div>
+            </div>
+          </div>
+
+          <div id="s7-ban" class="ban-bar">
+            <div class="ban-left">
+              <span class="ban-tag">PROHIBIDO</span>
+              <span><strong>Ventiladores de mesa:</strong> no eliminan el contaminante, solo dispersan el humo hacia otros estudiantes.</span>
+            </div>
+            <div class="fan-wrap">
+              <img class="prop-fan" src="assets/props/prop_10_ventilador_mesa.png" alt="Ventilador de mesa prohibido" />
+              <svg class="ban-svg" viewBox="0 0 112 112">
+                <circle cx="56" cy="56" r="46" fill="none" stroke="#ef4444" stroke-width="8" />
+                <line x1="23" y1="23" x2="89" y2="89" stroke="#ef4444" stroke-width="8" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div id="s7-u1" class="up-card">
+          <div>
+            <div class="up-title">Estaño Lead-Free</div>
+            <div class="up-desc">Sustitución gradual de aleaciones con plomo.</div>
+          </div>
+          <img class="mini-prop" src="assets/props/prop_11_carrete_estano.png" alt="Carrete de estaño lead-free" />
+        </div>
+        <div id="s7-u2" class="up-card">
+          <div>
+            <div class="up-title">Fundente Rosin-Free</div>
+            <div class="up-desc">Consumibles sintéticos libres de colofonia.</div>
+          </div>
+        </div>
+        <div id="s7-u3" class="up-card" style="border-left-color: #06b6d4">
+          <div>
+            <div class="up-title">Extintores FK-5-1-12</div>
+            <div class="up-desc">Protección limpia en servidores y bancos críticos.</div>
+          </div>
+          <img class="mini-prop" src="assets/props/prop_matafuego_fk.png" alt="Extintor FK-5-1-12" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.currentScript.closest("template")
+        ? document.currentScript.parentElement
+        : document.getElementById("scene_07_ingenieria");
+      const q = (id) => (root ? root.querySelector("#" + id) : document.getElementById(id));
+
+      const eyebrow = q("s7-eyebrow");
+      const heading = q("s7-heading");
+      const propLev = q("s7-prop-lev");
+      const dist = q("s7-dist");
+      const st1 = q("s7-st1");
+      const st2 = q("s7-st2");
+      const st3 = q("s7-st3");
+      const ban = q("s7-ban");
+      const u1 = q("s7-u1");
+      const u2 = q("s7-u2");
+      const u3 = q("s7-u3");
+
+      gsap.set([eyebrow, heading, dist, st1, st2, st3, ban, u1, u2, u3], { opacity: 0, y: 24 });
+      gsap.set(propLev, { opacity: 0, scale: 0.88, y: 24 });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(eyebrow, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.1);
+      tl.fromTo(heading, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 0.25);
+
+      // 12.21s: Brazos de extracción localizada < 15 cm
+      tl.fromTo(propLev, { opacity: 0, scale: 0.88, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: "back.out(1.3)" }, 12.2);
+      tl.fromTo(dist, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 14.2);
+
+      // 19.03s: Tres etapas: prefiltro, HEPA, carbón activado
+      tl.fromTo(st1, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 20.6);
+      tl.fromTo(st2, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 22.0);
+      tl.fromTo(st3, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 23.6);
+
+      // 26.01s: Prohibimos los ventiladores de mesa
+      tl.fromTo(ban, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 26.0);
+
+      // 33.15s: Estaño sin plomo, fundente sin colofonia y FK-5-1-12
+      tl.fromTo(u1, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 34.4);
+      tl.fromTo(u2, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 36.2);
+      tl.fromTo(u3, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 38.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene_07_ingenieria"] = tl;
+    })();
+  </script>
+</template>

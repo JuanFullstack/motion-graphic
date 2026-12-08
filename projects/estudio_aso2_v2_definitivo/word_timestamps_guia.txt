@@ -1,0 +1,278 @@
+=== scene_01_mapa_previo (dur=52.131s) ===
+  [  0.00s ->   3.46s] mapa previo, qué políticas trabajamos y por qué éstas.
+  [  3.98s ->   5.70s] Antes de entrar en detalles técnicos,
+  [  5.98s ->   8.60s] tracemos el mapa completo de cómo se organizan las reglas
+  [  8.60s ->  10.12s] en este proyecto de Active Directory.
+  [ 10.86s ->  14.16s] En una empresa real, no todas las políticas van en el mismo lugar
+  [ 14.16s ->  15.60s] ni cumplen la misma función.
+  [ 16.10s ->  18.72s] Por eso dividimos el trabajo en tres capas estratégicas.
+  [ 19.34s ->  21.24s] Primera capa, a nivel de dominio.
+  [ 21.74s ->  23.96s] Configuramos con traseñas y bloqueo de cuentas,
+  [ 24.26s ->  27.56s] porque Windows exige una seguridad unificada para todos los usuarios.
+  [ 28.16s ->  30.50s] Segunda capa, a nivel de unidad organizativa.
+  [ 31.08s ->  33.92s] Personalizamos al escritorio, bloqueamos el panel de control
+  [ 33.92s ->  36.18s] y redirigimos carpetas solo para ventas,
+  [ 36.50s ->  38.44s] protegiendo ese sector sin molestar al resto.
+  [ 39.02s ->  40.54s] Tercera capa, de excepción.
+  [ 41.08s ->  43.58s] Filtramos permisos para que el equipo de soporte técnico
+  [ 43.58s ->  45.90s] no quede bloqueado, evitando duplicar políticas.
+  [ 46.60s ->  49.24s] Con este mapa claro, el primer pasológico es entender
+  [ 49.24s ->  51.82s] qué es exactamente una directiva de grupo por dentro.
+
+=== scene_02_gpo_gpc_gpt (dur=94.602s) ===
+  [  0.00s ->   3.44s] ¿Qué es un HPO por dentro y qué archivos la componen?
+  [  3.92s ->  11.98s] Una directiva de grupo o HPO es un conjunto de reglas que controlan cómo se comporta una computadora o la sesión de un usuario en la red.
+  [ 12.56s ->  18.70s] Lejos de ser un solo archivo, una HPO de dominio se divide en dos mitades que trabajan siempre sincronizadas.
+  [ 19.18s ->  28.88s] La primera mitad se llama contenedor de directiva de grupo o HPC y se guarda en la base de datos de Active Directory llamada ntds.dit.
+  [ 28.88s ->  33.20s] Allí viven los metadatos, es decir, la ficha técnica de la política.
+  [ 33.66s ->  43.76s] Su nombre, si está activa, su identificador único global o GUID, su lista de control de acceso de ACL, compuesta por entradas individuales ACE,
+  [ 44.00s ->  47.40s] que dicen quién puede leerla o aplicarla y su número de versión.
+  [ 48.02s ->  55.96s] La segunda mitad se llama plantilla de directiva de grupo o HPT y se guarda en una carpeta compartida del servidor llamada CISBOL,
+  [ 55.96s ->  59.84s] usando ese mismo código GUID como número de carpeta.
+  [ 60.20s ->  69.04s] Adentro contiene las plantillas administrativas.admx y punto adml, que modifican el registro de Windows,
+  [ 69.60s ->  78.50s] el archivo gptt.nf con las reglas de seguridad y el archivo gpt.ini con el número de versión.
+  [ 78.50s ->  85.88s] Si la versión en gpt.ini coincide con la del gpc, el cliente aplica la directiva sin errores.
+  [ 86.74s ->  94.22s] Ahora que sabes cómo se guarda una gpo, veamos con qué herramientas reales de Windows Server la vamos a crear y diagnosticar.
+
+=== scene_03_herramientas_server (dur=84.322s) ===
+  [  0.00s ->   3.24s] Erramientas reales de administración y diagnóstico.
+  [  3.64s ->   8.14s] Para construir y comprobar todo este sistema en Windows Server 2012 R2,
+  [  8.50s ->  10.48s] trabajamos con seis herramientas clave.
+  [ 11.00s ->  14.74s] Primero, la consola gpmc.msc,
+  [ 14.82s ->  17.54s] que es el centro principal para crear GPEOs,
+  [ 17.88s ->  21.18s] vincularlas a contenedores y configurar filtros de seguridad.
+  [ 21.98s ->  24.54s] Cuando haces clic en editar sobre una directiva,
+  [ 24.86s ->  26.82s] se abre el editor de directivas de grupo,
+  [ 26.82s ->  30.32s] donde navegás las reglas de computadora y de usuario.
+  [ 31.06s ->  36.96s] Tercero, la consola dsa.msc para organizar unidades organizativas,
+  [ 37.36s ->  38.48s] usuarios y grupos,
+  [ 39.06s ->  43.10s] junto a su versión moderna llamada Centro de Administración de Active Directory.
+  [ 43.84s ->  45.90s] Cuarto, en la máquina cliente,
+  [ 46.14s ->  50.26s] usamos rsop.msc para ver de forma gráfica
+  [ 50.26s ->  52.04s] que directivas terminaron ganando.
+  [ 52.80s ->  55.36s] Quinto, el visor de sucesos del servidor,
+  [ 55.36s ->  59.88s] audita inicios de sesión exitosos con código 4.624,
+  [ 60.32s ->  63.50s] y fallidos con código 4.771.
+  [ 64.20s ->  67.60s] Y sexto, Windows PowerShell y la consola de comandos
+  [ 67.60s ->  71.58s] nos permiten automatizar todo y diagnosticar con GPEOBDATE,
+  [ 71.86s ->  73.66s] BARRAFORCE y GPERESULT.
+  [ 74.28s ->  77.40s] Con las herramientas listas, definamos primero
+  [ 77.40s ->  80.28s] el lugar más alto donde se aplican las reglas,
+  [ 80.74s ->  83.90s] la raíz del dominio y el protocolo querberos.
+
+=== scene_04_raiz_y_kerberos (dur=78.762s) ===
+  [  0.00s ->   3.72s] que es la raíz del dominio y cómo funciona quérveros.
+  [  4.04s ->   8.62s] En Active Directory, un dominio es la unidad administrativa principal
+  [  8.62s ->  11.52s] donde viven todas las cuentas y equipos de la empresa.
+  [ 12.26s ->  15.00s] Llámamos raíz del dominio al nodo superior
+  [ 15.00s ->  17.46s] que representa al dominio completo en la consola,
+  [ 17.96s ->  20.54s] en tu caso a azokanojuan.com.
+  [ 21.10s ->  24.66s] Todo lo que vinculas en esa raíz se hereda hacia abajo
+  [ 24.66s ->  26.30s] a cada unidad organizativa
+  [ 26.80s ->  29.72s] y para entender por qué las políticas de contraseñas
+  [ 29.72s ->  31.82s] van obligatoriamente en esa raíz,
+  [ 32.26s ->  34.44s] tenés que conocer el protocolo quérveros.
+  [ 35.08s ->  37.96s] Quérveros es el sistema de autenticación de red
+  [ 37.96s ->  39.38s] del controlador de dominio
+  [ 39.38s ->  43.20s] que hace posible el inicio de sesión único mediante tickets.
+  [ 43.98s ->  45.54s] Cuando inicia sesión una vez,
+  [ 45.98s ->  47.40s] el servidor valida tu clave
+  [ 47.40s ->  49.52s] a través del centro de distribución de claves
+  [ 49.52s ->  53.00s] y te entrega un boleto maestro llamado TGT.
+  [ 53.52s ->  54.32s] Con ese boleto,
+  [ 54.70s ->  57.60s] puedes acceder a otros servidores o carpetas compartidas
+  [ 57.60s ->  59.62s] sin volver a escribir tu contraseña.
+  [ 60.38s ->  63.42s] Como quer veros gobierna la identidad de todo el dominio,
+  [ 63.80s ->  65.52s] sus reglas y las de contraseñas
+  [ 65.52s ->  68.48s] solo pueden definirse en la raíz del dominio.
+  [ 69.08s ->  72.60s] Ahora bien, si existen varias políticas al mismo tiempo,
+  [ 72.94s ->  74.52s] en qué orden las lee Windows.
+  [ 75.16s ->  78.40s] Eso nos lleva a la regla LESDOU.
+
+=== scene_05_lsdou_detallado (dur=82.082s) ===
+  [  0.00s ->   4.38s] Orden de procesamiento LESDOU, paso a paso con ejemplo.
+  [  4.76s ->  10.44s] Windows procesa las directivas siguiendo una jerarquía estricta llamada LESDOU,
+  [ 10.68s ->  13.14s] que corresponde a cuatro niveles concretos.
+  [ 13.64s ->  15.24s] Primero, elé de local.
+  [ 15.84s ->  19.16s] Es la directiva guardada en el propio disco de cada computadora,
+  [ 19.60s ->  22.36s] con reglas de equipo y capas básicas de usuario.
+  [ 23.02s ->  24.92s] Segundo, ese desitio.
+  [ 25.28s ->  27.58s] Representa la estructura física de la red,
+  [ 27.58s ->  31.54s] agrupando subredes IP como una sucursa en específica.
+  [ 32.20s ->  33.78s] Tercero, dé de dominio.
+  [ 34.18s ->  38.86s] Es el contenedor lógico global de la empresa, como ABCKNO.com
+  [ 38.86s ->  42.16s] y cuarto, OU, de unidad organizativa.
+  [ 42.64s ->  44.98s] Son subcarpetas lógicas departamentales,
+  [ 45.44s ->  48.28s] procesadas desde la carpeta padre empresa NOA
+  [ 48.28s ->  50.64s] hasta la subcarpeta hija ventas.
+  [ 51.14s ->  52.74s] La regla de oro es clara.
+  [ 53.26s ->  55.28s] Si dos directivas entran en conflicto,
+  [ 55.28s ->  59.46s] la última en procesarse siempre gana y sobre escribe a la interior.
+  [ 60.08s ->  61.34s] Mira el ejemplo práctico.
+  [ 61.82s ->  64.58s] Si el dominio deja el panel de control sin configurar,
+  [ 64.86s ->  68.18s] pero la unidad organizativa ventas lo prohíbe explícitamente,
+  [ 68.66s ->  73.42s] al iniciar sesión, el vendedor se gomes gana ventas por ser la última capa.
+  [ 73.78s ->  77.88s] Pero dentro de cada GPU no todo se ejecuta al mismo tiempo.
+  [ 78.26s ->  81.96s] Veamos la diferencia entre políticas de computadora y de usuario.
+
+=== scene_06_computadora_vs_usuario (dur=58.851s) ===
+  [  0.00s ->   3.58s] política de computadora frente a política de usuario.
+  [  3.96s ->   8.08s] Al abrir cualquier directiva en el editor verás dos ramas separadas
+  [  8.08s ->  12.16s] según sobre qué objeto actúan y en qué instantes se ejecutan.
+  [ 12.76s ->  16.10s] La configuración de computadora afecta a la máquina física
+  [ 16.10s ->  18.46s] sin importar quién se siente a usarla
+  [ 18.46s ->  22.92s] y se aplica durante el arranque de Windows antes de que nadie inicie sesión.
+  [ 23.62s ->  27.18s] Ejemplos concretos son la auditoría de eventos de inicio de sesión,
+  [ 27.18s ->  30.92s] las políticas de bloqueo de cuentas y las reglas de firewall.
+  [ 31.46s ->  36.22s] En cambio, la configuración de usuario sigue a la persona a cualquier computadora
+  [ 36.22s ->  40.74s] del dominio donde se conecte y se aplica exactamente a la iniciar sesión.
+  [ 41.30s ->  44.42s] Ejemplos concretos son el fondo de escritorio corporativo,
+  [ 44.84s ->  48.54s] la prohibición del panel de control o cultar pestañas del navegador
+  [ 48.54s ->  50.92s] o redirigir la carpeta documentos.
+  [ 51.60s ->  54.12s] Antes de pasar a configurar nuestra primera capa,
+  [ 54.12s ->  58.60s] aclaremos dos confusiones clásicas de examen sobre los tipos de directivas.
+
+=== scene_07_estandar_pref_defecto (dur=73.091s) ===
+  [  0.00s ->   4.40s] Directivas estándar frente a preferencias y GPEOs por defecto.
+  [  5.08s ->   9.90s] En la consola de administración conviven dos conceptos que no debes confundir.
+  [ 10.50s ->  12.68s] Directivas estándar y preferencias.
+  [ 13.38s ->  15.90s] Las directivas estándar son obligatorias.
+  [ 16.32s ->  20.44s] El usuario común no puede deshacerlas, y si quitás la GPEO,
+  [ 20.76s ->  22.38s] Windows revierte el ajuste.
+  [ 23.06s ->  26.92s] Las preferencias sirven para tareas extra, como mapear una impresora
+  [ 26.92s ->  28.76s] o crear un acceso directo.
+  [ 29.14s ->  30.18s] Pero no son forzadas.
+  [ 30.70s ->  34.64s] El usuario puede cambiarlas, no se borran solas al quitar la GPEO
+  [ 34.64s ->  37.02s] y no existen en directivas locales.
+  [ 37.70s ->  42.02s] Por otro lado, al crear el dominio aparecen dos GPEOs por defecto.
+  [ 42.50s ->  47.82s] Default Domain Policie, que maneja contraseñas, bloqueo y quérberos en la raíz
+  [ 47.82s ->  52.24s] y Default Domain Controllers Policie, que regula auditoría
+  [ 52.24s ->  54.98s] y derechos sólo en los controladores de dominio.
+  [ 54.98s ->  59.84s] Para no ensuciar esas políticas base, creamos GPEOs específicas,
+  [ 60.04s ->  63.92s] como GPEO ventas desktop en su propia unidad organizativa.
+  [ 64.58s ->  68.70s] Con toda la base teórica dominada arranquemos la implementación real,
+  [ 69.14s ->  72.82s] empezando por la capa 1, seguridad global de cuentas.
+
+=== scene_08_capa1_contrasenas_bloqueo (dur=65.891s) ===
+  [  0.00s ->   5.18s] Capa 1. Endurecimiento de contraseñas y bloqueo en Default Domain Policie.
+  [  5.50s ->  11.88s] En la raíz del dominio, editamos Default Domain Policie desde gpmc.msc
+  [ 11.88s ->  15.14s] para protegir todas las cuentas contra ataques de fuerza bruta.
+  [ 15.74s ->  19.62s] En la política de contraseñas, exigimos 10 caracteres como mínimo,
+  [ 20.20s ->  23.46s] complejidad habilitada con mayúsculas, números y símbolos
+  [ 23.46s ->  25.80s] y vigencia máxima de 42 días.
+  [ 26.30s ->  31.84s] Por ejemplo, una clave simple como ventas 2026 es rechazada de inmediato,
+  [ 32.12s ->  35.60s] mientras que una clave compleja de 10 caracteres si se acepta.
+  [ 36.24s ->  38.74s] Debajo en la política de bloqueo de cuentas,
+  [ 39.02s ->  42.18s] fijamos el umbral en tres intentos fallidos consecutivos
+  [ 42.18s ->  44.60s] y una duración de bloqueo de 30 minutos.
+  [ 45.30s ->  49.80s] Si un atacante falla tres veces con segones al cuarto intento,
+  [ 49.90s ->  51.58s] aunque acertar a la clave correcta,
+  [ 51.58s ->  55.88s] Windows muestra el cartel literal de cuenta bloqueada durante 30 minutos.
+  [ 56.58s ->  58.48s] Una vez blindado el dominio completo,
+  [ 58.92s ->  62.34s] bajamos a la capa 2 para personalizar el escritorio de ventas,
+  [ 62.68s ->  65.58s] empezando por entender que es una ruta UNC.
+
+=== scene_09_capa2_unc_fondo (dur=51.251s) ===
+  [  0.00s ->   4.74s] Capa 2. ¿Qué es una ruta UNC y fondo institucional en ventas?
+  [  5.24s ->   9.00s] Para que todas las computadoras de ventas muestren el mismo fondo corporativo
+  [  9.00s ->  13.74s] 5 piara archivos en 50 discos locales, usamos una ruta UNC.
+  [ 14.18s ->  17.38s] Una ruta UNC es el formato estándar de red en Windows,
+  [ 17.98s ->  22.24s] doble barra invertida, nombre del servidor y nombre del recurso compartido,
+  [ 22.68s ->  25.88s] agregando un signo peso al final si quieres ocultarlo en la red.
+  [ 25.88s ->  29.40s] En nuestra directiva específica, gepe obertas desktop,
+  [ 29.72s ->  33.44s] habilitamos el tapiz de escritorio apuntando a doble barra version GUI,
+  [ 33.72s ->  38.58s] barra recursos, barra fondo institucional.jpg, con ajuste expandido.
+  [ 39.00s ->  43.12s] Así, cada puesto de ventas descarga la misma imagen directo desde el servidor
+  [ 43.12s ->  45.06s] y ningún empleado puede cambiarla.
+  [ 45.50s ->  49.16s] Con la identidad visual asegurada, pasemos al segundo pilar de la Capa 2,
+  [ 49.64s ->  50.82s] bloquear el panel de control.
+
+=== scene_10_capa2_panel_control (dur=56.251s) ===
+  [  0.00s ->   4.14s] Restricción del panel de control en estaciones de ventas.
+  [  4.52s ->   7.38s] El segundo pilar de GPO ventas desktop
+  [  7.38s ->  13.66s] evita que un usuario está andar rompa la red o altera la configuración del equipo por accidente.
+  [ 14.34s ->  19.18s] Dentro de la rama de usuario en plantillas administrativas y panel de control,
+  [ 19.80s ->  25.32s] habilitamos la directiva que prohive el acceso al panel de control y a la configuración de PC.
+  [ 26.14s ->  28.12s] En el entorno real de Windows 8,
+  [ 28.12s ->  34.50s] esto bloquea tanto el comando clásico control.exe como el panel moderno de ajustes.
+  [ 35.14s ->  40.96s] Si el vendedor se gomés intenta entrar para cambiar una dirección IP o tocar el firewall,
+  [ 41.64s ->  46.28s] Windows detiene la acción con el mensaje de operación cancelada por restricciones.
+  [ 47.24s ->  51.94s] Además de proteger el sistema, debemos proteger los archivos que crea el vendedor,
+  [ 52.52s ->  56.06s] veamos el tercer pilar, redirección de carpetas.
+
+=== scene_11_capa2_redireccion (dur=59.211s) ===
+  [  0.02s ->   4.22s] Redirección de carpetas hacia almacenamiento centralizado.
+  [  4.72s ->   8.86s] Si los documentos de ventas se guardan en el disco local de cada PC,
+  [  9.38s ->  13.64s] una falla de hardware significa perder información crítica de la empresa.
+  [ 14.24s ->  18.74s] Por eso, configuramos la redirección de carpetas sobre documentos,
+  [ 19.14s ->  23.76s] usando la ruta UNC dinámica, doble barra, version Wii,
+  [ 23.76s ->  31.00s] barra oficina X, carpetas personales, barra porcentaje username, porcentaje, barra documents.
+  [ 31.66s ->  36.42s] Mirar el beneficio real, se gómez guarda un presupuesto en la máquina 1.
+  [ 36.86s ->  40.86s] Si al día siguiente esa PC se rompe y entra en la máquina 2,
+  [ 41.34s ->  45.62s] todos sus archivos aparecen intactos y además quedan incluidos
+  [ 45.62s ->  47.48s] en el respaldo diario del servidor.
+  [ 48.18s ->  50.32s] Ahora surge una pregunta clave.
+  [ 50.32s ->  55.04s] ¿Cómo realizamos los permisos de estos usuarios y de los técnicos de soporte?
+  [ 55.76s ->  58.78s] Aquí entra la estrategia de grupos globales.
+
+=== scene_12_grupos_globales_igdlp (dur=62.531s) ===
+  [  0.00s ->   4.96s] ¿Por qué creamos grupos globales y la estrategia EGDLP?
+  [  5.90s ->   8.58s] Recorda una regla esencial de Active Directory.
+  [  9.20s ->  14.46s] Las unidades organizativas sirven para aplicar GPO y delegar administración,
+  [ 14.78s ->  19.34s] mientras que los grupos de seguridad sirven para permisos y filtrado.
+  [ 20.20s ->  24.48s] La cátedra enseña a ordenarlos con la estrategia EGDLP.
+  [ 25.04s ->  30.02s] Las identidades como Segomes o Tusser se agrupan en grupos globales
+  [ 30.02s ->  34.66s] según su rol laboral, como GG ventas o GG IT users.
+  [ 35.64s ->  39.24s] Luego esos grupos globales se incluyen en grupos de dominio local
+  [ 39.24s ->  44.12s] asociados a recursos y recién allí se asignan los permisos reales.
+  [ 44.86s ->  48.34s] Usar grupos globales mantienen las listas de permisos pequeñas,
+  [ 48.76s ->  51.26s] limpias y fáciles de escalar a otros dominios
+  [ 51.26s ->  53.50s] sin configurar usuario por usuario.
+  [ 54.16s ->  57.68s] Y justamente gracias al grupo global GG IT users
+  [ 57.68s ->  62.42s] vamos a resolver nuestra Capa 3, la excepción para soporte técnico.
+
+=== scene_13_capa3_deny_vs_allow (dur=67.451s) ===
+  [  0.00s ->   5.04s] Capa 3. Filtrado de seguridad y por qué denegar, vense a permitir.
+  [  5.96s ->  14.02s] Toda GPO nueva incluye por defecto al grupo Authenticated Users con el permiso permitir en aplicar directiva de grupo.
+  [ 14.78s ->  18.46s] Como nuestro técnico de soporte toser inició sesión en el dominio,
+  [ 18.82s ->  23.66s] pertenece a Authenticated Users y quedaría bloqueado si entra en una PC de ventas.
+  [ 24.02s ->  31.80s] Para evitarlo, sin duplicar la GPO, abrimos la pestaña de legación y botón avanzadas de GPO ventas de stop.
+  [ 32.40s ->  39.40s] Agregamos a GGIT Users y tildamos explícitamente denegar en aplicar directiva de grupo.
+  [ 40.10s ->  45.06s] Tanto en listas de acceso de GPO como en permisos de carpetas NTFS,
+  [ 45.54s ->  50.58s] un denegar explícito prevalece siempre sobre cualquier permitir explícito o heredado.
+  [ 51.18s ->  59.84s] Así, cuando tu ser inicia sesión en la misma PC de ventas, el panel de control se abre con total normalidad mientras los vendedores siguen restringidos.
+  [ 60.58s ->  67.26s] Ahora veamos cómo crear toda esta estructura de carpetas, grupos y usuarios en segundos usando Windows PowerShell.
+
+=== scene_14_powershell_entorno_real (dur=57.931s) ===
+  [  0.00s ->   3.32s] Automatización con Windows PowerShell en el entorno real.
+  [  3.82s ->   7.32s] Hacer decenas de clics en ventanos gráficas es lento y propensa errores,
+  [  7.60s ->  11.64s] por eso automatizamos el despliegue en cuatro pasos de PowerShell sobre Version GUI.
+  [ 12.14s ->  14.98s] Primero, New Guion AD Organización al Unit
+  [ 14.98s ->  19.44s] crea empresa NOAA y sus tres áreas con Protected from Accidental Delicion en FALSO
+  [ 19.44s ->  21.30s] para poder reorganizar el laboratorio.
+  [ 21.82s ->  23.94s] Segundo, New Guion AD Group
+  [ 23.94s ->  29.54s] crea los grupos globales, GG ventas y GGIT users dentro de sus unidades organizativas.
+  [ 30.00s ->  34.72s] Tercero, guardamos la clave segura a roba a 1, 2, 3, 4, 5, 6, 7
+  [ 34.72s ->  40.58s] y con New Guion AD User, damos de alta a carlos gomes como SEGOMES junto a AUSER y TUSER.
+  [ 41.18s ->  45.84s] Cuarto, AD Guion AD Group member, vincula cada usuario a su grupo y al refrescar
+  [ 45.84s ->  50.14s] DESEA.MSC, vemos todo el árbol empresarial listo en segundos.
+  [ 50.60s ->  52.66s] Con el servidor configurado y automatizado,
+  [ 52.92s ->  57.64s] pasemos al último paso, validar todo en el cliente Windows 8 y repasar la matriz final.
+
+=== scene_15_validacion_tabla_cierre (dur=65.251s) ===
+  [  0.00s ->   4.50s] Validación en Windows 8, Matriz Experimental y recomendaciones.
+  [  4.98s ->   8.56s] En la estación cliente Windows 8, con IP1.30,
+  [  9.00s ->  12.34s] iniciamos sesión como Segomes y corremos GPEO Update,
+  [ 12.76s ->  15.62s] Barra Force para descargar las directivas al instante.
+  [ 16.26s ->  19.10s] Luego, ejecutamos GPEResult Barra R
+  [ 19.10s ->  25.58s] o abrimos RSOB.msc, confirmando que GPEO ventas desktop quedó aplicada.
+  [ 26.22s ->  28.92s] Así verificamos las 5 pruebas de la tabla 1.
+  [ 28.92s ->  33.98s] Bloqueo otras 3 fallos, fondo institucional, panel de control restringido,
+  [ 34.38s ->  38.24s] excepción libre para tu ser y documentos redirigidos al servidor.
+  [ 38.82s ->  43.84s] Como recomendaciones de producción para defender tu trabajo, destacad 2 puntos.
+  [ 44.40s ->  49.26s] Usar un almacén central en CISBOL, BARRA POLICIS, BARRA POLICY DEFINITIONS
+  [ 49.54s ->  53.34s] para unificar plantillas ADMX entre varios servidores
+  [ 53.34s ->  56.84s] y consolidar GPEOs para evitar fragmentación
+  [ 56.84s ->  58.80s] y acelerar el inicio de sesión.
+  [ 59.30s ->  63.04s] Con las 3 capas integradas, tenés todo el proyecto de ASO2
+  [ 63.04s ->  64.92s] dominado de principio a fin.

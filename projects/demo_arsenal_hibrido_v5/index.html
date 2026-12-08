@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Demo Arsenal Híbrido V5 · Google Flow + rembg + Rough + ECharts + 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700;900&family=Playfair+Display:ital,wght@1,700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070c; color: #f8fafc; font-family: "Inter", sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #05070c; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="69.913" data-width="1920" data-height="1080">
+      <!-- 4 ESCENAS (Track 1) -->
+      <div id="scene_01_hibrido_chroma" class="clip" data-composition-id="scene_01_hibrido_chroma" data-composition-src="compositions/scene_01_hibrido_chroma.html" data-start="0" data-duration="19.49" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene_02_rembg_echarts" class="clip" data-composition-id="scene_02_rembg_echarts" data-composition-src="compositions/scene_02_rembg_echarts.html" data-start="19.49" data-duration="16.301" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene_03_rough_katex_shiki" class="clip" data-composition-id="scene_03_rough_katex_shiki" data-composition-src="compositions/scene_03_rough_katex_shiki.html" data-start="35.791" data-duration="18.661" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene_04_threejs_payoff" class="clip" data-composition-id="scene_04_threejs_payoff" data-composition-src="compositions/scene_04_threejs_payoff.html" data-start="54.452" data-duration="15.461" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <!-- 4 LOCUCIONES FENRIR (Track 2) -->
+      <audio id="voice-01" class="clip" src="assets/voice/voice_01.wav" data-start="0.2" data-duration="18.84" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-02" class="clip" src="assets/voice/voice_02.wav" data-start="19.49" data-duration="15.851" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-03" class="clip" src="assets/voice/voice_03.wav" data-start="35.791" data-duration="18.211" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-04" class="clip" src="assets/voice/voice_04.wav" data-start="54.452" data-duration="15.011" data-volume="1" data-track-index="2"></audio>
+
+      <!-- EARSHOT SFX CLAVADOS A FASTER-WHISPER (Track 3) -->
+      <audio id="sfx-open" class="clip" src="assets/sfx/title_hit.wav" data-start="0.05" data-duration="0.51" data-volume="0.6" data-track-index="3"></audio>
+      <audio id="sfx-drone-in" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="6.16" data-duration="0.3" data-volume="0.48" data-track-index="3"></audio>
+      <audio id="sfx-sync-badge" class="clip" src="assets/sfx/ui_tick.wav" data-start="16.4" data-duration="0.07" data-volume="0.42" data-track-index="3"></audio>
+      <audio id="sfx-cut-2" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="19.4" data-duration="0.3" data-volume="0.58" data-track-index="3"></audio>
+      <audio id="sfx-cube" class="clip" src="assets/sfx/card_thump.wav" data-start="22.85" data-duration="0.2" data-volume="0.42" data-track-index="3"></audio>
+      <audio id="sfx-cut-3" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="35.7" data-duration="0.3" data-volume="0.58" data-track-index="3"></audio>
+      <audio id="sfx-code" class="clip" src="assets/sfx/card_thump.wav" data-start="49.82" data-duration="0.2" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx-cut-4" class="clip" src="assets/sfx/glitch_fx.wav" data-start="54.38" data-duration="0.31" data-volume="0.58" data-track-index="3"></audio>
+      <audio id="sfx-payoff" class="clip" src="assets/sfx/logo_payoff.wav" data-start="64.8" data-duration="0.5" data-volume="0.72" data-track-index="3"></audio>
+      <audio id="sfx-shine" class="clip" src="assets/sfx/shine_accent.wav" data-start="67.8" data-duration="0.36" data-volume="0.48" data-track-index="3"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.to({}, { duration: 69.913 }, 0);
+      window.__timelines["main"] = mainTl;
+
+      // Fallback automático para Canvas Vivo en localhost:3100
+      if (!window.__hyperframes) {
+        (async () => {
+          const hosts = Array.from(document.querySelectorAll("[data-composition-src]"));
+          const loaded = [];
+          for (const host of hosts) {
+            const src = host.getAttribute("data-composition-src");
+            const compId = host.getAttribute("data-composition-id");
+            const start = parseFloat(host.getAttribute("data-start") || "0");
+            const duration = parseFloat(host.getAttribute("data-duration") || "5");
+            host.style.position = "absolute";
+            host.style.inset = "0";
+            host.style.display = "none";
+            const res = await fetch(src);
+            const html = await res.text();
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const tpl = doc.querySelector("template");
+            if (!tpl) continue;
+            const frag = tpl.content.cloneNode(true);
+            const styleEl = frag.querySelector("style");
+            if (styleEl) {
+              styleEl.textContent = styleEl.textContent.replace(/#root\b/g, `#${compId}`);
+              host.appendChild(styleEl);
+            }
+            const innerRoot = frag.querySelector("#root");
+            if (innerRoot) {
+              innerRoot.removeAttribute("id");
+              innerRoot.style.position = "absolute";
+              innerRoot.style.inset = "0";
+              host.appendChild(innerRoot);
+            }
+            const scriptEl = frag.querySelector("script");
+            if (scriptEl) {
+              const run = document.createElement("script");
+              run.textContent = `(function(){${scriptEl.textContent}})();`;
+              document.body.appendChild(run);
+            }
+            loaded.push({ host, compId, start, duration });
+          }
+          const syncScenes = () => {
+            const t = mainTl.time();
+            for (const s of loaded) {
+              const active = t >= s.start && t < s.start + s.duration;
+              s.host.style.display = active ? "block" : "none";
+              const subTl = window.__timelines[s.compId];
+              if (active && subTl) subTl.time(Math.max(0, Math.min(s.duration, t - s.start)), false);
+            }
+          };
+          mainTl.to({ t: 0 }, { t: 69.913, duration: 69.913, ease: "none", onUpdate: syncScenes }, 0);
+          const origTime = mainTl.time.bind(mainTl);
+          mainTl.time = function (...args) {
+            const r = origTime(...args);
+            if (args.length > 0) syncScenes();
+            return r;
+          };
+          const origSeek = mainTl.seek.bind(mainTl);
+          mainTl.seek = function (...args) {
+            const r = origSeek(...args);
+            syncScenes();
+            return r;
+          };
+          syncScenes();
+        })();
+      }
+    </script>
+  </body>
+</html>

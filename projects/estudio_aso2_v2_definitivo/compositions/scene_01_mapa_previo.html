@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(900px 600px at 80% 20%, rgba(56,189,248,0.14), transparent 65%), radial-gradient(800px 600px at 15% 85%, rgba(16,185,129,0.10), transparent 65%), #0b1220; }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.9); border: 1px solid rgba(56,189,248,0.45); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; letter-spacing: 0.08em; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #94a3b8; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 6.7%; height: 100%; background: #38bdf8; }
+    .stage { position: absolute; top: 128px; left: 88px; right: 88px; bottom: 60px; display: flex; flex-direction: column; justify-content: space-between; }
+    .h1 { font-family: "Archivo Black", sans-serif; font-size: 58px; line-height: 1.04; }
+    .sub { font-size: 26px; color: #cbd5e1; margin-top: 10px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .card { background: rgba(15,23,42,0.92); border-radius: 22px; padding: 32px; border: 2px solid; display: flex; flex-direction: column; gap: 16px; }
+    .c1 { border-color: #38bdf8; } .c2 { border-color: #10b981; } .c3 { border-color: #f59e0b; }
+    .ck { font-family: "Space Mono", monospace; font-size: 16px; font-weight: 700; letter-spacing: 0.1em; }
+    .ch { font-family: "Archivo Black", sans-serif; font-size: 32px; }
+    .cp { font-size: 22px; color: #cbd5e1; line-height: 1.42; }
+    .why { font-size: 19px; padding: 14px 16px; border-radius: 12px; background: rgba(30,41,59,0.85); color: #e2e8f0; }
+    .bridge { background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.45); border-radius: 16px; padding: 20px 28px; font-size: 23px; color: #bae6fd; text-align: center; }
+  </style>
+  <div id="root" data-composition-id="scene_01_mapa_previo" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 01 / 15</div>
+      <div class="prog-wrap"><span>MAPA PREVIO DE 3 CAPAS</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <div>
+        <h1 class="h1">MAPA PREVIO: <span style="color:#38bdf8">¿QUÉ POLÍTICAS TRABAJAMOS</span> Y POR QUÉ?</h1>
+        <p class="sub">No todas las reglas van en el mismo lugar. Dividimos Active Directory en 3 capas estratégicas:</p>
+      </div>
+      <div class="grid3">
+        <div id="s1-c1" class="card c1">
+          <div class="ck" style="color:#38bdf8">CAPA 1 · NIVEL DOMINIO</div>
+          <div class="ch">Seguridad Global</div>
+          <div class="cp">Políticas de <strong>contraseñas</strong> y <strong>bloqueo de cuentas</strong> en la raíz del dominio.</div>
+          <div class="why"><strong>¿Por qué aquí?</strong> Windows exige un criterio único de autenticación para toda la empresa.</div>
+        </div>
+        <div id="s1-c2" class="card c2">
+          <div class="ck" style="color:#34d399">CAPA 2 · NIVEL OU (VENTAS)</div>
+          <div class="ch">Entorno y Control</div>
+          <div class="cp"><strong>Fondo corporativo</strong>, bloqueo del <strong>Panel de Control</strong> y <strong>redirección de Documentos</strong>.</div>
+          <div class="why"><strong>¿Por qué aquí?</strong> Protege a Ventas sin afectar ni molestar al resto de sectores.</div>
+        </div>
+        <div id="s1-c3" class="card c3">
+          <div class="ck" style="color:#fbbf24">CAPA 3 · EXCEPCIÓN (TI)</div>
+          <div class="ch">Filtrado de Seguridad</div>
+          <div class="cp">Exclusión para soporte técnico (<code>GG_IT_Users</code>) mediante permiso <strong>Deny</strong>.</div>
+          <div class="why"><strong>¿Por qué aquí?</strong> Evita que soporte quede bloqueado sin duplicar directivas.</div>
+        </div>
+      </div>
+      <div id="s1-br" class="bridge">Primer paso lógico: entender qué es exactamente una <strong>Directiva de Grupo (GPO)</strong> por dentro →</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s1-c1, #s1-c2, #s1-c3", { opacity: 0, y: 36, scale: 0.95 });
+    gsap.set("#s1-br", { opacity: 0, y: 18 });
+    const tl = gsap.timeline({ paused: true });
+    // Voz arranca en 0.2s -> +0.2s respecto a word_timestamps
+    tl.fromTo("#s1-c1", { opacity: 0, y: 36, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 19.54);
+    tl.fromTo("#s1-c2", { opacity: 0, y: 36, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 28.36);
+    tl.fromTo("#s1-c3", { opacity: 0, y: 36, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 39.22);
+    tl.fromTo("#s1-br", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 46.8);
+    window.__timelines["scene_01_mapa_previo"] = tl;
+  </script>
+</template>

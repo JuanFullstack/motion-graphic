@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Florence Beauty · Peeling Ácido Mandélico (9:16 · 15s)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700;900&family=Playfair+Display:ital,wght@1,700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1a1410; color: #fffaf2; font-family: "Inter", sans-serif; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #1a1410; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <div
+        id="scene_01_florence_mandelico"
+        class="clip"
+        data-composition-id="scene_01_florence_mandelico"
+        data-composition-src="compositions/scene_01_florence_mandelico.html"
+        data-start="0"
+        data-duration="15"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- LOCUCIÓN FEMENINA CÁLIDA AOEDE (13.32s) -->
+      <audio
+        id="voice-01"
+        class="clip"
+        src="assets/voice/voice_01.wav"
+        data-start="0.2"
+        data-duration="13.32"
+        data-volume="1"
+        data-track-index="2"
+      ></audio>
+
+      <!-- EARSHOT SFX SUTILES CLAVADOS A CADA CORTE Y SLIDER -->
+      <audio id="sfx-prob1" class="clip" src="assets/sfx/ui_tick.wav" data-start="2.15" data-duration="0.07" data-volume="0.35" data-track-index="3"></audio>
+      <audio id="sfx-prob2" class="clip" src="assets/sfx/ui_tick.wav" data-start="2.98" data-duration="0.07" data-volume="0.35" data-track-index="3"></audio>
+      <audio id="sfx-to-treat" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="4.24" data-duration="0.3" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx-ben" class="clip" src="assets/sfx/card_thump.wav" data-start="7.48" data-duration="0.2" data-volume="0.38" data-track-index="3"></audio>
+      <audio id="sfx-slider" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="8.7" data-duration="0.3" data-volume="0.42" data-track-index="3"></audio>
+      <audio id="sfx-payoff" class="clip" src="assets/sfx/logo_payoff.wav" data-start="11.95" data-duration="0.5" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="sfx-shine" class="clip" src="assets/sfx/shine_accent.wav" data-start="12.55" data-duration="0.36" data-volume="0.45" data-track-index="3"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.to({}, { duration: 15 }, 0);
+      window.__timelines["main"] = mainTl;
+
+      // Fallback automático para Canvas Vivo en localhost:3100
+      if (!window.__hyperframes) {
+        (async () => {
+          const hosts = Array.from(document.querySelectorAll("[data-composition-src]"));
+          const loaded = [];
+          for (const host of hosts) {
+            const src = host.getAttribute("data-composition-src");
+            const compId = host.getAttribute("data-composition-id");
+            const start = parseFloat(host.getAttribute("data-start") || "0");
+            const duration = parseFloat(host.getAttribute("data-duration") || "15");
+            host.style.position = "absolute";
+            host.style.inset = "0";
+            host.style.display = "none";
+            const res = await fetch(src);
+            const html = await res.text();
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const tpl = doc.querySelector("template");
+            if (!tpl) continue;
+            const frag = tpl.content.cloneNode(true);
+            const styleEl = frag.querySelector("style");
+            if (styleEl) {
+              styleEl.textContent = styleEl.textContent.replace(/#root\b/g, `#${compId}`);
+              host.appendChild(styleEl);
+            }
+            const innerRoot = frag.querySelector("#root");
+            if (innerRoot) {
+              innerRoot.removeAttribute("id");
+              innerRoot.style.position = "absolute";
+              innerRoot.style.inset = "0";
+              host.appendChild(innerRoot);
+            }
+            const scriptEl = frag.querySelector("script");
+            if (scriptEl) {
+              const run = document.createElement("script");
+              run.textContent = `(function(){${scriptEl.textContent}})();`;
+              document.body.appendChild(run);
+            }
+            loaded.push({ host, compId, start, duration });
+          }
+          const syncScenes = () => {
+            const t = mainTl.time();
+            for (const s of loaded) {
+              const active = t >= s.start && t < s.start + s.duration;
+              s.host.style.display = active ? "block" : "none";
+              const subTl = window.__timelines[s.compId];
+              if (active && subTl) subTl.time(Math.max(0, Math.min(s.duration, t - s.start)), false);
+            }
+          };
+          mainTl.to({ t: 0 }, { t: 15, duration: 15, ease: "none", onUpdate: syncScenes }, 0);
+          const origTime = mainTl.time.bind(mainTl);
+          mainTl.time = function (...args) {
+            const r = origTime(...args);
+            if (args.length > 0) syncScenes();
+            return r;
+          };
+          const origSeek = mainTl.seek.bind(mainTl);
+          mainTl.seek = function (...args) {
+            const r = origSeek(...args);
+            syncScenes();
+            return r;
+          };
+          syncScenes();
+        })();
+      }
+    </script>
+  </body>
+</html>

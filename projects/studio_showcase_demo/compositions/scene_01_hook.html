@@ -1,0 +1,226 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #07090f;
+      font-family: "Inter", sans-serif;
+      color: #f8fafc;
+    }
+    .s1-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(900px 600px at 80% 18%, rgba(255, 59, 48, 0.16), transparent 65%),
+        radial-gradient(800px 600px at 18% 82%, rgba(56, 189, 248, 0.12), transparent 65%),
+        #07090f;
+    }
+    .s1-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(248, 250, 252, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(248, 250, 252, 0.05) 1px, transparent 1px);
+      background-size: 96px 96px;
+    }
+    .s1-wrap {
+      position: absolute;
+      inset: 88px 110px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s1-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s1-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 59, 48, 0.45);
+      background: rgba(255, 59, 48, 0.12);
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      letter-spacing: 0.14em;
+      color: #fca5a5;
+    }
+    .s1-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff3b30;
+    }
+    .s1-meta {
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      color: #94a3b8;
+      letter-spacing: 0.08em;
+    }
+    .s1-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 1520px;
+    }
+    .s1-line-mask {
+      overflow: hidden;
+      padding-bottom: 6px;
+    }
+    .s1-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 102px;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      text-transform: uppercase;
+    }
+    .s1-title-accent {
+      color: #ff3b30;
+    }
+    .s1-sub {
+      font-size: 34px;
+      line-height: 1.35;
+      color: #cbd5e1;
+      max-width: 1120px;
+      font-weight: 400;
+      margin-top: 8px;
+    }
+    .s1-accent-bar {
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #ff3b30 0%, #38bdf8 55%, rgba(16, 185, 129, 0.2) 100%);
+      transform-origin: left center;
+    }
+    .s1-engines {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+    .s1-chip {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .s1-chip-num {
+      font-family: "Space Mono", monospace;
+      font-size: 16px;
+      color: #ff3b30;
+      letter-spacing: 0.1em;
+    }
+    .s1-chip-name {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 25px;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+    }
+    .s1-chip-role {
+      font-size: 18px;
+      color: #94a3b8;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_01_hook" data-width="1920" data-height="1080">
+    <div id="s1-bg" class="s1-bg"></div>
+    <div id="s1-grid" class="s1-grid" data-layout-allow-overflow></div>
+
+    <div class="s1-wrap">
+      <div class="s1-top">
+        <div id="s1-kicker" class="s1-kicker">
+          <span class="s1-dot"></span>
+          <span>ANTIGRAVITY MOTION STUDIO · LOCAL CPU</span>
+        </div>
+        <div id="s1-meta" class="s1-meta">1920 × 1080 · 30 FPS · 5 MOTORES OPEN-SOURCE</div>
+      </div>
+
+      <div class="s1-hero">
+        <div class="s1-line-mask">
+          <div id="s1-line-1" class="s1-title">TU ESTUDIO LOCAL</div>
+        </div>
+        <div class="s1-line-mask">
+          <div id="s1-line-2" class="s1-title">
+            <span class="s1-title-accent">CINCO MOTORES</span> EN UNO
+          </div>
+        </div>
+        <div id="s1-bar" class="s1-accent-bar"></div>
+        <p id="s1-sub" class="s1-sub">
+          Video programable, dirección de arte, física de animación, acentos visuales y sonido real — todo ejecutándose directo en tu computadora.
+        </p>
+      </div>
+
+      <div class="s1-engines">
+        <div id="s1-c1" class="s1-chip">
+          <span class="s1-chip-num">01 · MOTOR</span>
+          <span class="s1-chip-name">HyperFrames</span>
+          <span class="s1-chip-role">450 bloques HTML→MP4</span>
+        </div>
+        <div id="s1-c2" class="s1-chip">
+          <span class="s1-chip-num">02 · ARTE</span>
+          <span class="s1-chip-name">Lemo Opuscar</span>
+          <span class="s1-chip-role">100 estilos visuales</span>
+        </div>
+        <div id="s1-c3" class="s1-chip">
+          <span class="s1-chip-num">03 · FÍSICA</span>
+          <span class="s1-chip-name">LottieFiles</span>
+          <span class="s1-chip-role">Easing y coreografía</span>
+        </div>
+        <div id="s1-c4" class="s1-chip">
+          <span class="s1-chip-num">04 · FX</span>
+          <span class="s1-chip-name">PixelFX</span>
+          <span class="s1-chip-role">21 categorías de acentos</span>
+        </div>
+        <div id="s1-c5" class="s1-chip">
+          <span class="s1-chip-num">05 · AUDIO</span>
+          <span class="s1-chip-name">Earshot</span>
+          <span class="s1-chip-role">252 sonidos en CPU</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Ambient subtle grid drift
+    tl.fromTo("#s1-grid", { opacity: 0.4, scale: 1.04 }, { opacity: 0.85, scale: 1, duration: 11.5, ease: "none" }, 0);
+
+    // Top bar
+    tl.fromTo("#s1-kicker", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, 0.15);
+    tl.fromTo("#s1-meta", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, 0.25);
+
+    // Masked kinetic title reveal (already legible at frame 0 for thumbnail, snaps into place)
+    tl.fromTo("#s1-line-1", { y: 24, opacity: 0.92 }, { y: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 0);
+    tl.fromTo("#s1-line-2", { y: 36, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.65, ease: "expo.out" }, 0.08);
+
+    // Accent bar wipe
+    tl.fromTo("#s1-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.85, ease: "power4.out" }, 0.9);
+
+    // Subtitle
+    tl.fromTo("#s1-sub", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.25);
+
+    // 5 Engine chips stagger (LottieFiles overshoot feel)
+    const chips = ["#s1-c1", "#s1-c2", "#s1-c3", "#s1-c4", "#s1-c5"];
+    chips.forEach((sel, i) => {
+      tl.fromTo(
+        sel,
+        { opacity: 0, y: 42, scale: 0.94 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.4)" },
+        3.8 + i * 0.22
+      );
+    });
+
+    // Subtle exit push before cut
+    tl.to(".s1-wrap", { opacity: 0, y: -18, duration: 0.3, ease: "power2.in" }, 11.5);
+
+    window.__timelines["scene_01_hook"] = tl;
+  </script>
+</template>

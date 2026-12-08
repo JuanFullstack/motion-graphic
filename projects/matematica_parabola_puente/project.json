@@ -1,0 +1,18 @@
+{
+  "slug": "matematica_parabola_puente",
+  "order": 4,
+  "title": "Fórmulas Paso a Paso · Parábola, Derivada y Vectores",
+  "category": "Facultad · Matemática",
+  "description": "Ecuaciones matematicas que aparecen termino por termino al ritmo de la voz, tangente deslizante al vertice y descomposicion vectorial.",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "voice": "Charon",
+  "style": "Lee en español neutro latinoamericano con ritmo claro y didáctico, marcando cada término matemático con pausas breves para sincronizar con la escritura en pantalla",
+  "mode": "tts",
+  "introPadSec": 0.08,
+  "tailPauseSec": 0.25,
+  "compositionPath": "projects/matematica_parabola_puente/index.html",
+  "ttsPath": "projects/matematica_parabola_puente/script.tts",
+  "renderPath": "renders/matematica_parabola_puente.mp4"
+}

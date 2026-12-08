@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Ultracavitación · Reel Dinámico 4 Meses</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #030712;
+        color: #f8fafc;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.22), transparent 55%), #030712;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        visibility: hidden;
+        overflow: hidden;
+      }
+      .bg-photo {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+      .dark-vignette {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(2, 6, 23, 0.88) 0%, rgba(2, 6, 23, 0.28) 42%, rgba(2, 6, 23, 0.32) 64%, rgba(2, 6, 23, 0.94) 100%);
+      }
+      /* Tipografia cinetica */
+      .kin-top {
+        position: absolute;
+        top: 88px;
+        left: 56px;
+        right: 56px;
+        z-index: 20;
+      }
+      .kin-word {
+        display: inline-block;
+        font-size: 86px;
+        font-weight: 900;
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        margin-right: 18px;
+        text-transform: uppercase;
+        text-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      }
+      .accent-emerald { color: #34d399; }
+      .accent-cyan { color: #38bdf8; }
+      .accent-amber { color: #fbbf24; }
+
+      .badge-pill {
+        display: inline-block;
+        padding: 10px 24px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.24);
+        border: 2px solid rgba(52, 211, 153, 0.7);
+        color: #a7f3d0;
+        font-size: 30px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+
+      /* Escena 2: Timelapse central + barra 4 meses */
+      .frame-card {
+        position: absolute;
+        left: 54px;
+        right: 54px;
+        top: 370px;
+        height: 972px;
+        border-radius: 36px;
+        overflow: hidden;
+        border: 3px solid rgba(56, 189, 248, 0.65);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+        background: #090e1a;
+      }
+      .tl-slide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+      }
+      .month-hud {
+        position: absolute;
+        left: 54px;
+        right: 54px;
+        bottom: 84px;
+        z-index: 25;
+        background: rgba(6, 11, 25, 0.9);
+        border: 2px solid rgba(16, 185, 129, 0.55);
+        border-radius: 28px;
+        padding: 26px 32px;
+      }
+      .month-labels {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin-bottom: 16px;
+        text-align: center;
+        font-size: 32px;
+        font-weight: 900;
+        color: #94a3b8;
+      }
+      .month-track {
+        width: 100%;
+        height: 22px;
+        border-radius: 999px;
+        background: #1e293b;
+        overflow: hidden;
+      }
+      .month-fill {
+        width: 100%;
+        height: 100%;
+        transform-origin: left center;
+        background: linear-gradient(90deg, #38bdf8, #10b981, #fbbf24);
+      }
+
+      /* Escena 3: Cortina Wipe Antes vs Despues */
+      .wipe-stage {
+        position: absolute;
+        left: 54px;
+        right: 54px;
+        top: 340px;
+        height: 972px;
+        border-radius: 36px;
+        overflow: hidden;
+        border: 3px solid rgba(52, 211, 153, 0.8);
+      }
+      .wipe-layer {
+        position: absolute;
+        inset: 0;
+        width: 972px;
+        height: 972px;
+        overflow: hidden;
+      }
+      .wipe-layer img {
+        width: 972px;
+        height: 972px;
+        object-fit: cover;
+      }
+      .wipe-after {
+        clip-path: inset(0 100% 0 0);
+      }
+      .wipe-divider {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 8px;
+        background: #34d399;
+        box-shadow: 0 0 28px #10b981;
+        z-index: 15;
+      }
+      .wipe-tag {
+        position: absolute;
+        top: 24px;
+        padding: 12px 26px;
+        border-radius: 999px;
+        font-size: 30px;
+        font-weight: 900;
+        background: rgba(2, 6, 23, 0.88);
+        z-index: 20;
+      }
+      .cta-bar {
+        position: absolute;
+        left: 54px;
+        right: 54px;
+        bottom: 84px;
+        background: linear-gradient(135deg, #10b981, #06b6d4);
+        border-radius: 30px;
+        padding: 34px 40px;
+        text-align: center;
+        color: #022c22;
+      }
+      .cta-title {
+        font-size: 54px;
+        font-weight: 900;
+        line-height: 1.05;
+      }
+      .cta-sub {
+        font-size: 32px;
+        font-weight: 800;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="24.51" data-width="1080" data-height="1920">
+      <!-- ESCENA 1: HOOK CINETICO + ONDAS ULTRASONICAS -->
+      <section id="scene_01" class="clip scene" data-start="0" data-duration="6" data-track-index="0">
+        <img class="bg-photo s1-bg" src="./assets/0.jpg" alt="Dia cero" />
+        <div class="dark-vignette"></div>
+        <!-- Ondas ultrasonicas SVG sobre el abdomen -->
+        <svg style="position:absolute; inset:0; width:1080px; height:1920px;" viewBox="0 0 1080 1920" fill="none">
+          <circle class="us-ring-1" cx="540" cy="1060" r="140" stroke="#34d399" stroke-width="8" />
+          <circle class="us-ring-2" cx="540" cy="1060" r="240" stroke="#38bdf8" stroke-width="6" />
+          <circle class="us-ring-3" cx="540" cy="1060" r="340" stroke="#34d399" stroke-width="4" />
+        </svg>
+        <div class="kin-top">
+          <div class="badge-pill s1-pill">Ultracavitación</div>
+          <div>
+            <span class="kin-word s1-w1">¿GRASA</span>
+            <span class="kin-word accent-emerald s1-w2">REBELDE?</span>
+          </div>
+          <div style="margin-top: 8px;">
+            <span class="kin-word accent-cyan s1-w3">SIN</span>
+            <span class="kin-word s1-w4">CIRUGÍA.</span>
+          </div>
+        </div>
+        <div class="month-hud s1-bot" style="border-color: rgba(56, 189, 248, 0.65);">
+          <div style="font-size: 40px; font-weight: 900; color: #38bdf8;">ONDAS ULTRASÓNICAS</div>
+          <div style="font-size: 30px; color: #e2e8f0; margin-top: 6px;">Disuelve adiposidad localizada sin dolor ni reposo.</div>
+        </div>
+      </section>
+
+      <!-- ESCENA 2: TIMELAPSE DINAMICO DE 4 MESES (FOTOS 1..12) -->
+      <section id="scene_02" class="clip scene" data-start="6" data-duration="6" data-track-index="0">
+        <div class="kin-top">
+          <div class="badge-pill s2-pill" style="border-color: rgba(251, 191, 36, 0.7); color: #fde68a;">Evolución Real</div>
+          <div>
+            <span class="kin-word s2-w1">4</span>
+            <span class="kin-word accent-amber s2-w2">MESES</span>
+            <span class="kin-word accent-emerald s2-w3">EN ACCIÓN</span>
+          </div>
+        </div>
+        <div class="frame-card s2-card">
+          <img class="tl-slide tl-1" src="./assets/1.jpg" style="opacity:1;" alt="1" />
+          <img class="tl-slide tl-2" src="./assets/2.jpg" alt="2" />
+          <img class="tl-slide tl-3" src="./assets/3.jpg" alt="3" />
+          <img class="tl-slide tl-4" src="./assets/4.jpg" alt="4" />
+          <img class="tl-slide tl-5" src="./assets/5.jpg" alt="5" />
+          <img class="tl-slide tl-6" src="./assets/6.jpg" alt="6" />
+          <img class="tl-slide tl-7" src="./assets/7.jpg" alt="7" />
+          <img class="tl-slide tl-8" src="./assets/8.jpg" alt="8" />
+          <img class="tl-slide tl-9" src="./assets/9.jpg" alt="9" />
+          <img class="tl-slide tl-10" src="./assets/10.jpg" alt="10" />
+          <img class="tl-slide tl-11" src="./assets/11.jpg" alt="11" />
+          <img class="tl-slide tl-12" src="./assets/12.jpg" alt="12" />
+        </div>
+        <div class="month-hud">
+          <div class="month-labels">
+            <span class="m-lbl-1" style="color:#38bdf8;">MES 1</span>
+            <span class="m-lbl-2">MES 2</span>
+            <span class="m-lbl-3">MES 3</span>
+            <span class="m-lbl-4">MES 4</span>
+          </div>
+          <div class="month-track"><div class="month-fill s2-fill"></div></div>
+        </div>
+      </section>
+
+      <!-- ESCENA 3: CORTINA WIPE ANTES / DESPUES + CTA -->
+      <section id="scene_03" class="clip scene" data-start="12" data-duration="6" data-track-index="0">
+        <div class="kin-top">
+          <div class="badge-pill s3-pill">Resultado Comprobado</div>
+          <div>
+            <span class="kin-word accent-emerald s3-w1">ANTES</span>
+            <span class="kin-word s3-w2">VS</span>
+            <span class="kin-word accent-cyan s3-w3">DESPUÉS</span>
+          </div>
+        </div>
+        <div class="wipe-stage">
+          <div class="wipe-layer">
+            <img src="./assets/0.jpg" alt="Antes Dia 0" />
+          </div>
+          <div class="wipe-layer wipe-after">
+            <img src="./assets/13.jpg" alt="Despues Mes 4" />
+          </div>
+          <div class="wipe-divider"></div>
+          <span class="wipe-tag" style="left: 24px; color: #fca5a5; border: 2px solid #ef4444;">DÍA 0</span>
+          <span class="wipe-tag" style="right: 24px; color: #6ee7b7; border: 2px solid #10b981;">MES 4</span>
+        </div>
+        <div class="cta-bar s3-cta">
+          <div class="cta-title">MODELÁ TU CUERPO HOY</div>
+          <div class="cta-sub">Consultá por tu plan de 4 meses →</div>
+        </div>
+      </section>
+
+      <!-- TTS_AUDIO_TRACKS_START -->
+      <audio id="tts-audio-0" src="../../audio_cache/publi_ultracavitacion_4m__s0__fenrir__2f6f7ab0075f.wav" data-start="0.05" data-duration="7.88" data-volume="1" data-track-index="1" preload="auto"></audio>
+      <audio id="tts-audio-1" src="../../audio_cache/publi_ultracavitacion_4m__s1__fenrir__e28985dd88f9.wav" data-start="8.11" data-duration="7.6" data-volume="1" data-track-index="1" preload="auto"></audio>
+      <audio id="tts-audio-2" src="../../audio_cache/publi_ultracavitacion_4m__s2__fenrir__1e98475307c4.wav" data-start="15.89" data-duration="8.44" data-volume="1" data-track-index="1" preload="auto"></audio>
+      <!-- TTS_AUDIO_TRACKS_END -->
+    </div>
+
+    <!-- TTS_TIMELINE_DATA_START -->
+    <script id="tts-timeline-data">
+      window.__TTS_TIMELINE__ = {"docSlug":"publi_ultracavitacion_4m","fps":30,"totalDurationSec":24.51,"scenes":[{"index":0,"id":"scene_01","sceneAnchor":"scene_01","title":"¿Querés bajar esa grasa rebelde sin cirugía?","startSec":0.05,"endSec":8.11,"audioDurationSec":7.88,"sceneDurationSec":8.06},{"index":1,"id":"scene_02","sceneAnchor":"scene_02","title":"Cuatro meses de transformación real","startSec":8.11,"endSec":15.89,"audioDurationSec":7.6,"sceneDurationSec":7.78},{"index":2,"id":"scene_03","sceneAnchor":"scene_03","title":"Mirá el cambio del día cero al cuarto mes","startSec":15.89,"endSec":24.51,"audioDurationSec":8.44,"sceneDurationSec":8.62}]};
+    </script>
+    <!-- TTS_TIMELINE_DATA_END -->
+
+    <script>
+      (function () {
+        const data = window.__TTS_TIMELINE__;
+        const totalDur = Math.max(1, Number(data.totalDurationSec) || 18);
+        const rootEl = document.getElementById("root");
+        if (rootEl) rootEl.setAttribute("data-duration", String(totalDur));
+
+        const tl = gsap.timeline({ paused: true });
+
+        (data.scenes || []).forEach((sc, idx) => {
+          const el = document.getElementById("scene_0" + (idx + 1));
+          if (!el) return;
+          const start = Number(sc.startSec) || 0;
+          const dur = Math.max(2, Number(sc.sceneDurationSec) || 6);
+          el.setAttribute("data-start", String(start));
+          el.setAttribute("data-duration", String(dur));
+
+          tl.set(el, { visibility: "visible" }, start);
+          tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power2.out" }, start);
+
+          if (idx === 0) {
+            tl.fromTo(".s1-bg", { scale: 1.0 }, { scale: 1.12, duration: dur, ease: "none" }, start);
+            tl.fromTo(".s1-pill", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.25 }, start + 0.05);
+            tl.fromTo(".s1-w1", { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.7)" }, start + 0.15);
+            tl.fromTo(".s1-w2", { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.7)" }, start + 0.35);
+            tl.fromTo(".s1-w3", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, start + Math.min(dur * 0.35, 1.2));
+            tl.fromTo(".s1-w4", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, start + Math.min(dur * 0.44, 1.5));
+            tl.fromTo(".s1-bot", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, start + 0.55);
+
+            // Ondas ultrasonicas pulsando continuamente
+            tl.fromTo(".us-ring-1", { scale: 0.5, opacity: 0.9 }, { scale: 1.4, opacity: 0.1, duration: dur * 0.5, ease: "power1.out" }, start + 0.2)
+              .fromTo(".us-ring-1", { scale: 0.5, opacity: 0.9 }, { scale: 1.4, opacity: 0.1, duration: dur * 0.5, ease: "power1.out" }, start + 0.2 + dur * 0.5);
+            tl.fromTo(".us-ring-2", { scale: 0.4, opacity: 0.8 }, { scale: 1.35, opacity: 0.05, duration: dur * 0.5, ease: "power1.out" }, start + 0.5)
+              .fromTo(".us-ring-2", { scale: 0.4, opacity: 0.8 }, { scale: 1.35, opacity: 0.05, duration: dur * 0.5, ease: "power1.out" }, start + 0.5 + dur * 0.5);
+            tl.fromTo(".us-ring-3", { scale: 0.3, opacity: 0.7 }, { scale: 1.3, opacity: 0.0, duration: dur * 0.6, ease: "power1.out" }, start + 0.8);
+          } else if (idx === 1) {
+            tl.fromTo(".s2-pill", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.25 }, start + 0.05);
+            tl.fromTo([".s2-w1", ".s2-w2", ".s2-w3"], { opacity: 0, y: 36, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, stagger: 0.14, duration: 0.28, ease: "back.out(1.6)" }, start + 0.12);
+            tl.fromTo(".s2-card", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "power2.out" }, start + 0.1);
+            tl.fromTo(".s2-fill", { scaleX: 0.15 }, { scaleX: 1, duration: dur - 0.3, ease: "none" }, start + 0.1);
+
+            // Montaje rapido timelapse a traves de fotos 1..12
+            const step = (dur - 0.5) / 12;
+            for (let k = 2; k <= 12; k++) {
+              tl.to(`.tl-${k}`, { opacity: 1, duration: 0.16, ease: "none" }, start + 0.25 + (k - 1) * step);
+            }
+            tl.to(".m-lbl-2", { color: "#34d399", duration: 0.2 }, start + dur * 0.28);
+            tl.to(".m-lbl-3", { color: "#34d399", duration: 0.2 }, start + dur * 0.56);
+            tl.to(".m-lbl-4", { color: "#fbbf24", duration: 0.2 }, start + dur * 0.82);
+          } else if (idx === 2) {
+            tl.fromTo(".s3-pill", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.25 }, start + 0.05);
+            tl.fromTo([".s3-w1", ".s3-w2", ".s3-w3"], { opacity: 0, y: 36, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, stagger: 0.14, duration: 0.28, ease: "back.out(1.6)" }, start + 0.12);
+            tl.fromTo(".s3-cta", { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "back.out(1.5)" }, start + 0.45);
+
+            // Cortina Wipe barriendo de 0% a 100% revelando el Mes 4 sobre el Dia 0!
+            const wipeDur = Math.min(dur * 0.55, 2.8);
+            tl.fromTo(".wipe-after",
+              { clipPath: "inset(0 100% 0 0)" },
+              { clipPath: "inset(0 0% 0 0)", duration: wipeDur, ease: "power2.inOut" },
+              start + 0.6
+            );
+            tl.fromTo(".wipe-divider",
+              { x: 0, opacity: 1 },
+              { x: 964, opacity: 1, duration: wipeDur, ease: "power2.inOut" },
+              start + 0.6
+            );
+          }
+
+          if (idx < (data.scenes.length - 1)) {
+            tl.to(el, { opacity: 0, scale: 1.04, duration: 0.22, ease: "power2.in" }, start + dur - 0.22);
+            tl.set(el, { visibility: "hidden" }, start + dur);
+          }
+        });
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>

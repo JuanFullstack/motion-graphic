@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(900px 600px at 50% 35%, rgba(16,185,129,0.14), transparent 65%), #0b1220; }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.9); border: 1px solid rgba(16,185,129,0.5); font-family: "Space Mono", monospace; font-size: 18px; color: #6ee7b7; letter-spacing: 0.08em; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #94a3b8; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 100%; height: 100%; background: #10b981; }
+    .stage { position: absolute; top: 120px; left: 88px; right: 88px; bottom: 52px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .top-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; }
+    .tbl { background: rgba(15,23,42,0.92); border: 1px solid rgba(148,163,184,0.28); border-radius: 18px; overflow: hidden; }
+    .th, .tr { display: grid; grid-template-columns: 1.1fr 1.3fr 0.7fr 0.7fr; padding: 12px 18px; font-size: 16px; border-bottom: 1px solid rgba(148,163,184,0.15); align-items: center; }
+    .th { background: rgba(30,41,59,0.95); font-weight: 700; color: #7dd3fc; font-family: "Space Mono", monospace; font-size: 14px; }
+    .ok { color: #34d399; font-weight: 700; }
+    .recs { display: flex; flex-direction: column; gap: 14px; }
+    .rec { background: rgba(15,23,42,0.92); border: 2px solid rgba(245,158,11,0.5); border-radius: 16px; padding: 18px 22px; font-size: 19px; line-height: 1.38; }
+    .pillars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .pil { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.45); border-radius: 14px; padding: 16px 14px; font-size: 16px; line-height: 1.3; }
+    .pil strong { display: block; color: #34d399; font-family: "Space Mono", monospace; font-size: 14px; margin-bottom: 6px; }
+    .credits { text-align: center; font-family: "Space Mono", monospace; font-size: 15px; color: #94a3b8; }
+  </style>
+  <div id="root" data-composition-id="scene_13_recomendaciones_resumen" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 13 / 13</div>
+      <div class="prog-wrap"><span>MATRIZ EXPERIMENTAL Y CIERRE</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <div class="top-grid">
+        <div id="s13-tbl" class="tbl">
+          <div class="th"><span>COMPONENTE</span><span>PARÁMETRO</span><span>USUARIO</span><span>ESTADO</span></div>
+          <div class="tr"><span>Seguridad Cuentas</span><span>3 fallos → 30 min</span><span>cgomez</span><span class="ok">Verificado</span></div>
+          <div class="tr"><span>Escritorio</span><span>Fondo UNC institucional</span><span>cgomez</span><span class="ok">Verificado</span></div>
+          <div class="tr"><span>Shell Sistema</span><span>Bloqueo Panel Control</span><span>cgomez</span><span class="ok">Verificado</span></div>
+          <div class="tr"><span>Filtrado Seguridad</span><span>Deny Apply GPO</span><span>tuser</span><span class="ok">Verificado</span></div>
+          <div class="tr"><span>Almacenamiento</span><span>Redirección Documentos</span><span>cgomez</span><span class="ok">Verificado</span></div>
+        </div>
+        <div class="recs">
+          <div id="s13-r1" class="rec">
+            <strong style="color:#fbbf24">Recomendación 1 · Central Store:</strong><br />
+            Guardar <code>.admx/.adml</code> en <code>SYSVOL\Policies\PolicyDefinitions</code> cuando haya varios DCs.
+          </div>
+          <div id="s13-r2" class="rec">
+            <strong style="color:#fbbf24">Recomendación 2 · Consolidar GPOs:</strong><br />
+            Evitar fragmentación excesiva para reducir consultas de red y acelerar el inicio de sesión.
+          </div>
+        </div>
+      </div>
+      <div id="s13-pils" class="pillars">
+        <div class="pil"><strong>01 · OUs</strong>Delegar y enlazar GPOs</div>
+        <div class="pil"><strong>02 · GPC+GPT</strong>ntds.dit + SYSVOL</div>
+        <div class="pil"><strong>03 · LSDOU</strong>Gana la última aplicada</div>
+        <div class="pil"><strong>04 · DOMINIO</strong>Kerberos / PDC Emulator</div>
+        <div class="pil"><strong>05 · DENY</strong>Deny &gt; Allow para TI</div>
+        <div class="pil"><strong>06 · AUDITORÍA</strong>gpupdate / gpresult / rsop</div>
+      </div>
+      <div class="credits">CÁTEDRA ASOII (ORTEGA &amp; JAIMOVICH · MÓDULOS 3 Y 6) · FACET UNT · CANO, JUAN FRANCISCO &amp; FLORES, ADRIÁN</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s13-tbl", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55 }, 4.15);
+    tl.fromTo("#s13-r1", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.5 }, 22.45);
+    tl.fromTo("#s13-r2", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.5 }, 35.2);
+    tl.fromTo("#s13-pils", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55 }, 44.25);
+    window.__timelines["scene_13_recomendaciones_resumen"] = tl;
+  </script>
+</template>

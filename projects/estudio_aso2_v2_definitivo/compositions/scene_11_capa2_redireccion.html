@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,11,20,0.88) 0%, rgba(7,11,20,0.52) 45%, rgba(7,11,20,0.94) 100%); }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.92); border: 1px solid rgba(56,189,248,0.55); font-family: "Space Mono", monospace; font-size: 18px; color: #bae6fd; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #cbd5e1; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 73.3%; height: 100%; background: #38bdf8; }
+    .header { position: absolute; top: 112px; left: 88px; right: 88px; z-index: 20; }
+    .h-title { font-family: "Archivo Black", sans-serif; font-size: 46px; line-height: 1.08; }
+    .unc-box { position: absolute; top: 230px; left: 88px; right: 88px; background: rgba(15,23,42,0.94); border: 2px solid #38bdf8; border-radius: 18px; padding: 22px 30px; z-index: 20; }
+    .unc-path { font-family: "Space Mono", monospace; font-size: 27px; color: #38bdf8; margin-top: 8px; }
+    .flow-grid { position: absolute; top: 390px; left: 88px; right: 88px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; z-index: 20; }
+    .fcard { background: rgba(15,23,42,0.93); border: 1px solid rgba(148,163,184,0.3); border-radius: 18px; padding: 24px; }
+    .f-tag { font-family: "Space Mono", monospace; font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+    .f-title { font-family: "Archivo Black", sans-serif; font-size: 26px; margin-bottom: 10px; }
+    .f-desc { font-size: 20px; line-height: 1.45; color: #cbd5e1; }
+    .foot-ok { position: absolute; bottom: 52px; left: 88px; right: 88px; background: rgba(20,83,45,0.88); border: 1px solid #4ade80; border-radius: 16px; padding: 18px 28px; font-size: 22px; z-index: 20; }
+  </style>
+  <div id="root" data-composition-id="scene_11_capa2_redireccion" data-width="1920" data-height="1080">
+    <img id="s11-bg" class="bg-img" src="assets/bg/03_ruta_unc_red.jpg" alt="Redirección de carpetas por red UNC" />
+    <div class="scrim"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 11 / 15</div>
+      <div class="prog-wrap"><span>CAPA 2 · REDIRECCIÓN DE CARPETAS</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="header">
+      <div class="h-title">Redirección de Documentos: <span style="color:#38bdf8">Protección ante fallos de PC</span></div>
+    </div>
+    <div id="s11-unc" class="unc-box">
+      <div style="font-family:Space Mono,monospace;font-size:16px;color:#94a3b8">User Configuration → Windows Settings → Folder Redirection → Documents</div>
+      <div class="unc-path">\\versionGui\OficinaXCarpetasPersonales\<span style="color:#fbbf24">%username%</span>\Documents</div>
+    </div>
+    <div class="flow-grid">
+      <div id="s11-c1" class="fcard" style="border-top:4px solid #ef4444">
+        <div class="f-tag" style="color:#fca5a5">RIESGO LOCAL</div>
+        <div class="f-title">Disco de cada PC</div>
+        <div class="f-desc">Si los vendedores guardan archivos en el disco local, cualquier falla de hardware destruye sus presupuestos.</div>
+      </div>
+      <div id="s11-c2" class="fcard" style="border-top:4px solid #38bdf8">
+        <div class="f-tag" style="color:#7dd3fc">CASO REAL · MÁQUINA 1</div>
+        <div class="f-title"><code>cgomez</code> guarda hoy</div>
+        <div class="f-desc">Al guardar un presupuesto en la PC 1, Windows lo escribe directo en su carpeta personal dentro del servidor.</div>
+      </div>
+      <div id="s11-c3" class="fcard" style="border-top:4px solid #4ade80">
+        <div class="f-tag" style="color:#86efac">CONTINUIDAD · MÁQUINA 2</div>
+        <div class="f-title">PC 1 rota → PC 2 lista</div>
+        <div class="f-desc">Si la PC 1 falla e inicia sesión en la Máquina 2, todos sus archivos aparecen intactos al instante.</div>
+      </div>
+    </div>
+    <div id="s11-foot" class="foot-ok">
+      <strong>Doble ventaja:</strong> Continuidad total de sesión para el usuario + respaldo diario centralizado en el servidor.
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s11-unc, #s11-c1, #s11-c2, #s11-c3, #s11-foot", { opacity: 0, y: 20 });
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s11-bg", { scale: 1.0 }, { scale: 1.08, duration: 59.6, ease: "none" }, 0);
+    tl.fromTo("#s11-c1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 4.72);
+    tl.fromTo("#s11-unc", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 14.24);
+    tl.fromTo("#s11-c2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 31.66);
+    tl.fromTo("#s11-c3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 36.86);
+    tl.fromTo("#s11-foot", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 41.34);
+    window.__timelines["scene_11_capa2_redireccion"] = tl;
+  </script>
+</template>

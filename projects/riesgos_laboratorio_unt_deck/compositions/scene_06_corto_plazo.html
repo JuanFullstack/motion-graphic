@@ -1,0 +1,247 @@
+<template>
+  <style>#root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0b1120;
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+    }#root .ba-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }#root .top-scrim {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 220px;
+      background: linear-gradient(180deg, rgba(11, 17, 32, 0.92) 0%, rgba(11, 17, 32, 0) 100%);
+    }#root .bottom-scrim {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 390px;
+      background: linear-gradient(0deg, rgba(11, 17, 32, 0.96) 0%, rgba(11, 17, 32, 0.78) 65%, rgba(11, 17, 32, 0) 100%);
+    }#root .divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 6px;
+      background: #10b981;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.95);
+      z-index: 4;
+    }#root .handle {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 4px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0b1120;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }#root .ba-pill {
+      position: absolute;
+      top: 158px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      z-index: 5;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }#root .pill-antes {
+      left: 88px;
+      background: rgba(239, 68, 68, 0.92);
+      color: #ffffff;
+    }#root .pill-despues {
+      right: 88px;
+      background: rgba(16, 185, 129, 0.94);
+      color: #06281e;
+    }#root .safe-top {
+      position: absolute;
+      top: 46px;
+      left: 88px;
+      right: 88px;
+      z-index: 5;
+    }#root .eyebrow {
+      font-family: "Space Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #34d399;
+      margin-bottom: 6px;
+    }#root .heading {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 44px;
+      color: #ffffff;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+    }#root .actions-grid {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      bottom: 42px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      z-index: 5;
+      align-items: end;
+    }#root .act-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }#root .act-prop-wrap {
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }#root .act-prop {
+      max-height: 110px;
+      max-width: 240px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.78));
+    }#root .act-card {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(16, 185, 129, 0.48);
+      border-top: 5px solid #10b981;
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
+    }#root .act-num {
+      font-family: "Space Mono", monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #34d399;
+      margin-bottom: 6px;
+    }#root .act-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }#root .act-desc {
+      font-size: 16px;
+      line-height: 1.36;
+      color: #cbd5e1;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_06_corto_plazo" data-width="1920" data-height="1080">
+    <img id="s6-antes" class="ba-img" src="assets/bg/bg_02_banco_antes.jpg" alt="Banco Antes" />
+    <img id="s6-despues" class="ba-img" src="assets/bg/bg_03_banco_despues.jpg" alt="Banco Después" />
+    <div class="top-scrim"></div>
+    <div class="bottom-scrim"></div>
+
+    <div id="s6-divider" class="divider">
+      <div class="handle">↔</div>
+    </div>
+
+    <div id="s6-pill-antes" class="ba-pill pill-antes">ANTES · RIESGO</div>
+    <div id="s6-pill-despues" class="ba-pill pill-despues">DESPUÉS · CONTROLADO</div>
+
+    <div class="safe-top">
+      <div id="s6-eyebrow" class="eyebrow">PARTE III · MEDIDAS INMEDIATAS (CORTO PLAZO · BAJO COSTO)</div>
+      <h2 id="s6-heading" class="heading">Transformación Operativa del Puesto</h2>
+    </div>
+
+    <div class="actions-grid">
+      <div id="s6-a1" class="act-col">
+        <div class="act-prop-wrap">
+          <img class="act-prop" src="assets/props/prop_07_disyuntor_tablero.png" alt="Disyuntor 30 mA" />
+        </div>
+        <div class="act-card">
+          <div class="act-num">01 · ELÉCTRICO</div>
+          <div class="act-title">Orden y Disyuntor 30 mA</div>
+          <div class="act-desc">Sin regletas en cascada. Tableros rotulados y puesta a tierra verificada.</div>
+        </div>
+      </div>
+
+      <div id="s6-a2" class="act-col">
+        <div class="act-prop-wrap">
+          <img class="act-prop" src="assets/props/prop_08_dispensador_valvula.png" alt="Dispensador seguro" />
+        </div>
+        <div class="act-card">
+          <div class="act-num">02 · SOLVENTES</div>
+          <div class="act-title">Dispensador Seguro</div>
+          <div class="act-desc">Válvula dosificadora para alcohol isopropílico en lugar de frascos abiertos.</div>
+        </div>
+      </div>
+
+      <div id="s6-a3" class="act-col">
+        <div class="act-prop-wrap">
+          <img class="act-prop" src="assets/props/prop_09_gafas_base_cautin.png" alt="Gafas y base cautín" />
+        </div>
+        <div class="act-card">
+          <div class="act-num">03 · EPP E HIGIENE</div>
+          <div class="act-title">Gafas y Bases Aisladas</div>
+          <div class="act-desc">Prohibido comer o beber. Lavado obligatorio de manos tras manipular estaño.</div>
+        </div>
+      </div>
+
+      <div id="s6-a4" class="act-col">
+        <div class="act-prop-wrap">
+          <img class="act-prop" src="assets/props/prop_05_monitor_ergonomia.png" alt="Ajuste ergonómico de monitor" />
+        </div>
+        <div class="act-card">
+          <div class="act-num">04 · RAEE Y ERGONOMÍA</div>
+          <div class="act-title">Bornes y Monitores</div>
+          <div class="act-desc">Baterías UPS encintadas en bandeja antiderrame y pantallas a altura visual.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.currentScript.closest("template")
+        ? document.currentScript.parentElement
+        : document.getElementById("scene_06_corto_plazo");
+      const q = (id) => (root ? root.querySelector("#" + id) : document.getElementById(id));
+
+      const despues = q("s6-despues");
+      const divider = q("s6-divider");
+      const eyebrow = q("s6-eyebrow");
+      const heading = q("s6-heading");
+      const pAntes = q("s6-pill-antes");
+      const pDespues = q("s6-pill-despues");
+      const a1 = q("s6-a1");
+      const a2 = q("s6-a2");
+      const a3 = q("s6-a3");
+      const a4 = q("s6-a4");
+
+      gsap.set(despues, { clipPath: "inset(0 0 0 88%)" });
+      gsap.set(divider, { x: 1689.6 });
+      gsap.set([a1, a2, a3, a4], { opacity: 0, y: 20 });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo([pAntes, pDespues], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.4);
+
+      // 4.30s: Desliza la vista hacia el banco transformado -> sweep 88% -> 18% -> 50%
+      tl.fromTo(despues, { clipPath: "inset(0 0 0 88%)" }, { clipPath: "inset(0 0 0 18%)", duration: 2.4, ease: "power2.inOut" }, 4.3);
+      tl.fromTo(divider, { x: 1689.6 }, { x: 345.6, duration: 2.4, ease: "power2.inOut" }, 4.3);
+      tl.fromTo(despues, { clipPath: "inset(0 0 0 18%)" }, { clipPath: "inset(0 0 0 50%)", duration: 1.6, ease: "power2.out" }, 7.5);
+      tl.fromTo(divider, { x: 345.6 }, { x: 960, duration: 1.6, ease: "power2.out" }, 7.5);
+
+      // 10.38s: Orden eléctrico | 19.10s: Dispensador | 25.10s: EPP | 33.76s: RAEE y ergonomía
+      tl.fromTo(a1, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.2)" }, 10.4);
+      tl.fromTo(a2, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.2)" }, 19.1);
+      tl.fromTo(a3, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.2)" }, 25.1);
+      tl.fromTo(a4, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.2)" }, 33.7);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene_06_corto_plazo"] = tl;
+    })();
+  </script>
+</template>

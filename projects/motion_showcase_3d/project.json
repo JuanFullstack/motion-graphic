@@ -1,0 +1,18 @@
+{
+  "slug": "motion_showcase_3d",
+  "order": 0,
+  "title": "Motion Graphics 3D · Física, Sprites y Objetos",
+  "category": "Motion Graphics · 3D & Sprites",
+  "description": "Showcase de 20s animando esfera 3D con rebote y squash-stretch, mascota robot en 4 poses secuenciales, routers 3D y texto 3D dorado.",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano como locutor de tecnología moderno: ritmo ágil, vibrante, entusiasta y directo, sin pausas largas ni tono escolar",
+  "mode": "tts",
+  "introPadSec": 0.05,
+  "tailPauseSec": 0.2,
+  "compositionPath": "projects/motion_showcase_3d/index.html",
+  "ttsPath": "projects/motion_showcase_3d/script.tts",
+  "renderPath": "renders/motion_showcase_3d.mp4"
+}

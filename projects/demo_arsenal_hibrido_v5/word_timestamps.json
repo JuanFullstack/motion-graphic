@@ -1,0 +1,1804 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_hibrido_chroma",
+      "startSec": 0.2,
+      "sceneDurationSec": 19.29,
+      "audioDurationSec": 18.84,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 5.96,
+          "text": "En tornos reales de Google Flow y Recorte Chrome aquí, combinamos escenarios fotográficos",
+          "words": [
+            {
+              "word": "En",
+              "start": 0.0,
+              "end": 0.42
+            },
+            {
+              "word": "tornos",
+              "start": 0.42,
+              "end": 0.82
+            },
+            {
+              "word": "reales",
+              "start": 0.82,
+              "end": 1.42
+            },
+            {
+              "word": "de",
+              "start": 1.42,
+              "end": 1.54
+            },
+            {
+              "word": "Google",
+              "start": 1.54,
+              "end": 1.8
+            },
+            {
+              "word": "Flow",
+              "start": 1.8,
+              "end": 2.14
+            },
+            {
+              "word": "y",
+              "start": 2.14,
+              "end": 2.48
+            },
+            {
+              "word": "Recorte",
+              "start": 2.48,
+              "end": 2.98
+            },
+            {
+              "word": "Chrome",
+              "start": 2.98,
+              "end": 3.32
+            },
+            {
+              "word": "aquí,",
+              "start": 3.32,
+              "end": 3.68
+            },
+            {
+              "word": "combinamos",
+              "start": 4.26,
+              "end": 4.56
+            },
+            {
+              "word": "escenarios",
+              "start": 4.56,
+              "end": 5.16
+            },
+            {
+              "word": "fotográficos",
+              "start": 5.16,
+              "end": 5.96
+            }
+          ]
+        },
+        {
+          "start": 5.96,
+          "end": 11.2,
+          "text": "de cine con objetos recortados al instante desde Fondo Verde. Fíjate como este drone",
+          "words": [
+            {
+              "word": "de",
+              "start": 5.96,
+              "end": 6.08
+            },
+            {
+              "word": "cine",
+              "start": 6.08,
+              "end": 6.32
+            },
+            {
+              "word": "con",
+              "start": 6.32,
+              "end": 6.76
+            },
+            {
+              "word": "objetos",
+              "start": 6.76,
+              "end": 7.12
+            },
+            {
+              "word": "recortados",
+              "start": 7.12,
+              "end": 7.86
+            },
+            {
+              "word": "al",
+              "start": 7.86,
+              "end": 8.08
+            },
+            {
+              "word": "instante",
+              "start": 8.08,
+              "end": 8.58
+            },
+            {
+              "word": "desde",
+              "start": 8.58,
+              "end": 8.84
+            },
+            {
+              "word": "Fondo",
+              "start": 8.84,
+              "end": 9.22
+            },
+            {
+              "word": "Verde.",
+              "start": 9.22,
+              "end": 9.6
+            },
+            {
+              "word": "Fíjate",
+              "start": 10.1,
+              "end": 10.42
+            },
+            {
+              "word": "como",
+              "start": 10.42,
+              "end": 10.66
+            },
+            {
+              "word": "este",
+              "start": 10.66,
+              "end": 10.92
+            },
+            {
+              "word": "drone",
+              "start": 10.92,
+              "end": 11.2
+            }
+          ]
+        },
+        {
+          "start": 11.2,
+          "end": 16.9,
+          "text": "vuela con física real y sombra proyectada sobre el estudio, sincronizado palabra por palabra",
+          "words": [
+            {
+              "word": "vuela",
+              "start": 11.2,
+              "end": 11.62
+            },
+            {
+              "word": "con",
+              "start": 11.62,
+              "end": 11.82
+            },
+            {
+              "word": "física",
+              "start": 11.82,
+              "end": 12.16
+            },
+            {
+              "word": "real",
+              "start": 12.16,
+              "end": 12.6
+            },
+            {
+              "word": "y",
+              "start": 12.6,
+              "end": 12.94
+            },
+            {
+              "word": "sombra",
+              "start": 12.94,
+              "end": 13.3
+            },
+            {
+              "word": "proyectada",
+              "start": 13.3,
+              "end": 13.8
+            },
+            {
+              "word": "sobre",
+              "start": 13.8,
+              "end": 14.12
+            },
+            {
+              "word": "el",
+              "start": 14.12,
+              "end": 14.26
+            },
+            {
+              "word": "estudio,",
+              "start": 14.26,
+              "end": 14.64
+            },
+            {
+              "word": "sincronizado",
+              "start": 15.08,
+              "end": 15.68
+            },
+            {
+              "word": "palabra",
+              "start": 15.68,
+              "end": 16.2
+            },
+            {
+              "word": "por",
+              "start": 16.2,
+              "end": 16.54
+            },
+            {
+              "word": "palabra",
+              "start": 16.54,
+              "end": 16.9
+            }
+          ]
+        },
+        {
+          "start": 16.9,
+          "end": 18.16,
+          "text": "con Faster Whisper.",
+          "words": [
+            {
+              "word": "con",
+              "start": 16.9,
+              "end": 17.34
+            },
+            {
+              "word": "Faster",
+              "start": 17.34,
+              "end": 17.78
+            },
+            {
+              "word": "Whisper.",
+              "start": 17.78,
+              "end": 18.16
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "En",
+          "start": 0.0,
+          "end": 0.42
+        },
+        {
+          "word": "tornos",
+          "start": 0.42,
+          "end": 0.82
+        },
+        {
+          "word": "reales",
+          "start": 0.82,
+          "end": 1.42
+        },
+        {
+          "word": "de",
+          "start": 1.42,
+          "end": 1.54
+        },
+        {
+          "word": "Google",
+          "start": 1.54,
+          "end": 1.8
+        },
+        {
+          "word": "Flow",
+          "start": 1.8,
+          "end": 2.14
+        },
+        {
+          "word": "y",
+          "start": 2.14,
+          "end": 2.48
+        },
+        {
+          "word": "Recorte",
+          "start": 2.48,
+          "end": 2.98
+        },
+        {
+          "word": "Chrome",
+          "start": 2.98,
+          "end": 3.32
+        },
+        {
+          "word": "aquí,",
+          "start": 3.32,
+          "end": 3.68
+        },
+        {
+          "word": "combinamos",
+          "start": 4.26,
+          "end": 4.56
+        },
+        {
+          "word": "escenarios",
+          "start": 4.56,
+          "end": 5.16
+        },
+        {
+          "word": "fotográficos",
+          "start": 5.16,
+          "end": 5.96
+        },
+        {
+          "word": "de",
+          "start": 5.96,
+          "end": 6.08
+        },
+        {
+          "word": "cine",
+          "start": 6.08,
+          "end": 6.32
+        },
+        {
+          "word": "con",
+          "start": 6.32,
+          "end": 6.76
+        },
+        {
+          "word": "objetos",
+          "start": 6.76,
+          "end": 7.12
+        },
+        {
+          "word": "recortados",
+          "start": 7.12,
+          "end": 7.86
+        },
+        {
+          "word": "al",
+          "start": 7.86,
+          "end": 8.08
+        },
+        {
+          "word": "instante",
+          "start": 8.08,
+          "end": 8.58
+        },
+        {
+          "word": "desde",
+          "start": 8.58,
+          "end": 8.84
+        },
+        {
+          "word": "Fondo",
+          "start": 8.84,
+          "end": 9.22
+        },
+        {
+          "word": "Verde.",
+          "start": 9.22,
+          "end": 9.6
+        },
+        {
+          "word": "Fíjate",
+          "start": 10.1,
+          "end": 10.42
+        },
+        {
+          "word": "como",
+          "start": 10.42,
+          "end": 10.66
+        },
+        {
+          "word": "este",
+          "start": 10.66,
+          "end": 10.92
+        },
+        {
+          "word": "drone",
+          "start": 10.92,
+          "end": 11.2
+        },
+        {
+          "word": "vuela",
+          "start": 11.2,
+          "end": 11.62
+        },
+        {
+          "word": "con",
+          "start": 11.62,
+          "end": 11.82
+        },
+        {
+          "word": "física",
+          "start": 11.82,
+          "end": 12.16
+        },
+        {
+          "word": "real",
+          "start": 12.16,
+          "end": 12.6
+        },
+        {
+          "word": "y",
+          "start": 12.6,
+          "end": 12.94
+        },
+        {
+          "word": "sombra",
+          "start": 12.94,
+          "end": 13.3
+        },
+        {
+          "word": "proyectada",
+          "start": 13.3,
+          "end": 13.8
+        },
+        {
+          "word": "sobre",
+          "start": 13.8,
+          "end": 14.12
+        },
+        {
+          "word": "el",
+          "start": 14.12,
+          "end": 14.26
+        },
+        {
+          "word": "estudio,",
+          "start": 14.26,
+          "end": 14.64
+        },
+        {
+          "word": "sincronizado",
+          "start": 15.08,
+          "end": 15.68
+        },
+        {
+          "word": "palabra",
+          "start": 15.68,
+          "end": 16.2
+        },
+        {
+          "word": "por",
+          "start": 16.2,
+          "end": 16.54
+        },
+        {
+          "word": "palabra",
+          "start": 16.54,
+          "end": 16.9
+        },
+        {
+          "word": "con",
+          "start": 16.9,
+          "end": 17.34
+        },
+        {
+          "word": "Faster",
+          "start": 17.34,
+          "end": 17.78
+        },
+        {
+          "word": "Whisper.",
+          "start": 17.78,
+          "end": 18.16
+        }
+      ]
+    },
+    {
+      "id": "scene_02_rembg_echarts",
+      "startSec": 19.49,
+      "sceneDurationSec": 16.301,
+      "audioDurationSec": 15.851,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.2,
+          "text": "Recorde inteligentes sin fondo verde y datos vivos.",
+          "words": [
+            {
+              "word": "Recorde",
+              "start": 0.0,
+              "end": 0.52
+            },
+            {
+              "word": "inteligentes",
+              "start": 0.52,
+              "end": 1.16
+            },
+            {
+              "word": "sin",
+              "start": 1.16,
+              "end": 1.42
+            },
+            {
+              "word": "fondo",
+              "start": 1.42,
+              "end": 1.66
+            },
+            {
+              "word": "verde",
+              "start": 1.66,
+              "end": 2.02
+            },
+            {
+              "word": "y",
+              "start": 2.02,
+              "end": 2.4
+            },
+            {
+              "word": "datos",
+              "start": 2.4,
+              "end": 2.62
+            },
+            {
+              "word": "vivos.",
+              "start": 2.62,
+              "end": 3.2
+            }
+          ]
+        },
+        {
+          "start": 3.62,
+          "end": 5.78,
+          "text": "Cuando un objeto tiene brillos verdes por dentro,",
+          "words": [
+            {
+              "word": "Cuando",
+              "start": 3.62,
+              "end": 3.8
+            },
+            {
+              "word": "un",
+              "start": 3.8,
+              "end": 4.02
+            },
+            {
+              "word": "objeto",
+              "start": 4.02,
+              "end": 4.3
+            },
+            {
+              "word": "tiene",
+              "start": 4.3,
+              "end": 4.66
+            },
+            {
+              "word": "brillos",
+              "start": 4.66,
+              "end": 5.06
+            },
+            {
+              "word": "verdes",
+              "start": 5.06,
+              "end": 5.32
+            },
+            {
+              "word": "por",
+              "start": 5.32,
+              "end": 5.5
+            },
+            {
+              "word": "dentro,",
+              "start": 5.5,
+              "end": 5.78
+            }
+          ]
+        },
+        {
+          "start": 6.14,
+          "end": 9.62,
+          "text": "la inteligencia artificial de Rembegg lo recorta al limpio en tu procesador.",
+          "words": [
+            {
+              "word": "la",
+              "start": 6.14,
+              "end": 6.22
+            },
+            {
+              "word": "inteligencia",
+              "start": 6.22,
+              "end": 6.72
+            },
+            {
+              "word": "artificial",
+              "start": 6.72,
+              "end": 7.08
+            },
+            {
+              "word": "de",
+              "start": 7.08,
+              "end": 7.4
+            },
+            {
+              "word": "Rembegg",
+              "start": 7.4,
+              "end": 7.92
+            },
+            {
+              "word": "lo",
+              "start": 7.92,
+              "end": 8.14
+            },
+            {
+              "word": "recorta",
+              "start": 8.14,
+              "end": 8.5
+            },
+            {
+              "word": "al",
+              "start": 8.5,
+              "end": 8.66
+            },
+            {
+              "word": "limpio",
+              "start": 8.66,
+              "end": 8.88
+            },
+            {
+              "word": "en",
+              "start": 8.88,
+              "end": 8.96
+            },
+            {
+              "word": "tu",
+              "start": 8.96,
+              "end": 9.04
+            },
+            {
+              "word": "procesador.",
+              "start": 9.04,
+              "end": 9.62
+            }
+          ]
+        },
+        {
+          "start": 10.08,
+          "end": 13.88,
+          "text": "Y al mismo tiempo, e-charts, anima métricas y curvas en tiempo real",
+          "words": [
+            {
+              "word": "Y",
+              "start": 10.08,
+              "end": 10.16
+            },
+            {
+              "word": "al",
+              "start": 10.16,
+              "end": 10.24
+            },
+            {
+              "word": "mismo",
+              "start": 10.24,
+              "end": 10.5
+            },
+            {
+              "word": "tiempo,",
+              "start": 10.5,
+              "end": 10.96
+            },
+            {
+              "word": "e",
+              "start": 11.3,
+              "end": 11.4
+            },
+            {
+              "word": "-charts,",
+              "start": 11.4,
+              "end": 11.74
+            },
+            {
+              "word": "anima",
+              "start": 11.96,
+              "end": 12.2
+            },
+            {
+              "word": "métricas",
+              "start": 12.2,
+              "end": 12.74
+            },
+            {
+              "word": "y",
+              "start": 12.74,
+              "end": 12.92
+            },
+            {
+              "word": "curvas",
+              "start": 12.92,
+              "end": 13.18
+            },
+            {
+              "word": "en",
+              "start": 13.18,
+              "end": 13.36
+            },
+            {
+              "word": "tiempo",
+              "start": 13.36,
+              "end": 13.6
+            },
+            {
+              "word": "real",
+              "start": 13.6,
+              "end": 13.88
+            }
+          ]
+        },
+        {
+          "start": 13.88,
+          "end": 15.6,
+          "text": "al ritmo exacto de la narración.",
+          "words": [
+            {
+              "word": "al",
+              "start": 13.88,
+              "end": 14.26
+            },
+            {
+              "word": "ritmo",
+              "start": 14.26,
+              "end": 14.54
+            },
+            {
+              "word": "exacto",
+              "start": 14.54,
+              "end": 15.0
+            },
+            {
+              "word": "de",
+              "start": 15.0,
+              "end": 15.08
+            },
+            {
+              "word": "la",
+              "start": 15.08,
+              "end": 15.18
+            },
+            {
+              "word": "narración.",
+              "start": 15.18,
+              "end": 15.6
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Recorde",
+          "start": 0.0,
+          "end": 0.52
+        },
+        {
+          "word": "inteligentes",
+          "start": 0.52,
+          "end": 1.16
+        },
+        {
+          "word": "sin",
+          "start": 1.16,
+          "end": 1.42
+        },
+        {
+          "word": "fondo",
+          "start": 1.42,
+          "end": 1.66
+        },
+        {
+          "word": "verde",
+          "start": 1.66,
+          "end": 2.02
+        },
+        {
+          "word": "y",
+          "start": 2.02,
+          "end": 2.4
+        },
+        {
+          "word": "datos",
+          "start": 2.4,
+          "end": 2.62
+        },
+        {
+          "word": "vivos.",
+          "start": 2.62,
+          "end": 3.2
+        },
+        {
+          "word": "Cuando",
+          "start": 3.62,
+          "end": 3.8
+        },
+        {
+          "word": "un",
+          "start": 3.8,
+          "end": 4.02
+        },
+        {
+          "word": "objeto",
+          "start": 4.02,
+          "end": 4.3
+        },
+        {
+          "word": "tiene",
+          "start": 4.3,
+          "end": 4.66
+        },
+        {
+          "word": "brillos",
+          "start": 4.66,
+          "end": 5.06
+        },
+        {
+          "word": "verdes",
+          "start": 5.06,
+          "end": 5.32
+        },
+        {
+          "word": "por",
+          "start": 5.32,
+          "end": 5.5
+        },
+        {
+          "word": "dentro,",
+          "start": 5.5,
+          "end": 5.78
+        },
+        {
+          "word": "la",
+          "start": 6.14,
+          "end": 6.22
+        },
+        {
+          "word": "inteligencia",
+          "start": 6.22,
+          "end": 6.72
+        },
+        {
+          "word": "artificial",
+          "start": 6.72,
+          "end": 7.08
+        },
+        {
+          "word": "de",
+          "start": 7.08,
+          "end": 7.4
+        },
+        {
+          "word": "Rembegg",
+          "start": 7.4,
+          "end": 7.92
+        },
+        {
+          "word": "lo",
+          "start": 7.92,
+          "end": 8.14
+        },
+        {
+          "word": "recorta",
+          "start": 8.14,
+          "end": 8.5
+        },
+        {
+          "word": "al",
+          "start": 8.5,
+          "end": 8.66
+        },
+        {
+          "word": "limpio",
+          "start": 8.66,
+          "end": 8.88
+        },
+        {
+          "word": "en",
+          "start": 8.88,
+          "end": 8.96
+        },
+        {
+          "word": "tu",
+          "start": 8.96,
+          "end": 9.04
+        },
+        {
+          "word": "procesador.",
+          "start": 9.04,
+          "end": 9.62
+        },
+        {
+          "word": "Y",
+          "start": 10.08,
+          "end": 10.16
+        },
+        {
+          "word": "al",
+          "start": 10.16,
+          "end": 10.24
+        },
+        {
+          "word": "mismo",
+          "start": 10.24,
+          "end": 10.5
+        },
+        {
+          "word": "tiempo,",
+          "start": 10.5,
+          "end": 10.96
+        },
+        {
+          "word": "e",
+          "start": 11.3,
+          "end": 11.4
+        },
+        {
+          "word": "-charts,",
+          "start": 11.4,
+          "end": 11.74
+        },
+        {
+          "word": "anima",
+          "start": 11.96,
+          "end": 12.2
+        },
+        {
+          "word": "métricas",
+          "start": 12.2,
+          "end": 12.74
+        },
+        {
+          "word": "y",
+          "start": 12.74,
+          "end": 12.92
+        },
+        {
+          "word": "curvas",
+          "start": 12.92,
+          "end": 13.18
+        },
+        {
+          "word": "en",
+          "start": 13.18,
+          "end": 13.36
+        },
+        {
+          "word": "tiempo",
+          "start": 13.36,
+          "end": 13.6
+        },
+        {
+          "word": "real",
+          "start": 13.6,
+          "end": 13.88
+        },
+        {
+          "word": "al",
+          "start": 13.88,
+          "end": 14.26
+        },
+        {
+          "word": "ritmo",
+          "start": 14.26,
+          "end": 14.54
+        },
+        {
+          "word": "exacto",
+          "start": 14.54,
+          "end": 15.0
+        },
+        {
+          "word": "de",
+          "start": 15.0,
+          "end": 15.08
+        },
+        {
+          "word": "la",
+          "start": 15.08,
+          "end": 15.18
+        },
+        {
+          "word": "narración.",
+          "start": 15.18,
+          "end": 15.6
+        }
+      ]
+    },
+    {
+      "id": "scene_03_rough_katex_shiki",
+      "startSec": 35.791,
+      "sceneDurationSec": 18.661,
+      "audioDurationSec": 18.211,
+      "phrases": [
+        {
+          "start": 0.08,
+          "end": 3.72,
+          "text": "Trasos a mano, fórbulas del libro y código profesional.",
+          "words": [
+            {
+              "word": "Trasos",
+              "start": 0.08,
+              "end": 0.82
+            },
+            {
+              "word": "a",
+              "start": 0.82,
+              "end": 0.94
+            },
+            {
+              "word": "mano,",
+              "start": 0.94,
+              "end": 1.22
+            },
+            {
+              "word": "fórbulas",
+              "start": 1.64,
+              "end": 1.92
+            },
+            {
+              "word": "del",
+              "start": 1.92,
+              "end": 2.16
+            },
+            {
+              "word": "libro",
+              "start": 2.16,
+              "end": 2.4
+            },
+            {
+              "word": "y",
+              "start": 2.4,
+              "end": 2.74
+            },
+            {
+              "word": "código",
+              "start": 2.74,
+              "end": 3.16
+            },
+            {
+              "word": "profesional.",
+              "start": 3.16,
+              "end": 3.72
+            }
+          ]
+        },
+        {
+          "start": 4.26,
+          "end": 9.74,
+          "text": "Sobre papel fotográfico real, Roth dibuja flechas y círculos a mano alzada en vivo.",
+          "words": [
+            {
+              "word": "Sobre",
+              "start": 4.26,
+              "end": 4.66
+            },
+            {
+              "word": "papel",
+              "start": 4.66,
+              "end": 4.94
+            },
+            {
+              "word": "fotográfico",
+              "start": 4.94,
+              "end": 5.7
+            },
+            {
+              "word": "real,",
+              "start": 5.7,
+              "end": 6.02
+            },
+            {
+              "word": "Roth",
+              "start": 6.54,
+              "end": 6.68
+            },
+            {
+              "word": "dibuja",
+              "start": 6.68,
+              "end": 7.24
+            },
+            {
+              "word": "flechas",
+              "start": 7.24,
+              "end": 7.64
+            },
+            {
+              "word": "y",
+              "start": 7.64,
+              "end": 7.9
+            },
+            {
+              "word": "círculos",
+              "start": 7.9,
+              "end": 8.24
+            },
+            {
+              "word": "a",
+              "start": 8.24,
+              "end": 8.42
+            },
+            {
+              "word": "mano",
+              "start": 8.42,
+              "end": 8.62
+            },
+            {
+              "word": "alzada",
+              "start": 8.62,
+              "end": 9.06
+            },
+            {
+              "word": "en",
+              "start": 9.06,
+              "end": 9.42
+            },
+            {
+              "word": "vivo.",
+              "start": 9.42,
+              "end": 9.74
+            }
+          ]
+        },
+        {
+          "start": 10.48,
+          "end": 13.54,
+          "text": "Catex renderiza ecuaciones matemáticas impecables,",
+          "words": [
+            {
+              "word": "Catex",
+              "start": 10.48,
+              "end": 11.0
+            },
+            {
+              "word": "renderiza",
+              "start": 11.0,
+              "end": 11.68
+            },
+            {
+              "word": "ecuaciones",
+              "start": 11.68,
+              "end": 12.14
+            },
+            {
+              "word": "matemáticas",
+              "start": 12.14,
+              "end": 12.78
+            },
+            {
+              "word": "impecables,",
+              "start": 12.78,
+              "end": 13.54
+            }
+          ]
+        },
+        {
+          "start": 14.06,
+          "end": 17.84,
+          "text": "mientras Shiki ilumina tu código con estética de editor profesional.",
+          "words": [
+            {
+              "word": "mientras",
+              "start": 14.06,
+              "end": 14.32
+            },
+            {
+              "word": "Shiki",
+              "start": 14.32,
+              "end": 14.8
+            },
+            {
+              "word": "ilumina",
+              "start": 14.8,
+              "end": 15.46
+            },
+            {
+              "word": "tu",
+              "start": 15.46,
+              "end": 15.62
+            },
+            {
+              "word": "código",
+              "start": 15.62,
+              "end": 15.96
+            },
+            {
+              "word": "con",
+              "start": 15.96,
+              "end": 16.24
+            },
+            {
+              "word": "estética",
+              "start": 16.24,
+              "end": 16.74
+            },
+            {
+              "word": "de",
+              "start": 16.74,
+              "end": 16.94
+            },
+            {
+              "word": "editor",
+              "start": 16.94,
+              "end": 17.28
+            },
+            {
+              "word": "profesional.",
+              "start": 17.28,
+              "end": 17.84
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Trasos",
+          "start": 0.08,
+          "end": 0.82
+        },
+        {
+          "word": "a",
+          "start": 0.82,
+          "end": 0.94
+        },
+        {
+          "word": "mano,",
+          "start": 0.94,
+          "end": 1.22
+        },
+        {
+          "word": "fórbulas",
+          "start": 1.64,
+          "end": 1.92
+        },
+        {
+          "word": "del",
+          "start": 1.92,
+          "end": 2.16
+        },
+        {
+          "word": "libro",
+          "start": 2.16,
+          "end": 2.4
+        },
+        {
+          "word": "y",
+          "start": 2.4,
+          "end": 2.74
+        },
+        {
+          "word": "código",
+          "start": 2.74,
+          "end": 3.16
+        },
+        {
+          "word": "profesional.",
+          "start": 3.16,
+          "end": 3.72
+        },
+        {
+          "word": "Sobre",
+          "start": 4.26,
+          "end": 4.66
+        },
+        {
+          "word": "papel",
+          "start": 4.66,
+          "end": 4.94
+        },
+        {
+          "word": "fotográfico",
+          "start": 4.94,
+          "end": 5.7
+        },
+        {
+          "word": "real,",
+          "start": 5.7,
+          "end": 6.02
+        },
+        {
+          "word": "Roth",
+          "start": 6.54,
+          "end": 6.68
+        },
+        {
+          "word": "dibuja",
+          "start": 6.68,
+          "end": 7.24
+        },
+        {
+          "word": "flechas",
+          "start": 7.24,
+          "end": 7.64
+        },
+        {
+          "word": "y",
+          "start": 7.64,
+          "end": 7.9
+        },
+        {
+          "word": "círculos",
+          "start": 7.9,
+          "end": 8.24
+        },
+        {
+          "word": "a",
+          "start": 8.24,
+          "end": 8.42
+        },
+        {
+          "word": "mano",
+          "start": 8.42,
+          "end": 8.62
+        },
+        {
+          "word": "alzada",
+          "start": 8.62,
+          "end": 9.06
+        },
+        {
+          "word": "en",
+          "start": 9.06,
+          "end": 9.42
+        },
+        {
+          "word": "vivo.",
+          "start": 9.42,
+          "end": 9.74
+        },
+        {
+          "word": "Catex",
+          "start": 10.48,
+          "end": 11.0
+        },
+        {
+          "word": "renderiza",
+          "start": 11.0,
+          "end": 11.68
+        },
+        {
+          "word": "ecuaciones",
+          "start": 11.68,
+          "end": 12.14
+        },
+        {
+          "word": "matemáticas",
+          "start": 12.14,
+          "end": 12.78
+        },
+        {
+          "word": "impecables,",
+          "start": 12.78,
+          "end": 13.54
+        },
+        {
+          "word": "mientras",
+          "start": 14.06,
+          "end": 14.32
+        },
+        {
+          "word": "Shiki",
+          "start": 14.32,
+          "end": 14.8
+        },
+        {
+          "word": "ilumina",
+          "start": 14.8,
+          "end": 15.46
+        },
+        {
+          "word": "tu",
+          "start": 15.46,
+          "end": 15.62
+        },
+        {
+          "word": "código",
+          "start": 15.62,
+          "end": 15.96
+        },
+        {
+          "word": "con",
+          "start": 15.96,
+          "end": 16.24
+        },
+        {
+          "word": "estética",
+          "start": 16.24,
+          "end": 16.74
+        },
+        {
+          "word": "de",
+          "start": 16.74,
+          "end": 16.94
+        },
+        {
+          "word": "editor",
+          "start": 16.94,
+          "end": 17.28
+        },
+        {
+          "word": "profesional.",
+          "start": 17.28,
+          "end": 17.84
+        }
+      ]
+    },
+    {
+      "id": "scene_04_threejs_payoff",
+      "startSec": 54.452,
+      "sceneDurationSec": 15.461,
+      "audioDurationSec": 15.011,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.44,
+          "text": "Tres dimensiones reales en web GL y sonido local.",
+          "words": [
+            {
+              "word": "Tres",
+              "start": 0.0,
+              "end": 0.52
+            },
+            {
+              "word": "dimensiones",
+              "start": 0.52,
+              "end": 1.22
+            },
+            {
+              "word": "reales",
+              "start": 1.22,
+              "end": 1.66
+            },
+            {
+              "word": "en",
+              "start": 1.66,
+              "end": 1.82
+            },
+            {
+              "word": "web",
+              "start": 1.82,
+              "end": 2.0
+            },
+            {
+              "word": "GL",
+              "start": 2.0,
+              "end": 2.36
+            },
+            {
+              "word": "y",
+              "start": 2.36,
+              "end": 2.68
+            },
+            {
+              "word": "sonido",
+              "start": 2.68,
+              "end": 3.1
+            },
+            {
+              "word": "local.",
+              "start": 3.1,
+              "end": 3.44
+            }
+          ]
+        },
+        {
+          "start": 3.94,
+          "end": 8.56,
+          "text": "Y con 3, renderizamos geometría tridimensional real directo en tu computadora,",
+          "words": [
+            {
+              "word": "Y",
+              "start": 3.94,
+              "end": 4.0
+            },
+            {
+              "word": "con",
+              "start": 4.0,
+              "end": 4.14
+            },
+            {
+              "word": "3,",
+              "start": 4.14,
+              "end": 4.42
+            },
+            {
+              "word": "renderizamos",
+              "start": 4.9,
+              "end": 5.3
+            },
+            {
+              "word": "geometría",
+              "start": 5.3,
+              "end": 5.92
+            },
+            {
+              "word": "tridimensional",
+              "start": 5.92,
+              "end": 6.6
+            },
+            {
+              "word": "real",
+              "start": 6.6,
+              "end": 7.02
+            },
+            {
+              "word": "directo",
+              "start": 7.02,
+              "end": 7.72
+            },
+            {
+              "word": "en",
+              "start": 7.72,
+              "end": 7.8
+            },
+            {
+              "word": "tu",
+              "start": 7.8,
+              "end": 7.9
+            },
+            {
+              "word": "computadora,",
+              "start": 7.9,
+              "end": 8.56
+            }
+          ]
+        },
+        {
+          "start": 8.92,
+          "end": 10.64,
+          "text": "sellada con efectos de eUshut.",
+          "words": [
+            {
+              "word": "sellada",
+              "start": 8.92,
+              "end": 9.28
+            },
+            {
+              "word": "con",
+              "start": 9.28,
+              "end": 9.52
+            },
+            {
+              "word": "efectos",
+              "start": 9.52,
+              "end": 10.02
+            },
+            {
+              "word": "de",
+              "start": 10.02,
+              "end": 10.12
+            },
+            {
+              "word": "eUshut.",
+              "start": 10.12,
+              "end": 10.64
+            }
+          ]
+        },
+        {
+          "start": 11.04,
+          "end": 14.62,
+          "text": "Tu estudio híbrido local sin límites y listo para producir.",
+          "words": [
+            {
+              "word": "Tu",
+              "start": 11.04,
+              "end": 11.18
+            },
+            {
+              "word": "estudio",
+              "start": 11.18,
+              "end": 11.54
+            },
+            {
+              "word": "híbrido",
+              "start": 11.54,
+              "end": 11.96
+            },
+            {
+              "word": "local",
+              "start": 11.96,
+              "end": 12.34
+            },
+            {
+              "word": "sin",
+              "start": 12.34,
+              "end": 12.76
+            },
+            {
+              "word": "límites",
+              "start": 12.76,
+              "end": 13.22
+            },
+            {
+              "word": "y",
+              "start": 13.22,
+              "end": 13.56
+            },
+            {
+              "word": "listo",
+              "start": 13.56,
+              "end": 13.96
+            },
+            {
+              "word": "para",
+              "start": 13.96,
+              "end": 14.12
+            },
+            {
+              "word": "producir.",
+              "start": 14.12,
+              "end": 14.62
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Tres",
+          "start": 0.0,
+          "end": 0.52
+        },
+        {
+          "word": "dimensiones",
+          "start": 0.52,
+          "end": 1.22
+        },
+        {
+          "word": "reales",
+          "start": 1.22,
+          "end": 1.66
+        },
+        {
+          "word": "en",
+          "start": 1.66,
+          "end": 1.82
+        },
+        {
+          "word": "web",
+          "start": 1.82,
+          "end": 2.0
+        },
+        {
+          "word": "GL",
+          "start": 2.0,
+          "end": 2.36
+        },
+        {
+          "word": "y",
+          "start": 2.36,
+          "end": 2.68
+        },
+        {
+          "word": "sonido",
+          "start": 2.68,
+          "end": 3.1
+        },
+        {
+          "word": "local.",
+          "start": 3.1,
+          "end": 3.44
+        },
+        {
+          "word": "Y",
+          "start": 3.94,
+          "end": 4.0
+        },
+        {
+          "word": "con",
+          "start": 4.0,
+          "end": 4.14
+        },
+        {
+          "word": "3,",
+          "start": 4.14,
+          "end": 4.42
+        },
+        {
+          "word": "renderizamos",
+          "start": 4.9,
+          "end": 5.3
+        },
+        {
+          "word": "geometría",
+          "start": 5.3,
+          "end": 5.92
+        },
+        {
+          "word": "tridimensional",
+          "start": 5.92,
+          "end": 6.6
+        },
+        {
+          "word": "real",
+          "start": 6.6,
+          "end": 7.02
+        },
+        {
+          "word": "directo",
+          "start": 7.02,
+          "end": 7.72
+        },
+        {
+          "word": "en",
+          "start": 7.72,
+          "end": 7.8
+        },
+        {
+          "word": "tu",
+          "start": 7.8,
+          "end": 7.9
+        },
+        {
+          "word": "computadora,",
+          "start": 7.9,
+          "end": 8.56
+        },
+        {
+          "word": "sellada",
+          "start": 8.92,
+          "end": 9.28
+        },
+        {
+          "word": "con",
+          "start": 9.28,
+          "end": 9.52
+        },
+        {
+          "word": "efectos",
+          "start": 9.52,
+          "end": 10.02
+        },
+        {
+          "word": "de",
+          "start": 10.02,
+          "end": 10.12
+        },
+        {
+          "word": "eUshut.",
+          "start": 10.12,
+          "end": 10.64
+        },
+        {
+          "word": "Tu",
+          "start": 11.04,
+          "end": 11.18
+        },
+        {
+          "word": "estudio",
+          "start": 11.18,
+          "end": 11.54
+        },
+        {
+          "word": "híbrido",
+          "start": 11.54,
+          "end": 11.96
+        },
+        {
+          "word": "local",
+          "start": 11.96,
+          "end": 12.34
+        },
+        {
+          "word": "sin",
+          "start": 12.34,
+          "end": 12.76
+        },
+        {
+          "word": "límites",
+          "start": 12.76,
+          "end": 13.22
+        },
+        {
+          "word": "y",
+          "start": 13.22,
+          "end": 13.56
+        },
+        {
+          "word": "listo",
+          "start": 13.56,
+          "end": 13.96
+        },
+        {
+          "word": "para",
+          "start": 13.96,
+          "end": 14.12
+        },
+        {
+          "word": "producir.",
+          "start": 14.12,
+          "end": 14.62
+        }
+      ]
+    }
+  ]
+}

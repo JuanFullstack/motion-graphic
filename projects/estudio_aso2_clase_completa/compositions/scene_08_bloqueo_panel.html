@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(850px 550px at 78% 25%, rgba(248,113,113,0.12), transparent 65%), #0b1220; }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.9); border: 1px solid rgba(56,189,248,0.45); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; letter-spacing: 0.08em; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #94a3b8; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 61.5%; height: 100%; background: #38bdf8; }
+    .stage { position: absolute; top: 124px; left: 88px; right: 88px; bottom: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: stretch; }
+    .ws-win { background: #fff; border: 2px solid #5ba4e5; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; color: #0f172a; }
+    .ws-bar { height: 40px; background: #b8d8f8; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-weight: 700; font-size: 15px; border-bottom: 1px solid #8ebce8; }
+    .ws-body { padding: 30px; display: flex; flex-direction: column; gap: 22px; font-size: 19px; }
+    .right { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .card { background: rgba(15,23,42,0.92); border: 1px solid rgba(148,163,184,0.28); border-radius: 20px; padding: 26px; }
+    .pop { background: #f8fafc; color: #0f172a; border: 2px solid #dc2626; border-radius: 10px; padding: 24px; box-shadow: 0 22px 50px rgba(0,0,0,0.45); }
+  </style>
+  <div id="root" data-composition-id="scene_08_bloqueo_panel" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 08 / 13</div>
+      <div class="prog-wrap"><span>RESTRICCIÓN DEL PANEL DE CONTROL</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <div class="ws-win">
+        <div class="ws-bar"><span>GPO_Ventas_Desktop — Control Panel</span><span>User Config</span></div>
+        <div class="ws-body">
+          <div style="font-size:15px;color:#475569;font-family:Space Mono,monospace">User Configuration → Administrative Templates → Control Panel</div>
+          <div style="font-family:Archivo Black,sans-serif;font-size:28px;color:#0f172a">Prohibit access to Control Panel and PC settings</div>
+          <div style="padding:14px 18px;background:#ecfdf5;border:2px solid #10b981;border-radius:8px;color:#065f46;font-weight:700">◉ Enabled (Habilitada)</div>
+          <div id="s8-b1" style="padding:18px;background:#f1f5f9;border-radius:8px;font-size:18px">
+            • Bloquea <strong>control.exe</strong> (Panel clásico)<br />• Bloquea <strong>PC Settings</strong> (Configuración Windows 8)
+          </div>
+        </div>
+      </div>
+      <div class="right">
+        <div id="s8-ex" class="card">
+          <div style="font-family:Space Mono,monospace;font-size:16px;color:#fbbf24;margin-bottom:8px">EJEMPLO PRÁCTICO EN VENTAS</div>
+          <div style="font-size:24px;line-height:1.4;color:#e2e8f0">Si un vendedor intenta cambiar su <strong>dirección IP</strong> o desactivar el <strong>Firewall</strong> por error...</div>
+        </div>
+        <div id="s8-pop" class="pop">
+          <div style="font-weight:800;font-size:22px;color:#b91c1c;margin-bottom:8px">⛔ Restricciones — control.exe</div>
+          <div style="font-size:19px">"Esta operación ha sido cancelada debido a las restricciones especificadas para este equipo."</div>
+        </div>
+        <div id="s8-res" class="card" style="border-color:rgba(16,185,129,0.5);background:rgba(16,185,129,0.12)">
+          <strong style="font-size:22px;color:#6ee7b7">Resultado:</strong> <span style="font-size:21px">Cero configuraciones rotas y menor carga para soporte técnico.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s8-b1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45 }, 15.5);
+    tl.fromTo("#s8-ex", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45 }, 27.15);
+    tl.fromTo("#s8-pop", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 35.2);
+    tl.fromTo("#s8-res", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45 }, 41.75);
+    window.__timelines["scene_08_bloqueo_panel"] = tl;
+  </script>
+</template>

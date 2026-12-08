@@ -1,0 +1,5 @@
+=== scene_01_florence_mandelico (dur=13.32s) ===
+  [  0.00s ->   3.76s] Notas tu piel o paca con manchas o poros dilatados?
+  [  4.20s ->   8.06s] El piling de ácido mandélico renova tu rostro sin irritar,
+  [  8.46s ->  10.52s] logrando un tono luminoso y parejo.
+  [ 11.10s ->  12.92s] Reserva tu turno en Florence Beauty.

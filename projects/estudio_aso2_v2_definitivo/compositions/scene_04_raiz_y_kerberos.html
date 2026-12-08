@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(850px 550px at 78% 26%, rgba(56,189,248,0.14), transparent 65%), #0b1220; }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.9); border: 1px solid rgba(56,189,248,0.45); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #94a3b8; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 26.7%; height: 100%; background: #38bdf8; }
+    .stage { position: absolute; top: 124px; left: 88px; right: 88px; bottom: 56px; display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 36px; align-items: stretch; }
+    .box { background: rgba(15,23,42,0.92); border: 2px solid rgba(56,189,248,0.45); border-radius: 22px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
+    .h2 { font-family: "Archivo Black", sans-serif; font-size: 40px; line-height: 1.08; }
+    .p { font-size: 22px; color: #cbd5e1; line-height: 1.42; }
+    .tree { background: #070b14; border-radius: 14px; padding: 20px 24px; font-family: "Space Mono", monospace; font-size: 19px; line-height: 1.7; border: 1px solid rgba(148,163,184,0.25); }
+    .kflow { display: flex; flex-direction: column; gap: 16px; }
+    .kstep { background: rgba(30,41,59,0.85); border-left: 5px solid #38bdf8; border-radius: 0 14px 14px 0; padding: 18px 22px; font-size: 21px; }
+    .rule { background: rgba(245,158,11,0.16); border: 2px solid #f59e0b; border-radius: 16px; padding: 18px 22px; font-size: 21px; color: #fef3c7; }
+  </style>
+  <div id="root" data-composition-id="scene_04_raiz_y_kerberos" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 04 / 15</div>
+      <div class="prog-wrap"><span>RAÍZ DEL DOMINIO Y KERBEROS</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <div id="s4-left" class="box">
+        <div>
+          <div style="font-family:Space Mono,monospace;font-size:16px;color:#38bdf8;margin-bottom:8px">JERARQUÍA LÓGICA AD DS</div>
+          <h2 class="h2">¿QUÉ ES LA <span style="color:#38bdf8">RAÍZ DEL DOMINIO</span>?</h2>
+          <p class="p" style="margin-top:14px">Es el nodo superior que representa al dominio completo. Toda GPO enlazada ahí se hereda hacia abajo a cada OU.</p>
+        </div>
+        <div class="tree">
+          <div style="color:#38bdf8;font-weight:700">★ aasoCANOJUAN.com (Raíz del Dominio)</div>
+          <div style="padding-left:28px;color:#94a3b8">├── Default Domain Policy</div>
+          <div style="padding-left:28px;color:#e2e8f0">└── 📁 EmpresaNOA (hereda todo)</div>
+          <div style="padding-left:64px;color:#94a3b8">├── Ventas / Admin / Tecnología</div>
+        </div>
+      </div>
+      <div id="s4-right" class="box" style="border-color:#10b981">
+        <div>
+          <div style="font-family:Space Mono,monospace;font-size:16px;color:#34d399;margin-bottom:8px">AUTENTICACIÓN DE RED (SSO)</div>
+          <h2 class="h2">PROTOCOLO <span style="color:#34d399">KERBEROS</span></h2>
+        </div>
+        <div class="kflow">
+          <div id="s4-k1" class="kstep"><strong>1. Inicio de sesión único:</strong> Ingresás tu clave una vez frente al DC (<code>DC1</code>).</div>
+          <div id="s4-k2" class="kstep" style="border-color:#10b981"><strong>2. KDC entrega Ticket TGT:</strong> El Centro de Distribución de Claves emite tu boleto maestro.</div>
+          <div id="s4-k3" class="kstep" style="border-color:#a78bfa"><strong>3. Acceso sin re-escribir clave:</strong> Presentás ese <strong>TGT</strong> ante otros servidores (<code>SVR1</code>) o carpetas.</div>
+        </div>
+        <div id="s4-rule" class="rule">
+          <strong>Por qué va en la Raíz:</strong> Kerberos gobierna la identidad de todo el dominio; sus reglas solo existen en <code>Default Domain Policy</code>.
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s4-left, #s4-k1, #s4-k2, #s4-k3, #s4-rule", { opacity: 0, y: 18 });
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-left", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55 }, 12.26);
+    tl.fromTo("#s4-k1", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45 }, 35.08);
+    tl.fromTo("#s4-k2", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45 }, 47.4);
+    tl.fromTo("#s4-k3", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45 }, 53.52);
+    tl.fromTo("#s4-rule", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5 }, 60.38);
+    window.__timelines["scene_04_raiz_y_kerberos"] = tl;
+  </script>
+</template>

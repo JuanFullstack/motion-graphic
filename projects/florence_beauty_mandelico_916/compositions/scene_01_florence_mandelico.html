@@ -1,0 +1,173 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1a1410; font-family: "Inter", sans-serif; color: #fffaf2; }
+    .layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .veil-soft { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,15,10,0.68) 0%, rgba(22,15,10,0.08) 30%, rgba(22,15,10,0.08) 65%, rgba(22,15,10,0.82) 100%); pointer-events: none; }
+    .veil-end { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,14,9,0.55) 0%, rgba(20,14,9,0.72) 50%, rgba(20,14,9,0.88) 100%); pointer-events: none; }
+
+    .top-brand { position: absolute; top: 96px; left: 0; right: 0; text-align: center; font-family: "Space Mono", monospace; font-size: 24px; letter-spacing: 0.28em; color: #f5d08a; z-index: 40; text-shadow: 0 4px 16px rgba(0,0,0,0.6); }
+
+    /* ACTO 1: PROBLEMA (ANTES) */
+    .act1-top { position: absolute; top: 180px; left: 72px; right: 72px; text-align: center; z-index: 20; }
+    .badge-antes { display: inline-block; padding: 10px 28px; border-radius: 999px; background: rgba(185,28,28,0.86); color: #fff; font-family: "Space Mono", monospace; font-size: 24px; font-weight: 700; letter-spacing: 0.16em; margin-bottom: 18px; }
+    .h-prob { font-family: "Archivo Black", sans-serif; font-size: 74px; line-height: 1.02; color: #fffaf2; text-shadow: 0 12px 34px rgba(0,0,0,0.65); }
+    .act1-bot { position: absolute; bottom: 200px; left: 72px; right: 72px; display: flex; flex-direction: column; align-items: center; gap: 18px; z-index: 20; }
+    .prob-pill { padding: 20px 42px; border-radius: 999px; background: rgba(24,16,11,0.86); border: 2px solid rgba(245,208,138,0.65); font-family: "Archivo Black", sans-serif; font-size: 46px; color: #fffaf2; box-shadow: 0 16px 40px rgba(0,0,0,0.5); }
+    .gold { color: #f5d08a; }
+
+    /* ACTO 2: APLICACIÓN (DURANTE) */
+    .act2-top { position: absolute; top: 180px; left: 72px; right: 72px; text-align: center; z-index: 25; }
+    .h-sol1 { font-family: "Archivo Black", sans-serif; font-size: 86px; line-height: 0.96; color: #fffaf2; text-shadow: 0 12px 36px rgba(0,0,0,0.65); }
+    .h-sol2 { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 98px; line-height: 1.0; color: #f5d08a; text-shadow: 0 12px 36px rgba(0,0,0,0.75); }
+    .act2-bot { position: absolute; bottom: 200px; left: 72px; right: 72px; display: flex; flex-direction: column; align-items: center; gap: 18px; z-index: 25; }
+    .sol-card { padding: 22px 44px; border-radius: 22px; background: rgba(24,16,11,0.86); border: 2px solid rgba(245,208,138,0.6); font-family: "Archivo Black", sans-serif; font-size: 46px; text-align: center; }
+    .sol-card-gold { background: linear-gradient(135deg, rgba(245,208,138,0.32), rgba(24,16,11,0.92)); border-color: #f5d08a; color: #f5d08a; }
+
+    /* ACTO 3: SLIDER ANTES -> DESPUÉS */
+    .ba-wrap { position: absolute; inset: 0; z-index: 28; overflow: hidden; }
+    .ba-after-clip { position: absolute; inset: 0; overflow: hidden; }
+    .ba-divider { position: absolute; top: 0; bottom: 0; left: 0; width: 6px; background: #fffaf2; box-shadow: 0 0 24px rgba(245,208,138,0.95); z-index: 32; }
+    .ba-knob { position: absolute; top: 50%; left: -34px; margin-top: -36px; width: 74px; height: 74px; border-radius: 50%; background: #f5d08a; color: #1a1109; border: 4px solid #fffaf2; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 28px; box-shadow: 0 10px 28px rgba(0,0,0,0.55); }
+    .ba-labels { position: absolute; top: 200px; left: 64px; right: 64px; display: flex; justify-content: space-between; z-index: 34; }
+    .ba-tag { padding: 12px 30px; border-radius: 999px; font-family: "Space Mono", monospace; font-size: 26px; font-weight: 700; letter-spacing: 0.14em; }
+    .ba-t-before { background: rgba(24,16,11,0.8); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.3); }
+    .ba-t-after { background: #f5d08a; color: #1a1109; }
+    .ba-caption { position: absolute; bottom: 200px; left: 72px; right: 72px; text-align: center; z-index: 34; }
+    .ba-h { font-family: "Archivo Black", sans-serif; font-size: 68px; line-height: 1.05; color: #fffaf2; text-shadow: 0 14px 36px rgba(0,0,0,0.75); }
+
+    /* ACTO 4: CIERRE FLORENCE BEAUTY */
+    .payoff { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 72px; gap: 26px; z-index: 38; }
+    .p-k { font-family: "Space Mono", monospace; font-size: 32px; letter-spacing: 0.24em; color: #f5d08a; }
+    .p-brand { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 132px; line-height: 0.92; color: #fffaf2; text-shadow: 0 20px 50px rgba(0,0,0,0.75); }
+    .p-brand-2 { font-family: "Archivo Black", sans-serif; font-style: normal; font-size: 88px; letter-spacing: 0.16em; color: #f5d08a; display: block; margin-top: 8px; }
+    .p-line { width: 420px; height: 3px; background: linear-gradient(90deg, transparent, #f5d08a, transparent); }
+    .p-sub { font-size: 34px; color: #f3e8d6; max-width: 780px; line-height: 1.35; }
+    .cta { margin-top: 18px; padding: 26px 56px; border-radius: 999px; background: linear-gradient(135deg, #f5d08a, #d4a048); color: #1a1109; font-family: "Archivo Black", sans-serif; font-size: 40px; letter-spacing: 0.04em; box-shadow: 0 20px 50px rgba(245,208,138,0.45); }
+  </style>
+
+  <div id="root" data-composition-id="scene_01_florence_mandelico" data-width="1080" data-height="1920">
+    <!-- ACTO 1: FOTO ANTES (PROBLEMA) -->
+    <img id="img-before" class="layer" src="assets/bg/before.jpg" alt="Antes: piel opaca con manchas" />
+    <div id="veil-1" class="veil-soft"></div>
+
+    <!-- ACTO 2: FOTO APLICACIÓN REAL CON PINCEL -->
+    <img id="img-treat" class="layer" src="assets/bg/treatment.jpg" alt="Aplicación peeling ácido mandélico" />
+    <div id="veil-2" class="veil-soft"></div>
+
+    <!-- ACTO 3: SLIDER ANIMADO ANTES -> DESPUÉS -->
+    <div id="ba-wrap" class="ba-wrap">
+      <img class="layer" src="assets/bg/before.jpg" alt="Antes" />
+      <div id="ba-after-clip" class="ba-after-clip">
+        <img class="layer" src="assets/bg/after.jpg" alt="Después" />
+      </div>
+      <div class="veil-soft"></div>
+      <div id="ba-divider" class="ba-divider">
+        <div class="ba-knob">◄►</div>
+      </div>
+      <div class="ba-labels">
+        <div class="ba-tag ba-t-before">ANTES</div>
+        <div class="ba-tag ba-t-after">DESPUÉS</div>
+      </div>
+      <div class="ba-caption">
+        <div id="ba-text" class="ba-h">TONO <span class="gold">LUMINOSO</span><br />Y PAREJO</div>
+      </div>
+    </div>
+
+    <!-- ACTO 4: FONDO CIERRE -->
+    <div id="veil-end" class="veil-end" style="z-index: 36"></div>
+
+    <div class="top-brand">FLORENCE BEAUTY · DERMOCOSMÉTICA</div>
+
+    <!-- TEXTOS ACTO 1 -->
+    <div id="act1-top" class="act1-top">
+      <div class="badge-antes">¿TE PASA ESTO?</div>
+      <div id="t-opaca" class="h-prob">¿PIEL <span class="gold">OPACA</span>,</div>
+    </div>
+    <div id="act1-bot" class="act1-bot">
+      <div id="t-manchas" class="prob-pill">• CON <span class="gold">MANCHAS</span></div>
+      <div id="t-poros" class="prob-pill">• O <span class="gold">POROS DILATADOS?</span></div>
+    </div>
+
+    <!-- TEXTOS ACTO 2 -->
+    <div id="act2-top" class="act2-top">
+      <div id="t-peeling" class="h-sol1">PEELING</div>
+      <div id="t-mandelico" class="h-sol2">Ácido Mandélico</div>
+    </div>
+    <div id="act2-bot" class="act2-bot">
+      <div id="t-renueva" class="sol-card">✦ RENUEVA TU ROSTRO</div>
+      <div id="t-sinirritar" class="sol-card sol-card-gold">✦ SIN IRRITAR TU PIEL</div>
+    </div>
+
+    <!-- TEXTOS ACTO 4 -->
+    <div id="payoff" class="payoff">
+      <div id="p-k" class="p-k">RESERVÁ TU TURNO EN</div>
+      <div id="p-brand" class="p-brand">Florence<span class="p-brand-2">BEAUTY</span></div>
+      <div id="p-line" class="p-line"></div>
+      <div id="p-sub">Peeling con Ácido Mandélico · Piel luminosa, suave y uniforme</div>
+      <div id="p-cta" class="cta">RESERVÁ TU TURNO →</div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+
+    // Estados iniciales fuera de la timeline
+    gsap.set("#img-treat, #veil-2, #act2-top, #act2-bot", { opacity: 0 });
+    gsap.set("#ba-wrap, #veil-end, #payoff", { opacity: 0 });
+    gsap.set("#t-manchas, #t-poros", { opacity: 0, y: 34, scale: 0.92 });
+    gsap.set("#t-mandelico, #t-renueva, #t-sinirritar", { opacity: 0, y: 30 });
+    gsap.set("#ba-text", { opacity: 0, y: 26 });
+    gsap.set("#p-k, #p-brand, #p-sub, #p-cta", { opacity: 0, y: 30 });
+    gsap.set("#p-line", { scaleX: 0 });
+
+    const clipEl = document.getElementById("ba-after-clip");
+    const divEl = document.getElementById("ba-divider");
+    const setSplit = (pct) => {
+      if (clipEl) clipEl.style.clipPath = `inset(0 0 0 ${pct.toFixed(2)}%)`;
+      if (divEl) divEl.style.left = `${pct.toFixed(2)}%`;
+    };
+    setSplit(88);
+
+    const tl = gsap.timeline({ paused: true });
+
+    // --- ACTO 1 (0.0s - 4.30s): EL PROBLEMA (foto ANTES) ---
+    // Voz Aoede (+0.20s): "Notás tu piel opaca" (0.20s), "con manchas" (2.20s), "o poros dilatados?" (3.02s)
+    tl.fromTo("#img-before", { scale: 1.0 }, { scale: 1.07, duration: 4.35, ease: "none" }, 0);
+    tl.fromTo("#t-opaca", { y: 18, opacity: 0.92 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 0);
+    tl.fromTo("#t-manchas", { opacity: 0, y: 34, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, 2.15);
+    tl.fromTo("#t-poros", { opacity: 0, y: 34, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, 2.98);
+    tl.to("#act1-top, #act1-bot", { opacity: 0, y: -24, duration: 0.28, ease: "power2.in" }, 4.05);
+
+    // --- ACTO 2 (4.30s - 8.55s): APLICACIÓN REAL CON PINCEL ---
+    // Voz Aoede (+0.20s): "El peeling de ácido mandélico" (4.40s), "renueva tu rostro" (6.42s), "sin irritar" (7.56s)
+    tl.fromTo("#img-treat", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1.0, duration: 4.25, ease: "power1.out" }, 4.28);
+    tl.fromTo("#veil-2, #act2-top, #act2-bot", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.3);
+    tl.fromTo("#t-peeling", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 4.4);
+    tl.fromTo("#t-mandelico", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 5.15);
+    tl.fromTo("#t-renueva", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.5)" }, 6.38);
+    tl.fromTo("#t-sinirritar", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.42, ease: "back.out(1.6)" }, 7.5);
+    tl.to("#act2-top, #act2-bot", { opacity: 0, duration: 0.25, ease: "power2.in" }, 8.35);
+
+    // --- ACTO 3 (8.55s - 11.25s): SLIDER ANIMADO ANTES -> DESPUÉS ---
+    // Voz Aoede (+0.20s): "logrando un tono luminoso y parejo." (8.66s -> 10.72s)
+    tl.fromTo("#ba-wrap", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 8.52);
+    const splitState = { pct: 88 };
+    tl.fromTo(splitState, { pct: 88 }, { pct: 0, duration: 1.95, ease: "power2.inOut", onUpdate: () => setSplit(splitState.pct) }, 8.75);
+    tl.fromTo("#ba-text", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 9.15);
+    tl.to("#ba-divider, .ba-labels, #ba-text", { opacity: 0, duration: 0.28 }, 10.95);
+
+    // --- ACTO 4 (11.15s - 15.00s): CIERRE FLORENCE BEAUTY ---
+    // Voz Aoede (+0.20s): "Reservá tu turno en" (11.30s), "Florence Beauty" (12.34s)
+    tl.fromTo("#veil-end", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 11.1);
+    tl.fromTo("#payoff", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 11.15);
+    tl.fromTo("#p-k", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 11.25);
+    tl.fromTo("#p-brand", { opacity: 0, scale: 0.88, y: 26 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "expo.out" }, 12.25);
+    tl.fromTo("#p-line", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power3.out" }, 12.55);
+    tl.fromTo("#p-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 12.85);
+    tl.fromTo("#p-cta", { opacity: 0, y: 24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 13.15);
+    tl.to("#p-cta", { scale: 1.05, duration: 0.4, ease: "sine.inOut" }, 13.9);
+    tl.to("#p-cta", { scale: 1.0, duration: 0.4, ease: "sine.inOut" }, 14.3);
+
+    window.__timelines["scene_01_florence_mandelico"] = tl;
+  </script>
+</template>

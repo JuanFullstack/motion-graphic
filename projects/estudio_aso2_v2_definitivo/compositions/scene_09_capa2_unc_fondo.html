@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,11,20,0.88) 0%, rgba(7,11,20,0.45) 52%, rgba(7,11,20,0.9) 100%); }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.92); border: 1px solid rgba(16,185,129,0.5); font-family: "Space Mono", monospace; font-size: 18px; color: #6ee7b7; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #cbd5e1; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 60%; height: 100%; background: #10b981; }
+    .top-card { position: absolute; top: 120px; left: 88px; right: 88px; background: rgba(15,23,42,0.92); border: 2px solid #38bdf8; border-radius: 22px; padding: 28px 34px; z-index: 20; }
+    .h1 { font-family: "Archivo Black", sans-serif; font-size: 46px; }
+    .unc-fmt { margin-top: 12px; font-family: "Space Mono", monospace; font-size: 26px; color: #7dd3fc; }
+    .bot-card { position: absolute; bottom: 56px; left: 88px; right: 88px; background: rgba(15,23,42,0.94); border: 2px solid #10b981; border-radius: 22px; padding: 28px 34px; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .unc-real { font-family: "Space Mono", monospace; font-size: 24px; color: #34d399; font-weight: 700; margin-top: 6px; }
+  </style>
+  <div id="root" data-composition-id="scene_09_capa2_unc_fondo" data-width="1920" data-height="1080">
+    <img id="s9-bg" class="bg-img" src="assets/bg/03_ruta_unc_red.jpg" alt="Red corporativa UNC" />
+    <div class="scrim"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 09 / 15</div>
+      <div class="prog-wrap"><span>CAPA 2 · RUTA UNC Y FONDO INSTITUCIONAL</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div id="s9-top" class="top-card">
+      <h1 class="h1">¿QUÉ ES UNA <span style="color:#38bdf8">RUTA UNC</span>?</h1>
+      <div class="unc-fmt">\\nombre_servidor\recurso_compartido &nbsp;·&nbsp; <span style="color:#fbbf24">(con <strong>$</strong> al final = oculta en la red)</span></div>
+    </div>
+    <div id="s9-bot" class="bot-card">
+      <div>
+        <div style="font-family:Space Mono,monospace;font-size:16px;color:#94a3b8">GPO_Ventas_Desktop → Desktop Wallpaper (Style: Fill)</div>
+        <div class="unc-real">\\versionGui\Recursos\fondo_institucional.jpg</div>
+      </div>
+      <div style="font-size:21px;color:#d1fae5;max-width:540px">Un único archivo central: todas las PCs de Ventas lo descargan sin copiar nada en discos locales.</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s9-top, #s9-bot", { opacity: 0, y: 20 });
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s9-bg", { scale: 1.0 }, { scale: 1.07, duration: 51.7, ease: "none" }, 0);
+    tl.fromTo("#s9-top", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.5 }, 14.18);
+    tl.fromTo("#s9-bot", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.4)" }, 25.88);
+    window.__timelines["scene_09_capa2_unc_fondo"] = tl;
+  </script>
+</template>

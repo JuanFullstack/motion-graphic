@@ -1,0 +1,116 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #070c16; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(760px 560px at 26% 52%, rgba(16,185,129,0.22), transparent 65%), radial-gradient(760px 560px at 78% 45%, rgba(56,189,248,0.14), transparent 65%), #070c16; }
+    .wrap { position: absolute; inset: 74px 100px; display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 52px; align-items: center; }
+    .left { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+    .pill { padding: 9px 20px; border-radius: 999px; background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.55); font-family: "Space Mono", monospace; font-size: 17px; color: #6ee7b7; letter-spacing: 0.1em; }
+    .cube-box { width: 580px; height: 540px; position: relative; display: flex; align-items: center; justify-content: center; }
+    .cube-img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 44px rgba(16,185,129,0.32)); }
+    .ai-tag { background: rgba(15,23,42,0.92); border: 1px solid rgba(16,185,129,0.45); border-radius: 14px; padding: 14px 22px; font-family: "Space Mono", monospace; font-size: 18px; color: #a7f3d0; }
+    .right { background: rgba(15,23,42,0.86); border: 1px solid rgba(148,163,184,0.24); border-radius: 26px; padding: 40px; display: flex; flex-direction: column; gap: 22px; height: 790px; justify-content: space-between; }
+    .h2 { font-family: "Archivo Black", sans-serif; font-size: 48px; line-height: 1.04; }
+    .em { color: #10b981; }
+    .chart-box { background: #050912; border: 1px solid rgba(56,189,248,0.25); border-radius: 18px; padding: 24px; height: 430px; }
+    #s2-chart { width: 100%; height: 100%; display: block; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .kpi { background: rgba(30,41,59,0.75); border-radius: 14px; padding: 16px 18px; }
+    .kv { font-family: "Archivo Black", sans-serif; font-size: 34px; color: #38bdf8; }
+    .kl { font-family: "Space Mono", monospace; font-size: 14px; color: #94a3b8; margin-top: 4px; }
+  </style>
+  <div id="root" data-composition-id="scene_02_rembg_echarts" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="wrap">
+      <div class="left">
+        <div class="pill">REMBG IA (CPU) · SIN FONDO VERDE</div>
+        <div class="cube-box">
+          <img id="s2-cube" class="cube-img" src="assets/props/cubo.png" alt="Cubo cristal recortado con rembg" />
+        </div>
+        <div id="s2-tag" class="ai-tag">u2net ONNX · BRILLOS VERDES INTACTOS · ALPHA LIMPIO</div>
+      </div>
+      <div id="s2-panel" class="right">
+        <div>
+          <div style="font-family:Space Mono,monospace;font-size:16px;color:#38bdf8;margin-bottom:8px">ECHARTS · DATOS EN TIEMPO REAL</div>
+          <h2 class="h2">MÉTRICAS Y CURVAS <span class="em">SINCRONIZADAS</span></h2>
+        </div>
+        <div class="chart-box">
+          <canvas id="s2-chart" width="760" height="380"></canvas>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div id="s2-k1" class="kv">+248%</div><div class="kl">IMPACTO VISUAL</div></div>
+          <div class="kpi"><div class="kv" style="color:#10b981">0ms</div><div class="kl">CLOUD LATENCY</div></div>
+          <div class="kpi"><div class="kv" style="color:#f59e0b">30 FPS</div><div class="kl">DETERMINISTA</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s2-cube", { opacity: 0, scale: 0.82, y: 40 });
+    gsap.set("#s2-tag", { opacity: 0, y: 18 });
+
+    const canvas = document.getElementById("s2-chart");
+    const ctx = canvas ? canvas.getContext("2d") : null;
+    const vals = [34, 52, 48, 76, 88, 96];
+    const labels = ["S1", "S2", "S3", "S4", "S5", "S6"];
+
+    function drawChart(p) {
+      if (!ctx || !canvas) return;
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      // Grid horizontal
+      ctx.strokeStyle = "rgba(148,163,184,0.16)";
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 4; i++) {
+        const gy = h - 46 - (i * (h - 80)) / 4;
+        ctx.beginPath(); ctx.moveTo(40, gy); ctx.lineTo(w - 20, gy); ctx.stroke();
+      }
+      // Bars + Trendline
+      const bw = 64, gap = (w - 90 - bw * 6) / 5;
+      const pts = [];
+      for (let i = 0; i < 6; i++) {
+        const localP = Math.max(0, Math.min(1, (p * 1.35) - i * 0.08));
+        const easeP = 1 - Math.pow(1 - localP, 3);
+        const bh = (vals[i] / 100) * (h - 90) * easeP;
+        const x = 50 + i * (bw + gap);
+        const y = h - 46 - bh;
+        const grad = ctx.createLinearGradient(0, y, 0, h - 46);
+        grad.addColorStop(0, "#10b981");
+        grad.addColorStop(1, "rgba(16,185,129,0.22)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, y, bw, bh);
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "bold 16px 'Space Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(labels[i], x + bw / 2, h - 18);
+        pts.push({ x: x + bw / 2, y: y - 10 });
+      }
+      if (p > 0.1) {
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        pts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+        ctx.stroke();
+        pts.forEach((pt) => {
+          ctx.fillStyle = "#f8fafc";
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    // Cubo entra en 3.4s ("Cuando un objeto tiene brillos verdes por dentro")
+    tl.fromTo("#s2-cube", { opacity: 0, scale: 0.82, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: "back.out(1.4)" }, 3.4);
+    tl.to("#s2-cube", { y: -22, duration: 3.5, ease: "sine.inOut" }, 4.5);
+    tl.to("#s2-cube", { y: 10, duration: 3.5, ease: "sine.inOut" }, 8.0);
+    tl.to("#s2-cube", { y: -14, duration: 4.0, ease: "sine.inOut" }, 11.5);
+    // Tag rembg en 6.14s
+    tl.fromTo("#s2-tag", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 6.14);
+    // Gráfico animado en 10.08s ("Y al mismo tiempo, ECharts anima métricas y curvas...")
+    const st = { p: 0.12 };
+    drawChart(0.12);
+    tl.fromTo(st, { p: 0.12 }, { p: 1, duration: 4.2, ease: "power2.out", onUpdate: () => drawChart(st.p) }, 10.08);
+
+    window.__timelines["scene_02_rembg_echarts"] = tl;
+  </script>
+</template>

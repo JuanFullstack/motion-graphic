@@ -1,0 +1,26 @@
+<!-- SCENE:scene_01 -->
+### El problema oculto de los videos con tiempos fijos
+
+Cuando alguien programa una animación desde cero, suele adivinar cuánto dura cada escena. Pone cinco segundos para el título. Luego agrega ocho segundos para el gráfico central.
+
+Sin embargo, al sumar la voz del locutor, la cuenta casi nunca cierra. La frase termina cortada por la mitad. O peor aún, la pantalla queda muda esperando al siguiente cambio.
+
+Fijate en el bloque rojo de la izquierda en pantalla. Ese reloj representa un tiempo fijo que no escucha al audio. Por eso, la solución real consiste en invertir el orden del trabajo. Primero habla la voz humana, y recién después la animación ajusta su reloj a la duración exacta de cada frase.
+
+<!-- SCENE:scene_02 -->
+### Cómo la voz manda sobre cada cuadro en pantalla
+
+Imaginá un director de orquesta que marca el ritmo con su batuta. Los músicos no miran un cronómetro rígido en la pared. Siguen el pulso vivo de quien dirige la obra.
+
+En nuestro estudio de código ocurre exactamente lo mismo. Cada bloque de texto pasa primero por el motor de voz natural con Charon. Al recibir el audio en formato pe ce eme de veinticuatro mil hertz, medimos sus bytes reales al milisegundo.
+
+Mirá la barra verde en el centro de la escena. Ese valor exacto alimenta la línea de tiempo de hache te eme ele y ce ese ese. Si una explicación necesita doce segundos y medio, el sistema asigna esos doce segundos y medio más una pausa breve para respirar. Así, cada transición entra justo cuando termina la idea.
+
+<!-- SCENE:scene_03 -->
+### Caché inteligente por huella digital y salida final
+
+Volver a generar todo el video por corregir una sola coma sería lento y costoso. Para evitarlo, cada escena calcula su propia huella digital eme de cinco. Esa firma combina la voz elegida, el estilo de actuación y el texto limpio en español.
+
+Observá el panel derecho donde las tarjetas cambian a color esmeralda. Si editás únicamente la tercera escena, las dos primeras conservan su archivo en caché local sin gastar cuota nueva.
+
+Al presionar exportar, el sistema verifica las pistas en disco y compila el archivo eme pe cuatro final a treinta efe pe ese. El resultado une tipografía limpia, gráficos vectoriales ese ve ge y narración fluida en una sola pieza lista para publicar.

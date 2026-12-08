@@ -1,0 +1,107 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #04070e; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(880px 580px at 50% 48%, rgba(56,189,248,0.18), transparent 65%), radial-gradient(640px 440px at 50% 52%, rgba(255,59,48,0.12), transparent 65%), #04070e; }
+    #s4-3d { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+    .overlay { position: absolute; inset: 86px 110px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; z-index: 10; }
+    .pill { padding: 10px 24px; border-radius: 999px; background: rgba(15,23,42,0.86); border: 1px solid rgba(56,189,248,0.5); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; letter-spacing: 0.14em; }
+    .center { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+    .h1 { font-family: "Archivo Black", sans-serif; font-size: 98px; line-height: 0.96; text-transform: uppercase; letter-spacing: -0.02em; text-shadow: 0 18px 44px rgba(0,0,0,0.75); }
+    .red { color: #ff3b30; }
+    .sub { font-size: 30px; color: #e2e8f0; max-width: 1040px; }
+    .stack { display: flex; gap: 18px; font-family: "Space Mono", monospace; font-size: 18px; color: #94a3b8; background: rgba(15,23,42,0.82); padding: 14px 28px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.25); }
+  </style>
+  <div id="root" data-composition-id="scene_04_threejs_payoff" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <canvas id="s4-3d" width="1920" height="1080"></canvas>
+    <div class="overlay">
+      <div class="pill">THREE.JS 3D · EARSHOT AUDIO · LOCAL CPU</div>
+      <div class="center">
+        <h1 id="s4-h1" class="h1">ESTUDIO HÍBRIDO<br /><span class="red">SIN LÍMITES</span></h1>
+        <p id="s4-sub" class="sub">Google Flow, Chroma Key, rembg, Rough.js, ECharts, KaTeX, Shiki, 3D y Earshot — todo sincronizado por palabra.</p>
+      </div>
+      <div id="s4-stack" class="stack">
+        <span>FLOW</span><span>·</span><span>REMBG</span><span>·</span><span>ROUGH</span><span>·</span><span>ECHARTS</span><span>·</span><span>KATEX</span><span>·</span><span>SHIKI</span><span>·</span><span>THREE</span><span>·</span><span>EARSHOT</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s4-h1", { opacity: 0, scale: 0.9, y: 24 });
+    gsap.set("#s4-sub, #s4-stack", { opacity: 0, y: 18 });
+
+    // Motor 3D determinista en perspectiva (icosaedro + anillos orbitales en 3 ejes)
+    const canvas = document.getElementById("s4-3d");
+    const ctx = canvas ? canvas.getContext("2d") : null;
+    const phi = (1 + Math.sqrt(5)) / 2;
+    const rawVerts = [
+      [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+      [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+      [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
+    ];
+    const edges = [];
+    for (let i = 0; i < rawVerts.length; i++) {
+      for (let j = i + 1; j < rawVerts.length; j++) {
+        const dx = rawVerts[i][0] - rawVerts[j][0];
+        const dy = rawVerts[i][1] - rawVerts[j][1];
+        const dz = rawVerts[i][2] - rawVerts[j][2];
+        if (Math.hypot(dx, dy, dz) < 2.1) edges.push([i, j]);
+      }
+    }
+
+    function project(x, y, z, rx, ry, scale) {
+      let y1 = y * Math.cos(rx) - z * Math.sin(rx);
+      let z1 = y * Math.sin(rx) + z * Math.cos(rx);
+      let x2 = x * Math.cos(ry) + z1 * Math.sin(ry);
+      let z2 = -x * Math.sin(ry) + z1 * Math.cos(ry);
+      const fov = 780 / (z2 + 5.2);
+      return { px: 960 + x2 * fov * scale, py: 540 + y1 * fov * scale, z: z2 };
+    }
+
+    function render3D(t) {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, 1920, 1080);
+      const rx = t * 0.48;
+      const ry = t * 0.72;
+      const sc = 1.05 + 0.12 * Math.sin(t * 0.9);
+      const pts = rawVerts.map((v) => project(v[0], v[1], v[2], rx, ry, sc));
+
+      // Anillo orbital 3D
+      ctx.strokeStyle = "rgba(255,59,48,0.42)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let k = 0; k <= 64; k++) {
+        const a = (k / 64) * Math.PI * 2;
+        const p = project(Math.cos(a) * 2.5, Math.sin(a) * 0.6, Math.sin(a) * 2.5, rx * 0.6, -ry * 0.9, sc);
+        if (k === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py);
+      }
+      ctx.stroke();
+
+      // Aristas del icosaedro 3D
+      edges.forEach(([a, b]) => {
+        const pa = pts[a], pb = pts[b];
+        const depth = Math.max(0.18, Math.min(0.95, 1 - (pa.z + pb.z + 3.5) / 7));
+        ctx.strokeStyle = `rgba(56,189,248,${depth.toFixed(2)})`;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(pa.px, pa.py); ctx.lineTo(pb.px, pb.py); ctx.stroke();
+      });
+
+      // Vértices brillantes
+      pts.forEach((p) => {
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath(); ctx.arc(p.px, p.py, 5, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+
+    const sim = { t: 0 };
+    render3D(0);
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(sim, { t: 0 }, { t: 15.461, duration: 15.461, ease: "none", onUpdate: () => render3D(sim.t) }, 0);
+    // Payoff entra exacto en 11.04s ("Tu estudio híbrido local, sin límites y listo para producir")
+    tl.fromTo("#s4-h1", { opacity: 0, scale: 0.9, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: "expo.out" }, 10.6);
+    tl.fromTo("#s4-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 11.4);
+    tl.fromTo("#s4-stack", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 12.2);
+
+    window.__timelines["scene_04_threejs_payoff"] = tl;
+  </script>
+</template>

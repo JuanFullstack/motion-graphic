@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(850px 550px at 25% 45%, rgba(56,189,248,0.12), transparent 65%), radial-gradient(850px 550px at 78% 45%, rgba(16,185,129,0.12), transparent 65%), #0b1220; }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.9); border: 1px solid rgba(56,189,248,0.45); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #94a3b8; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 40%; height: 100%; background: #38bdf8; }
+    .stage { position: absolute; top: 124px; left: 88px; right: 88px; bottom: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: stretch; }
+    .col { background: rgba(15,23,42,0.92); border: 2px solid #38bdf8; border-radius: 24px; padding: 34px; display: flex; flex-direction: column; justify-content: space-between; }
+    .col-u { border-color: #10b981; }
+    .tag { display: inline-flex; align-self: flex-start; padding: 8px 18px; border-radius: 999px; font-family: "Space Mono", monospace; font-size: 16px; font-weight: 700; background: rgba(56,189,248,0.16); color: #7dd3fc; }
+    .col-u .tag { background: rgba(16,185,129,0.16); color: #6ee7b7; }
+    .h2 { font-family: "Archivo Black", sans-serif; font-size: 40px; margin-top: 14px; line-height: 1.06; }
+    .when { font-size: 23px; color: #e2e8f0; margin-top: 12px; line-height: 1.4; }
+    .ex-list { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+    .ex { background: rgba(30,41,59,0.85); border-radius: 12px; padding: 15px 18px; font-size: 20px; color: #cbd5e1; border-left: 4px solid #38bdf8; }
+    .col-u .ex { border-left-color: #10b981; }
+  </style>
+  <div id="root" data-composition-id="scene_06_computadora_vs_usuario" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 06 / 15</div>
+      <div class="prog-wrap"><span>COMPUTADORA vs. USUARIO</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <div id="s6-c" class="col">
+        <div>
+          <div class="tag">ARRANQUE DEL EQUIPO (STARTUP)</div>
+          <h2 class="h2">Computer Configuration</h2>
+          <p class="when">Afecta a la <strong>máquina física</strong> sin importar quién la use. Se aplica al <strong>encender Windows</strong>, antes del login.</p>
+        </div>
+        <div id="s6-ce" class="ex-list">
+          <div class="ex">• Auditoría de eventos (<code>Audit account logon events</code>)</div>
+          <div class="ex">• Políticas de contraseñas y bloqueo de cuentas</div>
+          <div class="ex">• Reglas de Firewall y seguridad del equipo</div>
+        </div>
+      </div>
+      <div id="s6-u" class="col col-u">
+        <div>
+          <div class="tag">INICIO DE SESIÓN (LOGON)</div>
+          <h2 class="h2">User Configuration</h2>
+          <p class="when">Sigue a la <strong>persona</strong> a cualquier PC del dominio. Se aplica al <strong>iniciar sesión</strong>.</p>
+        </div>
+        <div id="s6-ue" class="ex-list">
+          <div class="ex">• Fondo de escritorio corporativo (<em>Desktop Wallpaper</em>)</div>
+          <div class="ex">• Prohibición del Panel de Control (<code>control.exe</code>)</div>
+          <div class="ex">• Ocultar pestaña General IE (<code>Disable the General Page</code>)</div>
+          <div class="ex">• Redirección de carpetas (<em>Folder Redirection</em>)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s6-c, #s6-ce, #s6-u, #s6-ue", { opacity: 0, y: 20 });
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s6-c", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5 }, 12.76);
+    tl.fromTo("#s6-ce", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45 }, 23.62);
+    tl.fromTo("#s6-u", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.5 }, 31.46);
+    tl.fromTo("#s6-ue", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45 }, 41.3);
+    window.__timelines["scene_06_computadora_vs_usuario"] = tl;
+  </script>
+</template>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Cómo Viaja un Mensaje Entre Routers</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #040814;
+        color: #f8fafc;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 35%, rgba(14, 116, 144, 0.22), transparent 60%), #040814;
+      }
+      .bg-tex {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        opacity: 0.14;
+      }
+      .grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      .header {
+        position: absolute;
+        top: 44px;
+        left: 70px;
+        right: 70px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 20;
+      }
+      .h-title {
+        font-size: 46px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+      .h-badge {
+        padding: 10px 24px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.2);
+        border: 2px solid rgba(52, 211, 153, 0.6);
+        color: #6ee7b7;
+        font-size: 28px;
+        font-weight: 800;
+      }
+      /* Nodos de Red */
+      .node-box {
+        position: absolute;
+        top: 250px;
+        width: 240px;
+        transform: translateX(-50%);
+        background: rgba(11, 18, 34, 0.94);
+        border: 2px solid rgba(148, 163, 184, 0.35);
+        border-radius: 22px;
+        padding: 20px 16px;
+        text-align: center;
+        z-index: 15;
+      }
+      .node-icon {
+        font-size: 46px;
+        margin-bottom: 8px;
+      }
+      .node-name {
+        font-size: 28px;
+        font-weight: 800;
+        color: #f8fafc;
+      }
+      .node-ip {
+        font-family: monospace;
+        font-size: 28px;
+        font-weight: 700;
+        color: #38bdf8;
+        margin-top: 6px;
+      }
+      /* Paquete viajando */
+      .packet-fly {
+        position: absolute;
+        top: 292px;
+        left: 190px;
+        transform: translate(-50%, -50%);
+        padding: 12px 22px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #0284c7, #10b981);
+        border: 3px solid #e0f2fe;
+        box-shadow: 0 0 36px rgba(56, 189, 248, 0.85);
+        font-size: 28px;
+        font-weight: 900;
+        color: #ffffff;
+        white-space: nowrap;
+        z-index: 25;
+      }
+      /* Paneles inferiores en vivo */
+      .dash-row {
+        position: absolute;
+        left: 70px;
+        right: 70px;
+        bottom: 64px;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr 1.0fr;
+        gap: 28px;
+        z-index: 20;
+      }
+      .dash-card {
+        background: rgba(10, 17, 34, 0.92);
+        border: 2px solid rgba(56, 189, 248, 0.35);
+        border-radius: 24px;
+        padding: 26px 28px;
+        min-height: 360px;
+      }
+      .card-head {
+        font-size: 28px;
+        font-weight: 800;
+        color: #38bdf8;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 16px;
+      }
+      .table-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: rgba(30, 41, 59, 0.65);
+        margin-bottom: 10px;
+        font-size: 28px;
+        font-weight: 700;
+        border: 1px solid transparent;
+      }
+      .stat-val {
+        font-size: 58px;
+        font-weight: 900;
+        color: #34d399;
+      }
+      .step-banner {
+        position: absolute;
+        top: 132px;
+        left: 70px;
+        right: 70px;
+        padding: 16px 28px;
+        border-radius: 18px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        font-size: 32px;
+        font-weight: 700;
+        color: #e2e8f0;
+        z-index: 20;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="34.03" data-width="1920" data-height="1080">
+      <img class="bg-tex" src="./assets/datacenter.jpg" alt="Fondo red" />
+      <div class="grid-bg"></div>
+
+      <div class="header">
+        <div class="h-title">Ruteo de Paquetes en Red · Capa 3 y Fibra</div>
+        <div class="h-badge" id="hdr-state">ETAPA 1 · NAT LOCAL</div>
+      </div>
+
+      <!-- Banner dinamico por escena -->
+      <div class="step-banner" id="banner-1">1. El cliente arma el paquete HTTP y lo envía al Router Hogar (192.168.1.10 → 200.45.10.1)</div>
+
+      <!-- Enlaces SVG entre los 5 nodos -->
+      <svg style="position:absolute; inset:0; width:1920px; height:1080px; z-index:10;" viewBox="0 0 1920 1080" fill="none">
+        <line x1="190" y1="350" x2="1730" y2="350" stroke="rgba(148,163,184,0.28)" stroke-width="10" stroke-dasharray="16 12" />
+        <line id="link-active-1" x1="190" y1="350" x2="560" y2="350" stroke="#38bdf8" stroke-width="10" stroke-dasharray="400" stroke-dashoffset="400" />
+        <line id="link-active-2" x1="560" y1="350" x2="1360" y2="350" stroke="#10b981" stroke-width="12" stroke-dasharray="850" stroke-dashoffset="850" />
+        <line id="link-active-3" x1="1360" y1="350" x2="1730" y2="350" stroke="#fbbf24" stroke-width="10" stroke-dasharray="400" stroke-dashoffset="400" />
+        <line id="link-return" x1="1730" y1="382" x2="190" y2="382" stroke="#34d399" stroke-width="8" stroke-dasharray="1600" stroke-dashoffset="1600" />
+      </svg>
+
+      <!-- 5 NODOS -->
+      <div id="node-1" class="node-box" style="left: 190px; border-color: #38bdf8;">
+        <div class="node-icon">💻</div>
+        <div class="node-name">PC Cliente</div>
+        <div class="node-ip">192.168.1.10</div>
+      </div>
+
+      <div id="node-2" class="node-box" style="left: 560px;">
+        <div class="node-icon">📡</div>
+        <div class="node-name">Router NAT</div>
+        <div class="node-ip">200.45.10.1</div>
+      </div>
+
+      <div id="node-3" class="node-box" style="left: 960px;">
+        <div class="node-icon">🌐</div>
+        <div class="node-name">Router Core</div>
+        <div class="node-ip">Fibra 40G</div>
+      </div>
+
+      <div id="node-4" class="node-box" style="left: 1360px;">
+        <div class="node-icon">🔀</div>
+        <div class="node-name">Router Borde</div>
+        <div class="node-ip">10.20.0.1</div>
+      </div>
+
+      <div id="node-5" class="node-box" style="left: 1730px;">
+        <div class="node-icon">🖥️</div>
+        <div class="node-name">Servidor Web</div>
+        <div class="node-ip">10.20.0.50</div>
+      </div>
+
+      <!-- Paquete movil principal -->
+      <div id="pkt-fly" class="packet-fly">📦 GET /datos</div>
+
+      <!-- Paneles inferiores -->
+      <div class="dash-row">
+        <!-- Tabla NAT y Saltos -->
+        <div class="dash-card">
+          <div class="card-head">Tabla NAT y Saltos (TTL)</div>
+          <div class="table-row" id="row-nat-1"><span>Privada</span><span style="color:#38bdf8;">192.168.1.10</span></div>
+          <div class="table-row" id="row-nat-2"><span>Pública NAT</span><span style="color:#34d399;">200.45.10.1</span></div>
+          <div class="table-row" id="row-ttl"><span>Saltos Restantes</span><span id="ttl-num" style="color:#fbbf24;">TTL: 64</span></div>
+        </div>
+
+        <!-- Enlace de Fibra Optica -->
+        <div class="dash-card" style="border-color: rgba(16, 185, 129, 0.45);">
+          <div class="card-head" style="color:#34d399;">Pulso en Fibra Óptica</div>
+          <svg viewBox="0 0 500 170" style="width:100%; height:170px;" fill="none">
+            <rect x="10" y="20" width="480" height="130" rx="22" stroke="rgba(56,189,248,0.45)" stroke-width="4" fill="rgba(2,6,23,0.7)" />
+            <path id="fiber-wave" d="M 24 85 L 104 35 L 184 135 L 264 35 L 344 135 L 424 35 L 476 85" stroke="#34d399" stroke-width="6" stroke-dasharray="800" stroke-dashoffset="800" />
+            <circle id="fiber-dot" cx="24" cy="85" r="12" fill="#38bdf8" />
+          </svg>
+          <div style="font-size:28px; color:#cbd5e1; margin-top:8px;">Reflexión láser sin pérdida eléctrica.</div>
+        </div>
+
+        <!-- Grafico de Trafico / Latencia en Vivo -->
+        <div class="dash-card" style="border-color: rgba(251, 191, 36, 0.45);">
+          <div class="card-head" style="color:#fbbf24;">Gráfico de Tráfico & Latencia</div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;">
+            <span class="stat-val" id="lat-val">12 ms</span>
+            <span style="font-size:28px; color:#bae6fd; font-weight:700;">HTTP 200 OK</span>
+          </div>
+          <svg viewBox="0 0 500 150" style="width:100%; height:150px;" fill="none">
+            <line x1="20" y1="130" x2="480" y2="130" stroke="rgba(148,163,184,0.35)" stroke-width="3" />
+            <line x1="20" y1="20" x2="20" y2="130" stroke="rgba(148,163,184,0.35)" stroke-width="3" />
+            <path id="net-chart" d="M 20 120 Q 110 115 170 72 T 310 42 T 475 26" stroke="#fbbf24" stroke-width="7" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="600" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- TTS_AUDIO_TRACKS_START -->
+      <audio id="tts-audio-0" src="../../audio_cache/redes_fibra_optica__s0__charon__387bd710ef73.wav" data-start="0.08" data-duration="12.12" data-volume="1" data-track-index="1" preload="auto"></audio>
+      <audio id="tts-audio-1" src="../../audio_cache/redes_fibra_optica__s1__charon__fb03fbafff49.wav" data-start="12.45" data-duration="10.44" data-volume="1" data-track-index="1" preload="auto"></audio>
+      <audio id="tts-audio-2" src="../../audio_cache/redes_fibra_optica__s2__charon__727f02672a68.wav" data-start="23.14" data-duration="10.64" data-volume="1" data-track-index="1" preload="auto"></audio>
+      <!-- TTS_AUDIO_TRACKS_END -->
+    </div>
+
+    <!-- TTS_TIMELINE_DATA_START -->
+    <script id="tts-timeline-data">
+      window.__TTS_TIMELINE__ = {"docSlug":"redes_fibra_optica","fps":30,"totalDurationSec":34.03,"scenes":[{"index":0,"id":"scene_01","sceneAnchor":"scene_01","title":"Del cliente al primer router","startSec":0.08,"endSec":12.45,"audioDurationSec":12.12,"sceneDurationSec":12.37},{"index":1,"id":"scene_02","sceneAnchor":"scene_02","title":"Saltos por fibra óptica entre routers","startSec":12.45,"endSec":23.14,"audioDurationSec":10.44,"sceneDurationSec":10.69},{"index":2,"id":"scene_03","sceneAnchor":"scene_03","title":"Llegada al servidor y respuesta de vuelta","startSec":23.14,"endSec":34.03,"audioDurationSec":10.64,"sceneDurationSec":10.89}]};
+    </script>
+    <!-- TTS_TIMELINE_DATA_END -->
+
+    <script>
+      (function () {
+        const data = window.__TTS_TIMELINE__;
+        const totalDur = Math.max(1, Number(data.totalDurationSec) || 28);
+        const rootEl = document.getElementById("root");
+        if (rootEl) rootEl.setAttribute("data-duration", String(totalDur));
+
+        const s0 = data.scenes[0] || { startSec: 0, sceneDurationSec: 9 };
+        const s1 = data.scenes[1] || { startSec: 9, sceneDurationSec: 9 };
+        const s2 = data.scenes[2] || { startSec: 18, sceneDurationSec: 10 };
+
+        const tl = gsap.timeline({ paused: true });
+
+        // ESCENA 1: PC (190) -> Router NAT (560)
+        tl.to("#link-active-1", { strokeDashoffset: 0, duration: s0.sceneDurationSec * 0.45, ease: "power1.inOut" }, s0.startSec + 0.4);
+        tl.fromTo("#pkt-fly", { left: 190, top: 292 }, { left: 560, top: 292, duration: s0.sceneDurationSec * 0.55, ease: "power2.inOut" }, s0.startSec + 0.5);
+        tl.to("#node-2", { borderColor: "#38bdf8", scale: 1.07, duration: 0.35 }, s0.startSec + s0.sceneDurationSec * 0.5);
+        tl.to("#row-nat-1", { borderColor: "#38bdf8", backgroundColor: "rgba(56,189,248,0.18)", duration: 0.3 }, s0.startSec + s0.sceneDurationSec * 0.35);
+        tl.to("#row-nat-2", { borderColor: "#34d399", backgroundColor: "rgba(16,185,129,0.22)", duration: 0.35 }, s0.startSec + s0.sceneDurationSec * 0.68);
+
+        // ESCENA 2: Router NAT (560) -> Router Core (960) -> Router Borde (1360) + Fibra viva
+        tl.to("#link-active-2", { strokeDashoffset: 0, duration: s1.sceneDurationSec * 0.75, ease: "none" }, s1.startSec + 0.2);
+        tl.to("#pkt-fly", { left: 960, duration: s1.sceneDurationSec * 0.38, ease: "power1.inOut" }, s1.startSec + 0.2)
+          .to("#pkt-fly", { left: 1360, duration: s1.sceneDurationSec * 0.38, ease: "power1.inOut" }, s1.startSec + 0.2 + s1.sceneDurationSec * 0.42);
+        tl.to("#node-3", { borderColor: "#10b981", scale: 1.08, duration: 0.35 }, s1.startSec + s1.sceneDurationSec * 0.35);
+        tl.to("#node-4", { borderColor: "#10b981", scale: 1.08, duration: 0.35 }, s1.startSec + s1.sceneDurationSec * 0.75);
+        tl.to("#row-ttl", { borderColor: "#fbbf24", backgroundColor: "rgba(245,158,11,0.18)", duration: 0.3 }, s1.startSec + 0.4);
+        tl.to("#fiber-wave", { strokeDashoffset: 0, duration: s1.sceneDurationSec * 0.85, ease: "none" }, s1.startSec + 0.2);
+        tl.to("#fiber-dot", { x: 450, duration: s1.sceneDurationSec * 0.85, ease: "none" }, s1.startSec + 0.2);
+
+        // ESCENA 3: Router Borde (1360) -> Servidor (1730) + Respuesta 200 OK de regreso + Grafico
+        tl.to("#link-active-3", { strokeDashoffset: 0, duration: s2.sceneDurationSec * 0.28, ease: "power1.out" }, s2.startSec + 0.15);
+        tl.to("#pkt-fly", { left: 1730, duration: s2.sceneDurationSec * 0.3, ease: "power2.out" }, s2.startSec + 0.15);
+        tl.to("#node-5", { borderColor: "#fbbf24", scale: 1.09, duration: 0.35 }, s2.startSec + s2.sceneDurationSec * 0.32);
+        tl.to("#net-chart", { strokeDashoffset: 0, duration: s2.sceneDurationSec * 0.55, ease: "power2.out" }, s2.startSec + 0.5);
+
+        // Viaje de vuelta del paquete verde HTTP 200 OK
+        tl.to("#link-return", { strokeDashoffset: 0, duration: s2.sceneDurationSec * 0.45, ease: "power1.inOut" }, s2.startSec + s2.sceneDurationSec * 0.45);
+        tl.to("#pkt-fly", { left: 190, top: 382, duration: s2.sceneDurationSec * 0.48, ease: "power2.inOut" }, s2.startSec + s2.sceneDurationSec * 0.45);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>

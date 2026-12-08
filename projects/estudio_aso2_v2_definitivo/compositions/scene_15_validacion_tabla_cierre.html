@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.16; }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.92); border: 1px solid rgba(74,222,128,0.55); font-family: "Space Mono", monospace; font-size: 18px; color: #bbf7d0; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #cbd5e1; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 100%; height: 100%; background: #4ade80; }
+    .header { position: absolute; top: 106px; left: 88px; right: 88px; z-index: 20; }
+    .h-title { font-family: "Archivo Black", sans-serif; font-size: 42px; }
+    .cmd-strip { position: absolute; top: 180px; left: 88px; right: 88px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; z-index: 20; }
+    .cstrip { background: rgba(15,23,42,0.92); border: 1px solid rgba(56,189,248,0.45); border-radius: 14px; padding: 16px 22px; font-size: 19px; }
+    .tbl-wrap { position: absolute; top: 286px; left: 88px; right: 88px; background: rgba(15,23,42,0.94); border: 1px solid rgba(148,163,184,0.35); border-radius: 18px; padding: 20px 28px; z-index: 20; }
+    table { width: 100%; border-collapse: collapse; font-size: 20px; }
+    th { text-align: left; font-family: "Space Mono", monospace; font-size: 15px; color: #94a3b8; padding: 8px 12px; border-bottom: 1px solid rgba(148,163,184,0.3); }
+    td { padding: 11px 12px; border-bottom: 1px solid rgba(148,163,184,0.14); }
+    .badge-ok { display: inline-block; padding: 3px 12px; border-radius: 99px; background: rgba(20,83,45,0.9); border: 1px solid #4ade80; color: #86efac; font-family: "Space Mono", monospace; font-size: 15px; font-weight: 700; }
+    .recs { position: absolute; bottom: 48px; left: 88px; right: 88px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; z-index: 20; }
+    .rcard { background: rgba(15,23,42,0.94); border: 1px solid #fbbf24; border-radius: 16px; padding: 18px 22px; font-size: 19px; line-height: 1.4; }
+  </style>
+  <div id="root" data-composition-id="scene_15_validacion_tabla_cierre" data-width="1920" data-height="1080">
+    <img id="s15-bg" class="bg-img" src="assets/bg/04_panel_bloqueado_win8.jpg" alt="Fondo sutil validación cliente" />
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 15 / 15</div>
+      <div class="prog-wrap"><span>VALIDACIÓN FINAL · 3 CAPAS INTEGRADAS</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="header">
+      <div class="h-title">Validación en cliente <code>windows8</code> (<span style="color:#38bdf8">192.168.1.30</span>)</div>
+    </div>
+    <div class="cmd-strip">
+      <div id="s15-v1" class="cstrip"><strong style="color:#38bdf8">1. <code>gpupdate /force</code></strong><br />Descarga GPC + GPT en cliente</div>
+      <div id="s15-v2" class="cstrip"><strong style="color:#a78bfa">2. <code>gpresult /r</code></strong><br />Verifica aplicación efectiva</div>
+      <div id="s15-v3" class="cstrip"><strong style="color:#4ade80">3. <code>rsop.msc</code></strong><br />Inspección visual resultante</div>
+    </div>
+    <div id="s15-tbl" class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>PRUEBA DE VALIDACIÓN (TABLA 1)</th><th>CUENTA / EQUIPO</th><th>RESULTADO OBSERVADO</th><th>ESTADO</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bloqueo tras 3 intentos fallidos</td><td><code>cgomez</code> · DC1 Event 4771/4625</td><td>Cuenta bloqueada 10 minutos</td><td><span class="badge-ok">OK</span></td></tr>
+          <tr><td>Fondo corporativo por UNC</td><td><code>cgomez</code> · <code>windows8</code></td><td>Imagen aplicada sin permiso de cambio</td><td><span class="badge-ok">OK</span></td></tr>
+          <tr><td>Bloqueo de Panel de Control</td><td><code>cgomez</code> · <code>GPO_Ventas_Desktop</code></td><td><code>control.exe</code> y PC Settings denegados</td><td><span class="badge-ok">OK</span></td></tr>
+          <tr><td>Excepción técnica por <code>Deny</code></td><td><code>tuser</code> · <code>GG_IT_Users</code></td><td>Panel de Control operativo</td><td><span class="badge-ok">OK</span></td></tr>
+          <tr><td>Redirección de Documentos</td><td><code>\\versionGui\...\cgomez</code></td><td>Archivos intactos al cambiar de PC</td><td><span class="badge-ok">OK</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="recs">
+      <div id="s15-r1" class="rcard"><strong style="color:#fbbf24">Rec 1 · Central Store</strong><br />Centralizar <code>.admx/.adml</code> en <code>SYSVOL\Policies\PolicyDefinitions</code>.</div>
+      <div id="s15-r2" class="rcard"><strong style="color:#fbbf24">Rec 2 · Consolidar GPOs</strong><br />Evitar fragmentación excesiva para acelerar cada logon.</div>
+      <div id="s15-r3" class="rcard" style="border-color:#4ade80"><strong style="color:#4ade80">3 Capas Integradas</strong><br />Dominio + OU Ventas + Excepción IT verificadas.</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s15-v1, #s15-v2, #s15-v3, #s15-tbl, #s15-r1, #s15-r2, #s15-r3", { opacity: 0, y: 18 });
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s15-v1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 9.00);
+    tl.fromTo("#s15-v2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 16.26);
+    tl.fromTo("#s15-v3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 19.00);
+    tl.fromTo("#s15-tbl", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, 26.22);
+    tl.fromTo("#s15-r1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 44.40);
+    tl.fromTo("#s15-r2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 53.34);
+    tl.fromTo("#s15-r3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 59.30);
+    window.__timelines["scene_15_validacion_tabla_cierre"] = tl;
+  </script>
+</template>

@@ -1,0 +1,28 @@
+{
+  "docSlug": "estudio_aso2_demo_piloto",
+  "voice": "Charon",
+  "fps": 30,
+  "totalDurationSec": 65.6,
+  "totalDurationMs": 65600,
+  "totalFrames": 1968,
+  "allCached": true,
+  "scenes": [
+    {
+      "index": 0,
+      "id": "scene_01_demo",
+      "sceneAnchor": "scene_01_demo",
+      "title": "Por qué existen Active Directory y las Unidades Organizativas",
+      "audioDurationMs": 64920,
+      "audioDurationSec": 64.92,
+      "sceneDurationSec": 65.6,
+      "startSec": 0.2,
+      "endSec": 65.6,
+      "startTimeMs": 200,
+      "durationMs": 65400,
+      "audioRelPath": "audio_cache/estudio_aso2_gpo_ou__s0__charon__875ead81d54b.wav",
+      "mp3RelPath": "audio_cache/estudio_aso2_gpo_ou__s0__charon__875ead81d54b.mp3",
+      "wavRelPath": "audio_cache/estudio_aso2_gpo_ou__s0__charon__875ead81d54b.wav",
+      "audioUrl": "/audio_cache/estudio_aso2_gpo_ou__s0__charon__875ead81d54b.mp3"
+    }
+  ]
+}

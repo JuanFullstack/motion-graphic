@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,11,20,0.88) 0%, rgba(7,11,20,0.48) 46%, rgba(7,11,20,0.94) 100%); }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.92); border: 1px solid rgba(74,222,128,0.55); font-family: "Space Mono", monospace; font-size: 18px; color: #bbf7d0; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #cbd5e1; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 86.7%; height: 100%; background: #22c55e; }
+    .header { position: absolute; top: 112px; left: 88px; right: 88px; z-index: 20; }
+    .h-title { font-family: "Archivo Black", sans-serif; font-size: 46px; }
+    .cards { position: absolute; top: 205px; left: 88px; right: 88px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; z-index: 20; }
+    .card { background: rgba(15,23,42,0.93); border: 1px solid rgba(148,163,184,0.35); border-radius: 18px; padding: 26px 30px; }
+    .rule-box { position: absolute; bottom: 132px; left: 88px; right: 88px; background: rgba(127,29,29,0.9); border: 2px solid #ef4444; border-radius: 18px; padding: 20px 30px; font-size: 24px; z-index: 20; }
+    .ok-bar { position: absolute; bottom: 48px; left: 88px; right: 88px; background: rgba(20,83,45,0.92); border: 2px solid #4ade80; border-radius: 16px; padding: 16px 28px; font-size: 22px; z-index: 20; }
+  </style>
+  <div id="root" data-composition-id="scene_13_capa3_deny_vs_allow" data-width="1920" data-height="1080">
+    <img id="s13-bg1" class="bg-img" src="assets/bg/04_panel_bloqueado_win8.jpg" alt="Panel bloqueado por defecto" />
+    <img id="s13-bg2" class="bg-img" src="assets/bg/05_panel_libre_tecnico.jpg" alt="Panel libre para técnico IT" />
+    <div class="scrim"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 13 / 15</div>
+      <div class="prog-wrap"><span>CAPA 3 · FILTRADO DENY VS ALLOW</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="header">
+      <div class="h-title">Excepción para IT: <span style="color:#ef4444">Denegar</span> vence a <span style="color:#4ade80">Permitir</span></div>
+    </div>
+    <div class="cards">
+      <div id="s13-c1" class="card" style="border-top:5px solid #fbbf24">
+        <div style="font-family:Space Mono,monospace;font-size:15px;color:#fde68a">1 · PROBLEMA INICIAL</div>
+        <div style="font-family:Archivo Black,sans-serif;font-size:28px;margin-top:8px"><code>Authenticated Users</code> = Permitir</div>
+        <div style="font-size:20px;line-height:1.45;color:#cbd5e1;margin-top:12px">Toda GPO nueva da permiso <strong>Allow (Permitir)</strong> a todos los usuarios autenticados. Así, <code>tuser</code> también quedaría bloqueado.</div>
+      </div>
+      <div id="s13-c2" class="card" style="border-top:5px solid #4ade80">
+        <div style="font-family:Space Mono,monospace;font-size:15px;color:#86efac">2 · SOLUCIÓN EN DELEGACIÓN → AVANZADAS</div>
+        <div style="font-family:Archivo Black,sans-serif;font-size:28px;margin-top:8px"><code>GG_IT_Users</code> → <span style="color:#f87171">Deny</span></div>
+        <div style="font-size:20px;line-height:1.45;color:#cbd5e1;margin-top:12px">En <code>GPO_Ventas_Desktop</code> agregamos a <code>GG_IT_Users</code> y marcamos <strong>Denegar</strong> en <em>Apply Group Policy</em>.</div>
+      </div>
+    </div>
+    <div id="s13-rule" class="rule-box">
+      <strong>Regla de oro (GPO y NTFS):</strong> Un permiso <strong>Denegar (Deny) explícito SIEMPRE prevalece</strong> sobre cualquier Permitir (Allow), sea explícito o heredado.
+    </div>
+    <div id="s13-ok" class="ok-bar">
+      <strong>Resultado en vivo:</strong> <code>tuser</code> abre el Panel de Control sin trabas, mientras los vendedores continúan restringidos.
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s13-bg2", { opacity: 0 });
+    gsap.set("#s13-c1, #s13-c2, #s13-rule, #s13-ok", { opacity: 0, y: 20 });
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s13-bg1", { scale: 1.0 }, { scale: 1.06, duration: 52.0, ease: "none" }, 0);
+    tl.fromTo("#s13-c1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 5.96);
+    tl.fromTo("#s13-c2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 24.02);
+    tl.fromTo("#s13-rule", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 40.10);
+    tl.fromTo("#s13-bg2", { opacity: 0, scale: 1.02 }, { opacity: 1, scale: 1.06, duration: 1.2 }, 51.18);
+    tl.fromTo("#s13-ok", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 51.60);
+    window.__timelines["scene_13_capa3_deny_vs_allow"] = tl;
+  </script>
+</template>

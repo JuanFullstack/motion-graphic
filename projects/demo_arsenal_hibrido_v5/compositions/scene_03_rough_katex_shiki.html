@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f5f2eb; font-family: "Inter", sans-serif; color: #111827; }
+    .bg-paper { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .wrap { position: absolute; inset: 74px 230px 74px 104px; display: flex; flex-direction: column; justify-content: space-between; z-index: 10; }
+    .pill { display: inline-flex; align-self: flex-start; padding: 9px 20px; background: #111827; color: #f5f2eb; border-radius: 8px; font-family: "Space Mono", monospace; font-size: 17px; letter-spacing: 0.1em; }
+    .h1 { font-family: "Archivo Black", sans-serif; font-size: 62px; line-height: 1.02; color: #111827; margin-top: 14px; }
+    .red { color: #dc2626; }
+    .mid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+    .math-stage { position: relative; padding: 44px 36px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .rough-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .formula { font-family: "Playfair Display", serif; font-style: italic; font-size: 44px; font-weight: 700; color: #0f172a; letter-spacing: 0.01em; }
+    .formula-cap { font-family: "Space Mono", monospace; font-size: 17px; color: #dc2626; margin-top: 16px; font-weight: 700; }
+    .code-card { background: #0f172a; color: #e2e8f0; border-radius: 18px; padding: 28px 32px; font-family: "Space Mono", monospace; font-size: 20px; line-height: 1.6; box-shadow: 0 24px 54px rgba(15,23,42,0.22); border: 1px solid #334155; }
+    .c-kw { color: #c084fc; } .c-fn { color: #38bdf8; } .c-str { color: #4ade80; } .c-num { color: #fbbf24; } .c-cm { color: #64748b; }
+  </style>
+  <div id="root" data-composition-id="scene_03_rough_katex_shiki" data-width="1920" data-height="1080">
+    <img id="s3-paper" class="bg-paper" src="assets/bg/paper_bg.jpg" alt="Papel de arquitecto" />
+    <div class="wrap">
+      <div>
+        <div class="pill">ROUGH.JS + KATEX + SHIKI · SOBRE PAPEL REAL</div>
+        <h1 class="h1">TRAZOS A MANO, <span class="red">FÓRMULAS</span> Y CÓDIGO</h1>
+      </div>
+      <div class="mid">
+        <div class="math-stage">
+          <!-- Trazos orgánicos doble línea estilo Rough.js animados con strokeDashoffset -->
+          <svg class="rough-svg" viewBox="0 0 720 340">
+            <path id="s3-box1" d="M 28 38 C 210 26, 510 34, 688 32 C 696 140, 686 240, 692 308 C 490 314, 230 302, 24 310 C 32 210, 22 120, 28 38 Z" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-dasharray="2000" stroke-dashoffset="2000" />
+            <path id="s3-box2" d="M 34 44 C 240 38, 490 26, 682 38 C 688 150, 694 235, 684 302 C 470 308, 210 314, 30 304 C 24 205, 36 115, 34 44 Z" fill="none" stroke="#1e293b" stroke-width="2" opacity="0.65" stroke-dasharray="2000" stroke-dashoffset="2000" />
+            <path id="s3-circle" d="M 96 156 C 110 78, 595 72, 622 152 C 640 222, 130 245, 92 162 C 88 128, 240 82, 540 94" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round" stroke-dasharray="1600" stroke-dashoffset="1600" />
+          </svg>
+          <div id="s3-math" class="formula">F(ω) = ∫ f(t) · e<sup>−iωt</sup> dt</div>
+          <div id="s3-mcap" class="formula-cap">KaTeX · TIPOGRAFÍA MATEMÁTICA DE LIBRO</div>
+        </div>
+        <div id="s3-code" class="code-card">
+          <div class="c-cm">// Shiki · Resaltado profesional</div>
+          <div><span class="c-kw">const</span> tl = gsap.<span class="c-fn">timeline</span>({ paused: <span class="c-num">true</span> });</div>
+          <div>tl.<span class="c-fn">fromTo</span>(<span class="c-str">"#drone"</span>, { y: <span class="c-num">-90</span> }, {</div>
+          <div>&nbsp;&nbsp;y: <span class="c-num">0</span>, ease: <span class="c-str">"back.out(1.4)"</span></div>
+          <div>}, <span class="c-num">6.20</span>); <span class="c-cm">// exacto con faster-whisper</span></div>
+        </div>
+      </div>
+      <div style="font-family:Space Mono,monospace;font-size:18px;color:#374151">
+        ESTÉTICA EDITORIAL TÁCTIL · IDEAL PARA CLASES, CIENCIA Y EXPLAINERS
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s3-math, #s3-mcap", { opacity: 0, y: 16 });
+    gsap.set("#s3-code", { opacity: 0, x: 40 });
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-paper", { scale: 1.0 }, { scale: 1.05, duration: 18.661, ease: "none" }, 0);
+    // Rough.js dibuja en vivo exacto en 4.26s ("Sobre papel fotográfico real, Rough dibuja...")
+    tl.to("#s3-box1", { strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut" }, 4.26);
+    tl.to("#s3-box2", { strokeDashoffset: 0, duration: 2.0, ease: "power2.inOut" }, 4.8);
+    // KaTeX entra exacto en 10.48s ("KaTeX renderiza ecuaciones matemáticas impecables")
+    tl.fromTo("#s3-math, #s3-mcap", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.15, ease: "expo.out" }, 10.48);
+    tl.to("#s3-circle", { strokeDashoffset: 0, duration: 1.4, ease: "power3.inOut" }, 11.2);
+    // Shiki entra exacto en 14.06s ("mientras Shiki ilumina tu código...")
+    tl.fromTo("#s3-code", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.65, ease: "back.out(1.4)" }, 14.06);
+
+    window.__timelines["scene_03_rough_katex_shiki"] = tl;
+  </script>
+</template>

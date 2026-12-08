@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,13,24,0.92) 0%, rgba(8,13,24,0.82) 55%, rgba(8,13,24,0.88) 100%); }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.92); border: 1px solid rgba(56,189,248,0.5); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #cbd5e1; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 53.3%; height: 100%; background: #38bdf8; }
+    .stage { position: absolute; top: 124px; left: 88px; right: 88px; bottom: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; z-index: 20; }
+    .panel { background: rgba(15,23,42,0.94); border: 2px solid #38bdf8; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; }
+    .panel-r { border-color: #ef4444; }
+    .h2 { font-family: "Archivo Black", sans-serif; font-size: 36px; }
+    .row { display: flex; justify-content: space-between; padding: 14px 18px; background: rgba(30,41,59,0.85); border-radius: 12px; font-size: 20px; }
+    .val { font-family: "Space Mono", monospace; font-weight: 700; color: #38bdf8; }
+    .pw { padding: 14px 18px; border-radius: 12px; font-family: "Space Mono", monospace; font-size: 19px; display: flex; justify-content: space-between; }
+    .bad { background: rgba(185,28,28,0.28); border: 1px solid #ef4444; color: #fecaca; }
+    .ok { background: rgba(16,185,129,0.2); border: 1px solid #10b981; color: #a7f3d0; }
+    .att { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .ab { padding: 16px; border-radius: 12px; background: rgba(185,28,28,0.25); border: 2px solid #ef4444; text-align: center; font-family: "Space Mono", monospace; font-size: 17px; color: #fecaca; }
+    .msg { background: #1e3a8a; border: 2px solid #60a5fa; border-radius: 14px; padding: 20px 22px; font-size: 20px; line-height: 1.4; }
+  </style>
+  <div id="root" data-composition-id="scene_08_capa1_contrasenas_bloqueo" data-width="1920" data-height="1080">
+    <img class="bg-img" src="assets/bg/01_gpmc_server2012.jpg" alt="Default Domain Policy" />
+    <div class="scrim"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 08 / 15</div>
+      <div class="prog-wrap"><span>CAPA 1 · DEFAULT DOMAIN POLICY</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <div class="panel">
+        <h2 class="h2">POLÍTICA DE <span style="color:#38bdf8">CONTRASEÑAS</span></h2>
+        <div id="s8-p1" class="row"><span>Longitud mínima</span><span class="val">10 caracteres</span></div>
+        <div id="s8-p2" class="row"><span>Complejidad (Mayús/Núm/Símb)</span><span class="val">Enabled</span></div>
+        <div id="s8-p3" class="row"><span>Vigencia máxima</span><span class="val">42 días</span></div>
+        <div id="s8-bad" class="pw bad"><span>ventas2026</span><span>❌ RECHAZADA</span></div>
+        <div id="s8-ok" class="pw ok"><span>V3nt@s#2026</span><span>✅ ACEPTADA</span></div>
+      </div>
+      <div class="panel panel-r">
+        <h2 class="h2">BLOQUEO DE <span style="color:#f87171">CUENTAS</span></h2>
+        <div id="s8-b1" class="row"><span>Umbral de bloqueo</span><span class="val" style="color:#f87171">3 intentos fallidos</span></div>
+        <div id="s8-b2" class="row"><span>Duración del bloqueo</span><span class="val" style="color:#f87171">30 minutos</span></div>
+        <div class="att">
+          <div id="s8-a1" class="ab">Fallo 1 ❌</div>
+          <div id="s8-a2" class="ab">Fallo 2 ❌</div>
+          <div id="s8-a3" class="ab">Fallo 3 ❌</div>
+        </div>
+        <div id="s8-msg" class="msg">
+          <strong style="color:#fde047">4.º intento (aunque acierte clave):</strong><br />
+          "La cuenta a la que se hace referencia está bloqueada y no se puede usar para iniciar sesión."
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s8-p1, #s8-p2, #s8-p3, #s8-bad, #s8-ok, #s8-b1, #s8-b2, #s8-a1, #s8-a2, #s8-a3, #s8-msg", { opacity: 0, y: 14 });
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s8-p1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 15.74);
+    tl.fromTo("#s8-p2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 20.2);
+    tl.fromTo("#s8-p3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 23.46);
+    tl.fromTo("#s8-bad", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, 26.3);
+    tl.fromTo("#s8-ok", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, 32.12);
+    tl.fromTo("#s8-b1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 39.02);
+    tl.fromTo("#s8-b2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 42.18);
+    tl.fromTo("#s8-a1", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35 }, 45.3);
+    tl.fromTo("#s8-a2", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35 }, 46.8);
+    tl.fromTo("#s8-a3", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35 }, 48.2);
+    tl.fromTo("#s8-msg", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.4)" }, 51.58);
+    window.__timelines["scene_08_capa1_contrasenas_bloqueo"] = tl;
+  </script>
+</template>

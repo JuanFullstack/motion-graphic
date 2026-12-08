@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(880px 580px at 78% 22%, rgba(245,158,11,0.12), transparent 65%), #0b1220; }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.9); border: 1px solid rgba(56,189,248,0.45); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; letter-spacing: 0.08em; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #94a3b8; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 30.8%; height: 100%; background: #38bdf8; }
+    .stage { position: absolute; top: 124px; left: 88px; right: 88px; bottom: 60px; display: flex; flex-direction: column; justify-content: space-between; }
+    .h1 { font-family: "Archivo Black", sans-serif; font-size: 56px; line-height: 1.04; }
+    .ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; align-items: end; height: 320px; }
+    .step { border-radius: 18px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; border: 2px solid; }
+    .st1 { height: 165px; background: rgba(30,41,59,0.85); border-color: #64748b; }
+    .st2 { height: 210px; background: rgba(30,41,59,0.9); border-color: #38bdf8; }
+    .st3 { height: 255px; background: rgba(15,23,42,0.95); border-color: #10b981; }
+    .st4 { height: 305px; background: rgba(245,158,11,0.18); border-color: #f59e0b; }
+    .s-ltr { font-family: "Archivo Black", sans-serif; font-size: 48px; }
+    .s-name { font-weight: 700; font-size: 24px; }
+    .s-desc { font-size: 18px; color: #cbd5e1; }
+    .ex-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; }
+    .ex-box { background: rgba(15,23,42,0.92); border: 1px solid rgba(245,158,11,0.45); border-radius: 20px; padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .sw { padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 20px; text-align: center; }
+    .sw-blue { background: #1d4ed8; color: #fff; opacity: 0.65; text-decoration: line-through; }
+    .sw-orange { background: #d97706; color: #fff; border: 2px solid #fde047; }
+    .timing { display: flex; flex-direction: column; gap: 14px; }
+    .tbadge { background: rgba(15,23,42,0.92); border: 1px solid rgba(56,189,248,0.4); border-radius: 14px; padding: 16px 22px; font-size: 20px; }
+  </style>
+  <div id="root" data-composition-id="scene_04_regla_lsdou" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 04 / 13</div>
+      <div class="prog-wrap"><span>REGLA DE PREVALENCIA LSDOU</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <h1 class="h1">ORDEN DE PROCESAMIENTO <span style="color:#f59e0b">LSDOU</span></h1>
+      <div class="ladder">
+        <div id="s4-1" class="step st1"><div class="s-ltr" style="color:#94a3b8">1 · L</div><div><div class="s-name">Local</div><div class="s-desc">Política de la propia PC</div></div></div>
+        <div id="s4-2" class="step st2"><div class="s-ltr" style="color:#38bdf8">2 · S</div><div><div class="s-name">Sitio</div><div class="s-desc">Subred / Site AD</div></div></div>
+        <div id="s4-3" class="step st3"><div class="s-ltr" style="color:#34d399">3 · D</div><div><div class="s-name">Dominio</div><div class="s-desc">aasoCANOJUAN.com</div></div></div>
+        <div id="s4-4" class="step st4"><div class="s-ltr" style="color:#fbbf24">4 · OU</div><div><div class="s-name">Unidad Org.</div><div class="s-desc">GANA LA ÚLTIMA</div></div></div>
+      </div>
+      <div class="ex-grid">
+        <div id="s4-ex" class="ex-box">
+          <div>
+            <div style="font-family:Space Mono,monospace;font-size:15px;color:#fbbf24;margin-bottom:6px">EJEMPLO PRÁCTICO DE CONFLICTO</div>
+            <div style="font-size:22px;color:#e2e8f0">La <strong>OU=Ventas</strong> se aplica después del Dominio y lo sobrescribe.</div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:center">
+            <div id="s4-sw1" class="sw sw-blue">Dominio:<br />Fondo Azul</div>
+            <div style="font-size:28px;color:#fbbf24">→</div>
+            <div id="s4-sw2" class="sw sw-orange">OU Ventas:<br />Naranja ★</div>
+          </div>
+        </div>
+        <div class="timing">
+          <div id="s4-t1" class="tbadge">🖥 <strong>Computadora:</strong> se aplica al encender (<em>Startup</em>)</div>
+          <div id="s4-t2" class="tbadge">👤 <strong>Usuario:</strong> se aplica al iniciar sesión (<em>Logon</em>)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 6.45);
+    tl.fromTo("#s4-2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 9.0);
+    tl.fromTo("#s4-3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 11.2);
+    tl.fromTo("#s4-4", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 13.4);
+    tl.fromTo("#s4-ex", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 24.75);
+    tl.fromTo("#s4-sw2", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 32.4);
+    tl.fromTo("#s4-t1", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 46.55);
+    tl.fromTo("#s4-t2", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 55.9);
+    window.__timelines["scene_04_regla_lsdou"] = tl;
+  </script>
+</template>

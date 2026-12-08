@@ -1,0 +1,79 @@
+=== scene_01_alcance (dur=40.971s) ===
+  [  0.00s ->   4.40s] Riesgos o cultos en un laboratorio universitario mixto.
+  [  4.82s ->   8.42s] Un laboratorio académico de informática y electrónica
+  [  8.42s ->  12.82s] parece un lugar tranquilo, pero convive con peligros reales.
+  [ 13.38s ->  19.16s] En este espacio-tipo trabajan 20 puestos de cómputo junto a 10 bancos de electrónica.
+  [ 19.82s ->  25.56s] En el área de electrónica se sueldan placas PCB y se limpian circuitos consolventes.
+  [ 25.89s ->  33.02s] En el sector informático funcionan servidores, fuentes de alimentación y bancos de baterías UPS.
+  [ 33.02s ->  40.52s] Bajo la Ley 19.587 relevamos ambas zonas para prevenir accidentes diarios.
+
+=== scene_02_problema (dur=55.171s) ===
+  [  0.00s ->   3.22s] 5 focos críticos en el relevamiento diario.
+  [  4.18s ->  10.20s] Fíjate en el banco de trabajo, donde aparecen los 5 focos principales del diagnóstico.
+  [ 11.66s ->  15.00s] Primero, los humos del fundente al soldar
+  [ 15.00s ->  18.68s] suben directo hacia la zona respiratoria del estudiante.
+  [ 19.98s ->  25.32s] Segundo, las regletas en cascada y los embases abiertos de alcohol
+  [ 25.32s ->  28.24s] generan riesgo eléctrico y de incendio.
+  [ 29.52s ->  37.32s] Tercero, los cautines alcanzan 400 grados y el corte de pines proyecta esquirlas sin gafas.
+  [ 38.32s ->  46.18s] Cuarto, las baterías UPS agotadas se apilan con bordes cortantes y riesgo de fuga ácida.
+  [ 47.66s ->  54.88s] Quinto, las pantallas mal ubicadas provocan fatiga visual y sobrecarga cervical en largas jornadas.
+
+=== scene_03_matriz (dur=85.56s) ===
+  [  0.14s ->   4.16s] Evaluación objetiva con la matriz 5x5.
+  [  4.98s ->  10.94s] Para priorizar qué corregir primero, aplicamos la matriz de riesgo 5x5.
+  [ 11.70s ->  19.64s] Observar la fórmula en pantalla, donde el riesgo R multiplica probabilidad P por consecuencia C.
+  [ 20.72s ->  28.08s] La probabilidad P mide qué tan frecuente ocurre el evento, desde uno excepcional hasta 5 diario.
+  [ 28.08s ->  36.24s] La consecuencia C mide la severidad del daño, desde uno leve hasta 5 catastrófico o mortal.
+  [ 37.40s ->  46.16s] Si el producto da entre 1 y 5, el riesgo es bajo, de 6 a 12 moderado y de 15 a 25 alto crítico.
+  [ 47.10s ->  52.96s] Al cruzar los siete factores evaluados, un riesgo crítico domina la tabla en la celda 15.
+  [ 53.56s ->  58.38s] Es la inhalación diaria de humos de colofonia en los bancos de soldadura electrónica.
+  [ 59.44s ->  66.24s] En nivel moderado, siguen la sobrecarga eléctrica con 12 puntos y las baterías UPS con 9.
+  [ 67.34s ->  71.98s] Luego aparecen las quemaduras y la ergonomía con 8 puntos cada una en la matriz.
+  [ 72.90s ->  79.48s] Y aunque el incendio clases C, marca 5 puntos, su severidad máxima exige atención prioritaria.
+  [ 79.48s ->  85.14s] Por último, el derrame de alcohol y sopropílico cierra la tabla en 4 puntos.
+
+=== scene_04_colofonia (dur=41.931s) ===
+  [  0.00s ->   3.34s] El mito del plomo frente al humo de colofonia.
+  [  4.02s ->   9.70s] Mirá el cautín sobre la placa verde, porque aquí corregimos un mito muy extendido.
+  [ 10.68s ->  16.84s] El plomo metálico necesita superar los 650 grados para llegar a vaporizarse.
+  [ 17.82s ->  25.32s] Como el cautín trabaja entre 300 y 400 grados, el riesgo del plomo es por contacto térmico.
+  [ 25.32s ->  33.18s] El humo blanco que respiras, nace mucho antes, entre 100 y 150 grados.
+  [ 34.04s ->  41.68s] Pro viene de la recina de colofonia del fundente, que libera micropartículas causantes de asma ocupacional.
+
+=== scene_05_extincion_raee (dur=45.411s) ===
+  [  0.00s ->   5.10s] Agente limpio frente al dióxido de carbono y pasivo ambiental.
+  [  5.76s ->  11.94s] En una sala de servidores cerrada, elegir mal el matafueno agrava la emergencia.
+  [ 12.84s ->  20.54s] El dióxido de carbono a la izquierda desplaza el oxígeno del recinto y daña los circuitos por choque térmico.
+  [ 21.28s ->  29.14s] En cambio, el agente limpio FK-5112 extingue por absorción molecular sin asfixiar.
+  [ 30.00s ->  37.58s] Además, el acopio desordenado de baterías con carga residual infringe la ley 24.051.
+  [ 38.22s ->  45.20s] Un contacto accidental entre bores puede desatar un arco eléctrico o un derrame corrosivo inmediato.
+
+=== scene_06_corto_plazo (dur=41.971s) ===
+  [  0.00s ->   3.74s] Medidas inmediatas de bajo costo en el corto plazo.
+  [  4.30s ->   9.78s] Desliza la vista hacia el banco transformado para ver el impacto de las medidas inmediatas.
+  [ 10.38s ->  18.48s] Primero, eliminamos regletas en cascada, rotulamos tableros y verificamos el disjuntor de 30 miliamperios.
+  [ 19.10s ->  25.10s] Cambiamos los frascos abiertos de alcohol por dispensadores de seguridad con válvula dosificadora.
+  [ 25.10s ->  33.02s] Exigimos gafas de protección, bases metálicas aisladas, cero alimentos y lavado obligatorio de manos.
+  [ 33.76s ->  41.56s] Aislamos las baterías UPS con bornes encintados sobre bandejas antiderráme y ajustamos cada monitor.
+
+=== scene_07_ingenieria (dur=41.091s) ===
+  [  0.11s ->   3.63s] Controles de ingeniería e inversión planificada.
+  [  4.37s ->   7.63s] Para resolver la exposición respiratoria de raíz,
+  [  8.13s ->  11.39s] el plan suma controles de ingeniería a mediano plazo.
+  [ 12.21s ->  18.19s] Instalamos brazos de extracción localizada a menos de 15 centímetros del punto de soldadura.
+  [ 19.03s ->  26.01s] El aire atraviesa 13 etapas, prefiltro inicial, filtro epa de partículas y carbón activado.
+  [ 26.01s ->  32.21s] Prohibimos los ventiladores de mesa, porque solo dispersan el humo hacia otros compañeros.
+  [ 33.15s ->  40.27s] Completamos el plan migrando a estaño sínplomo, fundente sin colofonia y extintores FK-512.
+
+=== scene_08_conclusiones (dur=37.931s) ===
+  [  0.00s ->   3.00s] Conclusiones y compromiso institucional.
+  [  4.06s ->   6.50s] Muchos laboratorios universitarios
+  [  6.50s ->  11.54s] nacieron hace años sin estos criterios de higiene y seguridad laboral.
+  [ 12.34s ->  16.50s] Sin embargo, hoy contamos con el diagnóstico técnico preciso
+  [ 16.50s ->  19.42s] para transformar cada puesto de trabajo.
+  [ 20.60s ->  24.28s] Combinando orden inmediato e inversión planificada,
+  [ 24.76s ->  26.80s] protegemos la salud de estudiantes,
+  [ 27.26s ->  28.74s] docentes y técnicos.
+  [ 29.74s ->  31.74s] Informe de gestión ambiental,
+  [ 32.22s ->  34.90s] facultad de ciencias exactas y tecnología,
+  [ 35.58s ->  37.64s] universidad nacional de Tucumán.

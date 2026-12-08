@@ -1,0 +1,18 @@
+{
+  "slug": "riesgos_laboratorio_unt",
+  "order": -3,
+  "title": "Riesgos Laborales en Laboratorios Mixtos · UNT FACET",
+  "category": "Facultad · Gestión Ambiental",
+  "description": "Presentación técnica del informe de evaluación y prevención de riesgos laborales (Matriz 5×5, colofonia vs. plomo, FK-5-1-12 y plan de intervención) con voz Charon y flujo híbrido Google Flow + HyperFrames.",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "voice": "Charon",
+  "style": "Lee en español neutro latinoamericano con voz cálida, serena y natural de docente universitario, con pausas humanas en cada punto y énfasis claro en las ideas clave",
+  "mode": "tts",
+  "introPadSec": 0.2,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/riesgos_laboratorio_unt/index.html",
+  "ttsPath": "projects/riesgos_laboratorio_unt/script.tts",
+  "renderPath": "renders/riesgos_laboratorio_unt.mp4"
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Riesgos Laborales en Laboratorios Mixtos · UNT FACET</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0b1120;
+        color: #f8fafc;
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0b1120;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="393.837"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- TRACK 1: 8 ESCENAS -->
+      <div id="scene_01_alcance" class="clip" data-composition-id="scene_01_alcance" data-composition-src="compositions/scene_01_alcance.html" data-start="0" data-duration="41.621" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene_02_problema" class="clip" data-composition-id="scene_02_problema" data-composition-src="compositions/scene_02_problema.html" data-start="41.621" data-duration="55.621" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene_03_matriz" class="clip" data-composition-id="scene_03_matriz" data-composition-src="compositions/scene_03_matriz.html" data-start="97.242" data-duration="86.010" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene_04_colofonia" class="clip" data-composition-id="scene_04_colofonia" data-composition-src="compositions/scene_04_colofonia.html" data-start="183.252" data-duration="42.381" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene_05_extincion_raee" class="clip" data-composition-id="scene_05_extincion_raee" data-composition-src="compositions/scene_05_extincion_raee.html" data-start="225.633" data-duration="45.861" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene_06_corto_plazo" class="clip" data-composition-id="scene_06_corto_plazo" data-composition-src="compositions/scene_06_corto_plazo.html" data-start="271.494" data-duration="42.421" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene_07_ingenieria" class="clip" data-composition-id="scene_07_ingenieria" data-composition-src="compositions/scene_07_ingenieria.html" data-start="313.915" data-duration="41.541" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene_08_conclusiones" class="clip" data-composition-id="scene_08_conclusiones" data-composition-src="compositions/scene_08_conclusiones.html" data-start="355.456" data-duration="38.381" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <!-- TRACK 2: LOCUCIÓN CHARON -->
+      <audio id="voice-01" class="clip" src="assets/voice/voice_01.wav" data-start="0.2" data-duration="40.971" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-02" class="clip" src="assets/voice/voice_02.wav" data-start="41.621" data-duration="55.171" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-03" class="clip" src="assets/voice/voice_03.wav" data-start="97.242" data-duration="85.560" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-04" class="clip" src="assets/voice/voice_04.wav" data-start="183.252" data-duration="41.931" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-05" class="clip" src="assets/voice/voice_05.wav" data-start="225.633" data-duration="45.411" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-06" class="clip" src="assets/voice/voice_06.wav" data-start="271.494" data-duration="41.971" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-07" class="clip" src="assets/voice/voice_07.wav" data-start="313.915" data-duration="41.091" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-08" class="clip" src="assets/voice/voice_08.wav" data-start="355.456" data-duration="37.931" data-volume="1" data-track-index="2"></audio>
+
+      <!-- TRACK 3: EARSHOT SFX (t_palabra - peak_s, ducked 0.32-0.38) -->
+      <audio id="sfx-intro" class="clip" src="assets/sfx/card_pop.wav" data-start="0.22" data-duration="0.09" data-volume="0.38" data-track-index="3"></audio>
+      <audio id="sfx-kpi" class="clip" src="assets/sfx/card_pop.wav" data-start="14.97" data-duration="0.09" data-volume="0.36" data-track-index="3"></audio>
+      <audio id="sfx-cut-2" class="clip" src="assets/sfx/scene_cut.wav" data-start="41.38" data-duration="0.39" data-volume="0.38" data-track-index="3"></audio>
+      <audio id="sfx-cut-3" class="clip" src="assets/sfx/scene_cut.wav" data-start="97.00" data-duration="0.39" data-volume="0.38" data-track-index="3"></audio>
+      <audio id="sfx-formula" class="clip" src="assets/sfx/card_pop.wav" data-start="108.91" data-duration="0.09" data-volume="0.38" data-track-index="3"></audio>
+      <audio id="sfx-r15-warn" class="clip" src="assets/sfx/alert_warn.wav" data-start="148.70" data-duration="0.68" data-volume="0.34" data-track-index="3"></audio>
+      <audio id="sfx-cut-4" class="clip" src="assets/sfx/scene_cut.wav" data-start="183.01" data-duration="0.39" data-volume="0.38" data-track-index="3"></audio>
+      <audio id="sfx-myth-strike" class="clip" src="assets/sfx/alert_warn.wav" data-start="191.24" data-duration="0.68" data-volume="0.32" data-track-index="3"></audio>
+      <audio id="sfx-cut-5" class="clip" src="assets/sfx/scene_cut.wav" data-start="225.39" data-duration="0.39" data-volume="0.38" data-track-index="3"></audio>
+      <audio id="sfx-fk-ok" class="clip" src="assets/sfx/check_ok.wav" data-start="246.83" data-duration="0.36" data-volume="0.36" data-track-index="3"></audio>
+      <audio id="sfx-cut-6" class="clip" src="assets/sfx/scene_cut.wav" data-start="271.25" data-duration="0.39" data-volume="0.38" data-track-index="3"></audio>
+      <audio id="sfx-slider-ok" class="clip" src="assets/sfx/check_ok.wav" data-start="275.70" data-duration="0.36" data-volume="0.36" data-track-index="3"></audio>
+      <audio id="sfx-cut-7" class="clip" src="assets/sfx/scene_cut.wav" data-start="313.67" data-duration="0.39" data-volume="0.38" data-track-index="3"></audio>
+      <audio id="sfx-ban-warn" class="clip" src="assets/sfx/alert_warn.wav" data-start="339.90" data-duration="0.68" data-volume="0.32" data-track-index="3"></audio>
+      <audio id="sfx-cut-8" class="clip" src="assets/sfx/scene_cut.wav" data-start="355.21" data-duration="0.39" data-volume="0.38" data-track-index="3"></audio>
+      <audio id="sfx-end-ok" class="clip" src="assets/sfx/check_ok.wav" data-start="380.15" data-duration="0.36" data-volume="0.38" data-track-index="3"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.to({}, { duration: 393.837 }, 0);
+      window.__timelines["main"] = mainTl;
+
+      // Fallback automático para Canvas Vivo en localhost:3100
+      if (!window.__hyperframes) {
+        (async () => {
+          const hosts = Array.from(document.querySelectorAll("[data-composition-src]"));
+          const loaded = [];
+          for (const host of hosts) {
+            const src = host.getAttribute("data-composition-src");
+            const compId = host.getAttribute("data-composition-id");
+            const start = parseFloat(host.getAttribute("data-start") || "0");
+            const duration = parseFloat(host.getAttribute("data-duration") || "5");
+            host.style.position = "absolute";
+            host.style.inset = "0";
+            host.style.display = "none";
+            const res = await fetch(src);
+            const html = await res.text();
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const tpl = doc.querySelector("template");
+            if (!tpl) continue;
+            const frag = tpl.content.cloneNode(true);
+            const styleEl = frag.querySelector("style");
+            if (styleEl) {
+              styleEl.textContent = styleEl.textContent.replace(/#root\b/g, `#${compId}`);
+              host.appendChild(styleEl);
+            }
+            const innerRoot = frag.querySelector("#root");
+            if (innerRoot) {
+              innerRoot.removeAttribute("id");
+              innerRoot.style.position = "absolute";
+              innerRoot.style.inset = "0";
+              host.appendChild(innerRoot);
+            }
+            const scriptEl = frag.querySelector("script");
+            if (scriptEl) {
+              const run = document.createElement("script");
+              run.textContent = `(function(){${scriptEl.textContent}})();`;
+              document.body.appendChild(run);
+            }
+            loaded.push({ host, compId, start, duration });
+          }
+          const syncScenes = () => {
+            const t = mainTl.time();
+            for (const s of loaded) {
+              const active = t >= s.start && t < s.start + s.duration;
+              s.host.style.display = active ? "block" : "none";
+              const subTl = window.__timelines[s.compId];
+              if (active && subTl) subTl.time(Math.max(0, Math.min(s.duration, t - s.start)), false);
+            }
+          };
+          mainTl.to({ t: 0 }, { t: 393.837, duration: 393.837, ease: "none", onUpdate: syncScenes }, 0);
+          const origTime = mainTl.time.bind(mainTl);
+          mainTl.time = function (...args) {
+            const r = origTime(...args);
+            if (args.length > 0) syncScenes();
+            return r;
+          };
+          const origSeek = mainTl.seek.bind(mainTl);
+          mainTl.seek = function (...args) {
+            const r = origSeek(...args);
+            syncScenes();
+            return r;
+          };
+          syncScenes();
+        })();
+      }
+    </script>
+  </body>
+</html>

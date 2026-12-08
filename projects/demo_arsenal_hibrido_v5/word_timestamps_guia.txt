@@ -1,0 +1,24 @@
+=== scene_01_hibrido_chroma (dur=18.84s) ===
+  [  0.00s ->   5.96s] En tornos reales de Google Flow y Recorte Chrome aquí, combinamos escenarios fotográficos
+  [  5.96s ->  11.20s] de cine con objetos recortados al instante desde Fondo Verde. Fíjate como este drone
+  [ 11.20s ->  16.90s] vuela con física real y sombra proyectada sobre el estudio, sincronizado palabra por palabra
+  [ 16.90s ->  18.16s] con Faster Whisper.
+
+=== scene_02_rembg_echarts (dur=15.851s) ===
+  [  0.00s ->   3.20s] Recorde inteligentes sin fondo verde y datos vivos.
+  [  3.62s ->   5.78s] Cuando un objeto tiene brillos verdes por dentro,
+  [  6.14s ->   9.62s] la inteligencia artificial de Rembegg lo recorta al limpio en tu procesador.
+  [ 10.08s ->  13.88s] Y al mismo tiempo, e-charts, anima métricas y curvas en tiempo real
+  [ 13.88s ->  15.60s] al ritmo exacto de la narración.
+
+=== scene_03_rough_katex_shiki (dur=18.211s) ===
+  [  0.08s ->   3.72s] Trasos a mano, fórbulas del libro y código profesional.
+  [  4.26s ->   9.74s] Sobre papel fotográfico real, Roth dibuja flechas y círculos a mano alzada en vivo.
+  [ 10.48s ->  13.54s] Catex renderiza ecuaciones matemáticas impecables,
+  [ 14.06s ->  17.84s] mientras Shiki ilumina tu código con estética de editor profesional.
+
+=== scene_04_threejs_payoff (dur=15.011s) ===
+  [  0.00s ->   3.44s] Tres dimensiones reales en web GL y sonido local.
+  [  3.94s ->   8.56s] Y con 3, renderizamos geometría tridimensional real directo en tu computadora,
+  [  8.92s ->  10.64s] sellada con efectos de eUshut.
+  [ 11.04s ->  14.62s] Tu estudio híbrido local sin límites y listo para producir.

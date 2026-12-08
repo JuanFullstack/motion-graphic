@@ -1,0 +1,15 @@
+{
+  "slug": "demo_hyperframes",
+  "order": 99,
+  "title": "Demo Base · Audio-Driven Timing",
+  "category": "Sistema · Demo",
+  "description": "Composicion inicial de verificacion tecnica con tres tarjetas y Charon.",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "voice": "Charon",
+  "mode": "tts",
+  "compositionPath": "index.html",
+  "ttsPath": "scripts_tts/demo_hyperframes.tts",
+  "renderPath": "renders/demo_hyperframes.mp4"
+}

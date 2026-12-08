@@ -1,0 +1,60 @@
+<!-- SCENE:scene_01_problema_ou -->
+### Por qué existen Active Directory y las Unidades Organizativas
+Imaginá administrar cincuenta computadoras en una empresa, configurando cada una a mano.
+Si un empleado pone una clave débil o guarda datos críticos en su disco local, el caos es inmediato.
+Active Directory resuelve esto reuniendo toda la red en un servidor central, llamado Controlador de Dominio.
+En tu trabajo práctico ese servidor se llama versionGui, con el dominio aasoCANOJUAN punto com.
+Fijate en el árbol de la izquierda, dentro de la consola dsa punto msc.
+Ahí creamos una carpeta lógica principal llamada EmpresaNOA, dividida en Administración, Ventas y Tecnología.
+Esas carpetas se llaman Unidades Organizativas, y en el examen tenés que recordar sus dos funciones clave.
+Primero, permiten delegar tareas a distintos técnicos sin darles control total del servidor.
+Segundo, son los contenedores exactos donde vas a enlazar tus Directivas de Grupo.
+
+<!-- SCENE:scene_02_gpc_gpt_lsdou -->
+### Cómo funciona una directiva por dentro y la regla de prioridad
+Una Directiva de Grupo no es un archivo suelto, sino un sistema dividido en dos mitades sincronizadas.
+A la izquierda tenés el contenedor ge pe ce, que guarda los metadatos y el número de versión en la base de datos de Active Directory.
+A la derecha está la plantilla ge pe te, que guarda los archivos reales de configuración dentro de la carpeta compartida SYSVOL.
+Si el número de versión coincide en ambos lados, el cliente sabe que la directiva está actualizada y la aplica.
+Ahora mirá la escalera de cuatro niveles en pantalla: Local, Sitio, Dominio y Unidad Organizativa.
+Esa es la famosa regla de procesamiento ele ese de o u.
+Windows lee las políticas en ese orden exacto, y cuando dos reglas chocan, siempre gana la última que se aplicó.
+Por eso una directiva puesta en la Unidad Organizativa de Ventas pisa a la del Dominio.
+Además, recordá cuándo corre cada parte: lo de Computadora se aplica al encender la máquina, y lo de Usuario al iniciar sesión.
+
+<!-- SCENE:scene_03_seguridad_dominio -->
+### Políticas de contraseñas y bloqueo contra fuerza bruta
+En la consola de directivas de grupo, las reglas de contraseñas y bloqueo de cuentas van obligatoriamente en la raíz del dominio.
+Eso ocurre porque el protocolo Kerberos y el rol de Emulador de Controlador Principal exigen una única política de seguridad para todos.
+Fijate en la ventana de Default Domain Policy en Windows Server dos mil doce erre dos.
+Ahí definimos cinco parámetros concretos de endurecimiento que te conviene memorizar.
+Longitud mínima de diez caracteres, complejidad habilitada con mayúsculas, números y símbolos, y vencimiento cada cuarenta y dos días.
+Debajo, en la política de bloqueo, fijamos el umbral en tres intentos fallidos consecutivos.
+Si alguien falla tres veces seguidas, la cuenta se bloquea automáticamente durante treinta minutos, frenando ataques de fuerza bruta.
+
+<!-- SCENE:scene_04_gpo_ventas -->
+### Personalización del escritorio y redirección de carpetas en Ventas
+Para el departamento de Ventas creamos una directiva específica llamada GPO Ventas Desktop, enlazada únicamente a su Unidad Organizativa.
+Esta directiva controla tres pilares del entorno de trabajo del usuario.
+Primero, fija un fondo de escritorio institucional desde una ruta de red compartida, impidiendo que el empleado lo cambie.
+Segundo, bloquea el acceso al Panel de Control y a la configuración del sistema para evitar cambios accidentales.
+Tercero, activa la Redirección de Carpetas sobre la carpeta Documentos del usuario.
+Así, cada archivo que el vendedor guarda en su computadora se almacena físicamente en el servidor versionGui.
+Eso garantiza copias de seguridad centralizadas y le permite recuperar sus archivos desde cualquier puesto de la empresa.
+
+<!-- SCENE:scene_05_excepcion_powershell -->
+### Excepción para soporte técnico y automatización con PowerShell
+Pero surge un problema práctico: si un técnico de soporte inicia sesión en una máquina de Ventas, no puede quedar bloqueado.
+Para resolverlo usamos Filtrado de Seguridad en la pestaña de Delegación avanzada de la directiva.
+Mirá a la izquierda cómo agregamos al grupo de tecnología y tildamos Denegar en el permiso Aplicar Directiva de Grupo.
+En Windows, un permiso de denegación explícita siempre prevalece sobre cualquier permiso permitido, así que el técnico queda exceptuado.
+Y a la derecha mirá la consola azul de Windows PowerShell en el servidor.
+En vez de hacer cien clics a mano, con cuatro comandos creamos las Unidades Organizativas, los grupos globales, los usuarios y sus membresías de forma automática y repetible.
+
+<!-- SCENE:scene_06_validacion_examen -->
+### Validación en el cliente y resumen clave para defender el trabajo
+Finalmente, pasamos a la estación cliente Windows ocho iniciando sesión con el usuario de ventas ce gomez.
+En la terminal ejecutamos ge pe update barra force para forzar la descarga inmediata de las políticas desde el servidor.
+Luego corremos ge pe result barra erre, que confirma en pantalla que GPO Ventas Desktop se aplicó correctamente.
+Si además el usuario intenta abrir el Panel de Control con control punto exe, Windows muestra el cartel de operación cancelada por restricciones.
+Para cerrar tu repaso, retené cinco ideas clave: la división ge pe ce y ge pe te, la regla ele ese de o u, el bloqueo de tres intentos en Default Domain Policy, que Denegar siempre gana para soporte técnico, y la verificación con ge pe update, ge pe result y erre sop punto msc.

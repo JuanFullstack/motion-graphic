@@ -1,0 +1,82 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.24; }
+    .scrim { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(15,23,42,0.55) 0%, rgba(7,11,20,0.95) 100%); }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.92); border: 1px solid rgba(167,139,250,0.55); font-family: "Space Mono", monospace; font-size: 18px; color: #ddd6fe; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #cbd5e1; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 80.0%; height: 100%; background: #a78bfa; }
+    .header { position: absolute; top: 110px; left: 88px; right: 88px; z-index: 20; }
+    .h-title { font-family: "Archivo Black", sans-serif; font-size: 46px; }
+    .two-col { position: absolute; top: 196px; left: 88px; right: 88px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; z-index: 20; }
+    .col-card { background: rgba(15,23,42,0.92); border: 1px solid rgba(148,163,184,0.3); border-radius: 18px; padding: 22px 28px; }
+    .igdlp-bar { position: absolute; top: 410px; left: 88px; right: 88px; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 18px; z-index: 20; }
+    .step-box { background: rgba(15,23,42,0.94); border: 2px solid #475569; border-radius: 18px; padding: 24px; }
+    .letter { font-family: "Archivo Black", sans-serif; font-size: 44px; line-height: 1; }
+    .sname { font-family: "Space Mono", monospace; font-size: 16px; font-weight: 700; margin-top: 8px; }
+    .sdesc { font-size: 19px; line-height: 1.4; color: #cbd5e1; margin-top: 12px; }
+    .foot-box { position: absolute; bottom: 52px; left: 88px; right: 88px; background: rgba(30,41,59,0.92); border: 1px solid #a78bfa; border-radius: 16px; padding: 18px 28px; font-size: 21px; z-index: 20; }
+  </style>
+  <div id="root" data-composition-id="scene_12_grupos_globales_igdlp" data-width="1920" data-height="1080">
+    <img id="s12-bg" class="bg-img" src="assets/bg/02_dsa_adac_tools.jpg" alt="Active Directory Users and Computers" />
+    <div class="scrim"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 12 / 15</div>
+      <div class="prog-wrap"><span>ESTRATEGIA DE GRUPOS · MODELO IGDLP</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="header">
+      <div class="h-title">¿Por qué Grupos Globales? <span style="color:#a78bfa">Estrategia IGDLP</span></div>
+    </div>
+    <div class="two-col">
+      <div id="s12-ou" class="col-card" style="border-left:6px solid #38bdf8">
+        <div style="font-family:Archivo Black,sans-serif;font-size:26px;color:#38bdf8">Unidades Organizativas (OU)</div>
+        <div style="font-size:20px;color:#cbd5e1;margin-top:8px">Sirven para <strong>organizar objetos</strong>, aplicar <strong>GPOs</strong> y delegar administración. No asignan permisos NTFS.</div>
+      </div>
+      <div id="s12-grp" class="col-card" style="border-left:6px solid #fbbf24">
+        <div style="font-family:Archivo Black,sans-serif;font-size:26px;color:#fbbf24">Grupos de Seguridad</div>
+        <div style="font-size:20px;color:#cbd5e1;margin-top:8px">Sirven para asignar <strong>permisos sobre carpetas/recursos</strong> y realizar <strong>filtrado de GPOs</strong>.</div>
+      </div>
+    </div>
+    <div class="igdlp-bar">
+      <div id="s12-i" class="step-box" style="border-color:#38bdf8">
+        <div class="letter" style="color:#38bdf8">I</div>
+        <div class="sname" style="color:#bae6fd">IDENTIDADES</div>
+        <div class="sdesc">Cuentas individuales:<br /><code>cgomez</code>, <code>auser</code>, <code>tuser</code></div>
+      </div>
+      <div id="s12-g" class="step-box" style="border-color:#a78bfa">
+        <div class="letter" style="color:#a78bfa">G</div>
+        <div class="sname" style="color:#ddd6fe">GRUPOS GLOBALES</div>
+        <div class="sdesc">Agrupan por rol:<br /><code>GG_Ventas</code>, <code>GG_IT_Users</code></div>
+      </div>
+      <div id="s12-dl" class="step-box" style="border-color:#fbbf24">
+        <div class="letter" style="color:#fbbf24">DL</div>
+        <div class="sname" style="color:#fde68a">DOMINIO LOCAL</div>
+        <div class="sdesc">Se vinculan al recurso:<br /><code>DL_Carpetas_Ventas</code></div>
+      </div>
+      <div id="s12-p" class="step-box" style="border-color:#4ade80">
+        <div class="letter" style="color:#4ade80">P</div>
+        <div class="sname" style="color:#bbf7d0">PERMISOS REALES</div>
+        <div class="sdesc">Control NTFS y filtrado de lectura/aplicación de GPOs</div>
+      </div>
+    </div>
+    <div id="s12-foot" class="foot-box">
+      <strong>Ventaja clave:</strong> Si un técnico cambia de puesto o entra un nuevo vendedor, solo actualizas su membresía en el Grupo Global. Mantiene listas de permisos pequeñas, limpias y escalables.
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s12-ou, #s12-grp, #s12-i, #s12-g, #s12-dl, #s12-p, #s12-foot", { opacity: 0, y: 20 });
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s12-bg", { scale: 1.0 }, { scale: 1.06, duration: 62.9, ease: "none" }, 0);
+    tl.fromTo("#s12-ou", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 9.20);
+    tl.fromTo("#s12-grp", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 14.78);
+    tl.fromTo("#s12-i", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 25.04);
+    tl.fromTo("#s12-g", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 27.50);
+    tl.fromTo("#s12-dl", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 35.64);
+    tl.fromTo("#s12-p", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 39.00);
+    tl.fromTo("#s12-foot", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 44.86);
+    window.__timelines["scene_12_grupos_globales_igdlp"] = tl;
+  </script>
+</template>

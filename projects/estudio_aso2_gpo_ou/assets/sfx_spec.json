@@ -1,0 +1,10 @@
+{
+  "sounds": [
+    { "name": "scene_cut", "want": "a soft clean whoosh transition", "sound": "whoosh/sweep" },
+    { "name": "ui_click", "want": "a crisp mouse click on a windows button", "sound": "click/cursor" },
+    { "name": "key_tick", "want": "a bright dry mechanical key tick", "sound": "tick/key" },
+    { "name": "card_pop", "want": "a soft low thump when a card settles", "sound": "thump/door" },
+    { "name": "lock_hit", "want": "a firm clean title impact for a security lock", "sound": "title/bag" },
+    { "name": "check_ok", "want": "a clean camera shutter success confirmation", "sound": "success/shutter" }
+  ]
+}

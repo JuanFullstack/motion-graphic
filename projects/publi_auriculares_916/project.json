@@ -1,0 +1,18 @@
+{
+  "slug": "publi_auriculares_916",
+  "order": 2,
+  "title": "Auriculares Titanio · Spot Cinético 9:16 (17s)",
+  "category": "Publicidad · Producto",
+  "description": "Spot vertical 9:16 de ~17s con tipografia cinetica palabra por palabra, ecualizador SVG vivo, aros luminosos y producto integrado.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "voice": "Fenrir",
+  "style": "Lee en español neutro latinoamericano como locutor comercial de marca tecnológica: voz potente, ritmo ágil, energía vibrante y remate vendedor",
+  "mode": "tts",
+  "introPadSec": 0.05,
+  "tailPauseSec": 0.18,
+  "compositionPath": "projects/publi_auriculares_916/index.html",
+  "ttsPath": "projects/publi_auriculares_916/script.tts",
+  "renderPath": "renders/publi_auriculares_916.mp4"
+}

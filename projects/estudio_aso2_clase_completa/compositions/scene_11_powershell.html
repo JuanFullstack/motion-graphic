@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(850px 550px at 50% 45%, rgba(37,99,235,0.16), transparent 65%), #0b1220; }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.9); border: 1px solid rgba(56,189,248,0.45); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; letter-spacing: 0.08em; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #94a3b8; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 84.6%; height: 100%; background: #38bdf8; }
+    .stage { position: absolute; top: 124px; left: 88px; right: 88px; bottom: 60px; display: flex; flex-direction: column; gap: 20px; }
+    .ps-win { flex: 1; background: #012456; border: 2px solid #60a5fa; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 26px 65px rgba(0,0,0,0.55); }
+    .ps-bar { height: 42px; background: #e2e8f0; color: #0f172a; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-weight: 700; font-size: 16px; }
+    .ps-body { padding: 28px 34px; font-family: "Space Mono", monospace; font-size: 20px; line-height: 1.5; display: flex; flex-direction: column; gap: 18px; }
+    .ps-step { background: rgba(255,255,255,0.06); border-left: 4px solid #38bdf8; padding: 14px 20px; border-radius: 0 10px 10px 0; }
+    .cmd { color: #fde047; font-weight: 700; }
+    .arg { color: #93c5fd; }
+    .val { color: #6ee7b7; }
+  </style>
+  <div id="root" data-composition-id="scene_11_powershell" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 11 / 13</div>
+      <div class="prog-wrap"><span>AUTOMATIZACIÓN CON POWERSHELL</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <div class="ps-win">
+        <div class="ps-bar"><span>Administrator: Windows PowerShell — versionGui</span><span>PS C:\&gt;</span></div>
+        <div class="ps-body">
+          <div id="s11-1" class="ps-step">
+            <div style="color:#94a3b8;font-size:15px"># Paso 1 · Crear OU raíz y subunidades (reorganizable en laboratorio)</div>
+            <div><span class="cmd">New-ADOrganizationalUnit</span> <span class="arg">-Name</span> <span class="val">"EmpresaNOA"</span> <span class="arg">-ProtectedFromAccidentalDeletion</span> <span class="val">$false</span></div>
+            <div style="font-size:16px;color:#cbd5e1">→ Sub-OUs: Administración, Ventas, Tecnología</div>
+          </div>
+          <div id="s11-2" class="ps-step">
+            <div style="color:#94a3b8;font-size:15px"># Paso 2 · Crear Grupos de Seguridad Globales</div>
+            <div><span class="cmd">New-ADGroup</span> <span class="arg">-Name</span> <span class="val">"GG_Ventas"</span> <span class="arg">-GroupScope</span> Global <span class="arg">-GroupCategory</span> Security</div>
+            <div><span class="cmd">New-ADGroup</span> <span class="arg">-Name</span> <span class="val">"GG_IT_Users"</span> <span class="arg">-Path</span> <span class="val">"OU=Tecnologia,OU=EmpresaNOA,..."</span></div>
+          </div>
+          <div id="s11-3" class="ps-step">
+            <div style="color:#94a3b8;font-size:15px"># Paso 3 · Clave compleja (10 chars) y alta de usuarios</div>
+            <div>$Password = ConvertTo-SecureString <span class="val">"a.01234567"</span> -AsPlainText -Force</div>
+            <div><span class="cmd">New-ADUser</span> <span class="arg">-Name</span> <span class="val">"Carlos Gomez"</span> <span class="arg">-SamAccountName</span> <span class="val">"cgomez"</span> <span class="arg">-Enabled</span> $true &nbsp;(y auser, tuser)</div>
+          </div>
+          <div id="s11-4" class="ps-step">
+            <div style="color:#94a3b8;font-size:15px"># Paso 4 · Asignar membresías en segundos</div>
+            <div><span class="cmd">Add-ADGroupMember</span> <span class="arg">-Identity</span> <span class="val">"GG_Ventas"</span> <span class="arg">-Members</span> <span class="val">"cgomez"</span> &nbsp;| &nbsp;<span class="val">"GG_IT_Users"</span> ← <span class="val">"tuser"</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s11-1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5 }, 20.65);
+    tl.fromTo("#s11-2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5 }, 33.5);
+    tl.fromTo("#s11-3", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5 }, 43.35);
+    tl.fromTo("#s11-4", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5 }, 58.0);
+    window.__timelines["scene_11_powershell"] = tl;
+  </script>
+</template>

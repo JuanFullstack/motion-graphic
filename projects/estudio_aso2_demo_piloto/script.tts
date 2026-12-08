@@ -1,0 +1,11 @@
+<!-- SCENE:scene_01_demo -->
+### Por qué existen Active Directory y las Unidades Organizativas
+Imaginá administrar cincuenta computadoras en una empresa, configurando cada una a mano.
+Si un empleado pone una clave débil o guarda datos críticos en su disco local, el caos es inmediato.
+Active Directory resuelve esto reuniendo toda la red en un servidor central, llamado Controlador de Dominio.
+En tu trabajo práctico ese servidor se llama versionGui, con el dominio aasoCANOJUAN punto com.
+Fijate en el árbol de la izquierda, dentro de la consola dsa punto msc.
+Ahí creamos una carpeta lógica principal llamada EmpresaNOA, dividida en Administración, Ventas y Tecnología.
+Esas carpetas se llaman Unidades Organizativas, y en el examen tenés que recordar sus dos funciones clave.
+Primero, permiten delegar tareas a distintos técnicos sin darles control total del servidor.
+Segundo, son los contenedores exactos donde vas a enlazar tus Directivas de Grupo.

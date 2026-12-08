@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Fórmulas Paso a Paso · Parábola, Derivada y Vectores</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #020617;
+        color: #f8fafc;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #020617;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        visibility: hidden;
+        overflow: hidden;
+      }
+      .bg-img {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        opacity: 0.78;
+      }
+      .scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, rgba(2, 6, 23, 0.92) 0%, rgba(2, 6, 23, 0.55) 52%, rgba(2, 6, 23, 0.18) 100%);
+      }
+      .math-panel {
+        position: absolute;
+        top: 64px;
+        left: 72px;
+        width: 920px;
+        background: rgba(10, 17, 34, 0.9);
+        border: 2px solid rgba(56, 189, 248, 0.45);
+        border-radius: 28px;
+        padding: 36px 44px;
+        backdrop-filter: blur(12px);
+      }
+      .kicker {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #38bdf8;
+        margin-bottom: 10px;
+      }
+      .title {
+        font-size: 50px;
+        font-weight: 900;
+        line-height: 1.1;
+        margin-bottom: 24px;
+      }
+      .eq-line {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        background: rgba(2, 6, 23, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        border-radius: 20px;
+        padding: 24px 30px;
+        margin-bottom: 18px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 54px;
+        font-weight: 700;
+        min-height: 108px;
+      }
+      .term {
+        display: inline-flex;
+        align-items: baseline;
+        opacity: 0;
+        transform: translateY(18px) scale(0.9);
+      }
+      .c-cyan { color: #38bdf8; }
+      .c-emerald { color: #34d399; }
+      .c-amber { color: #fbbf24; }
+      .c-slate { color: #e2e8f0; }
+
+      sup, sub {
+        font-size: 0.62em;
+        line-height: 0;
+      }
+
+      .step-chip {
+        display: inline-block;
+        padding: 10px 22px;
+        border-radius: 999px;
+        font-size: 28px;
+        font-weight: 800;
+        background: rgba(56, 189, 248, 0.16);
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        color: #bae6fd;
+        margin-right: 12px;
+        opacity: 0;
+      }
+
+      .progress-bar {
+        position: absolute;
+        left: 60px;
+        right: 60px;
+        bottom: 34px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.15);
+        overflow: hidden;
+        z-index: 30;
+      }
+      .progress-fill {
+        width: 100%;
+        height: 100%;
+        transform-origin: left center;
+        background: linear-gradient(90deg, #38bdf8, #34d399, #fbbf24);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="78.59" data-width="1920" data-height="1080">
+      <!-- ESCENA 1: PARABOLA TERMINO POR TERMINO -->
+      <section id="scene_01" class="clip scene" data-start="0" data-duration="12" data-track-index="0">
+        <img class="bg-img" src="./assets/bridge.jpg" alt="Puente parabolico" />
+        <div class="scrim"></div>
+        <svg style="position:absolute; inset:0; width:1920px; height:1080px;" viewBox="0 0 1920 1080" fill="none">
+          <line id="s1-axis-x" x1="160" y1="815" x2="1800" y2="815" stroke="rgba(148,163,184,0.45)" stroke-width="3" stroke-dasharray="1700" stroke-dashoffset="1700" />
+          <line id="s1-axis-y" x1="1560" y1="220" x2="1560" y2="900" stroke="rgba(148,163,184,0.45)" stroke-width="3" stroke-dasharray="700" stroke-dashoffset="700" />
+          <path id="s1-parabola" d="M 160 806 Q 1080 790 1560 322" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" stroke-dasharray="1600" stroke-dashoffset="1600" />
+          <circle id="s1-pt-c" cx="1560" cy="322" r="16" fill="#fbbf24" opacity="0" />
+        </svg>
+        <div class="math-panel">
+          <div class="kicker">Paso 1 · Ecuación Cuadrática</div>
+          <h1 class="title">Construcción de la Parábola</h1>
+          <div class="eq-line">
+            <span class="term s1-t1 c-slate"><i>f</i>(<i>x</i>) =</span>
+            <span class="term s1-t2 c-cyan"><i>a</i>·<i>x</i><sup>2</sup></span>
+            <span class="term s1-t3 c-emerald">+ <i>b</i>·<i>x</i></span>
+            <span class="term s1-t4 c-amber">+ <i>c</i></span>
+          </div>
+          <div>
+            <span class="step-chip s1-ch1">a·x² Curvatura</span>
+            <span class="step-chip s1-ch2" style="border-color: rgba(52,211,153,0.55); color:#a7f3d0;">b·x Inclinación</span>
+            <span class="step-chip s1-ch3" style="border-color: rgba(251,191,36,0.55); color:#fde68a;">c Altura</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ESCENA 2: DERIVADA PASO A PASO + TANGENTE MOVIL -->
+      <section id="scene_02" class="clip scene" data-start="12" data-duration="11" data-track-index="0">
+        <img class="bg-img" src="./assets/bridge.jpg" alt="Derivada sobre puente" />
+        <div class="scrim"></div>
+        <svg style="position:absolute; inset:0; width:1920px; height:1080px;" viewBox="0 0 1920 1080" fill="none">
+          <path d="M 160 806 Q 1080 790 1560 322" stroke="rgba(56, 189, 248, 0.55)" stroke-width="7" />
+          <g id="s2-tangent" transform="translate(1320, 520) rotate(-36)">
+            <line x1="-200" y1="0" x2="200" y2="0" stroke="#fbbf24" stroke-width="9" stroke-linecap="round" />
+            <circle cx="0" cy="0" r="16" fill="#fbbf24" />
+          </g>
+          <circle id="s2-vertex-ring" cx="300" cy="800" r="34" stroke="#34d399" stroke-width="7" opacity="0" />
+        </svg>
+        <div class="math-panel">
+          <div class="kicker" style="color:#fbbf24;">Paso 2 · Cálculo del Mínimo</div>
+          <h1 class="title">Derivada e Igualación a Cero</h1>
+          <div class="eq-line">
+            <span class="term s2-t1 c-slate"><i>f</i>'(<i>x</i>) =</span>
+            <span class="term s2-t2 c-cyan">2<i>a</i><i>x</i></span>
+            <span class="term s2-t3 c-emerald">+ <i>b</i></span>
+          </div>
+          <div class="eq-line" style="border-color: rgba(52, 211, 153, 0.55);">
+            <span class="term s2-t4 c-amber">2<i>a</i><i>x</i> + <i>b</i> = 0</span>
+            <span class="term s2-t5 c-emerald">⟹ Vértice mínimo</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ESCENA 3: COHETE + VECTORES + PITAGORAS PASO A PASO -->
+      <section id="scene_03" class="clip scene" data-start="23" data-duration="11" data-track-index="0">
+        <img class="bg-img" src="./assets/rocket.jpg" alt="Cohete" style="object-fit: contain; background: #000; opacity: 1;" />
+        <svg style="position:absolute; inset:0; width:1920px; height:1080px;" viewBox="0 0 1920 1080" fill="none">
+          <line id="vec-r" x1="1010" y1="530" x2="1460" y2="190" stroke="#38bdf8" stroke-width="10" stroke-dasharray="600" stroke-dashoffset="600" />
+          <line id="vec-x" x1="1010" y1="530" x2="1460" y2="530" stroke="#34d399" stroke-width="9" stroke-dasharray="500" stroke-dashoffset="500" />
+          <line id="vec-y" x1="1460" y1="530" x2="1460" y2="190" stroke="#fbbf24" stroke-width="9" stroke-dasharray="400" stroke-dashoffset="400" />
+        </svg>
+        <div class="math-panel" style="width: 860px;">
+          <div class="kicker">Paso 3 · Vectores en 2D</div>
+          <h1 class="title">Módulo por Pitágoras</h1>
+          <div class="eq-line" style="font-size: 48px;">
+            <span class="term s3-t1 c-cyan">|<i>v</i>⃗| =</span>
+            <span class="term s3-t2 c-slate">√(</span>
+            <span class="term s3-t3 c-emerald"><i>v</i><sub>x</sub><sup>2</sup></span>
+            <span class="term s3-t4 c-amber">+ <i>v</i><sub>y</sub><sup>2</sup></span>
+            <span class="term s3-t5 c-slate">)</span>
+          </div>
+          <div>
+            <span class="step-chip s3-ch1" style="border-color: rgba(52,211,153,0.6); color:#a7f3d0;">vₓ Alcance horizontal</span>
+            <span class="step-chip s3-ch2" style="border-color: rgba(251,191,36,0.6); color:#fde68a;">vᵧ Ascenso vertical</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="progress-bar"><div class="progress-fill"></div></div>
+
+      <!-- TTS_AUDIO_TRACKS_START -->
+      <audio id="tts-audio-0" src="../../audio_cache/matematica_parabola_puente__s0__charon__c909f20124bd.wav" data-start="0.08" data-duration="24.96" data-volume="1" data-track-index="1" preload="auto"></audio>
+      <audio id="tts-audio-1" src="../../audio_cache/matematica_parabola_puente__s1__charon__074c1a9f5d3c.wav" data-start="25.29" data-duration="21.92" data-volume="1" data-track-index="1" preload="auto"></audio>
+      <audio id="tts-audio-2" src="../../audio_cache/matematica_parabola_puente__s2__charon__51db08423475.wav" data-start="47.46" data-duration="30.88" data-volume="1" data-track-index="1" preload="auto"></audio>
+      <!-- TTS_AUDIO_TRACKS_END -->
+    </div>
+
+    <!-- TTS_TIMELINE_DATA_START -->
+    <script id="tts-timeline-data">
+      window.__TTS_TIMELINE__ = {"docSlug":"matematica_parabola_puente","fps":30,"totalDurationSec":78.59,"scenes":[{"index":0,"id":"scene_01","sceneAnchor":"scene_01","title":"La ecuación aparece paso a paso","startSec":0.08,"endSec":25.29,"audioDurationSec":24.96,"sceneDurationSec":25.21},{"index":1,"id":"scene_02","sceneAnchor":"scene_02","title":"La derivada busca el punto mínimo","startSec":25.29,"endSec":47.46,"audioDurationSec":21.92,"sceneDurationSec":22.17},{"index":2,"id":"scene_03","sceneAnchor":"scene_03","title":"Descomposición de un vector de empuje","startSec":47.46,"endSec":78.59,"audioDurationSec":30.88,"sceneDurationSec":31.13}]};
+    </script>
+    <!-- TTS_TIMELINE_DATA_END -->
+
+    <script>
+      (function () {
+        const data = window.__TTS_TIMELINE__;
+        const totalDur = Math.max(1, Number(data.totalDurationSec) || 34);
+        const rootEl = document.getElementById("root");
+        if (rootEl) rootEl.setAttribute("data-duration", String(totalDur));
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(".progress-fill", { scaleX: 0 }, { scaleX: 1, duration: totalDur, ease: "none" }, 0);
+
+        (data.scenes || []).forEach((sc, idx) => {
+          const el = document.getElementById("scene_0" + (idx + 1));
+          if (!el) return;
+          const start = Number(sc.startSec) || 0;
+          const dur = Math.max(3, Number(sc.sceneDurationSec) || 11);
+          el.setAttribute("data-start", String(start));
+          el.setAttribute("data-duration", String(dur));
+
+          tl.set(el, { visibility: "visible" }, start);
+          tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, start);
+
+          if (idx === 0) {
+            tl.to("#s1-axis-x", { strokeDashoffset: 0, duration: 1.0, ease: "power2.out" }, start + 0.2);
+            tl.to("#s1-axis-y", { strokeDashoffset: 0, duration: 0.9, ease: "power2.out" }, start + 0.4);
+            tl.to("#s1-parabola", { strokeDashoffset: 0, duration: dur * 0.45, ease: "power1.inOut" }, start + 0.8);
+
+            // Aparicion termino por termino sincronizada con la narracion
+            tl.to(".s1-t1", { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, start + dur * 0.22);
+            tl.to(".s1-t2", { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, start + dur * 0.40);
+            tl.to(".s1-ch1", { opacity: 1, duration: 0.35 }, start + dur * 0.42);
+            tl.to(".s1-t3", { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, start + dur * 0.62);
+            tl.to(".s1-ch2", { opacity: 1, duration: 0.35 }, start + dur * 0.64);
+            tl.to(".s1-t4", { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, start + dur * 0.80);
+            tl.to(".s1-ch3", { opacity: 1, duration: 0.35 }, start + dur * 0.82);
+            tl.to("#s1-pt-c", { opacity: 1, duration: 0.35 }, start + dur * 0.82);
+          } else if (idx === 1) {
+            tl.to(".s2-t1", { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, start + dur * 0.22);
+            tl.to(".s2-t2", { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, start + dur * 0.36);
+            tl.to(".s2-t3", { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, start + dur * 0.48);
+
+            tl.fromTo("#s2-tangent",
+              { x: 1320, y: 520, rotation: -36 },
+              { x: 300, y: 800, rotation: 0, duration: dur * 0.45, ease: "power2.inOut" },
+              start + dur * 0.38
+            );
+            tl.to(".s2-t4", { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, start + dur * 0.68);
+            tl.to(".s2-t5", { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, start + dur * 0.82);
+            tl.fromTo("#s2-vertex-ring", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.3, duration: 0.5, ease: "back.out(2)" }, start + dur * 0.82);
+          } else if (idx === 2) {
+            tl.to("#vec-r", { strokeDashoffset: 0, duration: 1.1, ease: "power2.out" }, start + dur * 0.15);
+            tl.to(".s3-t1", { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, start + dur * 0.22);
+            tl.to("#vec-x", { strokeDashoffset: 0, duration: 1.0, ease: "power2.out" }, start + dur * 0.35);
+            tl.to(".s3-ch1", { opacity: 1, duration: 0.35 }, start + dur * 0.38);
+            tl.to("#vec-y", { strokeDashoffset: 0, duration: 1.0, ease: "power2.out" }, start + dur * 0.50);
+            tl.to(".s3-ch2", { opacity: 1, duration: 0.35 }, start + dur * 0.52);
+
+            tl.to(".s3-t2", { opacity: 1, y: 0, scale: 1, duration: 0.35 }, start + dur * 0.66);
+            tl.to(".s3-t3", { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, start + dur * 0.72);
+            tl.to(".s3-t4", { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, start + dur * 0.80);
+            tl.to(".s3-t5", { opacity: 1, y: 0, scale: 1, duration: 0.35 }, start + dur * 0.86);
+          }
+
+          if (idx < (data.scenes.length - 1)) {
+            tl.to(el, { opacity: 0, duration: 0.28, ease: "power2.in" }, start + dur - 0.3);
+            tl.set(el, { visibility: "hidden" }, start + dur);
+          }
+        });
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>

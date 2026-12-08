@@ -1,0 +1,19 @@
+<!-- SCENE:scene_01_hibrido_chroma -->
+### Entornos reales de Google Flow y recorte Chroma Key
+Combinamos escenarios fotográficos de cine con objetos recortados al instante desde fondo verde.
+Fijate cómo este dron vuela con física real y sombra proyectada sobre el estudio, sincronizado palabra por palabra con faster whisper.
+
+<!-- SCENE:scene_02_rembg_echarts -->
+### Recorte inteligente sin fondo verde y datos vivos
+Cuando un objeto tiene brillos verdes por dentro, la inteligencia artificial de rembg lo recorta limpio en tu procesador.
+Y al mismo tiempo, ECharts anima métricas y curvas en tiempo real al ritmo exacto de la narración.
+
+<!-- SCENE:scene_03_rough_katex_shiki -->
+### Trazos a mano, fórmulas de libro y código profesional
+Sobre papel fotográfico real, Rough dibuja flechas y círculos a mano alzada en vivo.
+KaTeX renderiza ecuaciones matemáticas impecables, mientras Shiki ilumina tu código con estética de editor profesional.
+
+<!-- SCENE:scene_04_threejs_payoff -->
+### Tres dimensiones reales en WebGL y sonido local
+Y con Three renderizamos geometría tridimensional real directo en tu computadora, sellada con efectos de Earshot.
+Tu estudio híbrido local, sin límites y listo para producir.

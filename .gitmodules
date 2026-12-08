@@ -1,0 +1,6 @@
+[submodule "skills/lemo-opuscar"]
+	path = skills/lemo-opuscar
+	url = https://github.com/lemomo-ai/lemo-opuscar
+[submodule "skills/pixelfx"]
+	path = skills/pixelfx
+	url = https://github.com/patch-gg/pixelfx

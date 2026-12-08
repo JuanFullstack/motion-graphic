@@ -1,0 +1,18 @@
+{
+  "slug": "estudio_aso2_clase_completa",
+  "order": -3,
+  "title": "ASOII Clase Completa (13 Escenas) · GPO, OU y Windows Server 2012 R2",
+  "category": "Facultad · Sistemas Operativos",
+  "description": "Clase completa de ~13 minutos con voz Charon y SFX de Earshot cubriendo el 100% del informe de ASOII: AD DS, OUs vs Grupos, GPC/GPT, LSDOU, Kerberos, Bloqueo, GPO_Ventas_Desktop, Deny > Allow, PowerShell, validación Windows 8, Tabla 1 y Central Store.",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "voice": "Charon",
+  "style": "Lee en español neutro latinoamericano con energía amable, ritmo fluido y cercanía, explicando de forma clara y atrapante como en una clase particular",
+  "mode": "tts",
+  "introPadSec": 0.2,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/estudio_aso2_clase_completa/index.html",
+  "ttsPath": "projects/estudio_aso2_clase_completa/script.tts",
+  "renderPath": "renders/estudio_aso2_clase_completa.mp4"
+}

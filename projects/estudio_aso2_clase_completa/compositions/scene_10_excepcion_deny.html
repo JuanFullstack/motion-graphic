@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(850px 550px at 24% 25%, rgba(16,185,129,0.12), transparent 65%), #0b1220; }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.9); border: 1px solid rgba(56,189,248,0.45); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; letter-spacing: 0.08em; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #94a3b8; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 76.9%; height: 100%; background: #38bdf8; }
+    .stage { position: absolute; top: 124px; left: 88px; right: 88px; bottom: 60px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: stretch; }
+    .ws-win { background: #fff; border: 2px solid #5ba4e5; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; color: #0f172a; }
+    .ws-bar { height: 40px; background: #b8d8f8; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-weight: 700; font-size: 15px; border-bottom: 1px solid #8ebce8; }
+    .ws-body { padding: 26px; display: flex; flex-direction: column; gap: 18px; font-size: 18px; }
+    .dacl-box { border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+    .dacl-h { display: grid; grid-template-columns: 1fr 90px 90px; background: #f1f5f9; padding: 10px 14px; font-weight: 700; border-bottom: 1px solid #cbd5e1; }
+    .dacl-r { display: grid; grid-template-columns: 1fr 90px 90px; padding: 14px; border-bottom: 1px solid #e2e8f0; align-items: center; }
+    .chk { width: 22px; height: 22px; border: 2px solid #64748b; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; margin: 0 auto; }
+    .chk-deny { border-color: #dc2626; background: #fee2e2; color: #b91c1c; }
+    .right { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .card { background: rgba(15,23,42,0.92); border: 1px solid rgba(148,163,184,0.28); border-radius: 20px; padding: 26px; }
+    .rule-gold { background: rgba(245,158,11,0.16); border: 2px solid #f59e0b; border-radius: 20px; padding: 26px; }
+  </style>
+  <div id="root" data-composition-id="scene_10_excepcion_deny" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 10 / 13</div>
+      <div class="prog-wrap"><span>EXCEPCIÓN TI: SECURITY FILTERING</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <div id="s10-win" class="ws-win">
+        <div class="ws-bar"><span>GPO_Ventas_Desktop — Delegation → Advanced (DACL)</span><span>gpmc.msc</span></div>
+        <div class="ws-body">
+          <div style="font-weight:700">Group or user names:</div>
+          <div style="padding:12px 16px;background:#eff6ff;border:1px solid #3b82f6;border-radius:6px;font-weight:700">👥 GG_IT_Users (aasoCANOJUAN\GG_IT_Users)</div>
+          <div style="font-weight:700">Permissions for GG_IT_Users:</div>
+          <div class="dacl-box">
+            <div class="dacl-h"><span>Permission</span><span style="text-align:center">Allow</span><span style="text-align:center">Deny</span></div>
+            <div class="dacl-r"><span>Read</span><span class="chk">✓</span><span class="chk"></span></div>
+            <div id="s10-row" class="dacl-r" style="background:#fef2f2;font-weight:700"><span>Apply Group Policy</span><span class="chk"></span><span id="s10-deny" class="chk chk-deny">✓</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="right">
+        <div id="s10-p1" class="card">
+          <div style="font-family:Space Mono,monospace;font-size:15px;color:#38bdf8;margin-bottom:8px">ESCENARIO REAL</div>
+          <div style="font-size:22px;line-height:1.4">Si el técnico <strong>tuser</strong> inicia sesión en Ventas, necesita usar Panel de Control y diagnósticos.</div>
+        </div>
+        <div id="s10-p2" class="rule-gold">
+          <div style="font-family:Archivo Black,sans-serif;font-size:34px;color:#fde047;margin-bottom:8px">REGLA: DENY &gt; ALLOW</div>
+          <div style="font-size:22px;line-height:1.4;color:#fef3c7">En Windows, una denegación explícita siempre gana sobre cualquier permiso permitido.</div>
+        </div>
+        <div id="s10-p3" class="card" style="border-color:rgba(16,185,129,0.5);background:rgba(16,185,129,0.12);font-size:21px">
+          ✔ <strong>tuser (GG_IT_Users):</strong> omite la GPO.<br />✔ <strong>cgomez (Ventas):</strong> sigue protegido.
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s10-win", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5 }, 18.35);
+    tl.fromTo("#s10-deny", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 34.8);
+    tl.fromTo("#s10-p2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.4)" }, 45.35);
+    tl.fromTo("#s10-p3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45 }, 50.0);
+    window.__timelines["scene_10_excepcion_deny"] = tl;
+  </script>
+</template>

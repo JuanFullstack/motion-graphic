@@ -1,0 +1,18 @@
+{
+  "slug": "estudio_aso2_demo_piloto",
+  "order": -2,
+  "title": "ASOII Estudio (Demo Piloto) · Active Directory, OU y dsa.msc",
+  "category": "Facultad · Sistemas Operativos",
+  "description": "Demo piloto didáctica con voz Charon, entorno fiel de Windows Server 2012 R2 (dsa.msc con EmpresaNOA) y SFX de Earshot para estudiar ASOII.",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "voice": "Charon",
+  "style": "Lee en español neutro latinoamericano con energía amable, ritmo fluido y cercanía, explicando de forma clara y atrapante como en una clase particular",
+  "mode": "tts",
+  "introPadSec": 0.2,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/estudio_aso2_demo_piloto/index.html",
+  "ttsPath": "projects/estudio_aso2_demo_piloto/script.tts",
+  "renderPath": "renders/estudio_aso2_demo_piloto.mp4"
+}

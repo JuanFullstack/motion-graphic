@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,11,20,0.94) 0%, rgba(7,11,20,0.82) 55%, rgba(7,11,20,0.28) 100%); }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.92); border: 1px solid rgba(56,189,248,0.55); font-family: "Space Mono", monospace; font-size: 18px; color: #bae6fd; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #cbd5e1; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 93.3%; height: 100%; background: #38bdf8; }
+    .left-col { position: absolute; top: 120px; left: 88px; width: 1040px; display: flex; flex-direction: column; gap: 16px; z-index: 20; }
+    .h-title { font-family: "Archivo Black", sans-serif; font-size: 42px; margin-bottom: 4px; }
+    .cmd-box { background: rgba(15,23,42,0.94); border: 1px solid rgba(56,189,248,0.45); border-left: 6px solid #38bdf8; border-radius: 14px; padding: 16px 22px; }
+    .cmd-label { font-family: "Space Mono", monospace; font-size: 15px; color: #7dd3fc; font-weight: 700; margin-bottom: 6px; }
+    .cmd-code { font-family: "Space Mono", monospace; font-size: 18px; color: #f8fafc; line-height: 1.4; }
+    .ready-badge { background: rgba(20,83,45,0.92); border: 1px solid #4ade80; border-radius: 14px; padding: 14px 22px; font-size: 20px; }
+  </style>
+  <div id="root" data-composition-id="scene_14_powershell_entorno_real" data-width="1920" data-height="1080">
+    <img id="s14-bg" class="bg-img" src="assets/bg/06_powershell_creando_ad.jpg" alt="PowerShell y Active Directory en paralelo" />
+    <div class="scrim"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 14 / 15</div>
+      <div class="prog-wrap"><span>AUTOMATIZACIÓN · POWERSHELL EN VIVO</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="left-col">
+      <div class="h-title">Despliegue en consola: <span style="color:#38bdf8">De comandos a <code>dsa.msc</code></span></div>
+      <div id="s14-1" class="cmd-box">
+        <div class="cmd-label">PASO 1 · CREAR ESTRUCTURA DE OUs</div>
+        <div class="cmd-code">New-ADOrganizationalUnit -Name "EmpresaNOA" -ProtectedFromAccidentalDeletion $false</div>
+      </div>
+      <div id="s14-2" class="cmd-box" style="border-left-color:#a78bfa">
+        <div class="cmd-label" style="color:#ddd6fe">PASO 2 · GRUPOS DE SEGURIDAD GLOBALES</div>
+        <div class="cmd-code">New-ADGroup -Name "GG_Ventas" -GroupScope Global · New-ADGroup -Name "GG_IT_Users"</div>
+      </div>
+      <div id="s14-3" class="cmd-box" style="border-left-color:#fbbf24">
+        <div class="cmd-label" style="color:#fde68a">PASO 3 · CONTRASEÑA SEGURA Y USUARIOS</div>
+        <div class="cmd-code">$Password = ConvertTo-SecureString "a.01234567" -AsPlainText -Force<br />New-ADUser -Name "Carlos Gomez" -SamAccountName "cgomez" (+ auser, tuser)</div>
+      </div>
+      <div id="s14-4" class="cmd-box" style="border-left-color:#4ade80">
+        <div class="cmd-label" style="color:#86efac">PASO 4 · ASIGNAR MEMBRESÍAS</div>
+        <div class="cmd-code">Add-ADGroupMember -Identity "GG_Ventas" -Members "cgomez" (y tuser → GG_IT_Users)</div>
+      </div>
+      <div id="s14-ok" class="ready-badge">
+        <strong>Árbol verificado en <code>dsa.msc</code>:</strong> En segundos toda la jerarquía organizativa queda lista sin errores manuales.
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s14-1, #s14-2, #s14-3, #s14-4, #s14-ok", { opacity: 0, x: -24 });
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s14-bg", { scale: 1.0 }, { scale: 1.07, duration: 58.3, ease: "none" }, 0);
+    tl.fromTo("#s14-1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45 }, 12.14);
+    tl.fromTo("#s14-2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45 }, 21.82);
+    tl.fromTo("#s14-3", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45 }, 30.00);
+    tl.fromTo("#s14-4", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45 }, 41.18);
+    tl.fromTo("#s14-ok", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45 }, 45.84);
+    window.__timelines["scene_14_powershell_entorno_real"] = tl;
+  </script>
+</template>

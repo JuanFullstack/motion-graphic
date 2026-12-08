@@ -1,0 +1,2219 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riesgos Laborales en Laboratorios Mixtos · UNT FACET (Presentación)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #050811;
+        color: #f8fafc;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        user-select: none;
+      }
+      #viewport {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      #stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        transform-origin: center center;
+        overflow: hidden;
+        background: #0b1120;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+      }
+      .slide-layer {
+        position: absolute !important;
+        inset: 0 !important;
+        display: none;
+      }
+      .slide-layer.active {
+        display: block;
+      }
+      /* HUD de Presentación */
+      #hud {
+        position: fixed;
+        right: 22px;
+        bottom: 20px;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(11, 17, 32, 0.84);
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        backdrop-filter: blur(10px);
+        color: #e2e8f0;
+        font-family: "Space Mono", monospace;
+        font-size: 13px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      }
+      .hud-btn {
+        background: rgba(30, 41, 59, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        color: #f8fafc;
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+      .hud-btn:hover {
+        background: rgba(6, 182, 212, 0.25);
+        border-color: #22d3ee;
+      }
+      #hud-info {
+        padding: 0 8px;
+        color: #94a3b8;
+        white-space: nowrap;
+      }
+      #notes-box {
+        position: fixed;
+        left: 24px;
+        bottom: 20px;
+        max-width: 680px;
+        z-index: 9999;
+        padding: 14px 20px;
+        border-radius: 14px;
+        background: rgba(11, 17, 32, 0.92);
+        border: 1px solid rgba(34, 211, 238, 0.45);
+        color: #e2e8f0;
+        font-size: 15px;
+        line-height: 1.45;
+        display: none;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      }
+      #notes-box.open {
+        display: block;
+      }
+      #notes-title {
+        font-family: "Space Mono", monospace;
+        font-size: 12px;
+        font-weight: 700;
+        color: #22d3ee;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+      }
+
+/* === scene_01_alcance === */
+#scene_01_alcance {
+          position: relative;
+          width: 1920px;
+          height: 1080px;
+          overflow: hidden;
+          background: #0b1120;
+          color: #f8fafc;
+          font-family: "Inter", sans-serif;
+        }#scene_01_alcance .bg-img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transform-origin: center center;
+        }#scene_01_alcance .scrim {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            105deg,
+            rgba(11, 17, 32, 0.92) 0%,
+            rgba(11, 17, 32, 0.72) 52%,
+            rgba(11, 17, 32, 0.48) 100%
+          );
+        }#scene_01_alcance .safe {
+          position: absolute;
+          inset: 64px 96px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }#scene_01_alcance .top-block {
+          max-width: 1080px;
+        }#scene_01_alcance .pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          padding: 10px 22px;
+          border-radius: 999px;
+          background: rgba(6, 182, 212, 0.16);
+          border: 1px solid rgba(6, 182, 212, 0.55);
+          color: #67e8f9;
+          font-family: "Space Mono", monospace;
+          font-size: 18px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          margin-bottom: 24px;
+        }#scene_01_alcance .title {
+          font-family: "Archivo Black", sans-serif;
+          font-size: 64px;
+          line-height: 1.06;
+          letter-spacing: -0.02em;
+          color: #ffffff;
+          text-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+          margin-bottom: 18px;
+        }#scene_01_alcance .subtitle {
+          font-size: 26px;
+          line-height: 1.4;
+          color: #cbd5e1;
+          max-width: 860px;
+        }#scene_01_alcance .kpi-row {
+          display: flex;
+          gap: 24px;
+          margin-top: 32px;
+        }#scene_01_alcance .kpi-card {
+          background: rgba(15, 23, 42, 0.85);
+          border: 1px solid rgba(148, 163, 184, 0.25);
+          border-left: 5px solid #06b6d4;
+          border-radius: 16px;
+          padding: 20px 30px;
+          display: flex;
+          align-items: center;
+          gap: 20px;
+          box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }#scene_01_alcance .kpi-num {
+          font-family: "Archivo Black", sans-serif;
+          font-size: 52px;
+          color: #22d3ee;
+          line-height: 1;
+        }#scene_01_alcance .kpi-label {
+          font-size: 20px;
+          font-weight: 700;
+          color: #f1f5f9;
+        }#scene_01_alcance .kpi-sub {
+          font-size: 15px;
+          color: #94a3b8;
+          margin-top: 4px;
+        }#scene_01_alcance .bottom-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 28px;
+          margin-top: 28px;
+        }#scene_01_alcance .zone-card {
+          background: rgba(15, 23, 42, 0.88);
+          border: 1px solid rgba(148, 163, 184, 0.28);
+          border-radius: 20px;
+          padding: 26px 32px;
+          box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+        }#scene_01_alcance .zone-card.elec {
+          border-top: 4px solid #f59e0b;
+        }#scene_01_alcance .zone-card.info {
+          border-top: 4px solid #06b6d4;
+        }#scene_01_alcance .zone-tag {
+          font-family: "Space Mono", monospace;
+          font-size: 16px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          margin-bottom: 10px;
+        }#scene_01_alcance .elec .zone-tag {
+          color: #fbbf24;
+        }#scene_01_alcance .info .zone-tag {
+          color: #22d3ee;
+        }#scene_01_alcance .zone-title {
+          font-size: 26px;
+          font-weight: 800;
+          margin-bottom: 8px;
+          color: #ffffff;
+        }#scene_01_alcance .zone-desc {
+          font-size: 20px;
+          line-height: 1.45;
+          color: #cbd5e1;
+        }#scene_01_alcance .legal-bar {
+          margin-top: 20px;
+          background: rgba(16, 185, 129, 0.14);
+          border: 1px solid rgba(16, 185, 129, 0.45);
+          border-radius: 14px;
+          padding: 16px 26px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-size: 20px;
+          font-weight: 600;
+          color: #6ee7b7;
+        }#scene_01_alcance .legal-code {
+          font-family: "Space Mono", monospace;
+          font-weight: 700;
+          color: #a7f3d0;
+        }
+      
+/* === scene_02_problema === */
+#scene_02_problema {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0b1120;
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+    }#scene_02_problema .bg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+    }#scene_02_problema .scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 72% 52%, rgba(11, 17, 32, 0.72) 0%, rgba(11, 17, 32, 0.94) 70%);
+    }#scene_02_problema .safe {
+      position: absolute;
+      inset: 58px 88px;
+      display: grid;
+      grid-template-columns: 790px 1fr;
+      gap: 56px;
+      align-items: center;
+    }#scene_02_problema .left-col {
+      display: flex;
+      flex-direction: column;
+    }#scene_02_problema .eyebrow {
+      font-family: "Space Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #f87171;
+      margin-bottom: 10px;
+    }#scene_02_problema .heading {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 46px;
+      line-height: 1.08;
+      color: #ffffff;
+      margin-bottom: 24px;
+    }#scene_02_problema .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }#scene_02_problema .foco-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-left: 6px solid #ef4444;
+      border-radius: 14px;
+      padding: 16px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }#scene_02_problema .foco-card.warn {
+      border-left-color: #f59e0b;
+    }#scene_02_problema .num-badge {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }#scene_02_problema .warn .num-badge {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+    }#scene_02_problema .foco-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }#scene_02_problema .foco-desc {
+      font-size: 17px;
+      line-height: 1.38;
+      color: #cbd5e1;
+    }#scene_02_problema .right-stage {
+      position: relative;
+      height: 820px;
+      border-radius: 28px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }#scene_02_problema .prop-slide {
+      position: absolute;
+      inset: 40px 40px 100px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }#scene_02_problema .prop-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.72));
+    }#scene_02_problema .prop-caption {
+      position: absolute;
+      left: 32px;
+      right: 32px;
+      bottom: 28px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      background: rgba(11, 17, 32, 0.92);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      font-family: "Space Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fecaca;
+      text-align: center;
+    }
+  
+/* === scene_03_matriz === */
+#scene_03_matriz {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: radial-gradient(circle at 22% 25%, #16223b 0%, #0b1120 72%);
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+    }#scene_03_matriz .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }#scene_03_matriz .safe {
+      position: absolute;
+      inset: 52px 88px;
+      display: flex;
+      flex-direction: column;
+    }#scene_03_matriz .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }#scene_03_matriz .eyebrow {
+      font-family: "Space Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #22d3ee;
+      margin-bottom: 8px;
+    }#scene_03_matriz .heading {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 44px;
+      line-height: 1.08;
+      color: #ffffff;
+    }#scene_03_matriz .formula-box {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(34, 211, 238, 0.48);
+      border-radius: 18px;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }#scene_03_matriz .formula-eq {
+      font-family: "Space Mono", monospace;
+      font-size: 42px;
+      font-weight: 700;
+      color: #22d3ee;
+      white-space: nowrap;
+    }#scene_03_matriz .formula-scales {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 16px;
+      color: #cbd5e1;
+    }#scene_03_matriz .scale-pill {
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.85);
+      border-left: 4px solid #64748b;
+    }#scene_03_matriz .scale-pill.active-p { border-left-color: #22d3ee; background: rgba(6, 182, 212, 0.16); color: #ffffff; }#scene_03_matriz .scale-pill.active-c { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.16); color: #ffffff; }#scene_03_matriz .main-split {
+      display: grid;
+      grid-template-columns: 740px 1fr;
+      gap: 40px;
+      flex: 1;
+      align-items: start;
+    }#scene_03_matriz .matrix-panel {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 22px;
+      padding: 26px;
+    }#scene_03_matriz .panel-title {
+      font-family: "Space Mono", monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }#scene_03_matriz .matrix-grid {
+      display: grid;
+      grid-template-columns: 70px repeat(5, 1fr);
+      gap: 8px;
+      align-items: center;
+    }#scene_03_matriz .m-axis {
+      font-family: "Space Mono", monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-align: center;
+    }#scene_03_matriz .m-cell {
+      height: 82px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: "Space Mono", monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      opacity: 0.55;
+    }#scene_03_matriz .c-low { background: rgba(16, 185, 129, 0.25); border: 1px solid rgba(16, 185, 129, 0.45); color: #a7f3d0; }#scene_03_matriz .c-mod { background: rgba(245, 158, 11, 0.26); border: 1px solid rgba(245, 158, 11, 0.5); color: #fde68a; }#scene_03_matriz .c-high { background: rgba(239, 68, 68, 0.35); border: 1px solid rgba(239, 68, 68, 0.65); color: #fecaca; }#scene_03_matriz .m-cell.lit-high { opacity: 1; background: #ef4444; border: 3px solid #ffffff; color: #ffffff; box-shadow: 0 0 26px rgba(239, 68, 68, 0.9); }#scene_03_matriz .m-cell.lit-mod { opacity: 1; background: #d97706; border: 3px solid #fde68a; color: #ffffff; box-shadow: 0 0 20px rgba(245, 158, 11, 0.75); }#scene_03_matriz .m-cell.lit-sev { opacity: 1; background: rgba(239, 68, 68, 0.65); border: 3px solid #f59e0b; color: #ffffff; box-shadow: 0 0 22px rgba(245, 158, 11, 0.85); }#scene_03_matriz .m-cell.lit-low { opacity: 1; background: #059669; border: 3px solid #a7f3d0; color: #ffffff; box-shadow: 0 0 18px rgba(16, 185, 129, 0.75); }#scene_03_matriz .legend-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+    }#scene_03_matriz .leg-pill {
+      padding: 9px 10px;
+      border-radius: 10px;
+    }#scene_03_matriz .ranking-panel {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 22px;
+      padding: 26px 32px;
+    }#scene_03_matriz .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }#scene_03_matriz .bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }#scene_03_matriz .bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 19px;
+      font-weight: 700;
+    }#scene_03_matriz .bar-score {
+      font-family: "Space Mono", monospace;
+      font-size: 18px;
+    }#scene_03_matriz .bar-track {
+      height: 22px;
+      width: 100%;
+      background: rgba(30, 41, 59, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+    }#scene_03_matriz .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }#scene_03_matriz .fill-high { background: linear-gradient(90deg, #dc2626, #f87171); }#scene_03_matriz .fill-mod { background: linear-gradient(90deg, #d97706, #fbbf24); }#scene_03_matriz .fill-sev { background: linear-gradient(90deg, #f59e0b, #ef4444); }#scene_03_matriz .fill-low { background: linear-gradient(90deg, #059669, #34d399); }
+  
+/* === scene_04_colofonia === */
+#scene_04_colofonia {
+          position: relative;
+          width: 1920px;
+          height: 1080px;
+          overflow: hidden;
+          background: radial-gradient(circle at 28% 55%, #16243d 0%, #0b1120 70%);
+          color: #f8fafc;
+          font-family: "Inter", sans-serif;
+        }#scene_04_colofonia .safe {
+          position: absolute;
+          inset: 60px 92px;
+          display: grid;
+          grid-template-columns: 780px 1fr;
+          gap: 64px;
+          align-items: center;
+        }#scene_04_colofonia .left-stage {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+        }#scene_04_colofonia .eyebrow {
+          font-family: "Space Mono", monospace;
+          font-size: 18px;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          color: #22d3ee;
+          margin-bottom: 10px;
+        }#scene_04_colofonia .heading {
+          font-family: "Archivo Black", sans-serif;
+          font-size: 46px;
+          line-height: 1.08;
+          color: #ffffff;
+          margin-bottom: 24px;
+        }#scene_04_colofonia .myth-wrap {
+          position: relative;
+          display: inline-block;
+          background: rgba(239, 68, 68, 0.14);
+          border: 1px solid rgba(239, 68, 68, 0.45);
+          border-radius: 14px;
+          padding: 14px 26px;
+          font-family: "Space Mono", monospace;
+          font-size: 24px;
+          font-weight: 700;
+          color: #fca5a5;
+          margin-bottom: 24px;
+        }#scene_04_colofonia .strike-svg {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+        }#scene_04_colofonia .prop-cautin {
+          width: 720px;
+          height: auto;
+          filter: drop-shadow(0 26px 36px rgba(0, 0, 0, 0.65));
+        }#scene_04_colofonia .right-thermo {
+          background: rgba(15, 23, 42, 0.88);
+          border: 1px solid rgba(148, 163, 184, 0.24);
+          border-radius: 24px;
+          padding: 36px 40px;
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+          box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+        }#scene_04_colofonia .thermo-title {
+          font-family: "Space Mono", monospace;
+          font-size: 18px;
+          font-weight: 700;
+          color: #94a3b8;
+          letter-spacing: 0.08em;
+        }#scene_04_colofonia .temp-band {
+          border-radius: 18px;
+          padding: 24px 28px;
+          border: 1px solid rgba(148, 163, 184, 0.25);
+          background: rgba(30, 41, 59, 0.65);
+          display: flex;
+          align-items: center;
+          gap: 26px;
+        }#scene_04_colofonia .temp-band.lead { border-left: 8px solid #64748b; }#scene_04_colofonia .temp-band.iron { border-left: 8px solid #f59e0b; }#scene_04_colofonia .temp-band.rosin {
+          border-left: 8px solid #ef4444;
+          background: rgba(239, 68, 68, 0.14);
+          border-color: rgba(239, 68, 68, 0.55);
+        }#scene_04_colofonia .temp-val {
+          font-family: "Archivo Black", sans-serif;
+          font-size: 36px;
+          min-width: 210px;
+          line-height: 1.05;
+        }#scene_04_colofonia .lead .temp-val { color: #94a3b8; }#scene_04_colofonia .iron .temp-val { color: #fbbf24; }#scene_04_colofonia .rosin .temp-val { color: #f87171; }#scene_04_colofonia .band-title {
+          font-size: 24px;
+          font-weight: 800;
+          color: #ffffff;
+          margin-bottom: 6px;
+        }#scene_04_colofonia .band-desc {
+          font-size: 19px;
+          line-height: 1.4;
+          color: #cbd5e1;
+        }
+      
+/* === scene_05_extincion_raee === */
+#scene_05_extincion_raee {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0b1120;
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+    }#scene_05_extincion_raee .bg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+    }#scene_05_extincion_raee .scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.78);
+    }#scene_05_extincion_raee .safe {
+      position: absolute;
+      inset: 54px 88px;
+      display: flex;
+      flex-direction: column;
+    }#scene_05_extincion_raee .eyebrow {
+      font-family: "Space Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #22d3ee;
+      margin-bottom: 8px;
+    }#scene_05_extincion_raee .heading {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 46px;
+      line-height: 1.08;
+      color: #ffffff;
+      margin-bottom: 24px;
+    }#scene_05_extincion_raee .split-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }#scene_05_extincion_raee .card {
+      background: rgba(15, 23, 42, 0.92);
+      border-radius: 22px;
+      padding: 28px 34px;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }#scene_05_extincion_raee .card-co2 {
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      border-top: 6px solid #ef4444;
+    }#scene_05_extincion_raee .card-fk {
+      border: 1px solid rgba(6, 182, 212, 0.55);
+      border-top: 6px solid #06b6d4;
+      position: relative;
+    }#scene_05_extincion_raee .card-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }#scene_05_extincion_raee .card-co2 .card-tag { color: #f87171; }#scene_05_extincion_raee .card-fk .card-tag { color: #22d3ee; }#scene_05_extincion_raee .card-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 30px;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }#scene_05_extincion_raee .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 20px;
+      line-height: 1.38;
+      color: #e2e8f0;
+    }#scene_05_extincion_raee .bullet-item {
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(30, 41, 59, 0.75);
+    }#scene_05_extincion_raee .card-co2 .bullet-item { border-left: 4px solid #ef4444; }#scene_05_extincion_raee .card-fk .bullet-item { border-left: 4px solid #06b6d4; }#scene_05_extincion_raee .prop-ext {
+      position: absolute;
+      right: 22px;
+      bottom: 18px;
+      width: 160px;
+      height: auto;
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.65));
+    }#scene_05_extincion_raee .raee-row {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 28px;
+      align-items: center;
+    }#scene_05_extincion_raee .raee-panel {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(245, 158, 11, 0.6);
+      border-left: 8px solid #f59e0b;
+      border-radius: 20px;
+      padding: 26px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+    }#scene_05_extincion_raee .raee-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }#scene_05_extincion_raee .raee-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 26px;
+      color: #fbbf24;
+    }#scene_05_extincion_raee .raee-badge {
+      padding: 8px 18px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      font-family: "Space Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fde68a;
+      white-space: nowrap;
+    }#scene_05_extincion_raee .raee-desc {
+      font-size: 20px;
+      line-height: 1.42;
+      color: #e2e8f0;
+    }#scene_05_extincion_raee .raee-prop-box {
+      height: 290px;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+    }#scene_05_extincion_raee .prop-raee-img {
+      max-height: 215px;
+      width: auto;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.75));
+    }#scene_05_extincion_raee .raee-prop-cap {
+      margin-top: 8px;
+      font-family: "Space Mono", monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fcd34d;
+    }
+  
+/* === scene_06_corto_plazo === */
+#scene_06_corto_plazo {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0b1120;
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+    }#scene_06_corto_plazo .ba-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }#scene_06_corto_plazo .top-scrim {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 220px;
+      background: linear-gradient(180deg, rgba(11, 17, 32, 0.92) 0%, rgba(11, 17, 32, 0) 100%);
+    }#scene_06_corto_plazo .bottom-scrim {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 390px;
+      background: linear-gradient(0deg, rgba(11, 17, 32, 0.96) 0%, rgba(11, 17, 32, 0.78) 65%, rgba(11, 17, 32, 0) 100%);
+    }#scene_06_corto_plazo .divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 6px;
+      background: #10b981;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.95);
+      z-index: 4;
+    }#scene_06_corto_plazo .handle {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 4px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0b1120;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }#scene_06_corto_plazo .ba-pill {
+      position: absolute;
+      top: 158px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      z-index: 5;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }#scene_06_corto_plazo .pill-antes {
+      left: 88px;
+      background: rgba(239, 68, 68, 0.92);
+      color: #ffffff;
+    }#scene_06_corto_plazo .pill-despues {
+      right: 88px;
+      background: rgba(16, 185, 129, 0.94);
+      color: #06281e;
+    }#scene_06_corto_plazo .safe-top {
+      position: absolute;
+      top: 46px;
+      left: 88px;
+      right: 88px;
+      z-index: 5;
+    }#scene_06_corto_plazo .eyebrow {
+      font-family: "Space Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #34d399;
+      margin-bottom: 6px;
+    }#scene_06_corto_plazo .heading {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 44px;
+      color: #ffffff;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+    }#scene_06_corto_plazo .actions-grid {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      bottom: 42px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      z-index: 5;
+      align-items: end;
+    }#scene_06_corto_plazo .act-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }#scene_06_corto_plazo .act-prop-wrap {
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }#scene_06_corto_plazo .act-prop {
+      max-height: 110px;
+      max-width: 240px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.78));
+    }#scene_06_corto_plazo .act-card {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(16, 185, 129, 0.48);
+      border-top: 5px solid #10b981;
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
+    }#scene_06_corto_plazo .act-num {
+      font-family: "Space Mono", monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #34d399;
+      margin-bottom: 6px;
+    }#scene_06_corto_plazo .act-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }#scene_06_corto_plazo .act-desc {
+      font-size: 16px;
+      line-height: 1.36;
+      color: #cbd5e1;
+    }
+  
+/* === scene_07_ingenieria === */
+#scene_07_ingenieria {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: radial-gradient(circle at 25% 50%, #15253f 0%, #0b1120 72%);
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+    }#scene_07_ingenieria .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(6, 182, 212, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }#scene_07_ingenieria .safe {
+      position: absolute;
+      inset: 58px 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }#scene_07_ingenieria .eyebrow {
+      font-family: "Space Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #22d3ee;
+      margin-bottom: 8px;
+    }#scene_07_ingenieria .heading {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 46px;
+      color: #ffffff;
+    }#scene_07_ingenieria .middle-grid {
+      display: grid;
+      grid-template-columns: 540px 1fr;
+      gap: 48px;
+      align-items: center;
+    }#scene_07_ingenieria .lev-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }#scene_07_ingenieria .prop-lev {
+      width: 450px;
+      height: auto;
+      filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.65));
+    }#scene_07_ingenieria .dist-badge {
+      margin-top: 14px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.18);
+      border: 2px solid #22d3ee;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #67e8f9;
+    }#scene_07_ingenieria .right-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }#scene_07_ingenieria .stages-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }#scene_07_ingenieria .stage-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      border-top: 5px solid #06b6d4;
+      border-radius: 18px;
+      padding: 24px 22px;
+    }#scene_07_ingenieria .st-step {
+      font-family: "Space Mono", monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #22d3ee;
+      margin-bottom: 8px;
+    }#scene_07_ingenieria .st-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }#scene_07_ingenieria .st-desc {
+      font-size: 17px;
+      line-height: 1.4;
+      color: #cbd5e1;
+    }#scene_07_ingenieria .ban-bar {
+      background: rgba(239, 68, 68, 0.16);
+      border: 2px solid rgba(239, 68, 68, 0.7);
+      border-radius: 18px;
+      padding: 16px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: 20px;
+      color: #fecaca;
+    }#scene_07_ingenieria .ban-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }#scene_07_ingenieria .ban-tag {
+      flex-shrink: 0;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: #ef4444;
+      color: #ffffff;
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+      font-size: 17px;
+    }#scene_07_ingenieria .fan-wrap {
+      position: relative;
+      flex-shrink: 0;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }#scene_07_ingenieria .prop-fan {
+      max-height: 104px;
+      width: auto;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
+    }#scene_07_ingenieria .ban-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }#scene_07_ingenieria .bottom-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.25fr;
+      gap: 24px;
+      align-items: center;
+    }#scene_07_ingenieria .up-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-left: 6px solid #10b981;
+      border-radius: 16px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }#scene_07_ingenieria .up-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }#scene_07_ingenieria .up-desc {
+      font-size: 16px;
+      color: #cbd5e1;
+    }#scene_07_ingenieria .mini-prop {
+      height: 84px;
+      width: auto;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+    }
+  
+/* === scene_08_conclusiones === */
+#scene_08_conclusiones {
+          position: relative;
+          width: 1920px;
+          height: 1080px;
+          overflow: hidden;
+          background: #0b1120;
+          color: #f8fafc;
+          font-family: "Inter", sans-serif;
+        }#scene_08_conclusiones .bg-img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }#scene_08_conclusiones .scrim {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(circle at 50% 45%, rgba(11, 17, 32, 0.84) 0%, rgba(11, 17, 32, 0.96) 100%);
+        }#scene_08_conclusiones .safe {
+          position: absolute;
+          inset: 64px 96px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          align-items: center;
+          text-align: center;
+        }#scene_08_conclusiones .eyebrow {
+          font-family: "Space Mono", monospace;
+          font-size: 18px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          color: #34d399;
+          margin-bottom: 12px;
+        }#scene_08_conclusiones .heading {
+          font-family: "Archivo Black", sans-serif;
+          font-size: 54px;
+          line-height: 1.08;
+          color: #ffffff;
+          max-width: 1180px;
+        }#scene_08_conclusiones .pillars {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 28px;
+          width: 100%;
+        }#scene_08_conclusiones .pillar {
+          background: rgba(15, 23, 42, 0.9);
+          border: 1px solid rgba(148, 163, 184, 0.25);
+          border-top: 6px solid #06b6d4;
+          border-radius: 20px;
+          padding: 30px 28px;
+          text-align: left;
+          box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+        }#scene_08_conclusiones .p-tag {
+          font-family: "Space Mono", monospace;
+          font-size: 16px;
+          font-weight: 700;
+          color: #22d3ee;
+          margin-bottom: 10px;
+        }#scene_08_conclusiones .p-title {
+          font-size: 26px;
+          font-weight: 800;
+          color: #ffffff;
+          margin-bottom: 8px;
+        }#scene_08_conclusiones .p-desc {
+          font-size: 19px;
+          line-height: 1.45;
+          color: #cbd5e1;
+        }#scene_08_conclusiones .impact-banner {
+          width: 100%;
+          padding: 22px 36px;
+          border-radius: 18px;
+          background: rgba(16, 185, 129, 0.16);
+          border: 1px solid rgba(16, 185, 129, 0.55);
+          font-family: "Archivo Black", sans-serif;
+          font-size: 28px;
+          color: #6ee7b7;
+          letter-spacing: 0.02em;
+        }#scene_08_conclusiones .credits {
+          width: 100%;
+          background: rgba(15, 23, 42, 0.92);
+          border: 1px solid rgba(148, 163, 184, 0.25);
+          border-radius: 18px;
+          padding: 22px 36px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          text-align: left;
+        }#scene_08_conclusiones .inst {
+          font-size: 19px;
+          font-weight: 700;
+          color: #ffffff;
+          line-height: 1.4;
+        }#scene_08_conclusiones .inst-sub {
+          font-size: 16px;
+          color: #94a3b8;
+          font-weight: 500;
+        }#scene_08_conclusiones .authors {
+          font-family: "Space Mono", monospace;
+          font-size: 17px;
+          color: #e2e8f0;
+          text-align: right;
+          line-height: 1.5;
+        }
+      
+    </style>
+  </head>
+  <body>
+    <div id="viewport">
+      <div id="stage">
+<div id="scene_01_alcance" class="slide-layer" data-composition-id="scene_01_alcance" data-width="1920" data-height="1080">
+        <img id="s1-bg" class="bg-img" src="assets/bg/bg_01_lab_mixto.jpg" alt="Laboratorio Mixto" />
+        <div class="scrim"></div>
+
+        <div class="safe">
+          <div class="top-block">
+            <div id="s1-pill" class="pill">UNT · FACET · GESTIÓN AMBIENTAL 2026</div>
+            <h1 id="s1-title" class="title">RIESGOS LABORALES EN<br />LABORATORIOS MIXTOS</h1>
+            <p id="s1-sub" class="subtitle">
+              Diagnóstico de condiciones operativas, matriz de riesgos 5×5 y plan de intervención técnico en informática y electrónica.
+            </p>
+
+            <div class="kpi-row">
+              <div id="s1-kpi-pc" class="kpi-card">
+                <div class="kpi-num">20</div>
+                <div>
+                  <div class="kpi-label">Puestos de Cómputo</div>
+                  <div class="kpi-sub">Estaciones, racks y UPS</div>
+                </div>
+              </div>
+              <div id="s1-kpi-elec" class="kpi-card" style="border-left-color: #f59e0b">
+                <div class="kpi-num" style="color: #fbbf24">10</div>
+                <div>
+                  <div class="kpi-label">Bancos de Electrónica</div>
+                  <div class="kpi-sub">Soldadura y limpieza PCB</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="bottom-grid">
+              <div id="s1-zone-elec" class="zone-card elec">
+                <div class="zone-tag">ZONA OPERATIVA 01</div>
+                <div class="zone-title">Electrónica y Bancos de Ensamble</div>
+                <div class="zone-desc">
+                  Soldadura blanda con cautín, aire caliente, corte de terminales y limpieza de placas PCB con alcohol isopropílico.
+                </div>
+              </div>
+              <div id="s1-zone-info" class="zone-card info">
+                <div class="zone-tag">ZONA OPERATIVA 02</div>
+                <div class="zone-title">Informática y Servidores</div>
+                <div class="zone-desc">
+                  Estaciones de trabajo prolongado, racks de comunicaciones, fuentes de alimentación y bancos de baterías UPS.
+                </div>
+              </div>
+            </div>
+
+            <div id="s1-legal" class="legal-bar">
+              <span>Evaluación y prevención conforme a criterios de Higiene y Seguridad Laboral</span>
+              <span class="legal-code">LEY N.° 19.587 · CORTÉS DÍAZ (2025)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+<div id="scene_02_problema" class="slide-layer" data-composition-id="scene_02_problema" data-width="1920" data-height="1080">
+    <img id="s2-bg-bench" class="bg-layer" src="assets/bg/bg_02_banco_antes.jpg" alt="Banco Laboratorio" />
+    <div class="scrim"></div>
+
+    <div class="safe">
+      <div class="left-col">
+        <div id="s2-eyebrow" class="eyebrow">PARTE I · EL PROBLEMA</div>
+        <h2 id="s2-heading" class="heading">5 Focos Críticos del<br />Relevamiento Diario</h2>
+
+        <div class="cards">
+          <div id="s2-f1" class="foco-card">
+            <div class="num-badge">1</div>
+            <div>
+              <div class="foco-title">Humos de soldadura y solventes</div>
+              <div class="foco-desc">Vapores de fundente y alcohol isopropílico en zona respiratoria sin extracción.</div>
+            </div>
+          </div>
+
+          <div id="s2-f2" class="foco-card">
+            <div class="num-badge">2</div>
+            <div>
+              <div class="foco-title">Riesgo eléctrico e incendio Clase C</div>
+              <div class="foco-desc">Regletas en cascada, cables dañados y líquidos inflamables junto a tensión.</div>
+            </div>
+          </div>
+
+          <div id="s2-f3" class="foco-card warn">
+            <div class="num-badge">3</div>
+            <div>
+              <div class="foco-title">Riesgos térmicos (300–400 °C) y mecánicos</div>
+              <div class="foco-desc">Quemaduras por cautín, cortes de chasis y proyección de pines sin gafas.</div>
+            </div>
+          </div>
+
+          <div id="s2-f4" class="foco-card">
+            <div class="num-badge">4</div>
+            <div>
+              <div class="foco-title">Acopio inseguro de RAEE y baterías UPS</div>
+              <div class="foco-desc">Bordes filosos, riesgo de fuga de ácido sulfúrico y cortocircuito en bornes.</div>
+            </div>
+          </div>
+
+          <div id="s2-f5" class="foco-card warn">
+            <div class="num-badge">5</div>
+            <div>
+              <div class="foco-title">Ergonomía y fatiga visual</div>
+              <div class="foco-desc">Pantallas mal ubicadas, mobiliario fijo y reflejos en puestos de cómputo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s2-stage" class="right-stage">
+        <div id="s2-p1" class="prop-slide">
+          <img class="prop-img" src="assets/props/prop_01_humo_respiratorio.png" alt="Humo en zona respiratoria" />
+        </div>
+        <div id="s2-c1" class="prop-caption">FOCO 01 · HUMO DIRECTO A ZONA RESPIRATORIA</div>
+
+        <div id="s2-p2" class="prop-slide">
+          <img class="prop-img" src="assets/props/prop_02_regletas_alcohol.png" alt="Regletas en cascada y alcohol abierto" />
+        </div>
+        <div id="s2-c2" class="prop-caption">FOCO 02 · REGLETAS EN CASCADA + ALCOHOL ABIERTO</div>
+
+        <div id="s2-p3" class="prop-slide">
+          <img class="prop-img" src="assets/props/prop_03_cautin_alicate.png" alt="Cautín caliente y alicate" />
+        </div>
+        <div id="s2-c3" class="prop-caption">FOCO 03 · CAUTÍN A 400 °C Y PROYECCIÓN DE PINES</div>
+
+        <div id="s2-p4" class="prop-slide">
+          <img class="prop-img" src="assets/props/prop_04_baterias_apiladas.png" alt="Baterías UPS apiladas" />
+        </div>
+        <div id="s2-c4" class="prop-caption">FOCO 04 · BATERÍAS UPS AGOTADAS APILADAS</div>
+
+        <div id="s2-p5" class="prop-slide">
+          <img class="prop-img" src="assets/props/prop_05_monitor_ergonomia.png" alt="Monitor mal ubicado" />
+        </div>
+        <div id="s2-c5" class="prop-caption">FOCO 05 · PANTALLA BAJA Y SOBRECARGA CERVICAL</div>
+      </div>
+    </div>
+  </div>
+<div id="scene_03_matriz" class="slide-layer" data-composition-id="scene_03_matriz" data-width="1920" data-height="1080">
+    <div class="grid-bg"></div>
+    <div class="safe">
+      <div class="header-row">
+        <div>
+          <div id="s3-eyebrow" class="eyebrow">PARTE II · LO QUE INVESTIGAMOS</div>
+          <h2 id="s3-heading" class="heading">Evaluación con Matriz 5×5 (Tabla 2)</h2>
+        </div>
+
+        <div id="s3-formula" class="formula-box">
+          <div class="formula-eq">R = P × C</div>
+          <div class="formula-scales">
+            <div id="s3-sp" class="scale-pill"><strong>P (Probabilidad):</strong> 1 Excepcional → 5 Diario</div>
+            <div id="s3-sc" class="scale-pill"><strong>C (Consecuencia):</strong> 1 Leve → 5 Catastrófico / Mortal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-split">
+        <div id="s3-matrix-box" class="matrix-panel">
+          <div class="panel-title">MATRIZ DE SIGNIFICANCIA (P × C)</div>
+          <div class="matrix-grid">
+            <div class="m-axis">P=5</div>
+            <div class="m-cell c-low">5</div>
+            <div class="m-cell c-mod">10</div>
+            <div id="s3-cell-15" class="m-cell c-high">15</div>
+            <div class="m-cell c-high">20</div>
+            <div class="m-cell c-high">25</div>
+
+            <div class="m-axis">P=4</div>
+            <div class="m-cell c-low">4</div>
+            <div id="s3-cell-8" class="m-cell c-mod">8</div>
+            <div id="s3-cell-12" class="m-cell c-mod">12</div>
+            <div class="m-cell c-high">16</div>
+            <div class="m-cell c-high">20</div>
+
+            <div class="m-axis">P=3</div>
+            <div class="m-cell c-low">3</div>
+            <div class="m-cell c-mod">6</div>
+            <div id="s3-cell-9" class="m-cell c-mod">9</div>
+            <div class="m-cell c-mod">12</div>
+            <div class="m-cell c-high">15</div>
+
+            <div class="m-axis">P=2</div>
+            <div class="m-cell c-low">2</div>
+            <div id="s3-cell-4" class="m-cell c-low">4</div>
+            <div class="m-cell c-mod">6</div>
+            <div class="m-cell c-mod">8</div>
+            <div class="m-cell c-mod">10</div>
+
+            <div class="m-axis">P=1</div>
+            <div class="m-cell c-low">1</div>
+            <div class="m-cell c-low">2</div>
+            <div class="m-cell c-low">3</div>
+            <div class="m-cell c-low">4</div>
+            <div id="s3-cell-5" class="m-cell c-low">5</div>
+
+            <div></div>
+            <div class="m-axis">C=1</div>
+            <div class="m-axis">C=2</div>
+            <div class="m-axis">C=3</div>
+            <div class="m-axis">C=4</div>
+            <div class="m-axis">C=5</div>
+          </div>
+
+          <div class="legend-row">
+            <span id="s3-leg-low" class="leg-pill c-low">Bajo (1–5)</span>
+            <span id="s3-leg-mod" class="leg-pill c-mod">Moderado (6–12)</span>
+            <span id="s3-leg-high" class="leg-pill c-high">Alto Crítico (15–25)</span>
+          </div>
+        </div>
+
+        <div id="s3-rank-box" class="ranking-panel">
+          <div class="panel-title">RANKING DE LOS 7 FACTORES EVALUADOS</div>
+          <div class="bar-list">
+            <div id="s3-b1" class="bar-item">
+              <div class="bar-top">
+                <span style="color: #fca5a5">1. Humos de fundente (Colofonia · P=5, C=3)</span>
+                <span class="bar-score" style="color: #f87171">R = 15 · CRÍTICO</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-high" style="width: 100%"></div></div>
+            </div>
+
+            <div id="s3-b2" class="bar-item">
+              <div class="bar-top">
+                <span>2. Sobrecarga eléctrica (P=4, C=3)</span>
+                <span class="bar-score" style="color: #fbbf24">R = 12 · Moderado</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-mod" style="width: 80%"></div></div>
+            </div>
+
+            <div id="s3-b3" class="bar-item">
+              <div class="bar-top">
+                <span>3. Baterías UPS y RAEE (P=3, C=3)</span>
+                <span class="bar-score" style="color: #fbbf24">R = 9 · Moderado</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-mod" style="width: 60%"></div></div>
+            </div>
+
+            <div id="s3-b4" class="bar-item">
+              <div class="bar-top">
+                <span>4. Quemaduras y partículas (P=4, C=2)</span>
+                <span class="bar-score" style="color: #fbbf24">R = 8 · Moderado</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-mod" style="width: 53%"></div></div>
+            </div>
+
+            <div id="s3-b5" class="bar-item">
+              <div class="bar-top">
+                <span>5. Posturas forzadas y fatiga visual (P=4, C=2)</span>
+                <span class="bar-score" style="color: #fbbf24">R = 8 · Moderado</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-mod" style="width: 53%"></div></div>
+            </div>
+
+            <div id="s3-b6" class="bar-item">
+              <div class="bar-top">
+                <span style="color: #fde68a">6. Incendio eléctrico Clase C (P=1, C=5)</span>
+                <span class="bar-score" style="color: #f59e0b">R = 5 · CRÍTICO POR SEVERIDAD</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-sev" style="width: 34%"></div></div>
+            </div>
+
+            <div id="s3-b7" class="bar-item">
+              <div class="bar-top">
+                <span>7. Alcohol isopropílico (P=2, C=2)</span>
+                <span class="bar-score" style="color: #34d399">R = 4 · Bajo</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-low" style="width: 27%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<div id="scene_04_colofonia" class="slide-layer" data-composition-id="scene_04_colofonia" data-width="1920" data-height="1080">
+        <div class="safe">
+          <div class="left-stage">
+            <div id="s4-eyebrow" class="eyebrow">HALLAZGO TÉCNICO 01 · TOXICOLOGÍA</div>
+            <h2 id="s4-heading" class="heading">Plomo vs. Colofonia:<br />¿Qué Respiramos Realmente?</h2>
+
+            <div id="s4-myth" class="myth-wrap">
+              MITO: "EL HUMO ES VAPOR DE PLOMO"
+              <svg class="strike-svg" viewBox="0 0 480 60" preserveAspectRatio="none">
+                <path
+                  id="s4-strike-path"
+                  d="M 12 34 Q 240 20 468 32"
+                  fill="none"
+                  stroke="#ef4444"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                  stroke-dasharray="500"
+                  stroke-dashoffset="500"
+                />
+              </svg>
+            </div>
+
+            <img
+              id="s4-prop"
+              class="prop-cautin"
+              src="assets/props/prop_cautin_humo.png"
+              alt="Cautín soldando PCB"
+            />
+          </div>
+
+          <div class="right-thermo">
+            <div class="thermo-title">ESCALA TÉRMICA DE EMISIÓN REAL</div>
+
+            <div id="s4-band-lead" class="temp-band lead">
+              <div class="temp-val">&gt; 650 °C</div>
+              <div>
+                <div class="band-title">Vaporización del Plomo Metálico</div>
+                <div class="band-desc">No se alcanza en soldadura electrónica. Presión de vapor mínima.</div>
+              </div>
+            </div>
+
+            <div id="s4-band-iron" class="temp-band iron">
+              <div class="temp-val">300–400 °C</div>
+              <div>
+                <div class="band-title">Operación Normal del Cautín</div>
+                <div class="band-desc">El riesgo real del plomo es <strong>dérmico y digestivo</strong> (manos contaminadas).</div>
+              </div>
+            </div>
+
+            <div id="s4-band-rosin" class="temp-band rosin">
+              <div class="temp-val">100–150 °C</div>
+              <div>
+                <div class="band-title">Pirólisis del Fundente de Colofonia</div>
+                <div class="band-desc">Resina de pino (ácido abiético): libera micropartículas causantes de <strong>rinitis y asma ocupacional</strong>.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+<div id="scene_05_extincion_raee" class="slide-layer" data-composition-id="scene_05_extincion_raee" data-width="1920" data-height="1080">
+    <img id="s5-bg-srv" class="bg-layer" src="assets/bg/bg_05_servidor_corridor.jpg" alt="Sala de Servidores" />
+    <div class="scrim"></div>
+
+    <div class="safe">
+      <div id="s5-eyebrow" class="eyebrow">HALLAZGOS 02 Y 03 · EXTINCIÓN Y PASIVO AMBIENTAL</div>
+      <h2 id="s5-heading" class="heading">Recintos Cerrados y Riesgo Activo RAEE</h2>
+
+      <div class="split-row">
+        <div id="s5-co2" class="card card-co2">
+          <div>
+            <div class="card-tag">OPCIÓN NO RECOMENDADA EN SALA OCUPADA</div>
+            <div class="card-title">Dióxido de Carbono (CO₂)</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><strong>Riesgo de asfixia:</strong> desplaza el oxígeno disponible en el recinto cerrado.</div>
+              <div class="bullet-item"><strong>Choque térmico extremo:</strong> fractura circuitos integrados y condensa humedad (Cote, 2008).</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="s5-fk" class="card card-fk">
+          <div style="padding-right: 165px">
+            <div class="card-tag">NORMA NFPA 2001 · AGENTE LIMPIO</div>
+            <div class="card-title">FK-5-1-12</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><strong>Absorción molecular:</strong> extingue el fuego sin reducir el oxígeno ambiental.</div>
+              <div class="bullet-item"><strong>Inocuo para hardware:</strong> seguro en salas ocupadas con servidores activos.</div>
+            </div>
+          </div>
+          <img id="s5-prop-fk" class="prop-ext" src="assets/props/prop_matafuego_fk.png" alt="Extintor FK-5-1-12" />
+        </div>
+      </div>
+
+      <div class="raee-row">
+        <div id="s5-raee" class="raee-panel">
+          <div class="raee-head">
+            <div class="raee-title">RIESGO ACTIVO DE RAEE Y BATERÍAS UPS</div>
+            <div class="raee-badge">LEY N.° 24.051 · RESIDUOS PELIGROSOS</div>
+          </div>
+          <div class="raee-desc">
+            Contienen plomo, cadmio y ácido sulfúrico (Hester &amp; Harrison, 2009). Con carga residual, el contacto accidental entre bornes provoca <strong>arco eléctrico y derrame corrosivo</strong>.
+          </div>
+        </div>
+
+        <div id="s5-raee-box" class="raee-prop-box">
+          <img class="prop-raee-img" src="assets/props/prop_06_bateria_arco_acido.png" alt="Batería con arco eléctrico y ácido" />
+          <div class="raee-prop-cap">ARCO ELÉCTRICO Y FUGA CORROSIVA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+<div id="scene_06_corto_plazo" class="slide-layer" data-composition-id="scene_06_corto_plazo" data-width="1920" data-height="1080">
+    <img id="s6-antes" class="ba-img" src="assets/bg/bg_02_banco_antes.jpg" alt="Banco Antes" />
+    <img id="s6-despues" class="ba-img" src="assets/bg/bg_03_banco_despues.jpg" alt="Banco Después" />
+    <div class="top-scrim"></div>
+    <div class="bottom-scrim"></div>
+
+    <div id="s6-divider" class="divider">
+      <div class="handle">↔</div>
+    </div>
+
+    <div id="s6-pill-antes" class="ba-pill pill-antes">ANTES · RIESGO</div>
+    <div id="s6-pill-despues" class="ba-pill pill-despues">DESPUÉS · CONTROLADO</div>
+
+    <div class="safe-top">
+      <div id="s6-eyebrow" class="eyebrow">PARTE III · MEDIDAS INMEDIATAS (CORTO PLAZO · BAJO COSTO)</div>
+      <h2 id="s6-heading" class="heading">Transformación Operativa del Puesto</h2>
+    </div>
+
+    <div class="actions-grid">
+      <div id="s6-a1" class="act-col">
+        <div class="act-prop-wrap">
+          <img class="act-prop" src="assets/props/prop_07_disyuntor_tablero.png" alt="Disyuntor 30 mA" />
+        </div>
+        <div class="act-card">
+          <div class="act-num">01 · ELÉCTRICO</div>
+          <div class="act-title">Orden y Disyuntor 30 mA</div>
+          <div class="act-desc">Sin regletas en cascada. Tableros rotulados y puesta a tierra verificada.</div>
+        </div>
+      </div>
+
+      <div id="s6-a2" class="act-col">
+        <div class="act-prop-wrap">
+          <img class="act-prop" src="assets/props/prop_08_dispensador_valvula.png" alt="Dispensador seguro" />
+        </div>
+        <div class="act-card">
+          <div class="act-num">02 · SOLVENTES</div>
+          <div class="act-title">Dispensador Seguro</div>
+          <div class="act-desc">Válvula dosificadora para alcohol isopropílico en lugar de frascos abiertos.</div>
+        </div>
+      </div>
+
+      <div id="s6-a3" class="act-col">
+        <div class="act-prop-wrap">
+          <img class="act-prop" src="assets/props/prop_09_gafas_base_cautin.png" alt="Gafas y base cautín" />
+        </div>
+        <div class="act-card">
+          <div class="act-num">03 · EPP E HIGIENE</div>
+          <div class="act-title">Gafas y Bases Aisladas</div>
+          <div class="act-desc">Prohibido comer o beber. Lavado obligatorio de manos tras manipular estaño.</div>
+        </div>
+      </div>
+
+      <div id="s6-a4" class="act-col">
+        <div class="act-prop-wrap">
+          <img class="act-prop" src="assets/props/prop_05_monitor_ergonomia.png" alt="Ajuste ergonómico de monitor" />
+        </div>
+        <div class="act-card">
+          <div class="act-num">04 · RAEE Y ERGONOMÍA</div>
+          <div class="act-title">Bornes y Monitores</div>
+          <div class="act-desc">Baterías UPS encintadas en bandeja antiderrame y pantallas a altura visual.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+<div id="scene_07_ingenieria" class="slide-layer" data-composition-id="scene_07_ingenieria" data-width="1920" data-height="1080">
+    <div class="grid-bg"></div>
+    <div class="safe">
+      <div>
+        <div id="s7-eyebrow" class="eyebrow">PARTE III · CONTROLES DE INGENIERÍA (MEDIANO PLAZO)</div>
+        <h2 id="s7-heading" class="heading">Extracción en Origen y Sustitución Segura</h2>
+      </div>
+
+      <div class="middle-grid">
+        <div class="lev-stage">
+          <img id="s7-prop-lev" class="prop-lev" src="assets/props/prop_extractor_lev.png" alt="Extractor LEV" />
+          <div id="s7-dist" class="dist-badge">BRAZO LEV A &lt; 15 cm DEL PUNTO</div>
+        </div>
+
+        <div class="right-flow">
+          <div class="stages-row">
+            <div id="s7-st1" class="stage-card">
+              <div class="st-step">ETAPA 01</div>
+              <div class="st-title">Prefiltro</div>
+              <div class="st-desc">Retiene partículas gruesas y residuos sólidos en suspensión.</div>
+            </div>
+            <div id="s7-st2" class="stage-card">
+              <div class="st-step">ETAPA 02</div>
+              <div class="st-title">Filtro HEPA</div>
+              <div class="st-desc">Captura micropartículas finas generadas durante la soldadura.</div>
+            </div>
+            <div id="s7-st3" class="stage-card">
+              <div class="st-step">ETAPA 03</div>
+              <div class="st-title">Carbón Activado</div>
+              <div class="st-desc">Adsorbe vapores orgánicos tóxicos de la colofonia.</div>
+            </div>
+          </div>
+
+          <div id="s7-ban" class="ban-bar">
+            <div class="ban-left">
+              <span class="ban-tag">PROHIBIDO</span>
+              <span><strong>Ventiladores de mesa:</strong> no eliminan el contaminante, solo dispersan el humo hacia otros estudiantes.</span>
+            </div>
+            <div class="fan-wrap">
+              <img class="prop-fan" src="assets/props/prop_10_ventilador_mesa.png" alt="Ventilador de mesa prohibido" />
+              <svg class="ban-svg" viewBox="0 0 112 112">
+                <circle cx="56" cy="56" r="46" fill="none" stroke="#ef4444" stroke-width="8" />
+                <line x1="23" y1="23" x2="89" y2="89" stroke="#ef4444" stroke-width="8" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div id="s7-u1" class="up-card">
+          <div>
+            <div class="up-title">Estaño Lead-Free</div>
+            <div class="up-desc">Sustitución gradual de aleaciones con plomo.</div>
+          </div>
+          <img class="mini-prop" src="assets/props/prop_11_carrete_estano.png" alt="Carrete de estaño lead-free" />
+        </div>
+        <div id="s7-u2" class="up-card">
+          <div>
+            <div class="up-title">Fundente Rosin-Free</div>
+            <div class="up-desc">Consumibles sintéticos libres de colofonia.</div>
+          </div>
+        </div>
+        <div id="s7-u3" class="up-card" style="border-left-color: #06b6d4">
+          <div>
+            <div class="up-title">Extintores FK-5-1-12</div>
+            <div class="up-desc">Protección limpia en servidores y bancos críticos.</div>
+          </div>
+          <img class="mini-prop" src="assets/props/prop_matafuego_fk.png" alt="Extintor FK-5-1-12" />
+        </div>
+      </div>
+    </div>
+  </div>
+<div id="scene_08_conclusiones" class="slide-layer" data-composition-id="scene_08_conclusiones" data-width="1920" data-height="1080">
+        <img id="s8-bg" class="bg-img" src="assets/bg/bg_01_lab_mixto.jpg" alt="Laboratorio UNT" />
+        <div class="scrim"></div>
+
+        <div class="safe">
+          <div>
+            <div id="s8-eyebrow" class="eyebrow">CONCLUSIONES · COMPROMISO INSTITUCIONAL</div>
+            <h2 id="s8-heading" class="heading">Inversión Progresiva para Entornos Académicos Seguros</h2>
+          </div>
+
+          <div class="pillars">
+            <div id="s8-p1" class="pillar" style="border-top-color: #f59e0b">
+              <div class="p-tag" style="color: #fbbf24">01 · DIAGNÓSTICO PRECISO</div>
+              <div class="p-title">Matriz 5×5 y Toxicología</div>
+              <div class="p-desc">Identificación objetiva de riesgos reales: colofonia (R=15), eléctrico y RAEE.</div>
+            </div>
+            <div id="s8-p2" class="pillar" style="border-top-color: #10b981">
+              <div class="p-tag" style="color: #34d399">02 · ACCIÓN INMEDIATA</div>
+              <div class="p-title">Orden y Protección</div>
+              <div class="p-desc">Medidas de bajo costo: disyuntor 30 mA, dispensadores, EPP y bornes aislados.</div>
+            </div>
+            <div id="s8-p3" class="pillar">
+              <div class="p-tag">03 · INGENIERÍA</div>
+              <div class="p-title">Control en Origen</div>
+              <div class="p-desc">Brazos LEV con filtro HEPA/carbón, consumibles libres de plomo y FK-5-1-12.</div>
+            </div>
+          </div>
+
+          <div id="s8-banner" class="impact-banner">
+            CUIDANDO LA SALUD DE ESTUDIANTES, DOCENTES Y PERSONAL TÉCNICO
+          </div>
+
+          <div id="s8-credits" class="credits">
+            <div class="inst">
+              Universidad Nacional de Tucumán · FACET<br />
+              <span class="inst-sub">Dpto. Ciencias de la Computación · Cátedra de Gestión Ambiental · 2026</span>
+            </div>
+            <div class="authors">
+              Caballero, Leonardo · Cano, Juan<br />
+              Lobo, Rodrigo · Rojas, Gabriel
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div id="notes-box">
+      <div id="notes-title">Notas del orador</div>
+      <div id="notes-text"></div>
+    </div>
+
+    <div id="hud">
+      <button class="hud-btn" id="btn-prev" title="Anterior (←)">←</button>
+      <span id="hud-info">1 / 8 · Paso 1/4</span>
+      <button class="hud-btn" id="btn-next" title="Siguiente (→ / Espacio)">→</button>
+      <button class="hud-btn" id="btn-notes" title="Notas del orador (N)">Notas</button>
+      <button class="hud-btn" id="btn-fs" title="Pantalla completa (F)">⛶</button>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+// === scene_01_alcance ===
+
+        (function () {
+          const root = document.getElementById("scene_01_alcance");
+          const q = (id) => (root ? root.querySelector("#" + id) : document.getElementById(id));
+
+          const bg = q("s1-bg");
+          const pill = q("s1-pill");
+          const title = q("s1-title");
+          const sub = q("s1-sub");
+          const kpiPc = q("s1-kpi-pc");
+          const kpiElec = q("s1-kpi-elec");
+          const zElec = q("s1-zone-elec");
+          const zInfo = q("s1-zone-info");
+          const legal = q("s1-legal");
+
+          gsap.set([kpiPc, kpiElec, zElec, zInfo, legal], {
+            opacity: 0,
+            y: 28,
+          });
+          gsap.set(bg, { scale: 1.0, x: 0 });
+
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo(bg, { scale: 1.0, x: 0 }, { scale: 1.08, x: -24, duration: 41.621, ease: "none" }, 0);
+
+          // 13.58s: 20 puestos de cómputo junto a 10 bancos de electrónica
+          tl.fromTo(kpiPc, { opacity: 0, y: 24, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 14.8);
+          tl.fromTo(kpiElec, { opacity: 0, y: 24, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 16.9);
+
+          // 20.02s: Área de electrónica | 26.09s: Sector informático
+          tl.fromTo(zElec, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, 20.0);
+          tl.fromTo(zInfo, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, 26.1);
+
+          // 33.22s: Ley 19.587
+          tl.fromTo(legal, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 33.2);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene_01_alcance"] = tl;
+        })();
+      
+// === scene_02_problema ===
+
+    (function () {
+      const root = document.getElementById("scene_02_problema");
+      const q = (id) => (root ? root.querySelector("#" + id) : document.getElementById(id));
+
+      const bgBench = q("s2-bg-bench");
+      const eyebrow = q("s2-eyebrow");
+      const heading = q("s2-heading");
+      const stage = q("s2-stage");
+      const cards = [q("s2-f1"), q("s2-f2"), q("s2-f3"), q("s2-f4"), q("s2-f5")];
+      const props = [q("s2-p1"), q("s2-p2"), q("s2-p3"), q("s2-p4"), q("s2-p5")];
+      const caps = [q("s2-c1"), q("s2-c2"), q("s2-c3"), q("s2-c4"), q("s2-c5")];
+
+      gsap.set(bgBench, { scale: 1.0 });
+      gsap.set(cards, { opacity: 0, x: -30 });
+      
+      gsap.set(props, { opacity: 0, scale: 0.88, y: 24 });
+      gsap.set(caps, { opacity: 0, y: 14 });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(bgBench, { scale: 1.0 }, { scale: 1.06, duration: 55.621, ease: "none" }, 0);
+
+      const times = [11.6, 19.9, 29.5, 38.3, 47.6];
+      times.forEach((t, i) => {
+        if (i > 0) {
+          tl.fromTo(props[i - 1], { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.94, duration: 0.35, ease: "power2.in", immediateRender: false }, t - 0.35);
+          tl.fromTo(caps[i - 1], { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, t - 0.35);
+        }
+        tl.fromTo(cards[i], { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out" }, t);
+        tl.fromTo(props[i], { opacity: 0, scale: 0.88, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(1.3)" }, t + 0.15);
+        tl.fromTo(caps[i], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, t + 0.25);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene_02_problema"] = tl;
+    })();
+  
+// === scene_03_matriz ===
+
+    (function () {
+      const root = document.getElementById("scene_03_matriz");
+      const q = (id) => (root ? root.querySelector("#" + id) : document.getElementById(id));
+
+      const eyebrow = q("s3-eyebrow");
+      const heading = q("s3-heading");
+      const formula = q("s3-formula");
+      const sp = q("s3-sp");
+      const sc = q("s3-sc");
+      const matrixBox = q("s3-matrix-box");
+      const rankBox = q("s3-rank-box");
+      const legLow = q("s3-leg-low");
+      const legMod = q("s3-leg-mod");
+      const legHigh = q("s3-leg-high");
+
+      const c15 = q("s3-cell-15");
+      const c12 = q("s3-cell-12");
+      const c9 = q("s3-cell-9");
+      const c8 = q("s3-cell-8");
+      const c5 = q("s3-cell-5");
+      const c4 = q("s3-cell-4");
+
+      const bars = [q("s3-b1"), q("s3-b2"), q("s3-b3"), q("s3-b4"), q("s3-b5"), q("s3-b6"), q("s3-b7")];
+
+      gsap.set([formula, rankBox], { opacity: 0, y: 24 });
+      gsap.set(bars, { opacity: 0, x: 24 });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // 4.98s: Matriz de riesgo 5x5
+
+      // 11.70s: Fórmula R = P x C
+      tl.fromTo(formula, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.4)" }, 11.7);
+
+      // 20.72s: Probabilidad P | 28.08s: Consecuencia C
+      tl.add(() => sp.classList.add("active-p"), 20.7);
+      tl.add(() => sc.classList.add("active-c"), 28.1);
+
+      // 37.40s: Rangos Bajo (1-5), Moderado (6-12), Alto (15-25)
+      tl.fromTo(legLow, { scale: 1 }, { scale: 1.08, duration: 0.35, yoyo: true, repeat: 1 }, 38.5);
+      tl.fromTo(legMod, { scale: 1 }, { scale: 1.08, duration: 0.35, yoyo: true, repeat: 1 }, 41.2);
+      tl.fromTo(legHigh, { scale: 1 }, { scale: 1.08, duration: 0.35, yoyo: true, repeat: 1 }, 43.8);
+
+      // 47.10s: Ranking + 15 puntos Colofonia
+      tl.fromTo(rankBox, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 47.1);
+      tl.fromTo(bars[0], { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out" }, 51.0);
+      tl.add(() => c15.classList.add("lit-high"), 51.5);
+      tl.fromTo(c15, { scale: 1 }, { scale: 1.12, duration: 0.35, ease: "back.out(1.8)" }, 51.5);
+
+      // 59.44s: Sobrecarga eléctrica (12) y Baterías UPS (9)
+      tl.fromTo(bars[1], { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 59.5);
+      tl.add(() => c12.classList.add("lit-mod"), 61.5);
+      tl.fromTo(bars[2], { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 63.8);
+      tl.add(() => c9.classList.add("lit-mod"), 64.5);
+
+      // 67.34s: Quemaduras y ergonomía (8)
+      tl.fromTo(bars[3], { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 67.4);
+      tl.fromTo(bars[4], { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 68.5);
+      tl.add(() => c8.classList.add("lit-mod"), 69.5);
+
+      // 72.90s: Incendio clase C (5 puntos, crítico por severidad)
+      tl.fromTo(bars[5], { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 72.9);
+      tl.add(() => c5.classList.add("lit-sev"), 74.5);
+
+      // 79.48s: Alcohol isopropílico (4 puntos)
+      tl.fromTo(bars[6], { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 79.5);
+      tl.add(() => c4.classList.add("lit-low"), 82.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene_03_matriz"] = tl;
+    })();
+  
+// === scene_04_colofonia ===
+
+        (function () {
+          const root = document.getElementById("scene_04_colofonia");
+          const q = (id) => (root ? root.querySelector("#" + id) : document.getElementById(id));
+
+          const eyebrow = q("s4-eyebrow");
+          const heading = q("s4-heading");
+          const myth = q("s4-myth");
+          const strike = q("s4-strike-path");
+          const prop = q("s4-prop");
+          const bLead = q("s4-band-lead");
+          const bIron = q("s4-band-iron");
+          const bRosin = q("s4-band-rosin");
+
+          gsap.set([myth], { opacity: 0, y: 22 });
+          
+          gsap.set([bLead, bIron, bRosin], { opacity: 0, x: 36 });
+
+          const tl = gsap.timeline({ paused: true });
+
+          // 4.02s: Mirá el cautín sobre la placa verde
+          tl.fromTo(myth, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 6.5);
+          tl.fromTo(strike, { strokeDashoffset: 500 }, { strokeDashoffset: 0, duration: 0.65, ease: "power2.inOut" }, 8.0);
+
+          // 10.68s: Plomo > 650 grados
+          tl.fromTo(bLead, { opacity: 0, x: 36 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 10.7);
+
+          // 17.82s: Cautín 300-400 grados
+          tl.fromTo(bIron, { opacity: 0, x: 36 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 17.8);
+
+          // 25.32s: Humo blanco 100-150 grados -> Colofonia
+          tl.fromTo(bRosin, { opacity: 0, x: 36 }, { opacity: 1, x: 0, duration: 0.65, ease: "back.out(1.3)" }, 25.3);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene_04_colofonia"] = tl;
+        })();
+      
+// === scene_05_extincion_raee ===
+
+    (function () {
+      const root = document.getElementById("scene_05_extincion_raee");
+      const q = (id) => (root ? root.querySelector("#" + id) : document.getElementById(id));
+
+      const bgSrv = q("s5-bg-srv");
+      const eyebrow = q("s5-eyebrow");
+      const heading = q("s5-heading");
+      const co2 = q("s5-co2");
+      const fk = q("s5-fk");
+      const propFk = q("s5-prop-fk");
+      const raee = q("s5-raee");
+      const raeeBox = q("s5-raee-box");
+
+      gsap.set(bgSrv, { scale: 1.0 });
+      gsap.set([co2, fk, raee], { opacity: 0, y: 24 });
+      gsap.set([propFk, raeeBox], { opacity: 0, scale: 0.86, y: 20 });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(bgSrv, { scale: 1.0 }, { scale: 1.06, duration: 45.861, ease: "none" }, 0);
+
+      // 12.84s: Dióxido de carbono a la izquierda
+      tl.fromTo(co2, { opacity: 0, x: -30, y: 0 }, { opacity: 1, x: 0, y: 0, duration: 0.6, ease: "expo.out" }, 12.8);
+
+      // 21.28s: Agente limpio FK-5-1-12
+      tl.fromTo(fk, { opacity: 0, x: 30, y: 0 }, { opacity: 1, x: 0, y: 0, duration: 0.6, ease: "expo.out" }, 21.3);
+      tl.fromTo(propFk, { opacity: 0, scale: 0.86, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.4)" }, 22.0);
+
+      // 30.00s: Acopio desordenado de baterías + arco eléctrico (Ley 24.051)
+      tl.fromTo(raee, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, 30.0);
+      tl.fromTo(raeeBox, { opacity: 0, scale: 0.86, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(1.4)" }, 33.5);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene_05_extincion_raee"] = tl;
+    })();
+  
+// === scene_06_corto_plazo ===
+
+    (function () {
+      const root = document.getElementById("scene_06_corto_plazo");
+      const q = (id) => (root ? root.querySelector("#" + id) : document.getElementById(id));
+
+      const despues = q("s6-despues");
+      const divider = q("s6-divider");
+      const eyebrow = q("s6-eyebrow");
+      const heading = q("s6-heading");
+      const pAntes = q("s6-pill-antes");
+      const pDespues = q("s6-pill-despues");
+      const a1 = q("s6-a1");
+      const a2 = q("s6-a2");
+      const a3 = q("s6-a3");
+      const a4 = q("s6-a4");
+
+      gsap.set(despues, { clipPath: "inset(0 0 0 88%)" });
+      gsap.set(divider, { x: 1689.6 });
+      gsap.set([a1, a2, a3, a4], { opacity: 0, y: 20 });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo([pAntes, pDespues], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.4);
+
+      // 4.30s: Desliza la vista hacia el banco transformado -> sweep 88% -> 18% -> 50%
+      tl.fromTo(despues, { clipPath: "inset(0 0 0 88%)" }, { clipPath: "inset(0 0 0 18%)", duration: 2.4, ease: "power2.inOut" }, 4.3);
+      tl.fromTo(divider, { x: 1689.6 }, { x: 345.6, duration: 2.4, ease: "power2.inOut" }, 4.3);
+      tl.fromTo(despues, { clipPath: "inset(0 0 0 18%)" }, { clipPath: "inset(0 0 0 50%)", duration: 1.6, ease: "power2.out" }, 7.5);
+      tl.fromTo(divider, { x: 345.6 }, { x: 960, duration: 1.6, ease: "power2.out" }, 7.5);
+
+      // 10.38s: Orden eléctrico | 19.10s: Dispensador | 25.10s: EPP | 33.76s: RAEE y ergonomía
+      tl.fromTo(a1, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.2)" }, 10.4);
+      tl.fromTo(a2, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.2)" }, 19.1);
+      tl.fromTo(a3, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.2)" }, 25.1);
+      tl.fromTo(a4, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.2)" }, 33.7);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene_06_corto_plazo"] = tl;
+    })();
+  
+// === scene_07_ingenieria ===
+
+    (function () {
+      const root = document.getElementById("scene_07_ingenieria");
+      const q = (id) => (root ? root.querySelector("#" + id) : document.getElementById(id));
+
+      const eyebrow = q("s7-eyebrow");
+      const heading = q("s7-heading");
+      const propLev = q("s7-prop-lev");
+      const dist = q("s7-dist");
+      const st1 = q("s7-st1");
+      const st2 = q("s7-st2");
+      const st3 = q("s7-st3");
+      const ban = q("s7-ban");
+      const u1 = q("s7-u1");
+      const u2 = q("s7-u2");
+      const u3 = q("s7-u3");
+
+      gsap.set([dist, st1, st2, st3, ban, u1, u2, u3], { opacity: 0, y: 24 });
+      gsap.set(propLev, { opacity: 0, scale: 0.88, y: 24 });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // 12.21s: Brazos de extracción localizada < 15 cm
+      tl.fromTo(propLev, { opacity: 0, scale: 0.88, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: "back.out(1.3)" }, 12.2);
+      tl.fromTo(dist, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 14.2);
+
+      // 19.03s: Tres etapas: prefiltro, HEPA, carbón activado
+      tl.fromTo(st1, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 20.6);
+      tl.fromTo(st2, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 22.0);
+      tl.fromTo(st3, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 23.6);
+
+      // 26.01s: Prohibimos los ventiladores de mesa
+      tl.fromTo(ban, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 26.0);
+
+      // 33.15s: Estaño sin plomo, fundente sin colofonia y FK-5-1-12
+      tl.fromTo(u1, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 34.4);
+      tl.fromTo(u2, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 36.2);
+      tl.fromTo(u3, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 38.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene_07_ingenieria"] = tl;
+    })();
+  
+// === scene_08_conclusiones ===
+
+        (function () {
+          const root = document.getElementById("scene_08_conclusiones");
+          const q = (id) => (root ? root.querySelector("#" + id) : document.getElementById(id));
+
+          const bg = q("s8-bg");
+          const eyebrow = q("s8-eyebrow");
+          const heading = q("s8-heading");
+          const p1 = q("s8-p1");
+          const p2 = q("s8-p2");
+          const p3 = q("s8-p3");
+          const banner = q("s8-banner");
+          const credits = q("s8-credits");
+
+          gsap.set(bg, { scale: 1.05 });
+          gsap.set([p1, p2, p3, banner, credits], { opacity: 0, y: 26 });
+
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo(bg, { scale: 1.05 }, { scale: 1.0, duration: 38.381, ease: "none" }, 0);
+
+          // 12.34s: Diagnóstico técnico preciso
+          tl.fromTo(p1, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 12.3);
+          // 20.60s: Orden inmediato e inversión planificada
+          tl.fromTo(p2, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 20.6);
+          tl.fromTo(p3, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 22.0);
+          // 24.76s: Salud de estudiantes, docentes y técnicos
+          tl.fromTo(banner, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.3)" }, 24.8);
+          // 29.74s: Créditos UNT · FACET
+          tl.fromTo(credits, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, 29.7);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene_08_conclusiones"] = tl;
+        })();
+      
+
+      (function () {
+        const SLIDES = [{"id": "scene_01_alcance", "label": "01 · Alcance y Zonas", "stops": [0.0, 18.0, 27.0, 34.5], "notes": "Presentar el alcance: laboratorio mixto tipo de la UNT/FACET con 20 puestos de cómputo y 10 bancos de electrónica, relevado bajo la Ley 19.587."}, {"id": "scene_02_problema", "label": "02 · 5 Focos Críticos", "stops": [0.0, 12.88, 21.18, 30.78, 39.58, 48.88], "notes": "Avanzar con flecha derecha o clic para revelar cada uno de los 5 focos críticos del diagnóstico diario junto a su prop recortado."}, {"id": "scene_03_matriz", "label": "03 · Matriz 5×5", "stops": [0.0, 12.96, 21.76, 29.26, 52.76, 65.26, 70.76, 76.26, 83.26], "notes": "Explicar R = P × C (Probabilidad 1–5 por Consecuencia 1–5) y mostrar cómo cada ítem del ranking ilumina su celda exacta en la Matriz 5×5."}, {"id": "scene_04_colofonia", "label": "04 · Plomo vs. Colofonia", "stops": [0.0, 9.25, 11.75, 18.75, 26.25], "notes": "Desmentir el mito del vapor de plomo: el cautín opera a 300–400 °C (riesgo dérmico/ingesta), pero el humo nace a 100–150 °C por la colofonia."}, {"id": "scene_05_extincion_raee", "label": "05 · Extinción y RAEE", "stops": [0.0, 13.87, 23.37, 34.87], "notes": "Comparar CO₂ (asfixia y choque térmico) frente al agente limpio FK-5-1-12 (NFPA 2001), y destacar el riesgo activo de baterías UPS (Ley 24.051)."}, {"id": "scene_06_corto_plazo", "label": "06 · Medidas Inmediatas", "stops": [0.0, 9.31, 11.51, 20.21, 26.21, 35.01], "notes": "Mostrar la transformación ANTES → DESPUÉS del banco de electrónica y repasar las 4 medidas inmediatas de bajo costo."}, {"id": "scene_07_ingenieria", "label": "07 · Controles de Ingeniería", "stops": [0.0, 15.09, 24.59, 27.09, 39.09], "notes": "Detallar los controles de ingeniería a mediano plazo: brazos LEV a menos de 15 cm con triple filtrado y prohibición de ventiladores de mesa."}, {"id": "scene_08_conclusiones", "label": "08 · Conclusiones", "stops": [0.0, 13.34, 23.04, 26.04, 31.04], "notes": "Cierre institucional: inversión progresiva para proteger a estudiantes, docentes y técnicos. Cátedra de Gestión Ambiental, FACET - UNT."}];
+        const stage = document.getElementById("stage");
+        const viewport = document.getElementById("viewport");
+        const hudInfo = document.getElementById("hud-info");
+        const notesBox = document.getElementById("notes-box");
+        const notesText = document.getElementById("notes-text");
+
+        let slideIdx = 0;
+        let stopIdx = 0;
+        let activeTween = null;
+
+        function fitStage() {
+          const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+          stage.style.transform = "scale(" + s + ")";
+        }
+        window.addEventListener("resize", fitStage);
+        fitStage();
+
+        function updateHud() {
+          const meta = SLIDES[slideIdx];
+          hudInfo.textContent = (slideIdx + 1) + " / " + SLIDES.length + " · Paso " + (stopIdx + 1) + "/" + meta.stops.length;
+          notesText.textContent = meta.notes;
+        }
+
+        function showSlide(newIdx, initialStopIdx, animateToStop) {
+          if (activeTween) { activeTween.kill(); activeTween = null; }
+          SLIDES.forEach((m, i) => {
+            const el = document.getElementById(m.id);
+            if (el) el.classList.toggle("active", i === newIdx);
+          });
+          slideIdx = newIdx;
+          const meta = SLIDES[slideIdx];
+          stopIdx = Math.max(0, Math.min(meta.stops.length - 1, initialStopIdx));
+          const tl = window.__timelines[meta.id];
+          if (tl) {
+            if (animateToStop && stopIdx > 0) {
+              tl.time(0, false);
+              activeTween = tl.tweenTo(meta.stops[stopIdx], { duration: 0.75, ease: "power2.out" });
+            } else {
+              tl.time(meta.stops[stopIdx], false);
+            }
+          }
+          updateHud();
+        }
+
+        function nextStep() {
+          const meta = SLIDES[slideIdx];
+          const tl = window.__timelines[meta.id];
+          if (activeTween && activeTween.isActive()) {
+            activeTween.progress(1);
+            activeTween = null;
+          }
+          if (stopIdx < meta.stops.length - 1) {
+            const fromT = meta.stops[stopIdx];
+            stopIdx++;
+            const toT = meta.stops[stopIdx];
+            const span = Math.max(0.45, Math.min(1.1, (toT - fromT) * 0.35));
+            if (tl) activeTween = tl.tweenTo(toT, { duration: span, ease: "power2.out" });
+            updateHud();
+          } else if (slideIdx < SLIDES.length - 1) {
+            showSlide(slideIdx + 1, 0, false);
+          }
+        }
+
+        function prevStep() {
+          const meta = SLIDES[slideIdx];
+          const tl = window.__timelines[meta.id];
+          if (activeTween && activeTween.isActive()) {
+            activeTween.kill();
+            activeTween = null;
+          }
+          if (stopIdx > 0) {
+            stopIdx--;
+            const toT = meta.stops[stopIdx];
+            if (tl) activeTween = tl.tweenTo(toT, { duration: 0.45, ease: "power2.out" });
+            updateHud();
+          } else if (slideIdx > 0) {
+            const prevMeta = SLIDES[slideIdx - 1];
+            showSlide(slideIdx - 1, prevMeta.stops.length - 1, false);
+          }
+        }
+
+        document.getElementById("btn-next").addEventListener("click", (e) => { e.stopPropagation(); nextStep(); });
+        document.getElementById("btn-prev").addEventListener("click", (e) => { e.stopPropagation(); prevStep(); });
+        document.getElementById("btn-notes").addEventListener("click", (e) => {
+          e.stopPropagation();
+          notesBox.classList.toggle("open");
+        });
+        document.getElementById("btn-fs").addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+          else document.exitFullscreen().catch(() => {});
+        });
+        viewport.addEventListener("click", nextStep);
+
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown" || e.key === "Enter") {
+            e.preventDefault();
+            nextStep();
+          } else if (e.key === "ArrowLeft" || e.key === "PageUp" || e.key === "Backspace") {
+            e.preventDefault();
+            prevStep();
+          } else if (e.key.toLowerCase() === "n") {
+            notesBox.classList.toggle("open");
+          } else if (e.key.toLowerCase() === "f") {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+            else document.exitFullscreen().catch(() => {});
+          }
+        });
+
+        showSlide(0, 0, false);
+      })();
+    </script>
+  </body>
+</html>

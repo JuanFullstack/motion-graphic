@@ -1,0 +1,12 @@
+{
+  "sounds": [
+    { "name": "title_hit", "want": "a cinematic title change impact", "sound": "title/bag" },
+    { "name": "whoosh_cut", "want": "a fast whoosh transition", "sound": "whoosh/fast" },
+    { "name": "card_thump", "want": "a short low thump when a card settles", "sound": "thump/door" },
+    { "name": "ui_tick", "want": "a bright dry mechanical ui tick", "sound": "tick/key" },
+    { "name": "glitch_fx", "want": "a crisp short glitch transition", "sound": "glitch/short" },
+    { "name": "rise_build", "want": "a breath riser growing to a reveal", "sound": "rise/breath" },
+    { "name": "logo_payoff", "want": "a heavy clean logo end card impact", "sound": "logo/bag" },
+    { "name": "shine_accent", "want": "a sharp metallic shine edge", "sound": "shine/blade" }
+  ]
+}

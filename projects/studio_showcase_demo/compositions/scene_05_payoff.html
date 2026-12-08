@@ -1,0 +1,119 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #05070c;
+      font-family: "Inter", sans-serif;
+      color: #f8fafc;
+    }
+    .s5-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(960px 520px at 50% 48%, rgba(255, 59, 48, 0.18), transparent 65%),
+        #05070c;
+    }
+    .s5-wrap {
+      position: absolute;
+      inset: 90px 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 28px;
+    }
+    .s5-badge {
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      letter-spacing: 0.22em;
+      color: #fca5a5;
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 59, 48, 0.5);
+      background: rgba(255, 59, 48, 0.12);
+    }
+    .s5-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 112px;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #f8fafc;
+    }
+    .s5-title-red {
+      color: #ff3b30;
+    }
+    .s5-rule {
+      width: 640px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #ff3b30, #facc15, transparent);
+      transform-origin: center center;
+    }
+    .s5-sub {
+      font-size: 32px;
+      color: #cbd5e1;
+      max-width: 1100px;
+      line-height: 1.4;
+    }
+    .s5-stack {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      color: #94a3b8;
+      letter-spacing: 0.08em;
+    }
+    .s5-sep {
+      color: #ff3b30;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_05_payoff" data-width="1920" data-height="1080">
+    <div class="s5-bg"></div>
+
+    <div class="s5-wrap">
+      <div id="s5-badge" class="s5-badge">ANTIGRAVITY MOTION STUDIO · READY</div>
+      <h1 id="s5-title" class="s5-title">
+        DE CÓDIGO PURO,<br /><span class="s5-title-red">DIRECTO A CINE</span>
+      </h1>
+      <div id="s5-rule" class="s5-rule"></div>
+      <p id="s5-sub" class="s5-sub">
+        Todo integrado, todo local en tu CPU y listo para producir.
+      </p>
+      <div id="s5-stack" class="s5-stack">
+        <span>HYPERFRAMES</span>
+        <span class="s5-sep">·</span>
+        <span>LOTTIEFILES</span>
+        <span class="s5-sep">·</span>
+        <span>LEMO OPUSCAR</span>
+        <span class="s5-sep">·</span>
+        <span>PIXELFX</span>
+        <span class="s5-sep">·</span>
+        <span>EARSHOT</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Clean dramatic reveal on impact beat
+    tl.fromTo("#s5-badge", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" }, 0.25);
+    tl.fromTo("#s5-title", { opacity: 0, scale: 0.9, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.35);
+    tl.fromTo("#s5-rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.75, ease: "power4.out" }, 0.95);
+    tl.fromTo("#s5-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.5);
+    tl.fromTo("#s5-stack", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 2.2);
+
+    // Subtle final shine push at 4.8s
+    tl.to("#s5-rule", { scaleX: 1.18, duration: 0.5, ease: "power2.out" }, 4.8);
+    tl.to("#s5-rule", { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 5.3);
+
+    window.__timelines["scene_05_payoff"] = tl;
+  </script>
+</template>

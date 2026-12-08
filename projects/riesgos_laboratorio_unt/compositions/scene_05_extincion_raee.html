@@ -1,0 +1,271 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0b1120;
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+    }
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.78);
+    }
+    .safe {
+      position: absolute;
+      inset: 54px 88px;
+      display: flex;
+      flex-direction: column;
+    }
+    .eyebrow {
+      font-family: "Space Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #22d3ee;
+      margin-bottom: 8px;
+    }
+    .heading {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 46px;
+      line-height: 1.08;
+      color: #ffffff;
+      margin-bottom: 24px;
+    }
+    .split-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.92);
+      border-radius: 22px;
+      padding: 28px 34px;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-co2 {
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      border-top: 6px solid #ef4444;
+    }
+    .card-fk {
+      border: 1px solid rgba(6, 182, 212, 0.55);
+      border-top: 6px solid #06b6d4;
+      position: relative;
+    }
+    .card-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .card-co2 .card-tag { color: #f87171; }
+    .card-fk .card-tag { color: #22d3ee; }
+    .card-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 30px;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+    .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 20px;
+      line-height: 1.38;
+      color: #e2e8f0;
+    }
+    .bullet-item {
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(30, 41, 59, 0.75);
+    }
+    .card-co2 .bullet-item { border-left: 4px solid #ef4444; }
+    .card-fk .bullet-item { border-left: 4px solid #06b6d4; }
+    .prop-ext {
+      position: absolute;
+      right: 22px;
+      bottom: 18px;
+      width: 160px;
+      height: auto;
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.65));
+    }
+    .raee-row {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 28px;
+      align-items: center;
+    }
+    .raee-panel {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(245, 158, 11, 0.6);
+      border-left: 8px solid #f59e0b;
+      border-radius: 20px;
+      padding: 26px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+    }
+    .raee-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .raee-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 26px;
+      color: #fbbf24;
+    }
+    .raee-badge {
+      padding: 8px 18px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      font-family: "Space Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fde68a;
+      white-space: nowrap;
+    }
+    .raee-desc {
+      font-size: 20px;
+      line-height: 1.42;
+      color: #e2e8f0;
+    }
+    .raee-prop-box {
+      height: 290px;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+    }
+    .prop-raee-img {
+      max-height: 215px;
+      width: auto;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.75));
+    }
+    .raee-prop-cap {
+      margin-top: 8px;
+      font-family: "Space Mono", monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fcd34d;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_05_extincion_raee" data-width="1920" data-height="1080">
+    <img id="s5-bg-srv" class="bg-layer" src="assets/bg/bg_05_servidor_corridor.jpg" alt="Sala de Servidores" />
+    <div class="scrim"></div>
+
+    <div class="safe">
+      <div id="s5-eyebrow" class="eyebrow">HALLAZGOS 02 Y 03 · EXTINCIÓN Y PASIVO AMBIENTAL</div>
+      <h2 id="s5-heading" class="heading">Recintos Cerrados y Riesgo Activo RAEE</h2>
+
+      <div class="split-row">
+        <div id="s5-co2" class="card card-co2">
+          <div>
+            <div class="card-tag">OPCIÓN NO RECOMENDADA EN SALA OCUPADA</div>
+            <div class="card-title">Dióxido de Carbono (CO₂)</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><strong>Riesgo de asfixia:</strong> desplaza el oxígeno disponible en el recinto cerrado.</div>
+              <div class="bullet-item"><strong>Choque térmico extremo:</strong> fractura circuitos integrados y condensa humedad (Cote, 2008).</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="s5-fk" class="card card-fk">
+          <div style="padding-right: 165px">
+            <div class="card-tag">NORMA NFPA 2001 · AGENTE LIMPIO</div>
+            <div class="card-title">FK-5-1-12</div>
+            <div class="bullet-list">
+              <div class="bullet-item"><strong>Absorción molecular:</strong> extingue el fuego sin reducir el oxígeno ambiental.</div>
+              <div class="bullet-item"><strong>Inocuo para hardware:</strong> seguro en salas ocupadas con servidores activos.</div>
+            </div>
+          </div>
+          <img id="s5-prop-fk" class="prop-ext" src="assets/props/prop_matafuego_fk.png" alt="Extintor FK-5-1-12" />
+        </div>
+      </div>
+
+      <div class="raee-row">
+        <div id="s5-raee" class="raee-panel">
+          <div class="raee-head">
+            <div class="raee-title">RIESGO ACTIVO DE RAEE Y BATERÍAS UPS</div>
+            <div class="raee-badge">LEY N.° 24.051 · RESIDUOS PELIGROSOS</div>
+          </div>
+          <div class="raee-desc">
+            Contienen plomo, cadmio y ácido sulfúrico (Hester &amp; Harrison, 2009). Con carga residual, el contacto accidental entre bornes provoca <strong>arco eléctrico y derrame corrosivo</strong>.
+          </div>
+        </div>
+
+        <div id="s5-raee-box" class="raee-prop-box">
+          <img class="prop-raee-img" src="assets/props/prop_06_bateria_arco_acido.png" alt="Batería con arco eléctrico y ácido" />
+          <div class="raee-prop-cap">ARCO ELÉCTRICO Y FUGA CORROSIVA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.currentScript.closest("template")
+        ? document.currentScript.parentElement
+        : document.getElementById("scene_05_extincion_raee");
+      const q = (id) => (root ? root.querySelector("#" + id) : document.getElementById(id));
+
+      const bgSrv = q("s5-bg-srv");
+      const eyebrow = q("s5-eyebrow");
+      const heading = q("s5-heading");
+      const co2 = q("s5-co2");
+      const fk = q("s5-fk");
+      const propFk = q("s5-prop-fk");
+      const raee = q("s5-raee");
+      const raeeBox = q("s5-raee-box");
+
+      gsap.set(bgSrv, { scale: 1.0 });
+      gsap.set([eyebrow, heading, co2, fk, raee], { opacity: 0, y: 24 });
+      gsap.set([propFk, raeeBox], { opacity: 0, scale: 0.86, y: 20 });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(bgSrv, { scale: 1.0 }, { scale: 1.06, duration: 45.861, ease: "none" }, 0);
+      tl.fromTo(eyebrow, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.1);
+      tl.fromTo(heading, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 0.25);
+
+      // 12.84s: Dióxido de carbono a la izquierda
+      tl.fromTo(co2, { opacity: 0, x: -30, y: 0 }, { opacity: 1, x: 0, y: 0, duration: 0.6, ease: "expo.out" }, 12.8);
+
+      // 21.28s: Agente limpio FK-5-1-12
+      tl.fromTo(fk, { opacity: 0, x: 30, y: 0 }, { opacity: 1, x: 0, y: 0, duration: 0.6, ease: "expo.out" }, 21.3);
+      tl.fromTo(propFk, { opacity: 0, scale: 0.86, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.4)" }, 22.0);
+
+      // 30.00s: Acopio desordenado de baterías + arco eléctrico (Ley 24.051)
+      tl.fromTo(raee, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, 30.0);
+      tl.fromTo(raeeBox, { opacity: 0, scale: 0.86, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(1.4)" }, 33.5);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene_05_extincion_raee"] = tl;
+    })();
+  </script>
+</template>

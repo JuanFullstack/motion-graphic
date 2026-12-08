@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(850px 550px at 78% 55%, rgba(239,68,68,0.14), transparent 65%), #0b1220; }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.9); border: 1px solid rgba(56,189,248,0.45); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; letter-spacing: 0.08em; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #94a3b8; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 46.2%; height: 100%; background: #38bdf8; }
+    .stage { position: absolute; top: 124px; left: 88px; right: 88px; bottom: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: stretch; }
+    .ws-win { background: #fff; border: 2px solid #5ba4e5; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; color: #0f172a; }
+    .ws-bar { height: 40px; background: #b8d8f8; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-weight: 700; font-size: 15px; border-bottom: 1px solid #8ebce8; }
+    .ws-path { background: #f1f5f9; padding: 10px 14px; font-family: "Space Mono", monospace; font-size: 13px; color: #334155; border-bottom: 1px solid #cbd5e1; }
+    .pol-row { display: flex; justify-content: space-between; padding: 22px 20px; border-bottom: 1px solid #e2e8f0; font-size: 20px; }
+    .pol-val { font-weight: 700; color: #b91c1c; font-family: "Space Mono", monospace; }
+    .sim { background: rgba(15,23,42,0.92); border: 1px solid rgba(148,163,184,0.28); border-radius: 22px; padding: 34px; display: flex; flex-direction: column; justify-content: space-between; }
+    .attempts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .att { padding: 18px; border-radius: 14px; background: rgba(185,28,28,0.2); border: 2px solid #ef4444; text-align: center; font-family: "Space Mono", monospace; font-size: 18px; color: #fecaca; }
+    .win-err { background: #1e3a8a; border: 2px solid #60a5fa; border-radius: 14px; padding: 28px; color: #fff; }
+    .win-err-t { font-size: 24px; font-weight: 700; margin-bottom: 10px; color: #fde047; }
+    .win-err-p { font-size: 21px; line-height: 1.4; }
+  </style>
+  <div id="root" data-composition-id="scene_06_bloqueo_cuentas" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 06 / 13</div>
+      <div class="prog-wrap"><span>BLOQUEO CONTRA FUERZA BRUTA</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <div class="ws-win">
+        <div class="ws-bar"><span>Default Domain Policy — gpmc.msc</span><span>AD DS</span></div>
+        <div class="ws-path">Security Settings → Account Policies → Account Lockout Policy</div>
+        <div id="s6-r1" class="pol-row"><span>Account lockout threshold</span><span class="pol-val">3 invalid logon attempts</span></div>
+        <div id="s6-r2" class="pol-row"><span>Account lockout duration</span><span class="pol-val">30 minutes</span></div>
+        <div style="padding:22px;margin:20px;background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;color:#991b1b;font-size:19px;line-height:1.4">
+          <strong>Objetivo:</strong> Frenar ataques automatizados de diccionario o fuerza bruta que prueban cientos de claves por minuto.
+        </div>
+      </div>
+      <div class="sim">
+        <div>
+          <div style="font-family:Space Mono,monospace;font-size:16px;color:#94a3b8;margin-bottom:8px">SIMULACIÓN DE ATAQUE · USUARIO: cgomez</div>
+          <div style="font-family:Archivo Black,sans-serif;font-size:36px">3 FALLOS → BLOQUEO 30 MIN</div>
+        </div>
+        <div class="attempts">
+          <div id="s6-a1" class="att">Intento 1<br /><strong>❌ FALLÓ</strong></div>
+          <div id="s6-a2" class="att">Intento 2<br /><strong>❌ FALLÓ</strong></div>
+          <div id="s6-a3" class="att">Intento 3<br /><strong>❌ FALLÓ</strong></div>
+        </div>
+        <div id="s6-lock" class="win-err">
+          <div class="win-err-t">🔒 4.º intento (incluso con clave correcta):</div>
+          <div class="win-err-p">"La cuenta a la que se hace referencia está bloqueada y no se puede usar para iniciar sesión."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s6-r1", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.45 }, 14.5);
+    tl.fromTo("#s6-r2", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.45 }, 18.2);
+    tl.fromTo("#s6-a1", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 28.0);
+    tl.fromTo("#s6-a2", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 31.5);
+    tl.fromTo("#s6-a3", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 34.5);
+    tl.fromTo("#s6-lock", { opacity: 0, y: 24, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.5)" }, 40.35);
+    window.__timelines["scene_06_bloqueo_cuentas"] = tl;
+  </script>
+</template>

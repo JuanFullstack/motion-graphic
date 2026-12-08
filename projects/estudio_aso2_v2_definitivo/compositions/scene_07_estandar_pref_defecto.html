@@ -1,0 +1,62 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(880px 580px at 50% 35%, rgba(56,189,248,0.12), transparent 65%), #0b1220; }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.9); border: 1px solid rgba(56,189,248,0.45); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #94a3b8; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 46.7%; height: 100%; background: #38bdf8; }
+    .stage { position: absolute; top: 120px; left: 88px; right: 88px; bottom: 56px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+    .h1 { font-family: "Archivo Black", sans-serif; font-size: 48px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .card { background: rgba(15,23,42,0.92); border: 2px solid rgba(56,189,248,0.45); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+    .ck { font-family: "Space Mono", monospace; font-size: 15px; font-weight: 700; color: #38bdf8; }
+    .ch { font-family: "Archivo Black", sans-serif; font-size: 30px; }
+    .cp { font-size: 20px; color: #cbd5e1; line-height: 1.4; }
+  </style>
+  <div id="root" data-composition-id="scene_07_estandar_pref_defecto" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 07 / 15</div>
+      <div class="prog-wrap"><span>ESTÁNDAR vs. PREFERENCIAS · POR DEFECTO vs. ESPECÍFICAS</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <h1 class="h1">NO CONFUNDIR EN EL EXAMEN: <span style="color:#38bdf8">TIPOS DE DIRECTIVAS</span></h1>
+      <div class="row2">
+        <div id="s7-1" class="card">
+          <div class="ck">OBLIGATORIAS · POLICIES</div>
+          <div class="ch">Directivas Estándar</div>
+          <div class="cp">• El usuario común <strong>no puede revertirlas</strong>.<br />• Si quitás o deshabilitás la GPO, Windows <strong>remueve el ajuste</strong>.</div>
+        </div>
+        <div id="s7-2" class="card" style="border-color:#f59e0b">
+          <div class="ck" style="color:#fbbf24">NO FORZADAS · PREFERENCES</div>
+          <div class="ch">Preferencias en GPO</div>
+          <div class="cp">• Ej. mapear impresora o crear acceso directo.<br />• El usuario puede cambiarlas, <strong>no se borran solas</strong> y <strong>no existen en GPO locales</strong>.</div>
+        </div>
+      </div>
+      <div class="row2">
+        <div id="s7-3" class="card" style="border-color:#a78bfa">
+          <div class="ck" style="color:#c4b5fd">GENERADAS AL CREAR EL DOMINIO</div>
+          <div class="ch">2 GPOs por Defecto</div>
+          <div class="cp"><strong>1. Default Domain Policy:</strong> contraseñas, bloqueo y Kerberos (raíz).<br /><strong>2. Default Domain Controllers Policy:</strong> auditoría y derechos en DCs.</div>
+        </div>
+        <div id="s7-4" class="card" style="border-color:#10b981">
+          <div class="ck" style="color:#34d399">CREADAS POR EL ADMINISTRADOR</div>
+          <div class="ch">GPOs Específicas</div>
+          <div class="cp">Ej. <code>GPO_Ventas_Desktop</code> enlazada a <code>OU=Ventas</code>. Aplica reglas puntuales <strong>sin ensuciar las políticas base</strong>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    gsap.set("#s7-1, #s7-2, #s7-3, #s7-4", { opacity: 0, y: 24 });
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s7-1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 13.38);
+    tl.fromTo("#s7-2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 23.06);
+    tl.fromTo("#s7-3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 37.7);
+    tl.fromTo("#s7-4", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 54.98);
+    window.__timelines["scene_07_estandar_pref_defecto"] = tl;
+  </script>
+</template>

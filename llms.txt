@@ -1,0 +1,16 @@
+# Motion Graphy Studio
+
+> Framework local de Motion Graphics en HTML/CSS/SVG/GSAP (HyperFrames) con narracion TTS neuronal (Google AI Studio: Charon, Puck, Fenrir).
+
+## Documentacion Principal para Agentes Externos
+- [Contexto Tecnico Publico y Contrato de Handoff](PUBLIC_CONTEXT.md): Estructura exacta de proyectos, reglas `.tts`, seleccion de voces y plantilla `index.html` para generar videos completos desde Gemini Web / Gems u otros chats.
+- [Reglas de Narracion TTS](.agents/skills/narracion_tts/SKILL.md): Reglas estrictas de fonetica espanola, siglas y ritmo segun genero audiovisual.
+- [Blueprint del Sistema de Narracion](Narrador.md): Especificacion tecnica del motor TTS, rotacion de claves y cache MD5.
+
+## Proyectos de Referencia (Plantillas Vivas)
+- `projects/motion_showcase_3d/`: Showcase 16:9 con sprites 2x2 recorte croma, esfera con fisica squash-and-stretch, routers 3D y texto 3D dorado (voz `Puck`).
+- `projects/redes_fibra_optica/`: Topologia de red viva con 5 nodos, paquete en movimiento, tabla NAT/TTL y grafico de latencia (voz `Charon`).
+- `projects/matematica_parabola_puente/`: Ecuaciones progresivas termino a termino sincronizadas con tangente movil y vectores (voz `Charon`).
+- `projects/publi_ultracavitacion_4m/`: Spot vertical 9:16 de ~24s con tipografia cinetica, timelapse y cortina Antes/Despues (voz `Fenrir`).
+- `projects/publi_auriculares_916/`: Spot vertical 9:16 con producto recortado, ecualizador SVG y tipografia cinetica (voz `Fenrir`).
+- `projects/overlay_ia_promo/`: Overlays sincronizados por transcripcion sobre video real respetando zonas seguras.

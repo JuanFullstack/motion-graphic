@@ -1,0 +1,188 @@
+<template>
+      <style>#root {
+          position: relative;
+          width: 1920px;
+          height: 1080px;
+          overflow: hidden;
+          background: #0b1120;
+          color: #f8fafc;
+          font-family: "Inter", sans-serif;
+        }#root .bg-img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }#root .scrim {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(circle at 50% 45%, rgba(11, 17, 32, 0.84) 0%, rgba(11, 17, 32, 0.96) 100%);
+        }#root .safe {
+          position: absolute;
+          inset: 64px 96px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          align-items: center;
+          text-align: center;
+        }#root .eyebrow {
+          font-family: "Space Mono", monospace;
+          font-size: 18px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          color: #34d399;
+          margin-bottom: 12px;
+        }#root .heading {
+          font-family: "Archivo Black", sans-serif;
+          font-size: 54px;
+          line-height: 1.08;
+          color: #ffffff;
+          max-width: 1180px;
+        }#root .pillars {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 28px;
+          width: 100%;
+        }#root .pillar {
+          background: rgba(15, 23, 42, 0.9);
+          border: 1px solid rgba(148, 163, 184, 0.25);
+          border-top: 6px solid #06b6d4;
+          border-radius: 20px;
+          padding: 30px 28px;
+          text-align: left;
+          box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+        }#root .p-tag {
+          font-family: "Space Mono", monospace;
+          font-size: 16px;
+          font-weight: 700;
+          color: #22d3ee;
+          margin-bottom: 10px;
+        }#root .p-title {
+          font-size: 26px;
+          font-weight: 800;
+          color: #ffffff;
+          margin-bottom: 8px;
+        }#root .p-desc {
+          font-size: 19px;
+          line-height: 1.45;
+          color: #cbd5e1;
+        }#root .impact-banner {
+          width: 100%;
+          padding: 22px 36px;
+          border-radius: 18px;
+          background: rgba(16, 185, 129, 0.16);
+          border: 1px solid rgba(16, 185, 129, 0.55);
+          font-family: "Archivo Black", sans-serif;
+          font-size: 28px;
+          color: #6ee7b7;
+          letter-spacing: 0.02em;
+        }#root .credits {
+          width: 100%;
+          background: rgba(15, 23, 42, 0.92);
+          border: 1px solid rgba(148, 163, 184, 0.25);
+          border-radius: 18px;
+          padding: 22px 36px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          text-align: left;
+        }#root .inst {
+          font-size: 19px;
+          font-weight: 700;
+          color: #ffffff;
+          line-height: 1.4;
+        }#root .inst-sub {
+          font-size: 16px;
+          color: #94a3b8;
+          font-weight: 500;
+        }#root .authors {
+          font-family: "Space Mono", monospace;
+          font-size: 17px;
+          color: #e2e8f0;
+          text-align: right;
+          line-height: 1.5;
+        }
+      </style>
+
+      <div id="root" data-composition-id="scene_08_conclusiones" data-width="1920" data-height="1080">
+        <img id="s8-bg" class="bg-img" src="assets/bg/bg_01_lab_mixto.jpg" alt="Laboratorio UNT" />
+        <div class="scrim"></div>
+
+        <div class="safe">
+          <div>
+            <div id="s8-eyebrow" class="eyebrow">CONCLUSIONES · COMPROMISO INSTITUCIONAL</div>
+            <h2 id="s8-heading" class="heading">Inversión Progresiva para Entornos Académicos Seguros</h2>
+          </div>
+
+          <div class="pillars">
+            <div id="s8-p1" class="pillar" style="border-top-color: #f59e0b">
+              <div class="p-tag" style="color: #fbbf24">01 · DIAGNÓSTICO PRECISO</div>
+              <div class="p-title">Matriz 5×5 y Toxicología</div>
+              <div class="p-desc">Identificación objetiva de riesgos reales: colofonia (R=15), eléctrico y RAEE.</div>
+            </div>
+            <div id="s8-p2" class="pillar" style="border-top-color: #10b981">
+              <div class="p-tag" style="color: #34d399">02 · ACCIÓN INMEDIATA</div>
+              <div class="p-title">Orden y Protección</div>
+              <div class="p-desc">Medidas de bajo costo: disyuntor 30 mA, dispensadores, EPP y bornes aislados.</div>
+            </div>
+            <div id="s8-p3" class="pillar">
+              <div class="p-tag">03 · INGENIERÍA</div>
+              <div class="p-title">Control en Origen</div>
+              <div class="p-desc">Brazos LEV con filtro HEPA/carbón, consumibles libres de plomo y FK-5-1-12.</div>
+            </div>
+          </div>
+
+          <div id="s8-banner" class="impact-banner">
+            CUIDANDO LA SALUD DE ESTUDIANTES, DOCENTES Y PERSONAL TÉCNICO
+          </div>
+
+          <div id="s8-credits" class="credits">
+            <div class="inst">
+              Universidad Nacional de Tucumán · FACET<br />
+              <span class="inst-sub">Dpto. Ciencias de la Computación · Cátedra de Gestión Ambiental · 2026</span>
+            </div>
+            <div class="authors">
+              Caballero, Leonardo · Cano, Juan<br />
+              Lobo, Rodrigo · Rojas, Gabriel
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const root = document.currentScript.closest("template")
+            ? document.currentScript.parentElement
+            : document.getElementById("scene_08_conclusiones");
+          const q = (id) => (root ? root.querySelector("#" + id) : document.getElementById(id));
+
+          const bg = q("s8-bg");
+          const eyebrow = q("s8-eyebrow");
+          const heading = q("s8-heading");
+          const p1 = q("s8-p1");
+          const p2 = q("s8-p2");
+          const p3 = q("s8-p3");
+          const banner = q("s8-banner");
+          const credits = q("s8-credits");
+
+          gsap.set(bg, { scale: 1.05 });
+          gsap.set([p1, p2, p3, banner, credits], { opacity: 0, y: 26 });
+
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo(bg, { scale: 1.05 }, { scale: 1.0, duration: 38.381, ease: "none" }, 0);
+
+          // 12.34s: Diagnóstico técnico preciso
+          tl.fromTo(p1, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 12.3);
+          // 20.60s: Orden inmediato e inversión planificada
+          tl.fromTo(p2, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 20.6);
+          tl.fromTo(p3, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 22.0);
+          // 24.76s: Salud de estudiantes, docentes y técnicos
+          tl.fromTo(banner, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.3)" }, 24.8);
+          // 29.74s: Créditos UNT · FACET
+          tl.fromTo(credits, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, 29.7);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene_08_conclusiones"] = tl;
+        })();
+      </script>
+    </template>

@@ -1,0 +1,363 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_florence_mandelico",
+      "startSec": 0.2,
+      "sceneDurationSec": 13.62,
+      "audioDurationSec": 13.32,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.76,
+          "text": "Notas tu piel o paca con manchas o poros dilatados?",
+          "words": [
+            {
+              "word": "Notas",
+              "start": 0.0,
+              "end": 0.64
+            },
+            {
+              "word": "tu",
+              "start": 0.64,
+              "end": 0.8
+            },
+            {
+              "word": "piel",
+              "start": 0.8,
+              "end": 0.96
+            },
+            {
+              "word": "o",
+              "start": 0.96,
+              "end": 1.14
+            },
+            {
+              "word": "paca",
+              "start": 1.14,
+              "end": 1.54
+            },
+            {
+              "word": "con",
+              "start": 1.54,
+              "end": 2.0
+            },
+            {
+              "word": "manchas",
+              "start": 2.0,
+              "end": 2.5
+            },
+            {
+              "word": "o",
+              "start": 2.5,
+              "end": 2.82
+            },
+            {
+              "word": "poros",
+              "start": 2.82,
+              "end": 3.14
+            },
+            {
+              "word": "dilatados?",
+              "start": 3.14,
+              "end": 3.76
+            }
+          ]
+        },
+        {
+          "start": 4.2,
+          "end": 8.06,
+          "text": "El piling de ácido mandélico renova tu rostro sin irritar,",
+          "words": [
+            {
+              "word": "El",
+              "start": 4.2,
+              "end": 4.44
+            },
+            {
+              "word": "piling",
+              "start": 4.44,
+              "end": 4.84
+            },
+            {
+              "word": "de",
+              "start": 4.84,
+              "end": 5.04
+            },
+            {
+              "word": "ácido",
+              "start": 5.04,
+              "end": 5.36
+            },
+            {
+              "word": "mandélico",
+              "start": 5.36,
+              "end": 6.22
+            },
+            {
+              "word": "renova",
+              "start": 6.22,
+              "end": 6.84
+            },
+            {
+              "word": "tu",
+              "start": 6.84,
+              "end": 7.0
+            },
+            {
+              "word": "rostro",
+              "start": 7.0,
+              "end": 7.36
+            },
+            {
+              "word": "sin",
+              "start": 7.36,
+              "end": 7.54
+            },
+            {
+              "word": "irritar,",
+              "start": 7.54,
+              "end": 8.06
+            }
+          ]
+        },
+        {
+          "start": 8.46,
+          "end": 10.52,
+          "text": "logrando un tono luminoso y parejo.",
+          "words": [
+            {
+              "word": "logrando",
+              "start": 8.46,
+              "end": 8.7
+            },
+            {
+              "word": "un",
+              "start": 8.7,
+              "end": 8.96
+            },
+            {
+              "word": "tono",
+              "start": 8.96,
+              "end": 9.24
+            },
+            {
+              "word": "luminoso",
+              "start": 9.24,
+              "end": 9.9
+            },
+            {
+              "word": "y",
+              "start": 9.9,
+              "end": 10.08
+            },
+            {
+              "word": "parejo.",
+              "start": 10.08,
+              "end": 10.52
+            }
+          ]
+        },
+        {
+          "start": 11.1,
+          "end": 12.92,
+          "text": "Reserva tu turno en Florence Beauty.",
+          "words": [
+            {
+              "word": "Reserva",
+              "start": 11.1,
+              "end": 11.52
+            },
+            {
+              "word": "tu",
+              "start": 11.52,
+              "end": 11.64
+            },
+            {
+              "word": "turno",
+              "start": 11.64,
+              "end": 12.0
+            },
+            {
+              "word": "en",
+              "start": 12.0,
+              "end": 12.14
+            },
+            {
+              "word": "Florence",
+              "start": 12.14,
+              "end": 12.54
+            },
+            {
+              "word": "Beauty.",
+              "start": 12.54,
+              "end": 12.92
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Notas",
+          "start": 0.0,
+          "end": 0.64
+        },
+        {
+          "word": "tu",
+          "start": 0.64,
+          "end": 0.8
+        },
+        {
+          "word": "piel",
+          "start": 0.8,
+          "end": 0.96
+        },
+        {
+          "word": "o",
+          "start": 0.96,
+          "end": 1.14
+        },
+        {
+          "word": "paca",
+          "start": 1.14,
+          "end": 1.54
+        },
+        {
+          "word": "con",
+          "start": 1.54,
+          "end": 2.0
+        },
+        {
+          "word": "manchas",
+          "start": 2.0,
+          "end": 2.5
+        },
+        {
+          "word": "o",
+          "start": 2.5,
+          "end": 2.82
+        },
+        {
+          "word": "poros",
+          "start": 2.82,
+          "end": 3.14
+        },
+        {
+          "word": "dilatados?",
+          "start": 3.14,
+          "end": 3.76
+        },
+        {
+          "word": "El",
+          "start": 4.2,
+          "end": 4.44
+        },
+        {
+          "word": "piling",
+          "start": 4.44,
+          "end": 4.84
+        },
+        {
+          "word": "de",
+          "start": 4.84,
+          "end": 5.04
+        },
+        {
+          "word": "ácido",
+          "start": 5.04,
+          "end": 5.36
+        },
+        {
+          "word": "mandélico",
+          "start": 5.36,
+          "end": 6.22
+        },
+        {
+          "word": "renova",
+          "start": 6.22,
+          "end": 6.84
+        },
+        {
+          "word": "tu",
+          "start": 6.84,
+          "end": 7.0
+        },
+        {
+          "word": "rostro",
+          "start": 7.0,
+          "end": 7.36
+        },
+        {
+          "word": "sin",
+          "start": 7.36,
+          "end": 7.54
+        },
+        {
+          "word": "irritar,",
+          "start": 7.54,
+          "end": 8.06
+        },
+        {
+          "word": "logrando",
+          "start": 8.46,
+          "end": 8.7
+        },
+        {
+          "word": "un",
+          "start": 8.7,
+          "end": 8.96
+        },
+        {
+          "word": "tono",
+          "start": 8.96,
+          "end": 9.24
+        },
+        {
+          "word": "luminoso",
+          "start": 9.24,
+          "end": 9.9
+        },
+        {
+          "word": "y",
+          "start": 9.9,
+          "end": 10.08
+        },
+        {
+          "word": "parejo.",
+          "start": 10.08,
+          "end": 10.52
+        },
+        {
+          "word": "Reserva",
+          "start": 11.1,
+          "end": 11.52
+        },
+        {
+          "word": "tu",
+          "start": 11.52,
+          "end": 11.64
+        },
+        {
+          "word": "turno",
+          "start": 11.64,
+          "end": 12.0
+        },
+        {
+          "word": "en",
+          "start": 12.0,
+          "end": 12.14
+        },
+        {
+          "word": "Florence",
+          "start": 12.14,
+          "end": 12.54
+        },
+        {
+          "word": "Beauty.",
+          "start": 12.54,
+          "end": 12.92
+        }
+      ]
+    }
+  ]
+}

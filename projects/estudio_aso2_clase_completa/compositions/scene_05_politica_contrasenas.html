@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(880px 540px at 80% 25%, rgba(56,189,248,0.12), transparent 65%), #0b1220; }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.9); border: 1px solid rgba(56,189,248,0.45); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; letter-spacing: 0.08em; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #94a3b8; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 38.5%; height: 100%; background: #38bdf8; }
+    .stage { position: absolute; top: 124px; left: 88px; right: 88px; bottom: 60px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: stretch; }
+    .ws-win { background: #fff; border: 2px solid #5ba4e5; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; color: #0f172a; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    .ws-bar { height: 40px; background: #b8d8f8; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-weight: 700; font-size: 15px; border-bottom: 1px solid #8ebce8; }
+    .ws-path { background: #f1f5f9; padding: 10px 14px; font-family: "Space Mono", monospace; font-size: 13px; color: #334155; border-bottom: 1px solid #cbd5e1; }
+    .pol-row { display: flex; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid #e2e8f0; font-size: 19px; }
+    .pol-val { font-weight: 700; color: #0369a1; font-family: "Space Mono", monospace; }
+    .right { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .warn-box { background: rgba(185,28,28,0.2); border: 1px solid rgba(248,113,113,0.5); border-radius: 16px; padding: 20px 24px; font-size: 20px; color: #fecaca; }
+    .kerb-box { background: rgba(15,23,42,0.94); border: 2px solid rgba(56,189,248,0.5); border-radius: 18px; padding: 22px 24px; font-size: 21px; color: #e0f2fe; }
+    .val-card { background: rgba(15,23,42,0.92); border: 1px solid rgba(148,163,184,0.25); border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+    .pw-test { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-radius: 12px; font-family: "Space Mono", monospace; font-size: 20px; }
+    .pw-bad { background: rgba(185,28,28,0.22); border: 1px solid #ef4444; color: #fecaca; }
+    .pw-ok { background: rgba(16,185,129,0.18); border: 1px solid #10b981; color: #a7f3d0; }
+  </style>
+  <div id="root" data-composition-id="scene_05_politica_contrasenas" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 05 / 13</div>
+      <div class="prog-wrap"><span>CONTRASEÑAS Y PDC EMULATOR</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <div class="ws-win">
+        <div class="ws-bar"><span>Group Policy Management Editor — Default Domain Policy</span><span>gpmc.msc</span></div>
+        <div class="ws-path">Computer Configuration → Windows Settings → Security Settings → Account Policies → Password Policy</div>
+        <div id="s5-r1" class="pol-row"><span>Minimum password length</span><span class="pol-val">10 characters</span></div>
+        <div id="s5-r2" class="pol-row"><span>Password must meet complexity requirements</span><span class="pol-val">Enabled</span></div>
+        <div id="s5-r3" class="pol-row"><span>Maximum password age</span><span class="pol-val">42 days</span></div>
+        <div style="padding:20px;background:#eff6ff;margin:18px;border-radius:10px;border:1px solid #93c5fd;font-size:17px;color:#1e3a8a">
+          <strong>Requisito:</strong> Aplicada obligatoriamente en la raíz de <strong>aasoCANOJUAN.com</strong>.
+        </div>
+      </div>
+      <div class="right">
+        <div id="s5-w" class="warn-box"><strong>❌ Error común:</strong> Intentar configurar longitud de clave dentro de una OU específica no funciona con GPO estándar.</div>
+        <div id="s5-k" class="kerb-box"><strong>✔ Por qué va en la raíz del Dominio:</strong><br />El protocolo <strong>Kerberos</strong> y el rol <strong>PDC Emulator</strong> exigen un criterio único de autenticación.</div>
+        <div class="val-card">
+          <div style="font-family:Space Mono,monospace;font-size:15px;color:#94a3b8">EJEMPLO PRÁCTICO DE VALIDACIÓN</div>
+          <div id="s5-bad" class="pw-test pw-bad"><span>ventas2026</span><span>❌ RECHAZADA (sin mayús./símbolo)</span></div>
+          <div id="s5-ok" class="pw-test pw-ok"><span>V3nt@s#2026</span><span>✅ ACEPTADA (11 chars + compleja)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-w", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 6.0);
+    tl.fromTo("#s5-k", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 13.6);
+    tl.fromTo("#s5-r1", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4 }, 23.9);
+    tl.fromTo("#s5-r2", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4 }, 27.5);
+    tl.fromTo("#s5-r3", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4 }, 31.0);
+    tl.fromTo("#s5-bad", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 39.35);
+    tl.fromTo("#s5-ok", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 51.15);
+    window.__timelines["scene_05_politica_contrasenas"] = tl;
+  </script>
+</template>

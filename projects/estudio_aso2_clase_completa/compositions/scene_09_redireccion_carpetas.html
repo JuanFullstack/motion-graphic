@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1220; font-family: "Inter", sans-serif; color: #f8fafc; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(880px 580px at 50% 45%, rgba(56,189,248,0.12), transparent 65%), #0b1220; }
+    .topbar { position: absolute; top: 44px; left: 88px; right: 88px; display: flex; align-items: center; justify-content: space-between; z-index: 30; }
+    .pill { padding: 10px 22px; border-radius: 999px; background: rgba(15,23,42,0.9); border: 1px solid rgba(56,189,248,0.45); font-family: "Space Mono", monospace; font-size: 18px; color: #7dd3fc; letter-spacing: 0.08em; }
+    .prog-wrap { display: flex; align-items: center; gap: 14px; font-family: "Space Mono", monospace; font-size: 16px; color: #94a3b8; }
+    .prog-bar { width: 260px; height: 8px; background: rgba(30,41,59,0.9); border-radius: 99px; overflow: hidden; }
+    .prog-fill { width: 69.2%; height: 100%; background: #38bdf8; }
+    .stage { position: absolute; top: 124px; left: 88px; right: 88px; bottom: 60px; display: flex; flex-direction: column; justify-content: space-between; }
+    .h1 { font-family: "Archivo Black", sans-serif; font-size: 52px; }
+    .unc-bar { background: rgba(15,23,42,0.92); border: 1px solid rgba(56,189,248,0.45); border-radius: 14px; padding: 18px 24px; font-family: "Space Mono", monospace; font-size: 22px; color: #7dd3fc; }
+    .flow { display: grid; grid-template-columns: 1fr 120px 1.1fr 120px 1fr; align-items: center; gap: 12px; }
+    .node { background: rgba(15,23,42,0.92); border: 2px solid rgba(148,163,184,0.3); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px; text-align: center; }
+    .node-srv { border-color: #10b981; background: rgba(16,185,129,0.12); }
+    .node-pc2 { border-color: #38bdf8; }
+    .n-title { font-family: "Archivo Black", sans-serif; font-size: 30px; }
+    .n-sub { font-size: 19px; color: #cbd5e1; }
+    .arrow { text-align: center; font-size: 40px; color: #f59e0b; font-weight: 900; }
+    .foot { background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.5); border-radius: 16px; padding: 20px 26px; font-size: 22px; color: #d1fae5; }
+  </style>
+  <div id="root" data-composition-id="scene_09_redireccion_carpetas" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="topbar">
+      <div class="pill">ASOII · FACET UNT · TEMA 09 / 13</div>
+      <div class="prog-wrap"><span>REDIRECCIÓN DE CARPETAS</span><div class="prog-bar"><div class="prog-fill"></div></div></div>
+    </div>
+    <div class="stage">
+      <h1 class="h1">FOLDER REDIRECTION: <span style="color:#34d399">DOCUMENTOS EN RED</span></h1>
+      <div id="s9-unc" class="unc-bar">\\versionGui\OficinaXCarpetasPersonales\%username%\Documents</div>
+      <div class="flow">
+        <div id="s9-pc1" class="node">
+          <div style="font-size:44px">💻</div>
+          <div class="n-title">PC-1 (Ventas)</div>
+          <div class="n-sub">cgomez guarda<br /><strong>presupuesto.xlsx</strong></div>
+          <div id="s9-crash" style="padding:8px;background:#b91c1c;border-radius:8px;font-weight:700;font-size:16px">⚠ PC-1 se rompe</div>
+        </div>
+        <div id="s9-a1" class="arrow">→</div>
+        <div id="s9-srv" class="node node-srv">
+          <div style="font-size:44px">🗄</div>
+          <div class="n-title" style="color:#34d399">versionGui</div>
+          <div class="n-sub">Almacena físicamente en volumen protegido</div>
+          <div style="padding:8px;background:rgba(16,185,129,0.25);border-radius:8px;font-family:Space Mono,monospace;font-size:15px">✅ Backup diario</div>
+        </div>
+        <div id="s9-a2" class="arrow">→</div>
+        <div id="s9-pc2" class="node node-pc2">
+          <div style="font-size:44px">🖥</div>
+          <div class="n-title" style="color:#38bdf8">PC-2 (Otro puesto)</div>
+          <div class="n-sub">cgomez inicia sesión y recupera <strong>presupuesto.xlsx</strong> intacto</div>
+        </div>
+      </div>
+      <div id="s9-foot" class="foot"><strong>Ventaja doble:</strong> disponibilidad inmediata desde cualquier equipo + copias de seguridad centralizadas.</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s9-unc", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45 }, 15.25);
+    tl.fromTo("#s9-pc1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45 }, 24.1);
+    tl.fromTo("#s9-a1, #s9-srv", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.5 }, 27.0);
+    tl.fromTo("#s9-crash", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 34.65);
+    tl.fromTo("#s9-a2, #s9-pc2", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.5 }, 38.0);
+    tl.fromTo("#s9-foot", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45 }, 46.45);
+    window.__timelines["scene_09_redireccion_carpetas"] = tl;
+  </script>
+</template>

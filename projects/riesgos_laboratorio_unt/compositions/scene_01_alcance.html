@@ -1,0 +1,265 @@
+<template>
+      <style>
+        #root {
+          position: relative;
+          width: 1920px;
+          height: 1080px;
+          overflow: hidden;
+          background: #0b1120;
+          color: #f8fafc;
+          font-family: "Inter", sans-serif;
+        }
+        .bg-img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transform-origin: center center;
+        }
+        .scrim {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            105deg,
+            rgba(11, 17, 32, 0.92) 0%,
+            rgba(11, 17, 32, 0.72) 52%,
+            rgba(11, 17, 32, 0.48) 100%
+          );
+        }
+        .safe {
+          position: absolute;
+          inset: 64px 96px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+        .top-block {
+          max-width: 1080px;
+        }
+        .pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          padding: 10px 22px;
+          border-radius: 999px;
+          background: rgba(6, 182, 212, 0.16);
+          border: 1px solid rgba(6, 182, 212, 0.55);
+          color: #67e8f9;
+          font-family: "Space Mono", monospace;
+          font-size: 18px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          margin-bottom: 24px;
+        }
+        .title {
+          font-family: "Archivo Black", sans-serif;
+          font-size: 64px;
+          line-height: 1.06;
+          letter-spacing: -0.02em;
+          color: #ffffff;
+          text-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+          margin-bottom: 18px;
+        }
+        .subtitle {
+          font-size: 26px;
+          line-height: 1.4;
+          color: #cbd5e1;
+          max-width: 860px;
+        }
+        .kpi-row {
+          display: flex;
+          gap: 24px;
+          margin-top: 32px;
+        }
+        .kpi-card {
+          background: rgba(15, 23, 42, 0.85);
+          border: 1px solid rgba(148, 163, 184, 0.25);
+          border-left: 5px solid #06b6d4;
+          border-radius: 16px;
+          padding: 20px 30px;
+          display: flex;
+          align-items: center;
+          gap: 20px;
+          box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+        .kpi-num {
+          font-family: "Archivo Black", sans-serif;
+          font-size: 52px;
+          color: #22d3ee;
+          line-height: 1;
+        }
+        .kpi-label {
+          font-size: 20px;
+          font-weight: 700;
+          color: #f1f5f9;
+        }
+        .kpi-sub {
+          font-size: 15px;
+          color: #94a3b8;
+          margin-top: 4px;
+        }
+        .bottom-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 28px;
+          margin-top: 28px;
+        }
+        .zone-card {
+          background: rgba(15, 23, 42, 0.88);
+          border: 1px solid rgba(148, 163, 184, 0.28);
+          border-radius: 20px;
+          padding: 26px 32px;
+          box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+        }
+        .zone-card.elec {
+          border-top: 4px solid #f59e0b;
+        }
+        .zone-card.info {
+          border-top: 4px solid #06b6d4;
+        }
+        .zone-tag {
+          font-family: "Space Mono", monospace;
+          font-size: 16px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          margin-bottom: 10px;
+        }
+        .elec .zone-tag {
+          color: #fbbf24;
+        }
+        .info .zone-tag {
+          color: #22d3ee;
+        }
+        .zone-title {
+          font-size: 26px;
+          font-weight: 800;
+          margin-bottom: 8px;
+          color: #ffffff;
+        }
+        .zone-desc {
+          font-size: 20px;
+          line-height: 1.45;
+          color: #cbd5e1;
+        }
+        .legal-bar {
+          margin-top: 20px;
+          background: rgba(16, 185, 129, 0.14);
+          border: 1px solid rgba(16, 185, 129, 0.45);
+          border-radius: 14px;
+          padding: 16px 26px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-size: 20px;
+          font-weight: 600;
+          color: #6ee7b7;
+        }
+        .legal-code {
+          font-family: "Space Mono", monospace;
+          font-weight: 700;
+          color: #a7f3d0;
+        }
+      </style>
+
+      <div id="root" data-composition-id="scene_01_alcance" data-width="1920" data-height="1080">
+        <img id="s1-bg" class="bg-img" src="assets/bg/bg_01_lab_mixto.jpg" alt="Laboratorio Mixto" />
+        <div class="scrim"></div>
+
+        <div class="safe">
+          <div class="top-block">
+            <div id="s1-pill" class="pill">UNT · FACET · GESTIÓN AMBIENTAL 2026</div>
+            <h1 id="s1-title" class="title">RIESGOS LABORALES EN<br />LABORATORIOS MIXTOS</h1>
+            <p id="s1-sub" class="subtitle">
+              Diagnóstico de condiciones operativas, matriz de riesgos 5×5 y plan de intervención técnico en informática y electrónica.
+            </p>
+
+            <div class="kpi-row">
+              <div id="s1-kpi-pc" class="kpi-card">
+                <div class="kpi-num">20</div>
+                <div>
+                  <div class="kpi-label">Puestos de Cómputo</div>
+                  <div class="kpi-sub">Estaciones, racks y UPS</div>
+                </div>
+              </div>
+              <div id="s1-kpi-elec" class="kpi-card" style="border-left-color: #f59e0b">
+                <div class="kpi-num" style="color: #fbbf24">10</div>
+                <div>
+                  <div class="kpi-label">Bancos de Electrónica</div>
+                  <div class="kpi-sub">Soldadura y limpieza PCB</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="bottom-grid">
+              <div id="s1-zone-elec" class="zone-card elec">
+                <div class="zone-tag">ZONA OPERATIVA 01</div>
+                <div class="zone-title">Electrónica y Bancos de Ensamble</div>
+                <div class="zone-desc">
+                  Soldadura blanda con cautín, aire caliente, corte de terminales y limpieza de placas PCB con alcohol isopropílico.
+                </div>
+              </div>
+              <div id="s1-zone-info" class="zone-card info">
+                <div class="zone-tag">ZONA OPERATIVA 02</div>
+                <div class="zone-title">Informática y Servidores</div>
+                <div class="zone-desc">
+                  Estaciones de trabajo prolongado, racks de comunicaciones, fuentes de alimentación y bancos de baterías UPS.
+                </div>
+              </div>
+            </div>
+
+            <div id="s1-legal" class="legal-bar">
+              <span>Evaluación y prevención conforme a criterios de Higiene y Seguridad Laboral</span>
+              <span class="legal-code">LEY N.° 19.587 · CORTÉS DÍAZ (2025)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const root = document.currentScript.closest("template")
+            ? document.currentScript.parentElement
+            : document.getElementById("scene_01_alcance");
+          const q = (id) => (root ? root.querySelector("#" + id) : document.getElementById(id));
+
+          const bg = q("s1-bg");
+          const pill = q("s1-pill");
+          const title = q("s1-title");
+          const sub = q("s1-sub");
+          const kpiPc = q("s1-kpi-pc");
+          const kpiElec = q("s1-kpi-elec");
+          const zElec = q("s1-zone-elec");
+          const zInfo = q("s1-zone-info");
+          const legal = q("s1-legal");
+
+          gsap.set([pill, title, sub, kpiPc, kpiElec, zElec, zInfo, legal], {
+            opacity: 0,
+            y: 28,
+          });
+          gsap.set(bg, { scale: 1.0, x: 0 });
+
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo(bg, { scale: 1.0, x: 0 }, { scale: 1.08, x: -24, duration: 41.621, ease: "none" }, 0);
+          tl.fromTo(pill, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 0.25);
+          tl.fromTo(title, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.45);
+          tl.fromTo(sub, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, 1.1);
+
+          // 13.58s: 20 puestos de cómputo junto a 10 bancos de electrónica
+          tl.fromTo(kpiPc, { opacity: 0, y: 24, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 14.8);
+          tl.fromTo(kpiElec, { opacity: 0, y: 24, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 16.9);
+
+          // 20.02s: Área de electrónica | 26.09s: Sector informático
+          tl.fromTo(zElec, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, 20.0);
+          tl.fromTo(zInfo, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, 26.1);
+
+          // 33.22s: Ley 19.587
+          tl.fromTo(legal, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 33.2);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene_01_alcance"] = tl;
+        })();
+      </script>
+    </template>

@@ -1,0 +1,255 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f5f2eb;
+      font-family: "Inter", sans-serif;
+      color: #111827;
+    }
+    .s2-bg {
+      position: absolute;
+      inset: 0;
+      background: #f5f2eb;
+    }
+    .s2-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(17, 24, 39, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 24, 39, 0.06) 1px, transparent 1px);
+      background-size: 120px 120px;
+    }
+    .s2-wrap {
+      position: absolute;
+      inset: 76px 104px;
+      display: grid;
+      grid-template-columns: 560px 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .s2-left {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .s2-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 8px 18px;
+      background: #111827;
+      color: #f5f2eb;
+      font-family: "Space Mono", monospace;
+      font-size: 18px;
+      letter-spacing: 0.14em;
+      border-radius: 6px;
+    }
+    .s2-big-num {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 176px;
+      line-height: 0.88;
+      color: #ff3b30;
+      letter-spacing: -0.04em;
+    }
+    .s2-heading {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 54px;
+      line-height: 1.05;
+      color: #111827;
+      text-transform: uppercase;
+    }
+    .s2-desc {
+      font-size: 26px;
+      line-height: 1.45;
+      color: #374151;
+    }
+    .s2-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 24px;
+      height: 820px;
+    }
+    .s2-card {
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 22px 45px rgba(17, 24, 39, 0.12);
+    }
+    .s2-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 16px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .s2-card-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 36px;
+      line-height: 1.05;
+      margin-top: 10px;
+    }
+    .s2-card-sub {
+      font-size: 20px;
+      margin-top: 8px;
+      opacity: 0.85;
+    }
+
+    /* Card 1: Swiss Editorial */
+    .c-swiss {
+      background: #ffffff;
+      color: #111827;
+      border: 2px solid #111827;
+    }
+    .c-swiss .s2-swatch {
+      display: flex;
+      gap: 10px;
+    }
+    .c-swiss .sw {
+      height: 10px;
+      border-radius: 99px;
+    }
+
+    /* Card 2: Dark Fintech Glass */
+    .c-fintech {
+      background: linear-gradient(145deg, #0b1120 0%, #111827 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+    .c-fintech .s2-metric {
+      font-family: "Space Mono", monospace;
+      font-size: 32px;
+      color: #10b981;
+      font-weight: 700;
+    }
+
+    /* Card 3: Blueprint */
+    .c-blueprint {
+      background: #0f3d7a;
+      color: #e0f2fe;
+      border: 2px solid #7dd3fc;
+      background-image:
+        linear-gradient(to right, rgba(125, 211, 252, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(125, 211, 252, 0.18) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .c-blueprint .s2-tag {
+      color: #7dd3fc;
+    }
+
+    /* Card 4: ASCII CRT Retro */
+    .c-crt {
+      background: #090d0a;
+      color: #4ade80;
+      border: 2px solid #22c55e;
+      font-family: "Space Mono", monospace;
+    }
+    .c-crt .s2-card-title {
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_02_styles" data-width="1920" data-height="1080">
+    <div class="s2-bg"></div>
+    <div class="s2-grid-lines"></div>
+
+    <div class="s2-wrap">
+      <div class="s2-left">
+        <div id="s2-badge" class="s2-badge">LEMO OPUSCAR · DIRECTOR</div>
+        <div id="s2-counter" class="s2-big-num">100</div>
+        <h2 id="s2-heading" class="s2-heading">DIRECCIONES DE ARTE LISTAS</h2>
+        <p id="s2-desc" class="s2-desc">
+          Estilos completos con paletas, tipografías y reglas visuales listas para probar y elegir en segundos.
+        </p>
+      </div>
+
+      <div class="s2-cards">
+        <div id="s2-card-1" class="s2-card c-swiss">
+          <div>
+            <div class="s2-tag">ESTILO 01 · EDITORIAL</div>
+            <div class="s2-card-title">SWISS GRID</div>
+            <div class="s2-card-sub">Papel cálido, retícula suiza y acento bermellón.</div>
+          </div>
+          <div class="s2-swatch">
+            <div class="sw" style="width: 90px; background: #111827"></div>
+            <div class="sw" style="width: 56px; background: #ff3b30"></div>
+            <div class="sw" style="width: 34px; background: #9ca3af"></div>
+          </div>
+        </div>
+
+        <div id="s2-card-2" class="s2-card c-fintech">
+          <div>
+            <div class="s2-tag" style="color: #6ee7b7">ESTILO 02 · FINTECH</div>
+            <div class="s2-card-title">OBSIDIAN GLASS</div>
+            <div class="s2-card-sub">Tarjetas translúcidas y datos en verde esmeralda.</div>
+          </div>
+          <div class="s2-metric">+248.4% ↑</div>
+        </div>
+
+        <div id="s2-card-3" class="s2-card c-blueprint">
+          <div>
+            <div class="s2-tag">ESTILO 03 · INGENIERÍA</div>
+            <div class="s2-card-title">BLUEPRINT CAD</div>
+            <div class="s2-card-sub">Planos cianotipo de precisión técnica.</div>
+          </div>
+          <div class="s2-tag">SCALE 1:1 · GRID 32PX</div>
+        </div>
+
+        <div id="s2-card-4" class="s2-card c-crt">
+          <div>
+            <div class="s2-tag">&gt; ESTILO 04 · TERMINAL</div>
+            <div class="s2-card-title">ASCII_CRT</div>
+            <div class="s2-card-sub">Fósforo verde y textura retro-digital.</div>
+          </div>
+          <div class="s2-tag">[OK] 100 STYLES MOUNTED</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s2-badge", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "power4.out" }, 0.1);
+    tl.fromTo("#s2-heading", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 0.35);
+    tl.fromTo("#s2-desc", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.65);
+
+    // Rolling counter 0 -> 100
+    const counterEl = document.getElementById("s2-counter");
+    const countObj = { val: 0 };
+    tl.fromTo(
+      countObj,
+      { val: 0 },
+      {
+        val: 100,
+        duration: 1.4,
+        ease: "expo.out",
+        onUpdate: () => {
+          if (counterEl) counterEl.textContent = String(Math.round(countObj.val));
+        },
+      },
+      0.2
+    );
+
+    // 4 Style cards staggered reveal aligned to voice
+    tl.fromTo("#s2-card-1", { opacity: 0, y: 50, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 1.2);
+    tl.fromTo("#s2-card-2", { opacity: 0, y: 50, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 3.8);
+    tl.fromTo("#s2-card-3", { opacity: 0, y: 50, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 6.2);
+    tl.fromTo("#s2-card-4", { opacity: 0, y: 50, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.4)" }, 8.4);
+
+    // Subtle highlight pulse on all 4 cards near end
+    tl.to("#s2-card-1, #s2-card-2, #s2-card-3, #s2-card-4", { y: -6, duration: 0.4, stagger: 0.08, ease: "power2.out" }, 10.6);
+
+    // Clean exit
+    tl.to(".s2-wrap", { opacity: 0, duration: 0.25, ease: "power2.in" }, 13.15);
+
+    window.__timelines["scene_02_styles"] = tl;
+  </script>
+</template>

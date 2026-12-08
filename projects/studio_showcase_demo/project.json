@@ -1,0 +1,18 @@
+{
+  "slug": "studio_showcase_demo",
+  "order": -1,
+  "title": "Antigravity Motion Studio · 5 Motores en Acción",
+  "category": "Motion Graphics · Showcase",
+  "description": "Demo narrada con Fenrir y SFX de Earshot mostrando HyperFrames (450 bloques), Lemo Opuscar (100 estilos), LottieFiles, PixelFX y audio local en CPU.",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "voice": "Fenrir",
+  "style": "Lee en español neutro latinoamericano como locutor comercial de alto impacto: ritmo ágil, energía alta y énfasis elegante en los conceptos clave",
+  "mode": "tts",
+  "introPadSec": 0.2,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/studio_showcase_demo/index.html",
+  "ttsPath": "projects/studio_showcase_demo/script.tts",
+  "renderPath": "renders/studio_showcase_demo.mp4"
+}

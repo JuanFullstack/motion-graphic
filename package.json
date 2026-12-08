@@ -1,0 +1,40 @@
+{
+  "name": "motion-graphy",
+  "version": "1.0.0",
+  "description": "Motion graphics as code with HyperFrames + Google AI Studio (Charon) .tts narration",
+  "main": "api/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "studio": "node api/server.js",
+    "dev": "npx hyperframes preview",
+    "preview:bg": "npx hyperframes preview --background",
+    "preview:stop": "npx hyperframes preview --stop",
+    "check": "npx hyperframes check",
+    "render": "npx hyperframes render -o renders/output.mp4",
+    "tts:pregen": "node scripts/pregenerate_natural_audios.js",
+    "timeline:sync": "node scripts/sync_timeline.js"
+  },
+  "keywords": [
+    "hyperframes",
+    "motion-graphics",
+    "tts",
+    "charon",
+    "gsap"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "cors": "^2.8.5",
+    "echarts": "^6.1.0",
+    "esbuild": "^0.28.2",
+    "express": "^5.2.1",
+    "hyperframes": "^0.10.20",
+    "katex": "^0.19.1",
+    "lucide": "^1.88.0",
+    "roughjs": "^4.6.6",
+    "shiki": "^4.6.1",
+    "three": "^0.187.0",
+    "ws": "^8.19.0"
+  }
+}

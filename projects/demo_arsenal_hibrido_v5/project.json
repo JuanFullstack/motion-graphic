@@ -1,0 +1,18 @@
+{
+  "slug": "demo_arsenal_hibrido_v5",
+  "order": -4,
+  "title": "Demo Arsenal Híbrido V5 · Google Flow + rembg + Rough + ECharts + 3D",
+  "category": "Motion Graphics · Showcase",
+  "description": "Showcase híbrido sincronizado por palabra con faster-whisper: entornos de Google Flow, dron en Chroma Key, cubo recortado con rembg IA, ECharts, Rough.js sobre papel real, KaTeX, Shiki, 3D y Earshot.",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "voice": "Fenrir",
+  "style": "Lee en español neutro latinoamericano como locutor comercial de tecnología de alto impacto: ritmo ágil, energía moderna y énfasis limpio en cada herramienta",
+  "mode": "tts",
+  "introPadSec": 0.2,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/demo_arsenal_hibrido_v5/index.html",
+  "ttsPath": "projects/demo_arsenal_hibrido_v5/script.tts",
+  "renderPath": "renders/demo_arsenal_hibrido_v5.mp4"
+}

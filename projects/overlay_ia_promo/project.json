@@ -1,0 +1,15 @@
+{
+  "slug": "overlay_ia_promo",
+  "order": 5,
+  "title": "Overlay sobre Video · Promo IA + Diana",
+  "category": "Video Overlays",
+  "description": "Video real (Publicidad Final .mp4) transcrito con marcas de tiempo y graficos en zonas seguras sin tapar a los presentadores.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationSec": 17.77,
+  "voice": "Original",
+  "mode": "video_overlay",
+  "compositionPath": "projects/overlay_ia_promo/index.html",
+  "renderPath": "renders/overlay_ia_promo.mp4"
+}
