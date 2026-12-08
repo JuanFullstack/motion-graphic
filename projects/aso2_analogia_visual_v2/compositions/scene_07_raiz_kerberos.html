@@ -1,0 +1,143 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0b101b;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      color: #f8fafc;
+    }
+    #root .beat-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    #root .beat-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    #root .bottom-gradient {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 300px;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(9, 13, 22, 0) 0%, rgba(9, 13, 22, 0.78) 48%, rgba(9, 13, 22, 0.96) 100%);
+    }
+    #root .top-pill {
+      position: absolute;
+      top: 42px;
+      left: 56px;
+      z-index: 4;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: rgba(9, 13, 22, 0.78);
+      border: 2px solid #f59e0b;
+      color: #f59e0b;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    #root .caption-bar {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      bottom: 44px;
+      z-index: 5;
+      padding: 24px 36px;
+      border-radius: 22px;
+      background: rgba(9, 13, 22, 0.84);
+      border-left: 10px solid #f59e0b;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+    }
+    #root .cap-title {
+      margin: 0;
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #ffffff;
+    }
+    #root .cap-sub {
+      margin: 8px 0 0 0;
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #cbd5e1;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_07_raiz_kerberos" data-start="394.00" data-duration="48.61" data-width="1920" data-height="1080">
+    <!-- 3 ILUSTRACIONES NARRATIVAS A PANTALLA COMPLETA (100% VISIBLES) -->
+    <div class="beat-layer" id="beat-1">
+      <img class="beat-img" id="img-1" src="assets/beats/s07_b1.jpg" alt="" onerror="this.style.display='none'" />
+    </div>
+    <div class="beat-layer" id="beat-2">
+      <img class="beat-img" id="img-2" src="assets/beats/s07_b2.jpg" alt="" onerror="this.style.display='none'" />
+    </div>
+    <div class="beat-layer" id="beat-3">
+      <img class="beat-img" id="img-3" src="assets/beats/s07_b3.jpg" alt="" onerror="this.style.display='none'" />
+    </div>
+
+    <div class="bottom-gradient"></div>
+    <div class="top-pill" id="top-pill">07 / 16 · Raíz del Dominio y Kerberos (TGT)</div>
+
+    <!-- ZÓCALO INFERIOR LIMPIO (NUNCA TAPA EL CENTRO DE LA ILUSTRACIÓN) -->
+    <div class="caption-bar" id="cap-1">
+      <p class="cap-title">RAÍZ DEL DOMINIO · La Capital (aasoCANOJUAN.com)</p>
+      <p class="cap-sub">Lo legislado en la capital se hereda a todas las ciudades del país.</p>
+    </div>
+    <div class="caption-bar" id="cap-2">
+      <p class="cap-title">KERBEROS (KDC → TGT) · Mostrás tu DNI una sola vez</p>
+      <p class="cap-sub">La frontera valida tu identidad y te entrega el boleto maestro diario (TGT).</p>
+    </div>
+    <div class="caption-bar" id="cap-3">
+      <p class="cap-title">PASE DIARIO · Entrás a todos los edificios sin volver a mostrar clave</p>
+      <p class="cap-sub">El pasaporte es nacional: las políticas de contraseña solo viven en la capital.</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.getElementById("scene_07_raiz_kerberos") || document.getElementById("root");
+      const q = (sel) => root.querySelector(sel);
+      const dur = parseFloat(root.dataset.duration || "48.61");
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set([q("#beat-2"), q("#beat-3")], { opacity: 0 });
+      gsap.set([q("#cap-1"), q("#cap-2"), q("#cap-3")], { opacity: 0, y: 26 });
+      gsap.set(q("#top-pill"), { opacity: 0, y: -18 });
+
+      // Beat 1: entrada + Ken Burns suave determinista
+      tl.fromTo(q("#top-pill"), { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, /* @SYNC: "capital" */ 0.15);
+      tl.fromTo(q("#img-1"), { scale: 1.0, x: 0 }, { scale: 1.06, x: -16, duration: 27.74, ease: "none" }, 0);
+      tl.fromTo(q("#cap-1"), { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, /* @SYNC: "capital" */ 0.15);
+
+      // Beat 2: crossfade limpio + reemplazo de zócalo (immediateRender: false)
+      tl.fromTo(q("#beat-2"), { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.inOut" }, /* @SYNC: "boleto" */ 27.14);
+      tl.fromTo(q("#img-2"), { scale: 1.02, x: 14 }, { scale: 1.08, x: -14, duration: 16.52, ease: "none" }, /* @SYNC: "boleto" */ 27.14);
+      tl.fromTo(q("#cap-1"), { opacity: 1, y: 0 }, { opacity: 0, y: -16, duration: 0.3, immediateRender: false }, /* @SYNC: "boleto" */ 27.14);
+      tl.fromTo(q("#cap-2"), { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, /* @SYNC: "boleto" */ 27.14);
+
+      // Beat 3: crossfade final + zócalo de cierre
+      tl.fromTo(q("#beat-3"), { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.inOut" }, /* @SYNC: "pasaporte" */ 43.06);
+      tl.fromTo(q("#img-3"), { scale: 1.0, x: -12 }, { scale: 1.06, x: 12, duration: 5.75, ease: "none" }, /* @SYNC: "pasaporte" */ 43.06);
+      tl.fromTo(q("#cap-2"), { opacity: 1, y: 0 }, { opacity: 0, y: -16, duration: 0.3, immediateRender: false }, /* @SYNC: "pasaporte" */ 43.06);
+      tl.fromTo(q("#cap-3"), { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, /* @SYNC: "pasaporte" */ 43.06);
+
+      tl.to({}, { duration: dur }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene_07_raiz_kerberos"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

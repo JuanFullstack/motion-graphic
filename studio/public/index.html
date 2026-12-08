@@ -239,6 +239,8 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
+        min-width: 0;
+        overflow: hidden;
       }
 
       .lib-toolbar {
@@ -594,6 +596,8 @@
 
       .stage-outer {
         width: 100%;
+        min-width: 0;
+        overflow: hidden;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -606,6 +610,7 @@
       .stage-viewport {
         position: relative;
         width: 100%;
+        max-width: 100%;
         aspect-ratio: 16 / 9;
         background: #000;
         border-radius: 8px;
@@ -1049,9 +1054,10 @@
         if (!w) return;
         const compW = Number(state.activeProject?.width) || 1920;
         const compH = Number(state.activeProject?.height) || 1080;
+        const ratio = Math.min(w / compW, 1.5);
         el.compFrame.style.width = `${compW}px`;
         el.compFrame.style.height = `${compH}px`;
-        el.compFrame.style.transform = `scale(${w / compW})`;
+        el.compFrame.style.transform = `scale(${ratio})`;
       }
       window.addEventListener('resize', scaleIframe);
       if (typeof ResizeObserver !== 'undefined') {
@@ -1315,9 +1321,34 @@
         return state.sections.map(s => Shared.sanitizeAndPhoneticizeTts(s.text) || s.text.trim());
       }
 
+      function getLockedTimelineAudioUrl(idx) {
+        const sc = state.timeline?.scenes?.[idx];
+        if (!sc) return null;
+        if (state.timeline?.voice && state.voice !== state.timeline.voice) return null;
+        if (sc.audioUrl) return sc.audioUrl;
+        if (sc.wavRelPath) return `/${String(sc.wavRelPath).replace(/\\/g, '/')}`;
+        return null;
+      }
+
       async function refreshCacheStatus() {
         if (isOverlayMode() || !state.sections.length) {
           state.cachedIndices = state.sections.map((_, i) => i);
+          renderSectionsUI();
+          renderTimelineStrip();
+          return;
+        }
+        // Si timeline.json ya tiene todas las escenas precargadas y coincide voz, mostrar 100% cacheado al instante
+        const tlScenes = state.timeline?.scenes || [];
+        if (
+          state.timeline?.allCached &&
+          tlScenes.length === state.sections.length &&
+          (!state.timeline?.voice || state.timeline.voice === state.voice)
+        ) {
+          state.cachedIndices = tlScenes.map((_, i) => i);
+          state.durationsMs = {};
+          tlScenes.forEach((sc, i) => {
+            if (sc.audioDurationMs) state.durationsMs[i] = Number(sc.audioDurationMs);
+          });
           renderSectionsUI();
           renderTimelineStrip();
           return;
@@ -1478,6 +1509,14 @@
       async function fetchSectionAudioUrl(idx) {
         const sec = state.sections[idx];
         if (!sec) return null;
+        // Priorizar siempre el audio exacto de timeline.json para sincronia 1:1 garantizada con las escenas
+        const lockedUrl = getLockedTimelineAudioUrl(idx);
+        if (lockedUrl && state.timeline?.allCached) {
+          const durSec = Number(state.timeline?.scenes?.[idx]?.audioDurationSec || 0);
+          if (durSec > 0) state.durationsMs[idx] = Math.round(durSec * 1000);
+          setStatus(`Escena ${idx + 1}: TIMELINE LOCKED (${state.voice}, ${durSec.toFixed(2)}s)`);
+          return lockedUrl;
+        }
         const cleanText = Shared.sanitizeAndPhoneticizeTts(sec.text) || sec.text.trim();
         const key = `${state.docSlug}__${state.voice}__${state.actingStyle}__${idx}__${cleanText.length}`;
         if (state.audioCache.has(key)) return state.audioCache.get(key);
@@ -2198,7 +2237,7 @@
           lines.push('2. **`projects/<slug>/project.json`** completo.');
           lines.push('3. **`projects/<slug>/script.tts`** validado en fonética española.');
           lines.push('4. **`projects/<slug>/compositions/scene_XX.html` + `index.html`** completos y listos, dejando marcas claras `/* @SYNC: "palabra" */ 0.0` donde la IA local solo tenga que poner el segundo exacto leído de `word_timestamps_guia.txt`.');
-          lines.push('5. **Comandos de `earshot` (`sfx_spec.json` o `--spec`) y Runbook PowerShell paso a paso** (`pregenerate_natural_audios.js` → `transcribe_word_timestamps.py` → reemplazar `@SYNC` → `hyperframes check` → `snapshot` → `render`).');
+          lines.push('5. **Comandos de `earshot` (`sfx_spec.json` o `--spec`) y Runbook PowerShell oficial paso a paso:** `optimize_assets.py` → precarga TTS con `pregenerate_natural_audios.js --tts projects/<slug>/script.tts --sync` → `transcribe_word_timestamps.py` → `sync_beats_from_whisper.js --project <slug>` → `hyperframes check`/`snapshot` → render GPU AMD con `scripts/render_fast_gpu.py --project <slug> --all --width 1280 --height 720 --fps 24 --threads 4 --encoder h264_amf` (o `hyperframes render --workers 1 --fps 24` solo si requiere Chrome interactivo).');
         } else {
           lines.push('Entregame los archivos listos (`project.json`, `script.tts`, prompts de Google Flow si hacen falta — divididos en **tandas de máximo 24 prompts por tanda** si superan 24 —, `compositions/scene_XX.html` e `index.html`) listos para guardar en `projects/<slug>/`, sintetizar audio y renderizar con HyperFrames.');
         }

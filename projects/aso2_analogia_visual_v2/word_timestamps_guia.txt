@@ -1,0 +1,222 @@
+=== scene_01_bosque_dominio_ou (dur=90.98s) ===
+  [  0.00s ->   8.16s] el mundo, los países y las ciudades. Pensá en Active Directory como un mundo entero
+  [  8.16s ->  15.36s] formado por varios países. Todos los países comparten las mismas leyes físicas, llamadas
+  [ 15.36s ->  22.62s] esquema y se reconocen entre sí. Pero no existe un gobierno mundial capaz de dictar leyes
+  [ 22.62s ->  31.20s] para todo el planeta. Por eso nunca se puede aplicar una GPO a todo el bosque. Cada país es un dominio,
+  [ 31.72s ->  38.40s] como España y Argentina dentro del mismo bosque. Cada dominio tiene su registro de ciudadanos,
+  [ 38.80s ->  45.70s] su propia administración y leyes nacionales. Esas leyes nacionales son las GPO de dominio,
+  [ 45.70s ->  52.90s] como contraseñas y auditorías. Las leyes españolas no aplican en Argentina, si quieres la misma,
+  [ 53.20s ->  59.12s] la escribís dos veces. Por eso las directivas se aplican como máximo a nivel de dominio.
+  [ 60.22s ->  70.50s] Dentro de España hay ciudades como Madrid y Barcelona que representan las OUs. Cada persona vive en una
+  [ 70.50s ->  78.14s] sola OU. Las ordenanzas le caen a la gente por donde vive, no por quienes. Si la ley nacional
+  [ 78.14s ->  86.64s] dice fondo azul y Madrid dice rojo, gana Madrid por cercanía. Y si María se muda de Madrid a Barcelona,
+  [ 86.64s ->  90.58s] cambian sus ordenanzas automáticamente.
+
+=== scene_02_grupos_igdlp_carlos (dur=103.02s) ===
+  [  0.00s ->   4.42s] El registro de conductores, el parking y el empleado nuevo.
+  [  5.36s ->  10.16s] España tiene un registro nacional de conductores, que representa al Grupo Global.
+  [ 10.82s ->  16.76s] Sólo acepta ciudadanos españoles, porque un grupo global contiene usuarios de su propio dominio.
+  [ 17.52s ->  22.16s] Pero ese registro se reconoce en todo el mundo como un pasaporte que viaja.
+  [ 23.16s ->  27.64s] Ahora mira el parking municipal de Madrid, regulado por una ordenanza local.
+  [ 28.44s ->  34.04s] Esa ordenanza es el grupo de dominio local, pegado exclusivamente al recurso de Madrid.
+  [ 34.80s ->  40.02s] No sirve en Barcelona ni en Buenos Aires, pero puede autorizar registros de cualquier país.
+  [ 41.04s ->  46.82s] La jugada maestra es que la ordenanza jamás anota personas vueltas, sino registros nacionales.
+  [ 47.68s ->  53.44s] María, ciudadana española, está en el registro nacional, autorizado por la ordenanza del parking.
+  [ 54.22s ->  58.46s] Cuando llega a la barrera, el sistema verifica al revés y le abre el paso.
+  [ 59.30s ->  62.98s] Imagina ahora que entra Carlos, un conductor nuevo en España.
+  [ 63.78s ->  67.98s] Sin estructura tendrías que ir parking por parking anotando a Carlos a mano.
+  [ 68.64s ->  72.80s] Con la estructura lo anotas una sola vez en el registro nacional de conductores.
+  [ 74.10s ->  79.38s] Automáticamente entra a los 40 parkings del mundo que aceptan ese registro español.
+  [ 80.04s ->  85.30s] Si Carlos se va de la empresa, lo borras del registro y desaparece de todos.
+  [ 86.16s ->  92.94s] Además existen filtros de seguridad, sólo para taxis o prohibido estacionar excepto policía.
+  [ 93.98s -> 102.64s] Llevate las cuatro frases, sin gobierno mundial, una sola ciudad, registro viaja, ordenanza no.
+
+=== scene_03_dos_mundos (dur=88.8s) ===
+  [  0.00s ->  10.06s] Los dos mundos que nunca se hablan, acá está la clave que destraba todo, existen dos mundos que nunca se hablan.
+  [ 10.98s ->  16.54s] El mundo uno son los derechos del ciudadano y define a qué recursos accéres.
+  [ 17.22s ->  21.90s] Responde si puedes abrir la carpeta presupuestos o imprimir en el piso 3.
+  [ 21.90s ->  25.82s] Usa registros globales y ordenanzas locales.
+  [ 26.06s ->  29.62s] Tu domicilio UOU es totalmente irrelevante acá.
+  [ 30.80s ->  36.36s] El mundo dos son las leyes de convivencia y define cómo te comportas en Windows.
+  [ 37.10s ->  42.12s] Responde si puedes abrir el panel de control, que fondo vez o si puedes apagar.
+  [ 42.92s ->  45.96s] Usa ciudades o us y directivas GPO.
+  [ 45.96s ->  49.06s] Acá tu registro grupal no importa.
+  [ 50.08s ->  56.04s] Si María se muda de madrida a Barcelona, cambian sus ordenanzas, pero mantiene sus parkings.
+  [ 56.68s ->  60.94s] Y si la notan en el registro de Taxis, sigue viviendo en Madrid igual.
+  [ 62.08s ->  64.08s] Cuidado con las trampas del parcial,
+  [ 64.84s ->  68.14s] moverse de UOU jamás quita acceso a carpetas
+  [ 68.14s ->  73.26s] y meter un grupo dentro de una UU nunca hace que les caiga la directiva.
+  [ 73.94s ->  76.48s] Hay un solo puente entre ambos mundos,
+  [ 77.08s ->  80.30s] el filtrado de seguridad con permitir o denegar.
+  [ 81.06s ->  85.18s] Memoriza la frase de ORO, la UU aplica directivas,
+  [ 85.86s ->  88.40s] los grupos dan permisos y filtran.
+
+=== scene_04_mapa_tres_capas (dur=64.84s) ===
+  [  0.00s ->  10.12s] El mapa de las tres capas del proyecto, ahora bajamos toda nuestra analogía al proyecto real organizado en tres capas claras.
+  [ 11.10s ->  23.58s] La capa 1 vive en el dominio y funciona como la Ley Nacional Obligatoria, regula contra señas y bloqueo de cuentas para todos los ciudadanos del país, sin excepción.
+  [ 24.58s ->  37.78s] La capa 2 vive en la OU Ventas y actúa como ordenanza municipal, define fondo institucional, bloqueo del panel de control y redirección automática de carpetas.
+  [ 38.73s ->  56.98s] La capa 3 es el cartel excepto la policía aplicado sobre esa ordenanza, usa un filtro de seguridad con denegar sobre el grupo GGI de Users, así el soporte técnico trabaja símbolo que os en las mismas máquinas de ventas.
+  [ 57.98s ->  64.46s] Ese es todo el proyecto, Ley Nacional, Ordenanza de Ciudad y Cartel de Excepción.
+
+=== scene_05_gpo_por_dentro (dur=61.56s) ===
+  [  0.00s ->   5.00s] la Directiva de Grupo por Dentro, Acta y Texto.
+  [  5.72s ->  12.24s] Una ley en Active Directory necesita dos piezas perfectamente sincronizadas para ser válida.
+  [ 13.32s ->  20.92s] La primera es el Acta Registral, llamada GPC, guardada en ntds.dit.
+  [ 20.92s ->  29.22s] Allí se almacenan su nombre, Vigencia, Expediente, GUID, Permisos y Versión.
+  [ 30.24s ->  36.98s] La segunda pieza es el texto publicado, llamado GPT, guardado en sysbol.
+  [ 37.96s ->  43.10s] Vive impreso en el tablón del ayuntamiento dentro de una carpeta con el mismo expediente.
+  [ 44.16s ->  49.16s] La clave de todo es el número de versión, que equivale a la edición del boletín.
+  [ 49.16s ->  55.02s] Si el Acta marca edición 35 y el tablón también, el ciudadano obedece.
+  [ 55.84s ->  61.20s] Si los números no coinciden, la máquina cliente espera hasta que ambos lados se sincronizen.
+
+=== scene_06_seis_herramientas (dur=54.8s) ===
+  [  0.00s ->   3.00s] Las seis herramientas en la analogía.
+  [  3.84s ->   9.78s] Cada herramienta de Windows Server cumple un papel exacto dentro de esta analogía.
+  [ 11.60s ->  18.16s] gpmc.msc es el escribano que redacta, publica y filtra leyes.
+  [ 19.04s ->  24.98s] El editor de directivas es la sala de redacción donde escribís cada artículo puntual.
+  [ 27.28s ->  32.98s] dsa.msc es el registro civil de ciudadanos, ciudades y registros.
+  [ 35.44s ->  40.50s] rsop.msc le pregunta al ciudadano qué leyes le quedaron aplicadas.
+  [ 41.44s ->  47.82s] El visor de sus exos son las cámaras con eventos 4, 6, 2, 4 y 4, 7, 7, 1.
+  [ 48.92s ->  54.40s] gpmc.msc es el repartidor que obliga a recibir las leyes ahora mismo.
+
+=== scene_07_raiz_kerberos (dur=48.16s) ===
+  [  0.00s ->   3.60s] La raíz del dominio y el pasaporte querberos.
+  [  4.42s ->  11.02s] La raíz del dominio es la capital del país, y sus leyes se heredan a todas las ciudades.
+  [ 12.08s ->  17.90s] Querberos funciona como el sistema de pasaporte nacional, con un pase diario inteligente.
+  [ 18.66s ->  23.44s] Mostras tu DNI una sola vez en la frontera, al iniciar sesión en Windows.
+  [ 24.26s ->  29.80s] El centro de distribución de claves te entrega un boleto maestro llamado TGT.
+  [ 30.54s ->  35.90s] Con ese boleto entras a todos los edificios del país sin mostrar tu clave otra vez.
+  [ 36.70s ->  41.62s] Por eso las reglas de contraseñas solo pueden definirse en la capital del dominio.
+  [ 42.14s ->  47.74s] Son las reglas del pasaporte nacional y ningún municipio puede cambiar el pasaporte del país.
+
+=== scene_08_lsdou_capas (dur=79.4s) ===
+  [  0.00s ->   4.64s] orden de capas y conflictos en LESD OU.
+  [  4.90s ->  12.18s] Cuando Segomes inicia sesión, Windows aplica todas sus leyes en un orden cronológico fijo.
+  [ 13.10s ->  14.98s] Primero, lo calen su casa.
+  [ 15.90s ->  17.76s] Segundo, sitio provincial.
+  [ 18.74s ->  23.12s] Tercero, dominio nacional y cuarto su OU.
+  [ 24.06s ->  25.76s] Pensalo como capas de pintura.
+  [ 26.31s ->  30.10s] Cada ley nueva, pinta directamente encima del anterior.
+  [ 30.80s ->  33.44s] No gana la ley más importante por jerarquía.
+  [ 34.16s ->  36.14s] Gana siempre la última en pintar.
+  [ 37.22s ->  42.58s] Si el dominio permite el panel en verde y ventas lo prohíben en rojo, gana rojo.
+  [ 43.54s ->  50.22s] Si existen subciudades como empresa NOA y ventas, se procesan de afuera hacia adentro.
+  [ 50.22s ->  57.72s] Empresa NOA pinta fondo azul y ventas pinta rojo encima, así que gana el barrio más cercano.
+  [ 58.96s ->  65.24s] Cuidado con los romper reglas del examen, en Forst sella una ley nacional como inderogable.
+  [ 66.06s ->  71.72s] Bloquear herencia levanta un muro en la ciudad, pero en Forst siempre vense al muro.
+  [ 72.60s ->  74.40s] Y recuerda el tercer asterisco.
+  [ 75.18s ->  79.10s] Las contraseñas solo valen si se definen en la raíz del dominio.
+
+=== scene_09_pc_vs_usuario (dur=58.76s) ===
+  [  0.24s ->   3.58s] Configuración de computadora frente a usuario
+  [  3.58s ->  10.86s] Toda directiva abierta en el editor tiene dos ramas, una del edificio y otra personal.
+  [ 11.66s ->  17.90s] La rama de computadora gobierna la máquina física y se aplica apenas prendece el equipo.
+  [ 18.50s ->  25.00s] Todavía nadie inició sesión, así que configura auditoria de entradas, contraseñas y firewall.
+  [ 25.90s ->  32.14s] La rama de usuario viaja pegada a la persona y se aplica recién al iniciar sesión.
+  [ 32.76s ->  38.94s] Allí viven el fondo institucional, el bloqueo del panel de control y la redirección de documentos.
+  [ 39.82s ->  42.44s] Atención a la trampa clásica de examen.
+  [ 43.06s ->  45.80s] Segumes se sienta en la máquina del técnico.
+  [ 46.28s ->  52.36s] Su panel sigue bloqueado porque la regla es de usuario y viaja con él por todo el dominio.
+  [ 52.36s ->  58.24s] Al revés, si el técnico entra en la máquina de ventas su panel abre normalmente.
+
+=== scene_10_directivas_preferencias (dur=76.72s) ===
+  [  0.21s ->   4.97s] Directiva estándar, preferencias y leyes de fábrica.
+  [  5.55s ->  14.79s] Una directiva estándar es una ley con multa, obligatoria, bloqueada en gris y reversible al quitarla.
+  [ 15.55s ->  22.29s] Por ejemplo, el fondo institucional de ventas no se puede sacar y al derogarlo vuelve atrás.
+  [ 23.29s ->  30.19s] Una preferencia es una sugerencia con bandera, el usuario puede cambiarla y queda tatuada,
+  [ 30.87s ->  37.85s] sirve para comodidad, como mapear impresoras o accesos directos y no se borra al quitar la directiva.
+  [ 38.91s ->  45.83s] Pregunta segura de examen, las preferencias no existen en la directiva local, solo en dominio.
+  [ 46.83s ->  52.47s] Además, al crear el dominio, nacen dos leyes de fábrica que no conviene mezclar.
+  [ 53.45s ->  60.33s] Default Domain Policie es la Constitución Nacional para Contraseñas, bloqueo de cuentas y querberos.
+  [ 61.29s ->  67.47s] Default Domain Controllers Policie es el reglamento interno exclusivo de la comisaría de controladores.
+  [ 67.47s ->  76.27s] Por buena práctica, nunca ensuciamos la Constitución, creamos una directiva aparte llamada GPO Ventas Desktop.
+
+=== scene_11_capa1_pasaportes (dur=39.84s) ===
+  [  0.27s ->   4.15s] Capa 1. La ley nacional de pasaportes.
+  [  4.91s ->  10.97s] En la constitución del dominio configuramos la seguridad base de todos los pasaportes.
+  [ 11.77s ->  19.03s] Cada contraseña exige al menos 10 caracteres, con mayúsculas, números y símbolos especiales.
+  [ 19.75s ->  26.11s] Además, vense automáticamente cada 42 días para obligar una renovación segura.
+  [ 26.91s ->  32.45s] Si alguien falla la clave 3 veces en la frontera, sufre 30 minutos de detención.
+  [ 33.27s ->  39.43s] Aunque al cuarto intento, escriba la contraseña correcta, sigue bloqueado contra ataques de fuerza bruta.
+
+=== scene_12_capa2_ventas (dur=54.88s) ===
+  [  0.00s ->   4.36s] Capa 2, las tres ordenanzas de la ciudad ventas.
+  [  5.04s ->  11.30s] La ordenanza de ventas reúne tres reglas claras dentro de una sola directiva ordenada.
+  [ 12.12s ->  19.12s] Primero, el fondo institucional cargado desde una ruta UNC oculta, consigno pesos.
+  [ 19.96s ->  25.60s] En lugar de repartir 50 carteles, todas las casas miran el mismo tablón central.
+  [ 26.54s ->  32.64s] Segundo, el bloqueo del panel de control impide tocar la central eléctrica del equipo.
+  [ 33.38s ->  39.60s] Si Segumes intenta cambiar la dirección IP o el Firewall, Windows cance la la operación.
+  [ 40.72s ->  47.28s] Tercero, la redirección de carpetas guarda todos sus documentos en el archivo central del servidor.
+  [ 48.04s ->  54.54s] Si la máquina uno se rompe o se incendia, Segumes entra en otra y sus papeles están intactos.
+
+=== scene_13_igdlp_proyecto (dur=64.12s) ===
+  [  0.00s ->   4.30s] grupos globales y estrategia IGDLP.
+  [  5.02s ->   7.80s] Recordar el principio que gobierna el proyecto,
+  [  8.40s ->  13.02s] o us para directivas, grupos para permisos y filtrado.
+  [ 14.06s ->  17.84s] Si dieras permisos persona por persona a 50 vendedores
+  [ 17.84s ->  20.76s] en varias carpetas, sería inmantenible.
+  [ 21.56s ->  25.54s] La solución estándar es la cadena IGDLP.
+  [ 25.54s ->  30.82s] Identidad, global, dominio local y permiso.
+  [ 31.90s ->  37.64s] Segumes se anota en ggventas, autorizado por DL presupuestos,
+  [ 38.14s ->  39.98s] que posee la llave modificar.
+  [ 41.20s ->  42.58s] Cuando entra un vendedor nuevo,
+  [ 43.04s ->  46.08s] lo anotas una vez en el grupo global y hereda todo.
+  [ 46.88s ->  48.80s] Y si la empresa abre otro dominio,
+  [ 49.20s ->  53.52s] ese registro global viaja y se autoriza allá sin duplicar cuentas.
+  [ 53.52s ->  57.68s] En nuestro proyecto, creamos dos registros globales,
+  [ 58.44s ->  63.80s] ggventas para vendedores y ggiteusers para suporte.
+
+=== scene_14_filtrado_deny (dur=75.56s) ===
+  [  0.02s ->   4.84s] Filtrado de seguridad, el cartel, excepto la policía.
+  [  5.72s ->   8.96s] El técnico T-User trabaja en las máquinas de ventas
+  [  8.96s ->  11.42s] y necesita abrir el panel de control.
+  [ 12.34s ->  15.20s] Mudarlo de OU rompe la estructura
+  [ 15.20s ->  19.92s] y duplicar la directiva genera inconsistencias difíciles de mantener.
+  [ 20.90s ->  25.98s] Toda directiva recién creada aplica por defecto a usuarios autenticados,
+  [ 25.98s ->  28.50s] es decir, a todos los logeados.
+  [ 29.14s ->  32.04s] Por eso, en delegación y avanzadas,
+  [ 32.52s ->  37.58s] agregamos GJT-User con denegar en aplicar directiva.
+  [ 38.58s ->  44.30s] Cuando Windows evaluó a Segomes, solo tiene permitir y su panel queda bloqueado.
+  [ 44.94s ->  51.86s] Cuando evaluó al técnico, chocan permitir por autenticado, contra denegar por pertenecer a su porte.
+  [ 51.86s ->  57.24s] Acá rige una regla blindada en directivas y permisos NTFS,
+  [ 57.94s ->  59.52s] denegar siempre gana.
+  [ 60.54s ->  62.24s] Atensiona dos trampas de parcial.
+  [ 62.96s ->  67.46s] Nunca puedes sacar a nadie de usuarios autenticados, es automático,
+  [ 68.18s ->  71.28s] y quitar el tilde de permitir no alcanza,
+  [ 71.76s ->  75.22s] solo un denegar explícito garantiza la excepción.
+
+=== scene_15_powershell_imprenta (dur=70.76s) ===
+  [  0.18s ->   3.56s] PowerShell como imprenta del registro civil.
+  [  4.56s ->   8.56s] Crear tres usuarios con el mouse en consola es soportable,
+  [  8.94s ->  12.24s] pero con 300 genera errores seguros.
+  [ 13.34s ->  16.54s] PowerShell es la imprenta del registro civil.
+  [ 17.38s ->  21.60s] Escribís la planilla una vez y sale idéntica en segundos.
+  [ 22.68s ->  27.90s] Paso 1. Fundar ciudades con new AD Organización al Unit.
+  [ 27.90s ->  31.54s] Desactivando la protección solo en laboratorio.
+  [ 32.30s ->  37.34s] En una empresa real, ese candado antidemolición queda siempre activo,
+  [ 37.62s ->  39.26s] contraborrados por accidente.
+  [ 40.26s ->  47.54s] Paso 2. Crear los registros GG ventas y GGIT users con alcance global.
+  [ 48.66s ->  53.04s] Paso 3. Empadronar ciudadanos con new AD user,
+  [ 53.64s ->  55.86s] convirtiendo la clave a SecureString.
+  [ 56.74s ->  62.84s] A diferencia de C y C, B y del T2, acá las cuentas nascenabilitadas.
+  [ 63.98s ->  70.40s] Paso 4. Sumar miembros con AD Group Member y refrescar el árbol en consola.
+
+=== scene_16_inspeccion_produccion (dur=77.68s) ===
+  [  0.00s ->   4.12s] Inspección final, 5 pruebas y producción.
+  [  5.22s ->  10.76s] De nada sirve legislar en la capital, sin nadie comproba que las leyes llegaron al cliente.
+  [ 11.46s ->  13.80s] Windows actualiza cada 90 minutos.
+  [ 14.40s ->  19.38s] Así que en el cliente, forzamos el reparto con gpupdatebarraforz.
+  [ 19.92s ->  24.58s] Después, interrogamos al equipo con gpresult barra r
+  [ 24.58s ->  28.92s] y rsop.msc.
+  [ 28.92s ->  31.40s] Recorda la regla clave de diagnóstico.
+  [ 31.98s ->  35.48s] Si la directiva no aparece en el cliente, no existe.
+  [ 36.62s ->  40.32s] El proyecto aprueba a al pasar las 5 pruebas de la tabla de validación.
+  [ 41.06s ->  45.30s] Primero, fallar 3 veces la clave bloquea 30 minutos.
+  [ 45.94s ->  48.38s] Segundo, fondo institucional fijo.
+  [ 49.14s ->  51.80s] Tercero, panel bloqueado para Segomes.
+  [ 52.68s ->  56.20s] Cuarto, el técnico abre el panel en la misma máquina.
+  [ 57.12s ->  62.86s] Quinto, un archivo de Segomes aparece intacto al iniciar sesión desde otra computadora.
+  [ 63.94s ->  66.90s] Para defender en producción, suma 2 recomendaciones.
+  [ 67.66s ->  71.28s] Almas en central en sísbol para plantillas ADMX.
+  [ 72.04s ->  74.98s] Y consolidar directivas en pocos boletines ordenados,
+  [ 75.30s ->  77.28s] para que el inicio de sesión sea rápido.

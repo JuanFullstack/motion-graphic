@@ -197,8 +197,16 @@ Cuando el usuario te pida crear un video nuevo usando este contexto, entregale s
 3. **`projects/<slug>/script.tts`** validado con fonética española y duración acorde al género.
 4. **`projects/<slug>/index.html`** completo, autocontenido, con animaciones proporcionales continuas y los marcadores `TTS_AUDIO_TRACKS` y `TTS_TIMELINE_DATA`.
 
-Con esos archivos entregados, el flujo local ejecuta únicamente:
+Con esos archivos entregados, el flujo local ejecuta los **scripts oficiales de precarga, sincronización y render GPU** (protegiendo la CPU):
 ```powershell
-node scripts/sync_timeline.js --tts projects/<slug>/script.tts --composition projects/<slug>/index.html --generate
-npx hyperframes render -c projects/<slug>/index.html -o renders/<slug>.mp4 --fps 30 --quality looks
+# 1. Optimizar imágenes de Flow (si hay assets/beats o assets/bg)
+& "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/optimize_assets.py --project <slug> --width 1920 --height 1080
+# 2. Precargar audios TTS (respeta slug/voice/style de project.json y genera assets/voice/voice_XX.wav)
+node scripts/pregenerate_natural_audios.js --tts projects/<slug>/script.tts --sync
+# 3. Transcribir timestamps exactos palabra por palabra + sincronizar @SYNC en escenas e index.html
+& "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/transcribe_word_timestamps.py projects/<slug>/timeline.json
+node scripts/sync_beats_from_whisper.js --project <slug>
+# 4. Renderizado GPU AMD (h264_amf, 720p @ 24fps, -threads 4, caché por escena) para videos con assets/beats/
+& "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/render_fast_gpu.py --project <slug> --all --width 1280 --height 720 --fps 24 --threads 4 --encoder h264_amf
+# (Alternativa solo para escenas con código interactivo complejo: npx.cmd hyperframes render projects/<slug> -o renders/<slug>.mp4 --fps 24 --quality standard --workers 1)
 ```

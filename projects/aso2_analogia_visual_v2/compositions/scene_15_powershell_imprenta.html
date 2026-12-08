@@ -1,0 +1,143 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0b101b;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      color: #f8fafc;
+    }
+    #root .beat-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    #root .beat-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    #root .bottom-gradient {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 300px;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(9, 13, 22, 0) 0%, rgba(9, 13, 22, 0.78) 48%, rgba(9, 13, 22, 0.96) 100%);
+    }
+    #root .top-pill {
+      position: absolute;
+      top: 42px;
+      left: 56px;
+      z-index: 4;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: rgba(9, 13, 22, 0.78);
+      border: 2px solid #38bdf8;
+      color: #38bdf8;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    #root .caption-bar {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      bottom: 44px;
+      z-index: 5;
+      padding: 24px 36px;
+      border-radius: 22px;
+      background: rgba(9, 13, 22, 0.84);
+      border-left: 10px solid #38bdf8;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+    }
+    #root .cap-title {
+      margin: 0;
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #ffffff;
+    }
+    #root .cap-sub {
+      margin: 8px 0 0 0;
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #cbd5e1;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_15_powershell_imprenta" data-start="854.00" data-duration="71.21" data-width="1920" data-height="1080">
+    <!-- 3 ILUSTRACIONES NARRATIVAS A PANTALLA COMPLETA (100% VISIBLES) -->
+    <div class="beat-layer" id="beat-1">
+      <img class="beat-img" id="img-1" src="assets/beats/s15_b1.jpg" alt="" onerror="this.style.display='none'" />
+    </div>
+    <div class="beat-layer" id="beat-2">
+      <img class="beat-img" id="img-2" src="assets/beats/s15_b2.jpg" alt="" onerror="this.style.display='none'" />
+    </div>
+    <div class="beat-layer" id="beat-3">
+      <img class="beat-img" id="img-3" src="assets/beats/s15_b3.jpg" alt="" onerror="this.style.display='none'" />
+    </div>
+
+    <div class="bottom-gradient"></div>
+    <div class="top-pill" id="top-pill">15 / 16 · PowerShell: 4 Pasos de Automatización</div>
+
+    <!-- ZÓCALO INFERIOR LIMPIO (NUNCA TAPA EL CENTRO DE LA ILUSTRACIÓN) -->
+    <div class="caption-bar" id="cap-1">
+      <p class="cap-title">A MANO vs IMPRENTA POWERSHELL · Cero errores y 100% repetible</p>
+      <p class="cap-sub">Para 3 usuarios sirve el mouse; para 300 PowerShell levanta el padrón en segundos.</p>
+    </div>
+    <div class="caption-bar" id="cap-2">
+      <p class="cap-title">PASOS 1 Y 2 · New-ADOrganizationalUnit + New-ADGroup (-GroupScope Global)</p>
+      <p class="cap-sub">-ProtectedFromAccidentalDeletion $false solo en lab (en producción queda el candado).</p>
+    </div>
+    <div class="caption-bar" id="cap-3">
+      <p class="cap-title">PASOS 3 Y 4 · New-ADUser (SecureString + Enabled) + Add-ADGroupMember</p>
+      <p class="cap-sub">A diferencia de csvde (TP2), las cuentas nacen HABILITADAS porque lleva contraseña cifrada.</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.getElementById("scene_15_powershell_imprenta") || document.getElementById("root");
+      const q = (sel) => root.querySelector(sel);
+      const dur = parseFloat(root.dataset.duration || "71.21");
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set([q("#beat-2"), q("#beat-3")], { opacity: 0 });
+      gsap.set([q("#cap-1"), q("#cap-2"), q("#cap-3")], { opacity: 0, y: 26 });
+      gsap.set(q("#top-pill"), { opacity: 0, y: -18 });
+
+      // Beat 1: entrada + Ken Burns suave determinista
+      tl.fromTo(q("#top-pill"), { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, /* @SYNC: "imprenta" */ 0.15);
+      tl.fromTo(q("#img-1"), { scale: 1.0, x: 0 }, { scale: 1.06, x: -16, duration: 25.26, ease: "none" }, 0);
+      tl.fromTo(q("#cap-1"), { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, /* @SYNC: "imprenta" */ 0.15);
+
+      // Beat 2: crossfade limpio + reemplazo de zócalo (immediateRender: false)
+      tl.fromTo(q("#beat-2"), { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.inOut" }, /* @SYNC: "ciudades" */ 24.66);
+      tl.fromTo(q("#img-2"), { scale: 1.02, x: 14 }, { scale: 1.08, x: -14, duration: 30.96, ease: "none" }, /* @SYNC: "ciudades" */ 24.66);
+      tl.fromTo(q("#cap-1"), { opacity: 1, y: 0 }, { opacity: 0, y: -16, duration: 0.3, immediateRender: false }, /* @SYNC: "ciudades" */ 24.66);
+      tl.fromTo(q("#cap-2"), { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, /* @SYNC: "ciudades" */ 24.66);
+
+      // Beat 3: crossfade final + zócalo de cierre
+      tl.fromTo(q("#beat-3"), { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.inOut" }, /* @SYNC: "Secure" */ 55.02);
+      tl.fromTo(q("#img-3"), { scale: 1.0, x: -12 }, { scale: 1.06, x: 12, duration: 16.39, ease: "none" }, /* @SYNC: "Secure" */ 55.02);
+      tl.fromTo(q("#cap-2"), { opacity: 1, y: 0 }, { opacity: 0, y: -16, duration: 0.3, immediateRender: false }, /* @SYNC: "Secure" */ 55.02);
+      tl.fromTo(q("#cap-3"), { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, /* @SYNC: "Secure" */ 55.02);
+
+      tl.to({}, { duration: dur }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene_15_powershell_imprenta"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

@@ -58,6 +58,12 @@ function getProjectMeta(slug) {
         return {
             ...meta,
             slug: meta.slug || slug,
+            width: Number(meta.width) || 1920,
+            height: Number(meta.height) || 1080,
+            fps: Number(meta.fps) || 30,
+            voice: meta.voice || 'Charon',
+            compositionPath: meta.compositionPath || `projects/${slug}/index.html`,
+            ttsPath: meta.ttsPath || `projects/${slug}/script.tts`,
             renderPath: renderFile,
             renderUrl: `/${renderFile.replace(/\\/g, '/')}`,
             renderExists,

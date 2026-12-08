@@ -52,18 +52,34 @@ Esta es la **guía orquestadora obligatoria** para producir cualquier video en `
 
 ---
 
-## 2. Regla Anti-Desincronización (CRÍTICA)
+## 2. Regla Anti-Desincronización y Scripts Obligatorios (CRÍTICA)
 
-Nunca coloques animaciones ni SFX adivinando segundos. Seguí siempre estos 3 pasos:
-1. Sintetizar el audio de las escenas:
+Nunca coloques animaciones ni SFX adivinando segundos, y **usá SIEMPRE los scripts oficiales del estudio** para evitar fallos de caché (`0/N`), desincronización en `localhost:3100` o sobrecalentamiento de CPU:
+
+1. **Optimizar imágenes de Flow antes de previsualizar o renderizar** (evita `ERR_INSUFFICIENT_RESOURCES`):
    ```powershell
-   node scripts/pregenerate_natural_audios.js --tts scripts_tts/<slug>.tts --voice Charon --tail 0.45
+   & "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/optimize_assets.py --project <slug> --width 1920 --height 1080
    ```
-2. Ejecutar el transcriptor local por palabra (`faster-whisper` en CPU):
+2. **Precarga y síntesis de audio (lee `project.json` automáticamente — slug, voz y estilo exactos — guarda `projects/<slug>/timeline.json` y copia `assets/voice/voice_01..NN.wav`):**
+   ```powershell
+   node scripts/pregenerate_natural_audios.js --tts projects/<slug>/script.tts --sync
+   ```
+3. **Transcribir timestamps exactos palabra por palabra (`faster-whisper` en CPU):**
    ```powershell
    & "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/transcribe_word_timestamps.py projects/<slug>/timeline.json
    ```
-3. Leer `projects/<slug>/word_timestamps_guia.txt` (y `word_timestamps.json` para palabras puntuales). Cada entrada visual de GSAP (`tl.fromTo(..., t)`) y cada SFX (`data-start="t - peak_s"`) **debe tomar el segundo exacto `start` de la palabra disparadora** (sumando `0.2s` solo en Escena 1 si `voice_01.wav` arranca en `data-start="0.2"`).
+4. **Sincronizar automáticamente escenas (`/* @SYNC: "palabra" */`), `index.html` y pistas de audio/SFX:**
+   ```powershell
+   node scripts/sync_beats_from_whisper.js --project <slug>
+   ```
+   *(Ignora el título hablado al buscar Beat 2/3, traduce números hablados a dígitos y activa `preload="none"` en `<audio>`).*
+5. **Renderizado Seguro por GPU AMD (PROHIBIDO saturar CPU al 99% / 95°C):**
+   - **Videos de ilustraciones + zócalos + voz (proyectos con `assets/beats/`):** usar **OBLIGATORIAMENTE** el motor rápido por **GPU AMD (`h264_amf`, Radeon RX 5700)** en `720p @ 24fps` con caché por escena y tope `-threads 4` (prioridad `BelowNormal`, ~10× más rápido que tiempo real, cero Chrome):
+     ```powershell
+     & "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/render_fast_gpu.py --project <slug> --all --width 1280 --height 720 --fps 24 --threads 4 --encoder h264_amf
+     ```
+     *(Podés probar primero 1 sola escena con `--scene 1`).*
+   - **Videos de código interactivo complejo (Three.js / ECharts / SVG animados que requieren HyperFrames/Chrome):** **NUNCA** usar `--workers auto` ni `4/6` en videos largos; usar siempre `--workers 1 --fps 24 --quality standard` y, si supera 3 minutos, fraccionar con `--start` / `--end` o `HF_SEGMENTED_CAPTURE=true --resume`.
 
 ---
 
@@ -91,7 +107,7 @@ Nunca coloques animaciones ni SFX adivinando segundos. Seguí siempre estos 3 pa
    - Para props con zonas blancas/grises o detalles finos (incluso sobre fondo verde), preferir `scripts/remove_bg_ai.py` (`rembg`) + `ffmpeg -vf despill=green` (o `remove_greenscreen.py` con `--similarity 0.12`).
 4. **[Audio SFX]** Generar kit nivelado en CPU con `.venv\Scripts\earshot.exe make --spec ... --format wav`.
 5. **[Escenas + Index]** Construir `compositions/*.html` clavadas a `word_timestamps.json` + `index.html` (con fallback `Canvas Vivo`) + `project.json`.
-6. **[QA Visual + Render]** `npx.cmd hyperframes check` → `npx.cmd hyperframes snapshot` → inspeccionar `contact-sheet.jpg` (verificar que no haya texto cortado, que recortes sean limpios, que no haya props superpuestos en etapas intermedias y que sliders *Antes/Después* tengan `ANTES` a la izquierda y `DESPUÉS` a la derecha) → `npx.cmd hyperframes render -o renders/<slug>.mp4`.
+6. **[QA Visual + Render GPU Seguro]** `npx.cmd hyperframes check projects/<slug>` → `npx.cmd hyperframes snapshot projects/<slug>` → inspeccionar `contact-sheet.jpg` → **Render:** si el proyecto usa `assets/beats/`, renderizar con `scripts/render_fast_gpu.py --project <slug> --all --width 1280 --height 720 --fps 24 --threads 4 --encoder h264_amf`; solo si requiere Chrome/SVG complejo, usar `npx.cmd hyperframes render projects/<slug> -o renders/<slug>.mp4 --fps 24 --quality standard --workers 1`.
 
 ---
 

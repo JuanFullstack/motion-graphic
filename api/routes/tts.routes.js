@@ -350,18 +350,37 @@ router.post('/api/video/render', async (req, res) => {
         const rendersDir = path.join(ROOT_DIR, 'renders');
         if (!fs.existsSync(rendersDir)) fs.mkdirSync(rendersDir, { recursive: true });
 
-        const outFile = `${(outputName || projMeta?.slug || timeline?.docSlug || 'output').replace(/[^a-zA-Z0-9_-]/g, '_')}.mp4`;
+        const outSlug = (outputName || projMeta?.slug || timeline?.docSlug || 'output').replace(/[^a-zA-Z0-9_-]/g, '_');
+        const outFile = `${outSlug}.mp4`;
         const outRel = `renders/${outFile}`;
-        const npxCmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+        const beatsDir = path.join(PROJECTS_DIR, outSlug, 'assets', 'beats');
+        const venvPy = path.join(ROOT_DIR, '.venv', 'Scripts', 'python.exe');
 
-        await runCommandAsync(npxCmd, [
-            'hyperframes',
-            'render',
-            '-c', compRel,
-            '--fps', String(fps || projMeta?.fps || 30),
-            '--quality', String(quality || 'looks'),
-            '-o', outRel
-        ], ROOT_DIR);
+        if (fs.existsSync(beatsDir) && fs.existsSync(venvPy)) {
+            // Motor Rapido por GPU AMD (h264_amf, 720p @ 24fps, techo 4 hilos CPU, cero Chrome)
+            await runCommandAsync(venvPy, [
+                path.join('scripts', 'render_fast_gpu.py'),
+                '--project', outSlug,
+                '--all',
+                '--width', '1280',
+                '--height', '720',
+                '--fps', '24',
+                '--threads', '4',
+                '--encoder', 'h264_amf'
+            ], ROOT_DIR);
+        } else {
+            const npxCmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+            const projDirRel = path.join('projects', outSlug);
+            await runCommandAsync(npxCmd, [
+                'hyperframes',
+                'render',
+                projDirRel,
+                '--fps', String(fps || projMeta?.fps || 24),
+                '--quality', String(quality || 'standard'),
+                '--workers', '1',
+                '-o', outRel
+            ], ROOT_DIR);
+        }
 
         return res.json({
             ok: true,

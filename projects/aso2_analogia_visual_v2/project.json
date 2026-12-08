@@ -1,0 +1,19 @@
+{
+  "slug": "aso2_analogia_visual_v2",
+  "order": 1,
+  "title": "ASOII Analogía Visual (16 Escenas · 48 Ilustraciones Google Flow)",
+  "subtitle": "Storytelling visual a pantalla completa · 3 beats ilustrados por escena + Charon + Earshot",
+  "category": "Facultad · Redes",
+  "description": "Clase completa de Active Directory aprovechando Google Flow con 48 ilustraciones narrativas a pantalla completa sincronizadas por palabra.",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "voice": "Charon",
+  "style": "Profesor universitario cercano y claro en español rioplatense neutro, ritmo didáctico pausado con énfasis en analogías visuales y frases de examen.",
+  "mode": "tts",
+  "introPadSec": 0.2,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/aso2_analogia_visual_v2/index.html",
+  "ttsPath": "projects/aso2_analogia_visual_v2/script.tts",
+  "renderPath": "renders/aso2_analogia_visual_v2.mp4"
+}

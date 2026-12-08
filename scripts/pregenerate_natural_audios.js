@@ -80,20 +80,36 @@ async function main() {
 
     for (const filePath of files) {
         const rel = path.relative(ROOT_DIR, filePath).replace(/\\/g, '/');
-        const docSlug = normalizeDocSlug(path.basename(filePath));
+        const baseNoExt = path.basename(filePath, path.extname(filePath));
+        const parentDir = path.dirname(filePath);
+        const projJsonPath = path.join(parentDir, 'project.json');
+        let projMeta = null;
+        if (fs.existsSync(projJsonPath)) {
+            try { projMeta = JSON.parse(fs.readFileSync(projJsonPath, 'utf8')); } catch {}
+        }
+
+        const rawSlug = projMeta?.slug
+            || (baseNoExt.toLowerCase() === 'script' ? path.basename(parentDir) : path.basename(filePath));
+        const docSlug = normalizeDocSlug(rawSlug);
+        const effVoice = (opts.voice !== 'Charon' || !projMeta?.voice) ? opts.voice : projMeta.voice;
+        const effStyle = (opts.style !== DEFAULT_ACTING_STYLE || !projMeta?.style) ? opts.style : projMeta.style;
+        const effFps = projMeta?.fps || opts.fps;
+        const effTail = projMeta?.tailPauseSec !== undefined ? Number(projMeta.tailPauseSec) : opts.tailPauseSec;
+        const effIntro = projMeta?.introPadSec !== undefined ? Number(projMeta.introPadSec) : 0.2;
+
         const rawText = fs.readFileSync(filePath, 'utf8');
         const steps = buildNarratorSteps(rawText, true);
         const texts = steps.map(s => s.phoneticText);
 
         const status = await getNaturalCacheStatus({
             docSlug,
-            voice: opts.voice,
-            style: opts.style,
+            voice: effVoice,
+            style: effStyle,
             texts
         });
 
         console.log(`\n==================================================================`);
-        console.log(`🎙️  ${rel} (${opts.voice} · ${status.cachedCount}/${status.totalRequired} en caché)`);
+        console.log(`🎙️  ${rel} [slug=${docSlug}] (${effVoice} · ${status.cachedCount}/${status.totalRequired} en caché)`);
         console.log(`==================================================================`);
         steps.forEach((st, idx) => {
             const hit = (status.cachedIndices || []).includes(idx);
@@ -103,24 +119,41 @@ async function main() {
 
         if (opts.analyzeOnly) continue;
 
+        const targetCompPath = projMeta?.compositionPath
+            ? path.join(ROOT_DIR, projMeta.compositionPath)
+            : (fs.existsSync(path.join(parentDir, 'index.html')) ? path.join(parentDir, 'index.html') : path.join(ROOT_DIR, 'index.html'));
+
         const timeline = await buildProjectTimeline({
             docSlug,
             rawText,
-            voice: opts.voice,
-            style: opts.style,
-            fps: opts.fps,
-            tailPauseSec: opts.tailPauseSec,
+            voice: effVoice,
+            style: effStyle,
+            fps: effFps,
+            tailPauseSec: effTail,
+            introPadSec: effIntro,
             generateMissing: true,
             delayMs: opts.delayMs,
-            syncCompositionPath: opts.sync ? path.join(ROOT_DIR, 'index.html') : null,
+            syncCompositionPath: opts.sync ? targetCompPath : null,
             onProgress: ({ index, total, step, audioInfo }) => {
                 const tag = audioInfo.cacheHit ? 'CACHE' : `NEW (${audioInfo.usedModel})`;
                 console.log(`  🔊 [${index + 1}/${total}] ${step.title} -> ${(audioInfo.durationMs / 1000).toFixed(2)}s [${tag}]`);
             }
         });
 
+        // Copiar WAVs definitivos a projects/<slug>/assets/voice/voice_XX.wav
+        const voiceOutDir = path.join(ROOT_DIR, 'projects', timeline.docSlug, 'assets', 'voice');
+        fs.mkdirSync(voiceOutDir, { recursive: true });
+        for (const sc of timeline.scenes || []) {
+            if (!sc.wavRelPath) continue;
+            const srcWav = path.join(ROOT_DIR, sc.wavRelPath);
+            if (fs.existsSync(srcWav)) {
+                const n = String(sc.index + 1).padStart(2, '0');
+                fs.copyFileSync(srcWav, path.join(voiceOutDir, `voice_${n}.wav`));
+            }
+        }
+
         console.log(`\n🏁 Timeline listo: ${timeline.totalDurationSec}s (${timeline.totalFrames} frames @ ${timeline.fps}fps)`);
-        console.log(`📄 Guardado: projects/${timeline.docSlug}/timeline.json`);
+        console.log(`📄 Guardado: projects/${timeline.docSlug}/timeline.json + assets/voice/voice_01..${String((timeline.scenes || []).length).padStart(2, '0')}.wav`);
     }
 }
 

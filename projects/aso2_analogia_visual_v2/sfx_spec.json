@@ -1,0 +1,32 @@
+{
+  "sounds": [
+    {
+      "name": "scene_cut",
+      "want": "a clean airy short soft whoosh transition",
+      "dur": 0.35,
+      "lufs": -15,
+      "seed": 22
+    },
+    {
+      "name": "paint_layer",
+      "want": "a smooth soft tactile paper brush swipe",
+      "dur": 0.35,
+      "lufs": -15,
+      "seed": 29
+    },
+    {
+      "name": "lock_hit",
+      "want": "a heavy metallic mechanical lock bolt clunk",
+      "dur": 0.4,
+      "lufs": -13,
+      "seed": 33
+    },
+    {
+      "name": "check_ok",
+      "want": "a crisp double tactile confirmation click",
+      "dur": 0.38,
+      "lufs": -14,
+      "seed": 44
+    }
+  ]
+}

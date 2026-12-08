@@ -32,9 +32,12 @@ Todo guion `.tts` en `scripts_tts/` o `projects/<slug>/script.tts` esta disenado
   * **Caso 2 (Hibridas):** `GPON` -> `gi pon`, `EPON` -> `e pon`, `DSLAM` -> `de eslam`.
   * **Caso 3 (Acronimos vocalicos pronunciables):** Dejar como palabra corrida (`pixel`, `codec`, `pon`, `docsis`).
 
-## 4. Pre-generacion y Sincronizacion Audio-Driven
-Al crear o editar cualquier `.tts`, ejecutar siempre:
-```bash
-node scripts/sync_timeline.js --tts scripts_tts/<archivo>.tts --generate
+## 4. Pre-generacion, Precarga y Sincronizacion Audio-Driven (Scripts Oficiales)
+Al crear o editar cualquier `projects/<slug>/script.tts`, ejecutar SIEMPRE en este orden exacto:
+```powershell
+node scripts/pregenerate_natural_audios.js --tts projects/<slug>/script.tts --sync
+& "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/transcribe_word_timestamps.py projects/<slug>/timeline.json
+node scripts/sync_beats_from_whisper.js --project <slug>
 ```
-Esto sintetiza las escenas faltantes con **Charon** en `audio_cache/` (cache MD5 auto-invalidante), mide el `durationMs` exacto del PCM16 y actualiza el timeline de HyperFrames para que ninguna animacion corte a Charon antes de terminar.
+* `pregenerate_natural_audios.js` lee automáticamente `projects/<slug>/project.json` (`slug`, `voice`, `style`, `fps`), guarda la caché MD5 en `audio_cache/`, escribe `projects/<slug>/timeline.json` y copia `assets/voice/voice_01..NN.wav`. Así `http://localhost:3100/` detecta **100% caché** y reproduce exactamente el mismo audio que se transcribió y se renderiza (cero desincronización).
+* Para renderizado final seguro (sin sobrecalentar CPU): usar `scripts/render_fast_gpu.py --project <slug> --all --encoder h264_amf` en videos con `assets/beats/`, o `npx.cmd hyperframes render projects/<slug> --workers 1 --fps 24 --quality standard -o renders/<slug>.mp4` en composiciones interactivas complejas.
