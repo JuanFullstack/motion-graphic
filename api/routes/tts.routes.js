@@ -163,7 +163,22 @@ router.get('/api/projects/:slug', (req, res) => {
     const timelinePath = path.join(projectDir, 'timeline.json');
     let timeline = null;
     if (fs.existsSync(timelinePath)) {
-        try { timeline = JSON.parse(fs.readFileSync(timelinePath, 'utf8')); } catch {}
+        try {
+            timeline = JSON.parse(fs.readFileSync(timelinePath, 'utf8'));
+            if (Array.isArray(timeline?.scenes)) {
+                timeline.scenes = timeline.scenes.map((sc, i) => {
+                    const n = String(i + 1).padStart(2, '0');
+                    const candidates = [
+                        { rel: `projects/${slug}/assets/voice/voice_${n}.wav`, url: `/projects/${slug}/assets/voice/voice_${n}.wav` },
+                        sc.audioUrl ? { rel: String(sc.audioUrl).replace(/^\/+/, ''), url: sc.audioUrl } : null,
+                        sc.wavRelPath ? { rel: String(sc.wavRelPath), url: `/${String(sc.wavRelPath).replace(/\\/g, '/')}` } : null
+                    ].filter(Boolean);
+                    const found = candidates.find(c => fs.existsSync(path.join(ROOT_DIR, c.rel)));
+                    return { ...sc, resolvedAudioUrl: found ? found.url : null };
+                });
+                timeline.allResolvedLocal = timeline.scenes.length > 0 && timeline.scenes.every(sc => Boolean(sc.resolvedAudioUrl));
+            }
+        } catch {}
     }
     return res.json({
         project: meta,

@@ -1325,9 +1325,7 @@
         const sc = state.timeline?.scenes?.[idx];
         if (!sc) return null;
         if (state.timeline?.voice && state.voice !== state.timeline.voice) return null;
-        if (sc.audioUrl) return sc.audioUrl;
-        if (sc.wavRelPath) return `/${String(sc.wavRelPath).replace(/\\/g, '/')}`;
-        return null;
+        return sc.resolvedAudioUrl || null;
       }
 
       async function refreshCacheStatus() {
@@ -1337,10 +1335,10 @@
           renderTimelineStrip();
           return;
         }
-        // Si timeline.json ya tiene todas las escenas precargadas y coincide voz, mostrar 100% cacheado al instante
+        // Si timeline.json tiene todos los audios verificados en disco y coincide voz, mostrar 100% cacheado al instante
         const tlScenes = state.timeline?.scenes || [];
         if (
-          state.timeline?.allCached &&
+          state.timeline?.allResolvedLocal &&
           tlScenes.length === state.sections.length &&
           (!state.timeline?.voice || state.timeline.voice === state.voice)
         ) {
@@ -1511,10 +1509,10 @@
         if (!sec) return null;
         // Priorizar siempre el audio exacto de timeline.json para sincronia 1:1 garantizada con las escenas
         const lockedUrl = getLockedTimelineAudioUrl(idx);
-        if (lockedUrl && state.timeline?.allCached) {
+        if (lockedUrl) {
           const durSec = Number(state.timeline?.scenes?.[idx]?.audioDurationSec || 0);
           if (durSec > 0) state.durationsMs[idx] = Math.round(durSec * 1000);
-          setStatus(`Escena ${idx + 1}: TIMELINE LOCKED (${state.voice}, ${durSec.toFixed(2)}s)`);
+          setStatus(`Escena ${idx + 1}: AUDIO LOCAL (${state.voice}, ${durSec.toFixed(2)}s)`);
           return lockedUrl;
         }
         const cleanText = Shared.sanitizeAndPhoneticizeTts(sec.text) || sec.text.trim();
