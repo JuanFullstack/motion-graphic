@@ -115,8 +115,10 @@ Para que el video pase `hyperframes lint`, sincronice audio-driven timing autom�
 5. **Tipografía y Contraste:**
    * Todo texto legible debe medir **al menos `28px`** (en 1080p) para evitar alertas de legibilidad móvil.
    * **No depender de fuentes externas de CDN** (ej. evitar CSS remoto de KaTeX cuyas fuentes `.woff2` den 404 en local). Para matemática, usar HTML semántico (`<i>f</i>(<i>x</i>)`, `<sup>2</sup>`, `<sub>x</sub>`) + SVG, animando cada término `<span class="term">` **progresivamente en sincronía con la narración** (nunca mostrar ecuaciones completas estáticas desde `t=0`).
-6. **Imágenes y Assets de Google Flow:**
-   * No usar fondos estáticos aburridos para hablar encima. Pedir a Flow **recursos aislados animables** sobre `#000000` o `#00FF00` (objetos 3D, esferas, routers, sprites 2×2 de personajes, texto 3D) que el flujo local recorta a PNG transparente (`./assets/*.png`) para animar con física (`squash & stretch`, sombras reactivas, poses secuenciales y arcos SVG).
+6. **Imágenes y Assets de Google Flow (APORTE DE VALOR REAL OBLIGATORIO):**
+   * **PROHIBIDO generar imágenes genéricas o decorativas vacías:** nada de maquetas isométricas oscuras con neblina sci-fi, ni íconos 3D dorados/brillantes estilo videojuego o steampunk (escudos, candados dorados, pirámides, cofres, mazos) ni metáforas abstractas difíciles de entender.
+   * **Toda imagen debe aportar valor real y entenderse al instante:** usar solo fotografía real reconocible o ilustración editorial/técnica limpia y bien iluminada que muestre el mecanismo, objeto o analogía concreta de forma obvia.
+   * Si un diagrama limpio en código (`HTML/SVG`, `echarts`, `roughjs`, `lucide`) explica mejor el punto que una imagen generada, **priorizá el diagrama** en vez de meter relleno visual. Cuando sí uses Flow, pedí props aislados sobre `#00FF00` (o `#0000FF` si el objeto es verde) para recortarlos a PNG transparente (`./assets/*.png`) y animarlos en sincronía.
 
 ### 4.2 Plantilla Mínima Válida de `index.html`
 

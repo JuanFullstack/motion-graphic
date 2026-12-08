@@ -914,6 +914,14 @@
               <div id="pbSkillsGrid" class="skills-grid"></div>
             </div>
 
+            <label class="skill-chip" style="background:rgba(245,158,11,0.1); border-color:rgba(245,158,11,0.42);">
+              <input id="pbValueImages" type="checkbox" checked />
+              <div>
+                <strong>🎯 Imágenes con Valor Real y Cero Estética Genérica</strong>
+                <span>Prohíbe clipart IA, maquetas oscuras sci-fi e íconos dorados vacíos; exige imágenes limpias, obvias y fácilmente comprensibles (o diagramas en código).</span>
+              </div>
+            </label>
+
             <label class="skill-chip" style="background:rgba(16,185,129,0.1); border-color:rgba(16,185,129,0.4);">
               <input id="pbCheapExecutor" type="checkbox" checked />
               <div>
@@ -1006,6 +1014,7 @@
         pbDuration: document.getElementById('pbDuration'),
         pbVoice: document.getElementById('pbVoice'),
         pbSkillsGrid: document.getElementById('pbSkillsGrid'),
+        pbValueImages: document.getElementById('pbValueImages'),
         pbCheapExecutor: document.getElementById('pbCheapExecutor'),
         pbOutput: document.getElementById('pbOutput'),
         pbStats: document.getElementById('pbStats'),
@@ -2117,6 +2126,7 @@
         const aspect = el.pbAspect.value;
         const dur = el.pbDuration.value;
         const voicePref = el.pbVoice.value;
+        const valueImages = el.pbValueImages.checked;
         const cheapExec = el.pbCheapExecutor.checked;
         const isUnlimited = dur.startsWith('SIN LÍMITE') || dur.startsWith('Clase');
 
@@ -2174,7 +2184,11 @@
         lines.push('1. **Audio-First y Sync por Palabra:** Nunca inventes segundos fijos a ojo ni uses solo silencios RMS. La animación debe dispararse según las palabras del audio.');
         lines.push('2. **Reglas GSAP / HyperFrames:** Usá `compositions/scene_XX.html` empezando con `<template>`, CSS prefijado con `#root `, `gsap.set(...)` inicial, `tl.fromTo(...)` (nunca `tl.from`), `immediateRender: false` al ocultar props, texto legible `>= 28px`, y bloque fallback de `Canvas Vivo` en `index.html`.');
         lines.push('3. **Guion `.tts`:** Sin saludos, títulos naturales (`### ...`), cláusulas de 10–15 palabras, cero Markdown/LaTeX crudo y siglas 100% fonéticas en español.');
-        lines.push('4. **Google Flow Híbrido:** Si hacen falta imágenes/personajes/props, pedilos aislados sobre `#00FF00` (o `#0000FF` si el objeto es verde) o fondos oscurecidos, con nombre exacto de guardado en `projects/<slug>/assets/`.');
+        if (valueImages) {
+          lines.push('4. **REGLA ESTRICTA DE IMÁGENES (APORTE REAL Y COMPRENSIÓN INMEDIATA — CERO ESTÉTICA GENÉRICA):** Toda imagen o prompt de Google Flow DEBE aportar valor explicativo real y ser **fácilmente comprensible en 1 segundo**. Está **TERMINANTEMENTE PROHIBIDO** el estilo genérico de IA: nada de maquetas isométricas oscuras con neblina sci-fi, nada de íconos 3D brillantes/dorados estilo videojuego o steampunk (candados dorados, escudos, pirámides, cofres, mazos) ni metáforas rebuscadas que no explican nada. Usá únicamente: (a) **fotografía real nítida o ilustración editorial/técnica limpia, bien iluminada y obvia** (sobre `#00FF00` solo si es un prop real que se anima), o (b) si una imagen no aporta claridad real, **no generes prompt** y explicá el concepto con diagramas nítidos en HTML/SVG/`echarts`/`roughjs`/`lucide`.');
+        } else {
+          lines.push('4. **Google Flow Híbrido:** Si hacen falta imágenes/personajes/props, pedilos aislados sobre `#00FF00` (o `#0000FF` si el objeto es verde) o fondos limpios con nombre exacto en `projects/<slug>/assets/`.');
+        }
         lines.push('');
 
         lines.push(`## ${secNum + 1}. FORMATO DE ENTREGA ESPERADO`);
@@ -2203,7 +2217,7 @@
       el.promptModal.onclick = e => {
         if (e.target === el.promptModal) el.promptModal.classList.remove('open');
       };
-      [el.pbRequest, el.pbMode, el.pbRefProject, el.pbAspect, el.pbDuration, el.pbVoice, el.pbCheapExecutor].forEach(ctrl => {
+      [el.pbRequest, el.pbMode, el.pbRefProject, el.pbAspect, el.pbDuration, el.pbVoice, el.pbValueImages, el.pbCheapExecutor].forEach(ctrl => {
         ctrl.addEventListener('input', buildExternalPrompt);
         ctrl.addEventListener('change', buildExternalPrompt);
       });

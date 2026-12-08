@@ -7,6 +7,12 @@ description: Flujo híbrido de producción combinando imágenes ilimitadas de Go
 
 El usuario cuenta con **Google Flow con generación ilimitada de imágenes**. Esta habilidad define **cuándo y cómo** combinar recursos visuales generados en Google Flow con animación programable en HyperFrames.
 
+> **REGLA CRÍTICA — CERO IMÁGENES GENÉRICAS (APORTE DE VALOR OBLIGATORIO):**
+> 1. **Toda imagen debe aportar valor real y ser 100% comprensible en 1 segundo.** Si la imagen es puro adorno o el espectador no entiende al instante qué significa sin leer un párrafo, **NO sirve y NO debe generarse**.
+> 2. **PROHIBIDO absolutamente el "clipart genérico de IA":** nada de maquetas isométricas oscuras con neblina sci-fi, nada de íconos 3D brillantes/dorados estilo videojuego o steampunk (candados dorados, escudos genéricos, pirámides, mazos, cofres, engranajes flotantes) ni metáforas abstractas vacías.
+> 3. **Estilo obligatorio:** **fotografía realista nítida y cotidiana** o **ilustración editorial/técnica limpia y moderna** (colores claros/bien iluminados, siluetas obvias, anatomía o mecánica clara del concepto).
+> 4. **Código antes que relleno:** Si un diagrama en HTML/SVG, `echarts`, `roughjs` o ícono `lucide` explica el concepto con más claridad que una imagen IA, preferí el diagrama programado y usá Flow solo donde sume comprensión tangible o storytelling real.
+
 ## 1. Matriz de Decisión: ¿Qué va en Google Flow y qué va en Código?
 
 | Tipo de recurso | Motor ideal | Por qué |
