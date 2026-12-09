@@ -972,8 +972,10 @@
               <div>
                 <label class="field-label">Formato</label>
                 <select id="pbAspect">
-                  <option value="1920x1080 (16:9 Horizontal)">1920×1080 (16:9 Horizontal)</option>
-                  <option value="1080x1920 (9:16 Vertical Reels/Shorts)">1080×1920 (9:16 Vertical)</option>
+                  <option value="1280x720 (16:9 Horizontal · 720p @ 24fps Estándar)" selected>1280×720 (16:9 Horizontal · 720p Estándar)</option>
+                  <option value="720x1280 (9:16 Vertical · 720p @ 24fps)">720×1280 (9:16 Vertical · 720p)</option>
+                  <option value="1920x1080 (16:9 Full HD · solo si se pide explícitamente)">1920×1080 (16:9 Full HD)</option>
+                  <option value="1080x1920 (9:16 Full HD · solo si se pide explícitamente)">1080×1920 (9:16 Full HD)</option>
                 </select>
               </div>
               <div>
@@ -2451,7 +2453,7 @@
         const secNum = refProj ? 5 : 4;
         lines.push(`## ${secNum}. REGLAS CRÍTICAS DE DISEÑO Y SINCRONIZACIÓN`);
         lines.push('1. **Audio-First y Sync por Palabra:** Nunca inventes segundos fijos a ojo ni uses solo silencios RMS. La animación debe dispararse según las palabras del audio.');
-        lines.push('2. **Reglas GSAP / HyperFrames:** Usá `compositions/scene_XX.html` empezando con `<template>`, CSS prefijado con `#root `, `gsap.set(...)` inicial, `tl.fromTo(...)` (nunca `tl.from`), `immediateRender: false` al ocultar props, texto legible `>= 28px`, y bloque fallback de `Canvas Vivo` en `index.html`.');
+        lines.push('2. **Reglas GSAP / HyperFrames (ESTÁNDAR `720p @ 24fps`):** Usá **`1280×720` @ `24 fps`** (o `720×1280` vertical) por defecto en `project.json`, `index.html` y `compositions/scene_XX.html` — **PROHIBIDO usar `1920×1080` salvo que el usuario lo pida explícitamente**. Cada escena empieza con `<template>`, CSS prefijado con `#root `, `gsap.set(...)` inicial, `tl.fromTo(...)` (nunca `tl.from`), `immediateRender: false` al ocultar props, texto legible `>= 20px` (en 720p), y bloque fallback de `Canvas Vivo` en `index.html`.');
         lines.push('3. **Guion `.tts` + Contexto y Conectores OBLIGATORIOS (`creacion-conectores` + `narracion_tts`):** Aplicá `creacion-conectores` en **TODA narración** (use o no infografías). La información SIEMPRE debe tener contexto: cero conocimientos previos asumidos, rescate inmediato de términos huérfanos, analogías cotidianas breves, prosa fluida con conectores causales (sin datos sueltos), anclaje previo antes de leer tablas/gráficos, sin saludos, títulos naturales (`### ...`), cláusulas de 10–15 palabras, cero Markdown/LaTeX crudo y siglas 100% fonéticas en español.');
         if (valueImages) {
           lines.push('4. **REGLA ESTRICTA DE GOOGLE FLOW (PROHIBIDOS FONDOS GENÉRICOS · INFOGRAFÍAS EDITORIALES · ORDEN IMAGEN → ANÁLISIS → `.tts` → MARCADO):**');

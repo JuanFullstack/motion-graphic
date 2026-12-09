@@ -42,7 +42,7 @@ Usa esta habilidad junto con `motion-graphics-studio`, `creacion-conectores`, `n
    - Anima con `tl.fromTo(paquete, { x: x1, y: y1, opacity: 0 }, { x: x2, y: y2, opacity: 1, duration: 0.8, ease: "power2.inOut", immediateRender: false }, tSync)`.
 2. **Estado de enlace activo/caído:**
    - Cambia el trazo de enlace sano (`#22C55E`) a congestión (`#F59E0B`) o caída (`#EF4444`) con `tl.fromTo` y `immediateRender: false`.
-3. **Aislamiento CSS:** Toda escena va dentro de `<template>` con `#root` (`1920x1080`) y reglas prefijadas con `#root `. Prohibido `transition:` CSS, `Math.random()`, `repeat: -1` o `tl.from(...)`.
+3. **Aislamiento CSS:** Toda escena va dentro de `<template>` con `#root` (`1280x720` @ `24fps` por defecto; `1920x1080` solo si se pide explícitamente) y reglas prefijadas con `#root `. Prohibido `transition:` CSS, `Math.random()`, `repeat: -1` o `tl.from(...)`.
 4. **Audio SFX (`earshot`):** Usa ticks suaves al salir/llegar un paquete y un pulso grave corto ante un `timeout` o paquete bloqueado por firewall (`0.32–0.50` bajo voz).
 
 ---

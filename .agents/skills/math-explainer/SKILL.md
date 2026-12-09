@@ -36,7 +36,7 @@ Usa esta habilidad junto con `motion-graphics-studio`, `creacion-conectores`, `n
 
 ## 3. Reglas Técnicas en HyperFrames (Determinismo Obligatorio)
 
-1. **Contrato de `<template>`:** Toda escena empieza con `<template>` y `#root` (`data-width="1920"`, `data-height="1080"`), prefijando todo el CSS con `#root `.
+1. **Contrato de `<template>`:** Toda escena empieza con `<template>` y `#root` (`data-width="1280"`, `data-height="720"`, `24fps` por defecto; `1920x1080` solo si se pide explícitamente), prefijando todo el CSS con `#root `.
 2. **KaTeX sin parpadeos:** Renderiza las expresiones con `katex.render(...)` al inicializar la escena (antes de armar el timeline de GSAP) para que el DOM ya tenga sus dimensiones finales.
 3. **Transiciones entre pasos de una ecuación:**
    - Usa `gsap.set(...)` fuera del timeline para ocultar pasos futuros.

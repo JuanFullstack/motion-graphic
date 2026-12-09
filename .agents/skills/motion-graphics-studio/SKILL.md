@@ -7,6 +7,11 @@ description: Estrategia Maestra Orquestadora del Estudio Local de Motion Graphic
 
 Esta es la **guía orquestadora obligatoria** para producir cualquier video en `d:\1\MOTION GRAPHY`. Cualquier IA (incluyendo modelos económicos) debe seguir **este orden exacto** y activar cada habilidad en la fase correspondiente.
 
+> **RESOLUCIÓN Y FPS OBLIGATORIOS POR DEFECTO (`720p @ 24fps`):**
+> * **Horizontal 16:9:** **`1280×720` (`720p`) @ `24 fps`** (OBLIGATORIO por defecto en `project.json`, `index.html`, `compositions/*.html` y `optimize_assets.py`).
+> * **Vertical 9:16:** **`720×1280` (`720p` vertical) @ `24 fps`**.
+> * **PROHIBIDO generar en `1920×1080` / `30fps` salvo que el usuario lo pida explícitamente** (720p @ 24fps ahorra ~60% de recursos, evita sobrecalentar la CPU y acelera x3 la vista previa y el render).
+
 ---
 
 ## 0. Entorno Local Verificado (Windows PowerShell 5.1 · 100% CPU)
@@ -57,9 +62,9 @@ Esta es la **guía orquestadora obligatoria** para producir cualquier video en `
 
 Nunca coloques animaciones ni SFX adivinando segundos, y **usá SIEMPRE los scripts oficiales del estudio** para evitar fallos de caché (`0/N`), desincronización en `localhost:3100` o sobrecalentamiento de CPU:
 
-1. **Optimizar imágenes de Flow antes de previsualizar o renderizar** (evita `ERR_INSUFFICIENT_RESOURCES`):
+1. **Optimizar imágenes de Flow a 720p antes de previsualizar o renderizar** (evita `ERR_INSUFFICIENT_RESOURCES`):
    ```powershell
-   & "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/optimize_assets.py --project <slug> --width 1920 --height 1080
+   & "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/optimize_assets.py --project <slug> --width 1280 --height 720
    ```
 2. **Precarga y síntesis de audio (lee `project.json` automáticamente — slug, voz y estilo exactos — guarda `projects/<slug>/timeline.json` y copia `assets/voice/voice_01..NN.wav`):**
    ```powershell
@@ -122,4 +127,4 @@ Nunca coloques animaciones ni SFX adivinando segundos, y **usá SIEMPRE los scri
 2. **Respaldo visual por cada ítem clave:** En enumeraciones (focos de riesgo, medidas de seguridad, etapas de ingeniería), mostrale al espectador el **prop recortado exacto** de cada ítem al momento en que la voz lo nombra, en lugar de dejar texto solo o marcadores genéricos sobre el fondo.
 3. **Sincronía 1:1 entre Fórmulas, Matrices y Rankings:** Si hay una matriz (`5×5`) y un ranking de barras, iluminá cada celda de la matriz exactamente cuando entra su barra correspondiente y explicá la fórmula (`R = P × C`) con sus escalas.
 4. **GSAP `immediateRender: false` obligatorio al ocultar props:** Cuando un prop reemplaza a otro (`tl.fromTo(prev, { opacity: 1 }, { opacity: 0 }, t)`), agregá **siempre `immediateRender: false`**. Sin eso, GSAP aplica `opacity: 1` desde `t = 0` y se superponen dos props en pantalla.
-5. **Contrato estricto de `<template>` y aislamiento CSS:** Cada `compositions/scene_XX.html` debe empezar directo con `<template>` (sin `<!doctype html>`/`<body>`), incluir `data-composition-id`, `data-width="1920"` y `data-height="1080"` en `#root`, **prefijar sus reglas CSS con `#root `** (para que `.safe` o `.heading` de una escena no pise a otra), animar `x`/`y` en lugar de `left`/`top`, y nunca usar `transition:` CSS.
+5. **Contrato estricto de `<template>` y aislamiento CSS:** Cada `compositions/scene_XX.html` debe empezar directo con `<template>` (sin `<!doctype html>`/`<body>`), incluir `data-composition-id`, `data-width="1280"` y `data-height="720"` en `#root` (o `720`×`1280` en vertical 9:16; nunca `1920×1080` salvo pedido explícito), **prefijar sus reglas CSS con `#root `** (para que `.safe` o `.heading` de una escena no pise a otra), animar `x`/`y` en lugar de `left`/`top`, y nunca usar `transition:` CSS.

@@ -42,7 +42,7 @@ Usa esta habilidad junto con `motion-graphics-studio`, `creacion-conectores`, `n
    - Evita animar decenas de celdas una por una con retrasos aleatorios. Agrupa filas por estado (`match`, `filtered`, `locked`, `dirty`) y anímalas con `tl.fromTo(..., { immediateRender: false }, tSync)`.
 2. **Carriles de transacciones ($T_1, T_2$):**
    - Usa posiciones `x` fijas mapeadas al tiempo lógico $t_0, t_1, t_2...$ para que el espectador vea exactamente cuándo ocurre un *Dirty Read*, *Non-Repeatable Read* o *Write Skew*.
-3. **Contrato estricto:** `<template>` + `#root` (`1920x1080`), CSS prefijado con `#root `, sin `Math.random()`, sin `tl.from(...)`, sin `repeat: -1` y sin `transition:` CSS.
+3. **Contrato estricto:** `<template>` + `#root` (`1280x720` @ `24fps` por defecto; `1920x1080` solo si se pide explícitamente), CSS prefijado con `#root `, sin `Math.random()`, sin `tl.from(...)`, sin `repeat: -1` y sin `transition:` CSS.
 4. **Audio SFX (`earshot`):** Clics limpios al seleccionar tuplas, pulso de alerta en *deadlock* o conflicto de escritura (`0.32–0.50` bajo la voz).
 
 ---

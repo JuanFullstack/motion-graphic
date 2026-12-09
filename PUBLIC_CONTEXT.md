@@ -33,9 +33,9 @@ MOTION GRAPHY/
   "title": "Título visible en el Studio",
   "category": "Facultad · Redes | Facultad · Matemática | Publicidad · Producto | Publicidad · Antes y Después | Motion Graphics · 3D & Sprites | Video Overlays",
   "description": "Resumen corto de 1 línea.",
-  "width": 1920,
-  "height": 1080,
-  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
   "voice": "Charon",
   "style": "Instrucción actoral en español neutro latinoamericano",
   "mode": "tts",
@@ -48,13 +48,13 @@ MOTION GRAPHY/
 ```
 
 ### Selección Obligatoria de Voz y Estilo según Tipo de Video
-* **Publicidad / Reels (`1080×1920`, `15–24s`):**
+* **Publicidad / Reels (`720×1280`, `15–24s`):**
   * `voice`: **`Fenrir`** (masculina enérgica) o **`Puck`** (dinámica).
   * `style`: `"Lee en español neutro latinoamericano como locutor comercial de alto impacto: ritmo ágil, energía alta, tono vendedor y sin pausas largas"`
-* **Motion Graphics 3D / Tech Showcase (`1920×1080` o `1080×1920`):**
+* **Motion Graphics 3D / Tech Showcase (`1280×720` o `720×1280`):**
   * `voice`: **`Puck`**.
   * `style`: `"Lee en español neutro latinoamericano como locutor de tecnología moderno: ritmo ágil, vibrante, entusiasta y directo"`
-* **Facultad / Redes / Matemática (`1920×1080`):**
+* **Facultad / Redes / Matemática (`1280×720` @ `24 fps`):**
   * `voice`: **`Charon`** (serena/clara) o **`Kore`** (femenina docente clara).
   * `style`: `"Lee en español neutro latinoamericano con ritmo claro y didáctico, marcando cada concepto clave con énfasis natural"`
 
@@ -90,10 +90,10 @@ Cada escena del video lleva su ancla `<!-- SCENE:scene_01 -->` y un encabezado `
 Para que el video pase `hyperframes lint`, sincronice audio-driven timing automáticamente y anime sin errores:
 
 ### 4.1 Reglas Obligatorias del HTML/CSS/JS
-1. **Viewport y `#root`:**
-   * Horizontal 16:9: `width: 1920px; height: 1080px;`
-   * Vertical 9:16: `width: 1080px; height: 1920px;`
-   * Root obligatorio: `<div id="root" data-composition-id="main" data-start="0" data-duration="24" data-width="1920" data-height="1080">`
+1. **Viewport y `#root` (ESTÁNDAR OBLIGATORIO `720p @ 24fps` — PROHIBIDO `1080p` salvo pedido explícito):**
+   * Horizontal 16:9: `width: 1280px; height: 720px;`
+   * Vertical 9:16: `width: 720px; height: 1280px;`
+   * Root obligatorio: `<div id="root" data-composition-id="main" data-start="0" data-duration="24" data-width="1280" data-height="720">`
 2. **Escenas timed:**
    * Cada escena es `<section id="scene_01" class="clip scene" data-start="0" data-duration="8" data-track-index="0">`.
    * En el script JS, **actualizar SIEMPRE** `data-start` y `data-duration` de cada `#scene_0N` leyendo `window.__TTS_TIMELINE__.scenes` (si no se actualizan en el DOM, el runtime de HyperFrames oculta las escenas con los tiempos viejos).
@@ -116,7 +116,7 @@ Para que el video pase `hyperframes lint`, sincronice audio-driven timing autom�
    * Registrar al final: `window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);`
    * **Prohibido** `Date.now()`, `Math.random()`, `fetch()`, `requestAnimationFrame` o timelines hijos pausados.
 5. **Tipografía y Contraste:**
-   * Todo texto legible debe medir **al menos `28px`** (en 1080p) para evitar alertas de legibilidad móvil.
+   * Todo texto legible debe medir **al menos `20px`** en `720p` (equivalente a `28px` en 1080p) para evitar alertas de legibilidad móvil.
    * **No depender de fuentes externas de CDN** (ej. evitar CSS remoto de KaTeX cuyas fuentes `.woff2` den 404 en local). Para matemática, usar HTML semántico (`<i>f</i>(<i>x</i>)`, `<sup>2</sup>`, `<sub>x</sub>`) + SVG, animando cada término `<span class="term">` **progresivamente en sincronía con la narración** (nunca mostrar ecuaciones completas estáticas desde `t=0`).
 6. **Uso Inteligente de Google Flow (PROHIBIDOS FONDOS GENÉRICOS · PRIORIDAD A INFOGRAFÍAS EDITORIALES):**
    * **PROHIBIDO pedir imágenes genéricas de fondo:** nada de fondos decorativos de relleno, oficinas borrosas, salas de servidores vacías, maquetas isométricas oscuras con neblina sci-fi ni íconos 3D dorados/brillantes. Solo se piden ilustraciones de escena/fondo en casos muy específicos o cuando el usuario solicita explícitamente una **narrativa / historia** para animar (*Antes → Durante → Después*).
@@ -132,18 +132,18 @@ Para que el video pase `hyperframes lint`, sincronice audio-driven timing autom�
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1920, height=1080" />
+    <meta name="viewport" content="width=1280, height=720" />
     <title>Mi Proyecto</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #030712; color: #f8fafc; font-family: "Segoe UI", system-ui, sans-serif; }
-      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      html, body { width: 1280px; height: 720px; overflow: hidden; background: #030712; color: #f8fafc; font-family: "Segoe UI", system-ui, sans-serif; }
+      #root { position: relative; width: 1280px; height: 720px; overflow: hidden; }
       .scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="24" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="24" data-width="1280" data-height="720">
       <section id="scene_01" class="clip scene" data-start="0" data-duration="8" data-track-index="0">...</section>
       <section id="scene_02" class="clip scene" data-start="8" data-duration="8" data-track-index="0">...</section>
       <section id="scene_03" class="clip scene" data-start="16" data-duration="8" data-track-index="0">...</section>
@@ -207,8 +207,8 @@ Estructura exacta dentro de `<slug>.rar` (lista para descomprimir en la raíz de
 
 Con esos archivos entregados, el flujo local ejecuta los **scripts oficiales de precarga, sincronización y render GPU** (protegiendo la CPU):
 ```powershell
-# 1. Optimizar imágenes de Flow (si hay assets/beats o assets/bg)
-& "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/optimize_assets.py --project <slug> --width 1920 --height 1080
+# 1. Optimizar imágenes de Flow a 720p (si hay assets/beats o assets/bg)
+& "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/optimize_assets.py --project <slug> --width 1280 --height 720
 # 2. Precargar audios TTS (respeta slug/voice/style de project.json y genera assets/voice/voice_XX.wav)
 node scripts/pregenerate_natural_audios.js --tts projects/<slug>/script.tts --sync
 # 3. Transcribir timestamps exactos palabra por palabra + sincronizar @SYNC en escenas e index.html
