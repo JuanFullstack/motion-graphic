@@ -1,6 +1,6 @@
 ---
 name: "narracion_tts"
-description: "Reglas estrictas de redaccion .tts y fonetica espanola para locuciones con voz Charon en Motion Graphy (HyperFrames): cero saludos, titulos naturales, clausulas de 10-15 palabras, regla de 3 casos para siglas y guiado visual sincronizado."
+description: "Reglas estrictas de redaccion .tts y fonetica espanola para locuciones en Motion Graphy (HyperFrames): integracion obligatoria con creacion-conectores (contexto siempre, conectores causales, cero premisas fantasma), analisis previo de imagen/infografia antes de crear el .tts, cero saludos, titulos naturales, clausulas de 10-15 palabras, regla de 3 casos para siglas y guiado visual sincronizado."
 ---
 
 # Reglas de Narracion `.tts` para Motion Graphy (Voz Dinámica por Género + HyperFrames)
@@ -13,12 +13,18 @@ Todo guion `.tts` en `scripts_tts/` o `projects/<slug>/script.tts` esta disenado
 * **Motion Graphics / Showcase / Producto Tech:** Voz **`Puck`** o **`Fenrir`** con ritmo moderno, fluido y entusiasta.
 * **Facultad / Clases / Ciencia / Redes:** Voz **`Charon`** o **`Kore`** con tono claro, cercano y didáctico.
 
-## 1. Principios de Oro
-1. **Cero saludos e introducciones meta:** Prohibido empezar con `"Hola"`, `"Bienvenidos"` o `"En este video veremos..."`. Entrar directo al problema o escena.
+## 1. Principios de Oro (Integración Obligatoria con `creacion-conectores`)
+> **REGLA OBLIGATORIA:** **TODA narración `.tts`** del estudio (use o no infografías) debe aplicar la habilidad [creacion-conectores](../creacion-conectores/SKILL.md): la información **siempre** debe tener contexto directo, conectores lógicos causales y cero datos sueltos.
+
+1. **Cero saludos e introducciones meta:** Prohibido empezar con `"Hola"`, `"Bienvenidos"` o `"En este video veremos..."`. Entrar directo al problema o a lo que muestra la escena/imagen.
 2. **Titulos naturales al oido:** `parseTtsSections` incluye el titulo `### ...` al inicio de la locucion. Prohibido rotulos roboticos (`### Escena 01: Introduccion`). Usar frases habladas naturales (`### Por que fallan los videos rigidos`).
-3. **Cero conocimiento previo asumido:** Si aparece un termino tecnico o variable, explicarlo dentro de su flujo (que es, quien lo dispara, que efecto produce) con una **analogia cotidiana o ejemplo numerico concreto**.
-4. **Cadena continua:** `Contexto / Problema -> Concepto Base -> Analogia / Ejemplo -> Mecanismo en Pantalla -> Puente a la Siguiente Escena`.
-5. **Guiado visual 1:1 con HyperFrames:** Dirigir la mirada a lo que aparece o se anima en pantalla (`"Fijate en el bloque azul de la izquierda"`, `"Observa como la linea dorada conecta..."`).
+3. **Contexto obligatorio y cero premisas fantasma (`creacion-conectores`):** Asumir cero conocimiento previo. Rescatar cada sigla o término técnico la primera vez que aparece en 1 línea clara, apoyar conceptos abstractos con una analogía cotidiana breve, y encuadrar contrapartes antes de profundizar.
+4. **Prosa conectada con cadena causal continua:** Nunca enumerar datos desconectados. Seguir siempre el hilo: `Puente de origen / Problema central -> Contexto de lo que vemos -> Definición Base -> Analogía / Ejemplo -> Obstáculo -> Solución -> Puente a la Siguiente Escena`.
+5. **OBLIGATORIO si hay imagen o infografía (Orden Imagen → Análisis → `.tts`):**
+   - **Nunca escribir el `.tts` antes de analizar la imagen real generada.**
+   - Antes de detallar cualquier bloque o dato de una infografía, dar una **explicación contextual de lo que se ve en la imagen completa** (qué problema representa y cómo está organizada).
+   - Al recorrer una imagen con muchas partes, guiar verbalmente cada cambio de zona marcada (`"En el bloque superior izquierdo vemos..."`, `"Ahora pasemos al bloque dos a la derecha..."`) en sincronía 1:1 con el marcado visual de HyperFrames.
+6. **Anclaje previo a tablas, diagramas o ecuaciones:** Antes de leer valores o filas, explicar en 1–2 cláusulas qué compara la tabla/gráfico y qué columna o elemento define la conclusión.
 
 ## 2. Cadencia Anti-Metralleta y Tamano de Secciones
 * **Clausulas respirables de 10 a 15 palabras:** Nunca superar 15 palabras sin coma (`,`) o punto seguido (`.`). Partir ideas encadenadas en oraciones cortas cerradas con punto.

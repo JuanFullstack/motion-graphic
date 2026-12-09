@@ -82,6 +82,11 @@
       .btn-violet { background: linear-gradient(135deg, #7c3aed, #4f46e5); border-color: rgba(167, 139, 250, 0.6); color: #f5f3ff; }
       .btn-danger { color: #fda4af; }
       .btn-danger:hover:not(:disabled) { background: rgba(244, 63, 94, 0.2); }
+      .btn-sidebar-toggle.is-hidden {
+        background: rgba(56, 189, 248, 0.18);
+        border-color: rgba(56, 189, 248, 0.55);
+        color: #bae6fd;
+      }
 
       .dropdown-wrap { position: relative; }
 
@@ -214,28 +219,30 @@
       }
       .speed-btn.active { background: #059669; border-color: #10b981; }
 
-      /* Layout 3 columnas: Sidebar Categorias + Stage + Editor .tts */
+      /* Layout 2 columnas: Sidebar ocultable + Stage amplio (Guion en modal) */
       .workspace {
         flex: 1;
         display: grid;
-        grid-template-columns: 325px minmax(420px, 1.35fr) minmax(290px, 0.85fr);
-        gap: 14px;
-        padding: 14px 18px;
+        grid-template-columns: 276px minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px 14px;
         align-items: start;
       }
-      @media (max-width: 1280px) {
-        .workspace { grid-template-columns: 290px 1fr; }
-        .editor-card { grid-column: 1 / -1; }
+      .workspace.sidebar-collapsed {
+        grid-template-columns: minmax(0, 1fr);
       }
-      @media (max-width: 860px) {
+      .workspace.sidebar-collapsed .sidebar-card {
+        display: none;
+      }
+      @media (max-width: 900px) {
         .workspace { grid-template-columns: 1fr; }
       }
 
-      .sidebar-card, .stage-card, .editor-card {
+      .sidebar-card, .stage-card {
         background: var(--panel);
         border: 1px solid var(--border);
         border-radius: 16px;
-        padding: 14px;
+        padding: 12px;
         display: flex;
         flex-direction: column;
         gap: 10px;
@@ -289,7 +296,7 @@
         display: flex;
         flex-direction: column;
         gap: 6px;
-        max-height: 68vh;
+        max-height: calc(100vh - 205px);
         overflow-y: auto;
         padding-right: 4px;
       }
@@ -604,7 +611,7 @@
         background: #04070f;
         border-radius: 12px;
         border: 1px solid rgba(148, 163, 184, 0.22);
-        padding: 8px;
+        padding: 4px;
       }
 
       .stage-viewport {
@@ -618,7 +625,7 @@
       }
 
       .stage-viewport.portrait {
-        width: min(100%, 340px);
+        width: min(100%, 460px);
         aspect-ratio: 9 / 16;
       }
 
@@ -633,10 +640,79 @@
 
       .mp4-player {
         width: 100%;
-        max-height: 620px;
+        max-height: 82vh;
         border-radius: 8px;
         background: #000;
         display: none;
+        object-fit: contain;
+      }
+
+      /* Modo Pantalla Completa (Canvas Vivo + MP4 Exportado) */
+      .stage-card:fullscreen,
+      .stage-card:-webkit-full-screen {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        border: 0;
+        padding: 10px 16px;
+        background: #02050c;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .stage-card:fullscreen .stage-outer,
+      .stage-card:-webkit-full-screen .stage-outer {
+        flex: 1;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 8px;
+        background: #000;
+      }
+      .stage-card:fullscreen .stage-viewport,
+      .stage-card:-webkit-full-screen .stage-viewport,
+      .stage-card:fullscreen .stage-viewport.portrait,
+      .stage-card:-webkit-full-screen .stage-viewport.portrait {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        aspect-ratio: auto;
+        border-radius: 0;
+      }
+      .stage-card:fullscreen .mp4-player,
+      .stage-card:-webkit-full-screen .mp4-player {
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        border-radius: 0;
+      }
+      .stage-card:fullscreen .status-log,
+      .stage-card:-webkit-full-screen .status-log {
+        display: none;
+      }
+
+      /* Modal Editor de Guion .tts */
+      .script-shell {
+        width: min(920px, 100%);
+        height: min(85vh, 780px);
+        background: #0b1220;
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        border-radius: 18px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.78);
+      }
+      .script-shell .editor-area {
+        flex: 1;
+        min-height: 0;
+        resize: none;
+        background: #060a14;
+        padding: 12px 14px;
+        font-size: 13px;
+        line-height: 1.55;
       }
 
       .scrubber-row {
@@ -716,6 +792,7 @@
   </head>
   <body>
     <header class="tts-bar">
+      <button id="btnToggleSidebar" class="btn btn-sidebar-toggle" title="Ocultar / mostrar menú lateral de videos">☰</button>
       <div class="brand">
         <span class="dot-live"></span>
         <span>MOTION GRAPHY STUDIO</span>
@@ -763,14 +840,15 @@
         </div>
       </div>
 
+      <button id="btnOpenScript" class="btn" title="Ver o editar el guion .tts en ventana modal">📝 Guion</button>
       <button id="btnPromptBuilder" class="btn btn-violet" title="Crear orden con repo + habilidades para tu chat externo">✨ Pedido IA</button>
       <button id="btnSync" class="btn">🔄 Sincronizar</button>
       <button id="btnRender" class="btn btn-cyan">🎬 Renderizar MP4</button>
     </header>
 
-    <main class="workspace">
+    <main id="workspace" class="workspace">
       <!-- 1. Sidebar Categorizado de Videos -->
-      <aside class="sidebar-card">
+      <aside id="sidebarCard" class="sidebar-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
           <div style="display:flex; align-items:center; gap:6px;">
             <strong style="font-size:13px;">Videos</strong>
@@ -779,6 +857,7 @@
           <div style="display:flex; gap:5px;">
             <button id="btnOpenGallery" class="btn" style="padding:4px 8px; font-size:11px;" title="Ver en cuadrícula con miniaturas grandes">⊞ Galería</button>
             <button id="btnRefreshProjects" class="btn" style="padding:4px 8px; font-size:11px;" title="Recargar lista">↻</button>
+            <button id="btnCollapseSidebar" class="btn" style="padding:4px 8px; font-size:11px;" title="Ocultar menú lateral">◀</button>
           </div>
         </div>
         <div class="lib-toolbar">
@@ -789,18 +868,19 @@
       </aside>
 
       <!-- 2. Vista Previa HyperFrames / MP4 Sincronizada -->
-      <section class="stage-card">
+      <section id="stageCard" class="stage-card">
         <div class="stage-header">
           <div>
             <strong id="stageTitle" style="font-size:13px;">Canvas HyperFrames</strong>
             <span id="stageDims" style="font-size:11px; color:var(--muted); margin-left:6px;">1920×1080</span>
           </div>
-          <div style="display:flex; align-items:center; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <div class="mode-tabs">
               <button id="tabCanvas" class="mode-tab active">Canvas Vivo</button>
               <button id="tabMp4" class="mode-tab">MP4 Exportado</button>
             </div>
             <span id="timeLabel" style="font-family:monospace; font-size:12px; color:#7dd3fc;">0.00s / 30.00s</span>
+            <button id="btnFullscreen" class="btn" style="padding:5px 10px; font-size:11px;" title="Ver video en pantalla completa (tecla F)">⛶ Pantalla completa</button>
           </div>
         </div>
 
@@ -824,19 +904,24 @@
           <a id="renderLink" href="#" target="_blank" style="display:none; color:#6ee7b7; font-weight:700;"></a>
         </div>
       </section>
+    </main>
 
-      <!-- 3. Editor de Guion .tts / Datos de Escena -->
-      <section class="editor-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong id="editorTitle" style="font-size:13px;">Guion .tts (Charon)</strong>
-          <button id="btnSaveScript" class="btn">💾 Guardar</button>
+    <!-- Modal Editor de Guion .tts / Datos de Escena (oculto por defecto) -->
+    <div id="scriptModal" class="gallery-modal">
+      <div class="script-shell">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <strong id="editorTitle" style="font-size:15px;">Guion .tts (Charon)</strong>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button id="btnSaveScript" class="btn btn-play">💾 Guardar</button>
+            <button id="btnCloseScript" class="btn" style="padding:6px 10px;">✕ Cerrar</button>
+          </div>
         </div>
         <textarea id="ttsEditor" class="editor-area" spellcheck="false"></textarea>
-        <div id="editorHint" style="font-size:11px; color:var(--muted); line-height:1.45;">
+        <div id="editorHint" style="font-size:11.5px; color:var(--muted); line-height:1.45;">
           Cada encabezado <code>### Título natural</code> crea una sección navegable sincronizada 1:1 con HyperFrames.
         </div>
-      </section>
-    </main>
+      </div>
+    </div>
 
     <!-- Modal Galería Visual -->
     <div id="galleryModal" class="gallery-modal">
@@ -922,8 +1007,8 @@
             <label class="skill-chip" style="background:rgba(245,158,11,0.1); border-color:rgba(245,158,11,0.42);">
               <input id="pbValueImages" type="checkbox" checked />
               <div>
-                <strong>🎯 Imágenes con Valor Real y Cero Estética Genérica</strong>
-                <span>Prohíbe clipart IA, maquetas oscuras sci-fi e íconos dorados vacíos; exige imágenes limpias, obvias y fácilmente comprensibles (o diagramas en código).</span>
+                <strong>🎯 Flow Inteligente: Infografías Editoriales y Cero Fondos Genéricos</strong>
+                <span>Prohíbe imágenes genéricas de fondo; prioriza infografías editoriales (prompt en inglés + texto visible en español, tema claro pastel) para interactuar en HyperFrames y ahorrar tokens. Ilustraciones solo si hay historia/narrativa.</span>
               </div>
             </label>
 
@@ -932,6 +1017,14 @@
               <div>
                 <strong>Modo Arquitecto → Ejecutor Económico (Ahorro de Tokens)</strong>
                 <span>Exige entrega cerrada (archivos completos + marcas /* @SYNC: "palabra" */ + comandos PowerShell literales) para que una IA básica local ejecute sin improvisar.</span>
+              </div>
+            </label>
+
+            <label class="skill-chip" style="background:rgba(139,92,246,0.12); border-color:rgba(139,92,246,0.45);">
+              <input id="pbPackRar" type="checkbox" checked />
+              <div>
+                <strong>📦 Entregar Todo en Archivo .RAR (NO escribir código en el chat)</strong>
+                <span>Prohíbe pegar archivos gigantes en el chat; exige entregar un .rar descargable (o .zip si su entorno no tiene rar) con todas las carpetas y prompts listos adentro.</span>
               </div>
             </label>
           </div>
@@ -1021,11 +1114,20 @@
         pbSkillsGrid: document.getElementById('pbSkillsGrid'),
         pbValueImages: document.getElementById('pbValueImages'),
         pbCheapExecutor: document.getElementById('pbCheapExecutor'),
+        pbPackRar: document.getElementById('pbPackRar'),
         pbOutput: document.getElementById('pbOutput'),
         pbStats: document.getElementById('pbStats'),
         btnCopyPrompt: document.getElementById('btnCopyPrompt'),
         btnClearPrompt: document.getElementById('btnClearPrompt'),
         btnRefreshProjects: document.getElementById('btnRefreshProjects'),
+        workspace: document.getElementById('workspace'),
+        btnToggleSidebar: document.getElementById('btnToggleSidebar'),
+        btnCollapseSidebar: document.getElementById('btnCollapseSidebar'),
+        stageCard: document.getElementById('stageCard'),
+        btnFullscreen: document.getElementById('btnFullscreen'),
+        btnOpenScript: document.getElementById('btnOpenScript'),
+        scriptModal: document.getElementById('scriptModal'),
+        btnCloseScript: document.getElementById('btnCloseScript'),
         stageTitle: document.getElementById('stageTitle'),
         stageDims: document.getElementById('stageDims'),
         tabCanvas: document.getElementById('tabCanvas'),
@@ -1051,12 +1153,17 @@
 
       function scaleIframe() {
         const w = el.stageViewport.clientWidth;
-        if (!w) return;
+        const h = el.stageViewport.clientHeight;
+        if (!w || !h) return;
         const compW = Number(state.activeProject?.width) || 1920;
         const compH = Number(state.activeProject?.height) || 1080;
-        const ratio = Math.min(w / compW, 1.5);
+        const ratio = Math.min(w / compW, h / compH);
+        const scaledW = compW * ratio;
+        const scaledH = compH * ratio;
         el.compFrame.style.width = `${compW}px`;
         el.compFrame.style.height = `${compH}px`;
+        el.compFrame.style.left = `${(w - scaledW) / 2}px`;
+        el.compFrame.style.top = `${(h - scaledH) / 2}px`;
         el.compFrame.style.transform = `scale(${ratio})`;
       }
       window.addEventListener('resize', scaleIframe);
@@ -1960,12 +2067,25 @@
 
       el.btnSaveScript.onclick = async () => {
         if (!state.activeProject) return;
-        await fetch(`/api/projects/${encodeURIComponent(state.activeProject.slug)}/script`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ rawText: state.rawText })
-        });
-        setStatus(`Guion de ${state.activeProject.slug} guardado.`);
+        const origLabel = '💾 Guardar';
+        el.btnSaveScript.disabled = true;
+        try {
+          const res = await fetch(`/api/projects/${encodeURIComponent(state.activeProject.slug)}/script`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ rawText: state.rawText })
+          });
+          if (!res.ok) throw new Error('Error al guardar');
+          setStatus(`Guion de ${state.activeProject.slug} guardado.`);
+          el.btnSaveScript.textContent = '✓ Guardado';
+          setTimeout(() => { el.btnSaveScript.textContent = origLabel; }, 1600);
+        } catch (err) {
+          setStatus(`Error guardando guion: ${err.message}`);
+          el.btnSaveScript.textContent = '⚠ Error';
+          setTimeout(() => { el.btnSaveScript.textContent = origLabel; }, 1800);
+        } finally {
+          if (!isOverlayMode()) el.btnSaveScript.disabled = false;
+        }
       };
 
       async function selectProject(slug) {
@@ -2054,6 +2174,89 @@
         if (e.target === el.galleryModal) el.galleryModal.classList.remove('open');
       };
 
+      // Modal de Guion .tts (oculto por defecto)
+      el.btnOpenScript.onclick = () => {
+        el.scriptModal.classList.add('open');
+        setTimeout(() => el.ttsEditor.focus(), 30);
+      };
+      el.btnCloseScript.onclick = () => el.scriptModal.classList.remove('open');
+      el.scriptModal.onclick = e => {
+        if (e.target === el.scriptModal) el.scriptModal.classList.remove('open');
+      };
+
+      // Ocultar / mostrar menú lateral de videos
+      const SIDEBAR_STORAGE_KEY = 'mgs_sidebar_collapsed';
+      function setSidebarCollapsed(collapsed) {
+        el.workspace.classList.toggle('sidebar-collapsed', collapsed);
+        el.btnToggleSidebar.classList.toggle('is-hidden', collapsed);
+        el.btnToggleSidebar.textContent = collapsed ? '☰ Videos' : '☰';
+        el.btnToggleSidebar.title = collapsed
+          ? 'Mostrar menú lateral de videos'
+          : 'Ocultar menú lateral de videos';
+        try { localStorage.setItem(SIDEBAR_STORAGE_KEY, collapsed ? '1' : '0'); } catch {}
+        requestAnimationFrame(scaleIframe);
+      }
+      el.btnToggleSidebar.onclick = () => {
+        setSidebarCollapsed(!el.workspace.classList.contains('sidebar-collapsed'));
+      };
+      el.btnCollapseSidebar.onclick = () => setSidebarCollapsed(true);
+      try {
+        if (localStorage.getItem(SIDEBAR_STORAGE_KEY) === '1') {
+          setSidebarCollapsed(true);
+        }
+      } catch {}
+
+      // Pantalla completa para el reproductor (Canvas Vivo + MP4 Exportado)
+      function isStageFullscreen() {
+        return document.fullscreenElement === el.stageCard || document.webkitFullscreenElement === el.stageCard;
+      }
+      function updateFullscreenButton() {
+        const fs = isStageFullscreen();
+        el.btnFullscreen.textContent = fs ? '✕ Salir pantalla completa' : '⛶ Pantalla completa';
+        el.btnFullscreen.title = fs
+          ? 'Salir de pantalla completa (Esc / F)'
+          : 'Ver video en pantalla completa (tecla F)';
+        requestAnimationFrame(scaleIframe);
+        setTimeout(scaleIframe, 80);
+      }
+      async function toggleFullscreen() {
+        try {
+          if (isStageFullscreen()) {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+          } else {
+            if (el.stageCard.requestFullscreen) await el.stageCard.requestFullscreen();
+            else if (el.stageCard.webkitRequestFullscreen) el.stageCard.webkitRequestFullscreen();
+          }
+        } catch (err) {
+          setStatus(`No se pudo cambiar a pantalla completa: ${err.message}`);
+        }
+      }
+      el.btnFullscreen.onclick = toggleFullscreen;
+      document.addEventListener('fullscreenchange', updateFullscreenButton);
+      document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+
+      // Atajos de teclado: Esc cierra modales, Ctrl+S guarda guion, F activa pantalla completa
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          el.scriptModal.classList.remove('open');
+          el.galleryModal.classList.remove('open');
+          el.promptModal.classList.remove('open');
+          return;
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && el.scriptModal.classList.contains('open')) {
+          e.preventDefault();
+          if (!el.btnSaveScript.disabled) el.btnSaveScript.click();
+          return;
+        }
+        const tag = (e.target && e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable) return;
+        if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          toggleFullscreen();
+        }
+      });
+
       // ============================================================
       // Generador de Orden / Prompt Completo para Chat Externo
       // ============================================================
@@ -2070,9 +2273,16 @@
           checked: true
         },
         {
+          id: 'creacion-conectores',
+          name: 'creacion-conectores (Contexto Obligatorio)',
+          desc: 'OBLIGATORIA en toda narración: contexto directo, cero premisas fantasma, conectores causales y anclaje previo a tablas/imágenes.',
+          url: `${RAW_BASE}/.agents/skills/creacion-conectores/SKILL.md`,
+          checked: true
+        },
+        {
           id: 'narracion_tts',
           name: 'narracion_tts',
-          desc: 'Guiones .tts en español, cláusulas 10–15 palabras, fonética y voz según público.',
+          desc: 'Guiones .tts en español, cláusulas 10–15 palabras, fonética y voz según público (siempre con creacion-conectores).',
           url: `${RAW_BASE}/.agents/skills/narracion_tts/SKILL.md`,
           checked: true
         },
@@ -2086,9 +2296,30 @@
         {
           id: 'google-flow-hybrid',
           name: 'google-flow-hybrid',
-          desc: 'Escenarios + props aislados en chroma #00FF00/#0000FF para recorte local a PNG.',
+          desc: 'Prioridad a infografías editoriales (ahorro de tokens); prohibidos fondos genéricos; narrativa/chroma solo si aplica.',
           url: `${RAW_BASE}/.agents/skills/google-flow-hybrid/SKILL.md`,
           checked: true
+        },
+        {
+          id: 'math-explainer',
+          name: 'math-explainer (Matemática paso a paso)',
+          desc: 'Resolución paso a paso con KaTeX, ECharts, Rough.js, Three.js, Manim e infografías interactivas.',
+          url: `${RAW_BASE}/.agents/skills/math-explainer/SKILL.md`,
+          checked: false
+        },
+        {
+          id: 'network-motion',
+          name: 'network-motion (Redes e Infraestructura)',
+          desc: 'Topologías, paquetes, protocolos (TCP/IP, DNS, HTTP, TLS), CLI Shiki e infografías de red.',
+          url: `${RAW_BASE}/.agents/skills/network-motion/SKILL.md`,
+          checked: false
+        },
+        {
+          id: 'db-explainer',
+          name: 'db-explainer (Posgrado en Bases de Datos)',
+          desc: 'Álgebra relacional, B+ Trees, EXPLAIN, ACID/MVCC/2PL, grafos, sistemas distribuidos e infografías.',
+          url: `${RAW_BASE}/.agents/skills/db-explainer/SKILL.md`,
+          checked: false
         },
         {
           id: 'motion-design',
@@ -2165,6 +2396,7 @@
         const voicePref = el.pbVoice.value;
         const valueImages = el.pbValueImages.checked;
         const cheapExec = el.pbCheapExecutor.checked;
+        const packRar = el.pbPackRar ? el.pbPackRar.checked : true;
         const isUnlimited = dur.startsWith('SIN LÍMITE') || dur.startsWith('Clase');
 
         const selectedSkills = STUDIO_SKILLS.filter(sk => {
@@ -2220,16 +2452,34 @@
         lines.push(`## ${secNum}. REGLAS CRÍTICAS DE DISEÑO Y SINCRONIZACIÓN`);
         lines.push('1. **Audio-First y Sync por Palabra:** Nunca inventes segundos fijos a ojo ni uses solo silencios RMS. La animación debe dispararse según las palabras del audio.');
         lines.push('2. **Reglas GSAP / HyperFrames:** Usá `compositions/scene_XX.html` empezando con `<template>`, CSS prefijado con `#root `, `gsap.set(...)` inicial, `tl.fromTo(...)` (nunca `tl.from`), `immediateRender: false` al ocultar props, texto legible `>= 28px`, y bloque fallback de `Canvas Vivo` en `index.html`.');
-        lines.push('3. **Guion `.tts`:** Sin saludos, títulos naturales (`### ...`), cláusulas de 10–15 palabras, cero Markdown/LaTeX crudo y siglas 100% fonéticas en español.');
+        lines.push('3. **Guion `.tts` + Contexto y Conectores OBLIGATORIOS (`creacion-conectores` + `narracion_tts`):** Aplicá `creacion-conectores` en **TODA narración** (use o no infografías). La información SIEMPRE debe tener contexto: cero conocimientos previos asumidos, rescate inmediato de términos huérfanos, analogías cotidianas breves, prosa fluida con conectores causales (sin datos sueltos), anclaje previo antes de leer tablas/gráficos, sin saludos, títulos naturales (`### ...`), cláusulas de 10–15 palabras, cero Markdown/LaTeX crudo y siglas 100% fonéticas en español.');
         if (valueImages) {
-          lines.push('4. **REGLA ESTRICTA DE IMÁGENES (APORTE REAL Y COMPRENSIÓN INMEDIATA — CERO ESTÉTICA GENÉRICA):** Toda imagen o prompt de Google Flow DEBE aportar valor explicativo real y ser **fácilmente comprensible en 1 segundo**. Está **TERMINANTEMENTE PROHIBIDO** el estilo genérico de IA: nada de maquetas isométricas oscuras con neblina sci-fi, nada de íconos 3D brillantes/dorados estilo videojuego o steampunk (candados dorados, escudos, pirámides, cofres, mazos) ni metáforas rebuscadas que no explican nada. Usá únicamente: (a) **fotografía real nítida o ilustración editorial/técnica limpia, bien iluminada y obvia** (sobre `#00FF00` solo si es un prop real que se anima), o (b) si una imagen no aporta claridad real, **no generes prompt** y explicá el concepto con diagramas nítidos en HTML/SVG/`echarts`/`roughjs`/`lucide`.');
+          lines.push('4. **REGLA ESTRICTA DE GOOGLE FLOW (PROHIBIDOS FONDOS GENÉRICOS · INFOGRAFÍAS EDITORIALES · ORDEN IMAGEN → ANÁLISIS → `.tts` → MARCADO):**');
+          lines.push('   - **PROHIBIDO pedir imágenes genéricas de fondo** (fondos decorativos, oficinas borrosas, salas de servidores vacías, maquetas oscuras sci-fi, clipart 3D brillante/dorado). Solo pedí fondos o ilustraciones de escena en casos muy específicos o cuando el usuario pida explícitamente una **narrativa/historia** con escenas ilustradas para animar.');
+          lines.push('   - **USÁ FLOW DE FORMA INTELIGENTE PARA AHORRAR TOKENS:** Generar imágenes en Flow es gratis, mientras que maquetar bloques de información estáticos en HTML consume muchos tokens. Priorizá pedir **infografías editoriales modulares de nivel premium** en Flow para que HyperFrames **interactúe sobre ellas** y reservá código puro (`katex`, `echarts`, `shiki`, SVG) solo para lo que realmente deba mutar paso a paso en vivo.');
+          lines.push('   - **ORDEN OBLIGATORIO CUANDO SE CREA UNA INFOGRAFÍA / IMAGEN (NUNCA CREAR `.tts` A CIEGAS):** Primero entregá/generá la imagen de Flow → **analizá visualmente la imagen real** → definí la **Estrategia de Marcado Progresivo por Zonas** → **recién ahí redactá el `.tts`** (dando primero una explicación contextual de qué se ve en la imagen completa antes de bajar al detalle) → y luego el resto (`compositions/scene_XX.html`, `index.html`, runbook). Si el usuario todavía no subió la imagen generada, entregá primero los prompts limpios para Flow y frená para recibir y analizar la imagen antes de crear el `.tts` y el `.rar` final.');
+          lines.push('   - **ESTRATEGIA DE MARCADO PARA IMÁGENES COMPLEJAS CON MUCHAS PARTES:** Mapeá cada bloque de la infografía real (`x%, y%, w%, h%`, zoom, pan) y programá en HyperFrames triple señalización sincronizada a `/* @SYNC: "palabra" */`: (a) plano general inicial con contexto, (b) cámara pan/zoom suave hacia el bloque hablado + máscara *spotlight* oscureciendo el resto, y (c) marcador vivo (`roughjs` círculo/subrayado/flecha, recuadro luminoso o badge pulsante) señalando exactamente la parte que estamos nombrando.');
+          lines.push('   - **IDIOMA Y ESTILO DE PROMPTS DE INFOGRAFÍAS EN FLOW:** Escribí las **instrucciones del prompt en INGLÉS**, pero exigiendo que **TODO el texto visible (títulos, etiquetas, tablas, diagramas) esté estrictamente en ESPAÑOL correcto con tildes y ñ**. Usá siempre esta base estética: *"Create a deeply researched, editorial-style infographic that transforms [TOPIC] into a crystal-clear explanation. Premium visual design: clean modular grid with generous spacing between numbered panels, subtle gradients, refined light pastel color palette, elegant icons, data visualizations, layered diagrams, and clear hierarchy. Represent the entire problem visually with charts and diagrams tailored to the content. CRITICAL: ALL visible text, titles, labels, and tables MUST be strictly in natural Spanish with proper accents (tildes and ñ)."*');
         } else {
-          lines.push('4. **Google Flow Híbrido:** Si hacen falta imágenes/personajes/props, pedilos aislados sobre `#00FF00` (o `#0000FF` si el objeto es verde) o fondos limpios con nombre exacto en `projects/<slug>/assets/`.');
+          lines.push('4. **Google Flow Híbrido (Orden Imagen → Análisis → `.tts`):** Prohibidos fondos genéricos. Priorizá infografías editoriales (prompt en inglés + texto visible en español). Si se crea una imagen/infografía, analizala primero antes de crear el `.tts`, explicá en contexto qué se ve en la imagen y creá una estrategia de marcado por zonas (zoom + *spotlight* + `roughjs`) para marcar la parte que se va hablando.');
         }
         lines.push('');
 
         lines.push(`## ${secNum + 1}. FORMATO DE ENTREGA ESPERADO`);
-        if (cheapExec) {
+        if (packRar) {
+          lines.push('**REGLA OBLIGATORIA DE ENTREGA — ARCHIVO `.RAR` (PROHIBIDO PEGAR CÓDIGO EN EL CHAT):**');
+          lines.push('- **NO escribas ni pegues el contenido de los archivos ni el código largo en el chat.**');
+          lines.push('- Empaquetá **TODOS** los archivos terminados dentro de **un único archivo descargable `<slug>.rar`** con la estructura exacta lista para descomprimir en la raíz del proyecto (si tu entorno de ejecución no tiene el binario `rar` y solo permite `.zip`, entregá `<slug>.zip` avisando brevemente, pero **NUNCA** vuelques los archivos en texto plano dentro del chat).');
+          lines.push('- En el chat escribí **únicamente** un resumen ultracorto (máximo 5 líneas) + el enlace de descarga del archivo comprimido.');
+          lines.push('- **Estructura exacta adentro del `.rar`:**');
+          lines.push('  - `projects/<slug>/project.json` (completo)');
+          lines.push('  - `projects/<slug>/script.tts` (validado en fonética española)');
+          lines.push('  - `projects/<slug>/index.html` + `projects/<slug>/compositions/scene_01.html ... scene_NN.html` (completos, con marcas `/* @SYNC: "palabra" */ 0.0`)');
+          lines.push('  - `Recursos provisorios/Promt imagenes/<slug>_google_flow.txt` (solo prompts limpios listos para copiar y pegar en Flow; máximo 24 prompts por archivo, divididos en `_tanda_01.txt`, `_tanda_02.txt` si superan 24)');
+          if (cheapExec) {
+            lines.push('  - `README_RUNBOOK.txt` (especificación `earshot` / `sfx_spec.json` + comandos PowerShell literales paso a paso para que el ejecutor local económico solo corra: `optimize_assets.py` → `pregenerate_natural_audios.js --tts projects/<slug>/script.tts --sync` → `transcribe_word_timestamps.py` → `sync_beats_from_whisper.js --project <slug>` → `hyperframes check`/`snapshot` → render GPU AMD `scripts/render_fast_gpu.py --project <slug> --all --width 1280 --height 720 --fps 24 --threads 4 --encoder h264_amf` o `hyperframes render --workers 1 --fps 24`).');
+          }
+        } else if (cheapExec) {
           lines.push('**IMPORTANTE (Modo Arquitecto → Ejecutor Económico):** Un modelo local más chico y económico va a ejecutar tus instrucciones para ahorrar tokens. Entregame todo **cerrado, completo y sin ambigüedades** en estos bloques exactos:');
           lines.push('1. **Prompts limpios para Google Flow** (si aplica) + rutas exactas en `assets/`. **Regla de Flow:** si hacen falta más de 24 imágenes, dividilas obligatoriamente en **tandas de máximo 24 prompts cada una** (`Tanda 1: 1–24`, `Tanda 2: 25–48`, etc.).');
           lines.push('2. **`projects/<slug>/project.json`** completo.');
@@ -2254,7 +2504,8 @@
       el.promptModal.onclick = e => {
         if (e.target === el.promptModal) el.promptModal.classList.remove('open');
       };
-      [el.pbRequest, el.pbMode, el.pbRefProject, el.pbAspect, el.pbDuration, el.pbVoice, el.pbValueImages, el.pbCheapExecutor].forEach(ctrl => {
+      [el.pbRequest, el.pbMode, el.pbRefProject, el.pbAspect, el.pbDuration, el.pbVoice, el.pbValueImages, el.pbCheapExecutor, el.pbPackRar].forEach(ctrl => {
+        if (!ctrl) return;
         ctrl.addEventListener('input', buildExternalPrompt);
         ctrl.addEventListener('change', buildExternalPrompt);
       });

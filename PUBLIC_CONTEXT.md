@@ -60,7 +60,10 @@ MOTION GRAPHY/
 
 ---
 
-## 3. Reglas Estrictas del Guion `script.tts`
+## 3. Reglas Estrictas del Guion `script.tts` (Integración Obligatoria con `creacion-conectores`)
+
+> **REGLA OBLIGATORIA EN TODA NARRACIÓN:** Todo guion `.tts` (con o sin infografías) debe aplicar la habilidad `.agents/skills/creacion-conectores/SKILL.md`: **la información SIEMPRE debe tener contexto**, asumir cero conocimientos previos, rescatar términos técnicos al instante, usar analogías breves, unir cada idea y escena con **conectores causales fluidos** (nunca datos sueltos ni premisas fantasma) y anclar siempre tablas/diagramas antes de leerlos.
+> **SI HAY IMAGEN O INFOGRAFÍA DE FLOW:** **Primero se analiza la imagen real generada**, luego se explica en contexto qué se ve en la lámina completa y **recién después** se redacta el `.tts` y el resto del proyecto.
 
 Cada escena del video lleva su ancla `<!-- SCENE:scene_01 -->` y un encabezado `### Título natural` (el parser incluye el título al comienzo de la locución de esa escena).
 
@@ -115,10 +118,12 @@ Para que el video pase `hyperframes lint`, sincronice audio-driven timing autom�
 5. **Tipografía y Contraste:**
    * Todo texto legible debe medir **al menos `28px`** (en 1080p) para evitar alertas de legibilidad móvil.
    * **No depender de fuentes externas de CDN** (ej. evitar CSS remoto de KaTeX cuyas fuentes `.woff2` den 404 en local). Para matemática, usar HTML semántico (`<i>f</i>(<i>x</i>)`, `<sup>2</sup>`, `<sub>x</sub>`) + SVG, animando cada término `<span class="term">` **progresivamente en sincronía con la narración** (nunca mostrar ecuaciones completas estáticas desde `t=0`).
-6. **Imágenes y Assets de Google Flow (APORTE DE VALOR REAL OBLIGATORIO):**
-   * **PROHIBIDO generar imágenes genéricas o decorativas vacías:** nada de maquetas isométricas oscuras con neblina sci-fi, ni íconos 3D dorados/brillantes estilo videojuego o steampunk (escudos, candados dorados, pirámides, cofres, mazos) ni metáforas abstractas difíciles de entender.
-   * **Toda imagen debe aportar valor real y entenderse al instante:** usar solo fotografía real reconocible o ilustración editorial/técnica limpia y bien iluminada que muestre el mecanismo, objeto o analogía concreta de forma obvia.
-   * Si un diagrama limpio en código (`HTML/SVG`, `echarts`, `roughjs`, `lucide`) explica mejor el punto que una imagen generada, **priorizá el diagrama** en vez de meter relleno visual. Cuando sí uses Flow, pedí props aislados sobre `#00FF00` (o `#0000FF` si el objeto es verde) para recortarlos a PNG transparente (`./assets/*.png`) y animarlos en sincronía.
+6. **Uso Inteligente de Google Flow (PROHIBIDOS FONDOS GENÉRICOS · PRIORIDAD A INFOGRAFÍAS EDITORIALES):**
+   * **PROHIBIDO pedir imágenes genéricas de fondo:** nada de fondos decorativos de relleno, oficinas borrosas, salas de servidores vacías, maquetas isométricas oscuras con neblina sci-fi ni íconos 3D dorados/brillantes. Solo se piden ilustraciones de escena/fondo en casos muy específicos o cuando el usuario solicita explícitamente una **narrativa / historia** para animar (*Antes → Durante → Después*).
+   * **Prioridad a Infografías Editoriales Interactivas (ahorro de tokens):** generar imágenes en Flow es gratis, mientras que programar bloques de información estáticos en HTML/CSS consume muchos tokens. Para contenido técnico/académico (Redes, Matemáticas, Posgrado en BD, Sistemas Operativos), priorizá pedir **infografías editoriales modulares** (cuadrícula limpia, degradados sutiles, tema claro colores pasteles, íconos elegantes, diagramas en capas, visualizaciones de datos) para que HyperFrames **interactúe sobre ellas**.
+   * **Orden obligatorio con Infografías/Imágenes (`Imagen → Análisis → Estrategia de Marcado → .tts → Resto`):** nunca redactes el `.tts` antes de ver y analizar la imagen real generada. Primero explicá en contexto qué se ve en la imagen completa; si la imagen es muy completa con muchas partes, mapeá cada bloque y creá una **estrategia de marcado progresivo** (plano general → cámara pan/zoom + máscara *spotlight* + recuadros luminosos/círculos/flechas `roughjs` sincronizados a `/* @SYNC: "palabra" */`) para marcar en pantalla exactamente la parte de la que se está hablando.
+   * **Idioma obligatorio del prompt de infografía:** instrucciones de diseño y composición en **INGLÉS**, pero exigiendo que **TODO el texto visible, títulos, tablas y etiquetas esté estrictamente en ESPAÑOL (con tildes y `ñ`)**.
+   * **Props en Chroma Key (`#00FF00` / `#0000FF`):** solo cuando un objeto o personaje concreto necesite recortarse a PNG transparente (`./assets/*.png`) para animarse libremente.
 
 ### 4.2 Plantilla Mínima Válida de `index.html`
 
@@ -189,13 +194,16 @@ Para que el video pase `hyperframes lint`, sincronice audio-driven timing autom�
 
 ---
 
-## 5. Formato de Entrega Esperado del Chat Externo (Handoff de Cero Fricción)
+## 5. Formato de Entrega Esperado del Chat Externo (Archivo `.RAR` — NO Volcar Código en el Chat)
 
-Cuando el usuario te pida crear un video nuevo usando este contexto, entregale siempre estos **4 bloques exactos** para que el agente local solo guarde y renderice:
-1. **Prompts de Google Flow** (si hacen falta PNGs/sprites nuevos sobre `#000000` o `#00FF00` indicando exactamente con qué nombre guardarlos en `assets/`). **Límite de Flow:** si hacen falta más de 24 imágenes, dividir obligatoriamente en **tandas de hasta 24 prompts por tanda** (`Tanda 1: 1–24`, `Tanda 2: 25–48`, etc.).
-2. **`projects/<slug>/project.json`** completo.
-3. **`projects/<slug>/script.tts`** validado con fonética española y duración acorde al género.
-4. **`projects/<slug>/index.html`** completo, autocontenido, con animaciones proporcionales continuas y los marcadores `TTS_AUDIO_TRACKS` y `TTS_TIMELINE_DATA`.
+> **REGLA OBLIGATORIA DE ENTREGA:** **PROHIBIDO** responder volcando todo el código (`index.html`, `scene_XX.html`, `script.tts`, `project.json`, prompts) en texto plano dentro del chat. Empaquetá **TODOS** los archivos terminados dentro de un **único archivo descargable `<slug>.rar`** (o `<slug>.zip` únicamente si tu entorno no tiene el binario `rar`, avisando brevemente) y en el chat escribí solo un resumen ultracorto (máximo 5 líneas) + el enlace de descarga.
+
+Estructura exacta dentro de `<slug>.rar` (lista para descomprimir en la raíz del estudio):
+1. **`Recursos provisorios/Promt imagenes/<slug>_google_flow.txt`**: Prompts limpios listos para copiar y pegar en Google Flow (instrucciones en inglés + todo texto visible en español para infografías). **Límite de Flow:** si superan 24 imágenes, dividir obligatoriamente en archivos de hasta 24 prompts (`_tanda_01.txt`, `_tanda_02.txt`, etc.).
+2. **`projects/<slug>/project.json`**: Completo.
+3. **`projects/<slug>/script.tts`**: Validado con fonética española y duración acorde al género.
+4. **`projects/<slug>/index.html` + `projects/<slug>/compositions/scene_01.html ... scene_NN.html`**: Completos, autocontenidos, con marcas `/* @SYNC: "palabra" */ 0.0` y los marcadores `TTS_AUDIO_TRACKS` y `TTS_TIMELINE_DATA`.
+5. **`README_RUNBOOK.txt`**: Especificación `earshot` (`sfx_spec.json`) y comandos PowerShell literales paso a paso.
 
 Con esos archivos entregados, el flujo local ejecuta los **scripts oficiales de precarga, sincronización y render GPU** (protegiendo la CPU):
 ```powershell

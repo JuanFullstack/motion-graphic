@@ -4,7 +4,12 @@
 
 ## Documentacion Principal para Agentes Externos
 - [Contexto Tecnico Publico y Contrato de Handoff](https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/PUBLIC_CONTEXT.md): Estructura de carpetas, reglas `.tts`, voces y plantilla `index.html` para generar proyectos listos desde Gemini Web / Gems.
-- [Estrategia Maestra del Estudio](https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/motion-graphics-studio/SKILL.md): Pipeline completo (`narracion_tts`, `faster-whisper`, `google-flow-hybrid`, `lemo-opuscar`, `hyperframes`, `earshot`).
+- [Estrategia Maestra del Estudio](https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/motion-graphics-studio/SKILL.md): Pipeline completo (`creacion-conectores`, `narracion_tts`, `faster-whisper`, `google-flow-hybrid`, `lemo-opuscar`, `hyperframes`, `earshot`).
+- [Creacion de Conectores y Contexto Directo (Obligatoria en toda narracion)](https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/creacion-conectores/SKILL.md): Contexto directo obligatorio, cero premisas fantasma, conectores causales, trazabilidad cromatica y anclaje previo a tablas/infografias.
+- [Google Flow Hibrido Inteligente](https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/google-flow-hybrid/SKILL.md): Prioridad a infografias editoriales (prompt en ingles + texto visible en espanol, paleta pastel), orden obligatorio Imagen -> Analisis visual -> Estrategia de marcado por zonas -> .tts; prohibidos fondos genericos.
+- [Math Explainer (Resolucion Matematica)](https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/math-explainer/SKILL.md): Resolucion matematica paso a paso con KaTeX, ECharts, Rough.js, Three.js, Manim e infografias interactivas.
+- [Network Motion (Redes e Infraestructura)](https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/network-motion/SKILL.md): Topologias, paquetes, protocolos (TCP/IP, DNS, HTTP, TLS), CLI Shiki e infografias de red.
+- [DB Explainer (Posgrado en Bases de Datos)](https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/db-explainer/SKILL.md): Algebra relacional, arboles B+, planes de ejecucion EXPLAIN, ACID/MVCC/2PL, grafos y sistemas distribuidos.
 - [Reglas de Narracion TTS](https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/narracion_tts/SKILL.md): Fonetica espanola estricta, siglas y tono por genero.
 - [Blueprint del Sistema de Narracion](https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Narrador.md): Motor TTS, pool de claves y cache MD5.
 
