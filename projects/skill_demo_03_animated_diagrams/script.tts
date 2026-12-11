@@ -1,0 +1,14 @@
+<!-- SCENE:scene_01_ideal -->
+### Para qué sirven los diagramas técnicos auto dibujables
+
+Esta habilidad es ideal para explicar arquitecturas en la nube, diagramas de flujo, secuencias de red y recorridos de código fuente donde cada conexión debe cobrar vida justo cuando la voz la nombra. En la mayoría de las presentaciones técnicas, mostrar de golpe un esquema lleno de cajas y flechas abruma al espectador antes de empezar a hablar. Aquí seguimos la lógica de un plano eléctrico que se ilumina cable por cable, revelando primero los nodos principales, trazando después cada unión en el sentido real del proceso y mostrando al final el flujo completo. Además, el script preparador toma diagramas creados con herramientas automáticas como Mermaid o Graphviz y les asigna identificadores ordenados para nodos y aristas. De esta manera, evitamos dibujar gráficos complejos a mano y ganamos control total sobre cada pieza.
+
+<!-- SCENE:scene_02_arquitectura_vivo -->
+### Arquitectura animada con pulsos de datos y flechas limpias
+
+Observemos ahora cómo funciona una arquitectura en vivo construida con estas reglas. En primer lugar entran los bloques del cliente, la pasarela de entrada y la base de datos con una escala suave que respeta el orden de lectura. A continuación, cada línea conectora se dibuja progresivamente desde el origen hasta el destino, cuidando que la punta triangular de la flecha aparezca recién cuando el trazo llega al borde, y nunca desde el inicio. Luego, pequeños pulsos luminosos recorren la trayectoria exacta de cada cable para representar paquetes o consultas viajando por el sistema. Para completar el esquema sin sobrecargarlo, podemos descargar íconos vectoriales oficiales de tecnologías reales de forma local, garantizando que el render funcione sin conexión.
+
+<!-- SCENE:scene_03_codigo_cierre -->
+### Recorridos de código fuente y cámara sobre flujos grandes
+
+Pero esta habilidad no se limita a cajas y flechas, ya que también transforma archivos de código reales en líneas vectoriales listas para animar. Como vemos en pantalla, la herramienta convierte un fragmento de Python en grupos por línea con colores de sintaxis y una barra luminosa que resalta exactamente la instrucción que estamos explicando. Cuando el diagrama o el código supera el tamaño de la pantalla, combinamos el recorrido con patrones de cámara guiada que saltan de nodo en nodo o bajan suavemente como si leyéramos una página. Así lográs explicar sistemas complejos de principio a fin con precisión editorial, sin saltos bruscos y manteniendo siempre la atención donde importa.

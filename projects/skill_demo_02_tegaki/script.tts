@@ -1,0 +1,14 @@
+<!-- SCENE:scene_01_ideal -->
+### Para qué sirve animar escritura real desde fuentes comunes
+
+Esta habilidad es ideal para títulos caligráficos, firmas de cierre, pizarras explicativas y anotaciones manuscritas que se dibujan solas sobre la pantalla, sin tener que trazar letras a mano en un programa de diseño. Normalmente, una herramienta de dibujo rápido solo logra trazar cajas, círculos o flechas geométricas, pero falla cuando queremos que una palabra completa se escriba como una lapicera real. Tegaki resuelve ese límite procesando directamente cualquier archivo de tipografía con un motor de moldeado de texto, respetando tildes, ligaduras del español y trazos continuos. Es como contar con un calígrafo invisible que calca el contorno exacto de cada letra en el orden natural de escritura. Por eso, podés pasar de una simple frase estática a una firma viva en cuestión de segundos.
+
+<!-- SCENE:scene_02_trazo_vivo -->
+### Dos estilos de trazo funcionando en tiempo real
+
+Veamos en pantalla dos maneras concretas de aprovechar este sistema según el estilo del video. Arriba tenemos una fuente cursiva gruesa con textura de marcador, donde el motor recorta cada trazo dentro de la silueta de la letra para conservar el grosor original del pincel. Abajo, en cambio, vemos una fuente de línea única estilo plotter, pensada para simulaciones técnicas o apuntes finos con aspecto de lapicera sobre papel. Para que el render cuadro por cuadro sea exacto, generamos el gráfico vectorial en modo estático y luego animamos el desplazamiento de cada trazo con la línea de tiempo principal. Así logramos que el inicio y el final de cada palabra caigan exactamente en el segundo en que la voz la pronuncia.
+
+<!-- SCENE:scene_03_cuando_usarla -->
+### Cuándo usar Tegaki y cómo integrarlo sin errores
+
+En la práctica, esta habilidad brilla cuando necesitás humanizar una escena fría, destacar una palabra clave sobre una infografía pastel, o construir una pizarra de matemáticas junto con trazos geométricos auxiliares. El único cuidado obligatorio es evitar el modo de repetición infinita que trae la herramienta por defecto, ya que los bucles sin fin rompen la verificación determinista de fotogramas. En su lugar, siempre generamos trazos de una sola pasada o controlados directamente por código, ajustando el solapamiento entre letras para acelerar o frenar la cadencia. Con un solo comando podés producir títulos manuscritos elegantes, livianos y listos para reutilizar en cualquier proyecto futuro del estudio.

@@ -1,0 +1,37 @@
+=== scene_01_ideal (dur=60.08s) ===
+  [  0.00s ->   4.34s] ¿Para qué sirve a animar escrituras real desde fuentes comunes?
+  [  4.92s ->  11.30s] Esta habilidad es ideal para títulos caligráficos, firmas de cierre, pisarras explicativas,
+  [ 11.44s ->  17.32s] y anotaciones manuscritas que se dibujan sola sobre la pantalla, sin tener que trazarle
+  [ 17.32s ->  19.22s] tras a mano en un programa de diseño.
+  [ 19.82s ->  26.16s] Normalmente, una herramienta de dibujo rápido solo logra trazar cajas, círculos o flechas
+  [ 26.16s ->  31.36s] geométricas, pero falla cuando queremos que una palabra completa se escriba como una
+  [ 31.36s ->  32.46s] la piserra real.
+  [ 33.02s ->  39.46s] Tegaki resuelve ese límite procesando directamente cualquier archivo de tipografía con un
+  [ 39.46s ->  45.54s] motor de moldeado de texto, respetando tildes, ligaduras del español, y trazos continuos.
+  [ 46.06s ->  51.62s] Es como contar con un caligrafo invisible que calca el contorno exacto de cada letra en
+  [ 51.62s ->  53.26s] el orden natural de escritura.
+  [ 53.26s ->  59.54s] Por eso, puedes pasar de una simple frase estática a una firma viva en cuestión de segundos.
+
+=== scene_02_trazo_vivo (dur=50.84s) ===
+  [  0.00s ->   3.38s] Dos estilos de trazo funcionando en tiempo real.
+  [  4.06s ->   9.34s] Veamos en pantalla dos maneras concretas de aprovechar este sistema según el estilo del video.
+  [ 10.12s ->  14.10s] Arriba, tenemos una fuente cursiva gruesa con textura de marcador,
+  [ 14.48s ->  21.12s] donde el motor recorta cada trazo dentro de la silueta de la letra para conservar el grosor original del pincel.
+  [ 21.82s ->  25.94s] Abajo, en cambio, vemos una fuente de línea única, estilo plotter,
+  [ 25.94s ->  31.50s] pensada para simulaciones técnicas o apuntes finos con aspecto de la pizarra sobre papel.
+  [ 32.22s ->  35.12s] Para que el render cuadro por cuadro sea exacto,
+  [ 35.44s ->  38.08s] generamos el gráfico vectorial en modo estático,
+  [ 38.48s ->  42.96s] y luego animamos el desplazamiento de cada trazo con la línea de tiempo principal.
+  [ 43.58s ->  50.46s] Así, logramos que el inicio y el final de cada palabra caigan exactamente en el segundo en que la voz la pronuncia.
+
+=== scene_03_cuando_usarla (dur=49.16s) ===
+  [  0.00s ->   3.64s] Cuando usarte Gaki, y cómo integrar los sinerrores.
+  [  4.16s ->   9.28s] En la práctica, esta habilidad brilla cuando necesitas humanizar una escena fría,
+  [  9.76s ->  12.48s] destacar una palabra clave sobre una infografía pastel,
+  [ 12.94s ->  17.60s] o construir una pizarra de matemáticas junto con trazos geométricos auxiliares.
+  [ 18.14s ->  24.12s] El único cuidado obligatorio es evitar el modo de repetición infinita que trae la herramienta por defecto,
+  [ 24.38s ->  28.64s] ya que los bucles sin fin rompen la verificación determinista de fotogramas.
+  [ 28.64s ->  34.92s] En su lugar, siempre generamos trazos de una sola pasada o controlados directamente por código,
+  [ 35.40s ->  39.50s] ajustando el sol apamiento entre letras para acelerar o frenar la cadencia.
+  [ 40.10s ->  43.96s] Con un solo comando, podéis producir títulos manuscritos elegantes,
+  [ 44.30s ->  48.78s] livianos y listos para reutilizar en cualquier proyecto futuro del estudio.

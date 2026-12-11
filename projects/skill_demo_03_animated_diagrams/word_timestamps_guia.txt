@@ -1,0 +1,39 @@
+=== scene_01_ideal (dur=58.88s) ===
+  [  0.00s ->   3.60s] ¿Para qué sirven los diagramas técnicos autodibujables?
+  [  4.30s ->   7.94s] Esta habilidad es ideal para explicar arquitecturas en la nube,
+  [  8.44s ->  12.88s] diagramas de flujo, secuencias de red y recorridos de código fuente
+  [ 12.88s ->  16.98s] donde cada conexión debe cobrar vida justo cuando la voz la nombre.
+  [ 17.78s ->  19.80s] En la mayoría de las presentaciones técnicas,
+  [ 20.24s ->  23.46s] mostrar de golpe un esquema lleno de cajas y flechas
+  [ 23.46s ->  26.12s] abruma al espectador antes de empezar a hablar.
+  [ 26.82s ->  29.40s] Aquí seguimos la lógica de un plano eléctrico
+  [ 29.40s ->  34.10s] que se ilumina cable por cable, revelando primero los nodos principales,
+  [ 34.60s ->  38.04s] trazando después cada unión en el sentido real del proceso
+  [ 38.04s ->  40.76s] y mostrando al final el flujo completo.
+  [ 41.54s ->  46.00s] Además, el script preparador toma diagramas creados con herramientas automáticas
+  [ 46.00s ->  51.60s] como Mermade o Graphbys y les asigna identificadores ordenados para nodos y aristas.
+  [ 52.20s ->  55.54s] De esta manera, evitamos dibujar gráficos complejos a mano
+  [ 55.54s ->  58.50s] y ganamos control total sobre cada pieza.
+
+=== scene_02_arquitectura_vivo (dur=54.6s) ===
+  [  0.00s ->   4.18s] Arquitectura animada con pulsos de datos y flechas limpias.
+  [  4.80s ->   9.90s] Observemos ahora cómo funciona una arquitectura en vivo construida con estas reglas.
+  [ 10.70s ->  19.48s] En primer lugar, entran los bloques del cliente, la pasarela de entrada y la base de datos con una escala suave que respeta el orden de lectura.
+  [ 20.00s ->  26.20s] A continuación, cada línea conectora se dibuja progresivamente desde el origen hasta el destino.
+  [ 26.20s ->  33.40s] Cuidando que la punta triangular de la flecha aparezca recién cuando el trazo llega al borde y nunca desde el inicio.
+  [ 34.02s ->  42.76s] Luego, pequeños pulsos luminosos recorren la trayectoria exacta de cada cable para representar paquetes o consultas viajando por el sistema.
+  [ 43.50s ->  54.20s] Para completar el esquema sin sobrecargarlo, podemos descargar iconos vectoriales oficiales de tecnologías reales de forma local, garantizando que el render funciones sin conexión.
+
+=== scene_03_codigo_cierre (dur=50.28s) ===
+  [  0.00s ->   4.10s] recorridos de código fuente y cámara sobre flujos grandes.
+  [  5.08s ->   8.30s] Pero esta habilidad no se limita a cajas y flechas,
+  [  8.72s ->  11.70s] ya que también transforma archivos de código reales
+  [ 11.70s ->  14.32s] en líneas vectoriales listas para animal.
+  [ 15.18s ->  18.96s] Como vemos en pantalla, la herramienta convierte un fragmento de Python
+  [ 18.96s ->  21.68s] en grupos por líneas con colores de sintaxis
+  [ 21.68s ->  27.10s] y una barra aluminoza que resalta exactamente la instrucción que estamos explicando.
+  [ 28.02s ->  31.30s] Cuando el diagrama o el código supera el tamaño de la pantalla,
+  [ 31.76s ->  34.64s] combinamos el recorrido con patrones de cámara guiada,
+  [ 35.12s ->  39.72s] que saltan de nodo o en nodo o bajan suavemente como si leyéramos una página.
+  [ 40.80s ->  45.58s] Así lográs explicar sistemas complejos de principio a fin con precisión editorial,
+  [ 46.18s ->  49.92s] sin saltos bruscos y manteniendo siempre la atención donde importa.

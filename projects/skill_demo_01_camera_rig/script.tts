@@ -1,0 +1,14 @@
+<!-- SCENE:scene_01_problema -->
+### Para qué sirve una cámara independiente en tus videos
+
+Esta habilidad es ideal para viajar por infografías grandes, paneles complejos o escenas con profundidad, sin que los elementos choquen ni los textos pierdan nitidez. Cuando animamos una escena completa moviendo cada tarjeta por separado, el código se vuelve frágil y los subtítulos terminan desplazándose fuera de lugar. Por el contrario, el sistema de cámara separa el mundo visual del encuadre, igual que una cámara de cine sobre rieles que recorre una maqueta mientras los rótulos quedan pegados al vidrio del lente. Así, el visor principal contiene un bloque exclusivo para la cámara, otro interno para todo el escenario, y una capa externa fija para zócalos y subtítulos. Gracias a esa separación estricta, cualquier salto en la línea de tiempo recalcula la posición exacta del lente al instante, sin errores al retroceder o exportar cuadro por cuadro.
+
+<!-- SCENE:scene_02_rig_2d -->
+### Cómo funciona el acercamiento fluido en dos dimensiones
+
+Ahora observemos cómo actúa este riel en dos dimensiones sobre un mapa de procesos amplio. En lugar de aplicar duraciones fijas que hacen que un acercamiento corto parezca lento y uno profundo se sienta brusco, el sistema usa una fórmula logarítmica de tiempo. De ese modo, viajar hacia la zona izquierda de entrada, cruzar luego hasta el bloque central de cálculo y enfocar finalmente el panel de resultados mantiene siempre la misma velocidad percibida. Al mismo tiempo, para evitar que el espectador se maree, la regla de dirección exige esperar al menos tres segundos entre cambios de plano y usar acercamientos mínimos de uno coma veinticinco. Además, la cámara evita moverse en medio de lecturas densas, eligiendo las pausas naturales de la voz para guiar la mirada con precisión.
+
+<!-- SCENE:scene_03_rig_3d -->
+### Rotación en tres dimensiones sin letras borrosas y cierre práctico
+
+Pero cuando inclinamos el escenario en tres dimensiones aparece una trampa clásica de los navegadores web. Al escalar un bloque rotado con transformaciones tradicionales, el texto se estira como una foto vieja y se ve borroso. Para resolverlo, el modo tridimensional aplica la propiedad zoom de ce ese ese sobre el contenedor del mundo, obligando al motor gráfico a redibujar cada letra con nitidez real en cada cuadro. En resumen, elegí el modo plano para infografías, tablas y tableros de datos, y reservá el modo tridimensional para destacar una interfaz protagonista con perspectiva real. Finalmente, cerrá siempre con un alejamiento suave de medio segundo y un instante de calma total, dejando al espectador con la vista completa y clara de todo el sistema.

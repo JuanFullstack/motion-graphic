@@ -1,0 +1,226 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: "Inter", sans-serif;
+    }
+    #root .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    #root .wrap {
+      position: absolute;
+      inset: 40px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #root .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #root .badge {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #4338ca;
+      text-transform: uppercase;
+    }
+    #root .meta {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      color: #475569;
+    }
+    #root .live-hero {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 20px 26px;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+    #root .hero-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 38px;
+      line-height: 1.06;
+      color: #0f172a;
+    }
+    #root .hero-title span { color: #4f46e5; }
+    #root .hero-sub {
+      font-size: 20px;
+      color: #475569;
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+    #root .mini-flow {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 8px;
+      height: 165px;
+    }
+    #root .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      height: 285px;
+    }
+    #root .step-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+    }
+    #root .step-card.active {
+      border-color: #4f46e5;
+      background: #eef2ff;
+    }
+    #root .s-num {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #4f46e5;
+    }
+    #root .s-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 24px;
+      line-height: 1.14;
+    }
+    #root .s-body {
+      font-size: 19px;
+      line-height: 1.38;
+      color: #475569;
+    }
+    #root .s-code {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #a5b4fc;
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_01_ideal" data-width="1280" data-height="720" data-duration="59.33">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <div class="topbar">
+        <div id="d1-badge" class="badge">Habilidad 03 · animated-diagrams</div>
+        <div id="d1-meta" class="meta">AUTODIBUJADO EN VIVO</div>
+      </div>
+
+      <div class="live-hero">
+        <div>
+          <h1 id="d1-title" class="hero-title">Diagramas <span>cable por cable</span></h1>
+          <p id="d1-sub" class="hero-sub">Cada nodo, flecha y pulso aparece justo cuando la voz lo nombra.</p>
+        </div>
+        <div class="mini-flow">
+          <svg viewBox="0 0 640 150" style="width:100%;height:100%;">
+            <path id="d1-e1" d="M 160 75 L 238 75" stroke="#4f46e5" stroke-width="5" stroke-linecap="round" fill="none" />
+            <polygon id="d1-h1" points="236,66 254,75 236,84" fill="#4f46e5" />
+            <path id="d1-e2" d="M 405 75 L 478 75" stroke="#10b981" stroke-width="5" stroke-linecap="round" fill="none" />
+            <polygon id="d1-h2" points="476,66 494,75 476,84" fill="#10b981" />
+
+            <g id="d1-n1">
+              <rect x="16" y="34" width="144" height="82" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="3" />
+              <text x="88" y="82" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="20" fill="#0f172a">Usuario</text>
+            </g>
+            <g id="d1-n2">
+              <rect x="254" y="34" width="150" height="82" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="3" />
+              <text x="329" y="82" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="20" fill="#0f172a">Router</text>
+            </g>
+            <g id="d1-n3">
+              <rect x="494" y="34" width="132" height="82" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="3" />
+              <text x="560" y="82" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="20" fill="#0f172a">Nube</text>
+            </g>
+            <circle id="d1-pulse" cx="160" cy="75" r="8" fill="#f59e0b" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div id="d1-s1" class="step-card">
+          <div class="s-num">01 · Plano Eléctrico</div>
+          <div class="s-title">Cable por cable</div>
+          <div class="s-body">Revela primero nodos y luego uniones en orden de lectura.</div>
+          <div class="s-code">Nodos → Conectar</div>
+        </div>
+
+        <div id="d1-s2" class="step-card active">
+          <div class="s-num">02 · svg_prep.py</div>
+          <div class="s-title">Normalización</div>
+          <div class="s-body">Convierte Mermaid o Graphviz en IDs limpios.</div>
+          <div class="s-code">node-* · edge-*</div>
+        </div>
+
+        <div id="d1-s3" class="step-card">
+          <div class="s-num">03 · Control Total</div>
+          <div class="s-title">Cero trazo manual</div>
+          <div class="s-body">Puntas sincronizadas y pulsos que recorren cada ruta.</div>
+          <div class="s-code">DrawSVG + Pulses</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const e1 = q("#d1-e1"), e2 = q("#d1-e2");
+    const l1 = e1.getTotalLength(), l2 = e2.getTotalLength();
+    gsap.set(e1, { strokeDasharray: l1, strokeDashoffset: l1 });
+    gsap.set(e2, { strokeDasharray: l2, strokeDashoffset: l2 });
+    gsap.set([q("#d1-n1"), q("#d1-n2"), q("#d1-n3")], { autoAlpha: 0, scale: 0.9, transformOrigin: "50% 50%" });
+    gsap.set([q("#d1-h1"), q("#d1-h2"), q("#d1-pulse")], { autoAlpha: 0 });
+    gsap.set([q("#d1-s1"), q("#d1-s2"), q("#d1-s3")], { autoAlpha: 0, y: 22 });
+
+    tl.fromTo(q("#d1-badge"), { autoAlpha: 0.9, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0);
+    tl.fromTo(q("#d1-title"), { autoAlpha: 0.92, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0);
+
+    // 3.8s -> 24s: Mini diagrama en vivo se dibuja solo mientras habla!
+    tl.fromTo(q("#d1-n1"), { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)", immediateRender: false }, 3.8);
+    tl.fromTo(q("#d1-n2"), { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)", immediateRender: false }, 5.2);
+    tl.fromTo(q("#d1-n3"), { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)", immediateRender: false }, 6.6);
+    tl.to(e1, { strokeDashoffset: 0, duration: 0.9, ease: "power2.out" }, 8.2);
+    tl.fromTo(q("#d1-h1"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, immediateRender: false }, 9.05);
+    tl.to(e2, { strokeDashoffset: 0, duration: 0.9, ease: "power2.out" }, 9.8);
+    tl.fromTo(q("#d1-h2"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, immediateRender: false }, 10.65);
+
+    const pp = { x: 160 };
+    tl.set(q("#d1-pulse"), { autoAlpha: 1 }, 11.5);
+    tl.to(pp, {
+      x: 492, duration: 2.0, repeat: 5, ease: "none",
+      onUpdate: () => q("#d1-pulse").setAttribute("cx", pp.x.toFixed(1))
+    }, 11.5);
+
+    // 26.8s / 41.5s / 52.2s: Tarjetas explicativas
+    tl.fromTo(q("#d1-s1"), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out", immediateRender: false }, 26.8);
+    tl.fromTo(q("#d1-s2"), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out", immediateRender: false }, 41.5);
+    tl.fromTo(q("#d1-s3"), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out", immediateRender: false }, 52.2);
+
+    tl.to({}, { duration: 59.33 }, 0);
+    window.__timelines["scene_01_ideal"] = tl;
+  </script>
+</template>

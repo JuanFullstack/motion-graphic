@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación Oficial — Active Directory y Directivas de Grupo (GPO)</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #0b1120; color: #f8fafc;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+    .deck-viewport {
+      position: fixed; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #16223a 0%, #090e1a 100%);
+    }
+    .stage-1080 {
+      position: relative;
+      width: 1920px; height: 1080px;
+      flex-shrink: 0;
+      transform-origin: center center;
+      background: #f4f7fb;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 28px 90px rgba(0,0,0,0.65);
+    }
+    .slide-layer {
+      position: absolute; inset: 0;
+      width: 1920px; height: 1080px;
+      display: none;
+      overflow: hidden;
+      background: #f4f7fb;
+    }
+    .slide-layer.active { display: block; }
+    .camera-stage {
+      position: absolute; inset: 0;
+      width: 1920px; height: 1080px;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+    .board-img {
+      position: absolute; inset: 0;
+      width: 1920px; height: 1080px;
+      object-fit: cover; display: block;
+    }
+    .overlay-svg {
+      position: absolute; inset: 0;
+      width: 1920px; height: 1080px;
+      pointer-events: none;
+    }
+    .hud-badge {
+      position: absolute; left: 76px; top: 42px;
+      padding: 12px 26px; border-radius: 999px;
+      background: #0f172a; color: #ffffff;
+      font-size: 28px; font-weight: 700;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35);
+      border: 3px solid #38bdf8;
+      white-space: nowrap; opacity: 0;
+      pointer-events: none;
+      z-index: 25;
+    }
+    .capture-modal {
+      position: absolute; inset: 0;
+      padding-bottom: 64px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(9, 14, 26, 0.72);
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .capture-modal-img {
+      display: block;
+      max-width: 1380px;
+      max-height: 780px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #020617;
+      border: 4px solid #dc2626;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.78);
+    }
+    /* HUD flotante inferior para el expositor (una sola línea, compacto y refinado) */
+    .presenter-hud {
+      position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 10px; border-radius: 14px;
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 12px 36px rgba(2, 6, 23, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      z-index: 50;
+      font-size: 13px;
+      max-width: calc(100vw - 24px);
+    }
+    .hud-sep {
+      width: 1px; height: 20px;
+      background: rgba(148, 163, 184, 0.22);
+      margin: 0 2px; flex-shrink: 0;
+    }
+    .hud-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 32px; padding: 0 11px; border-radius: 9px;
+      background: rgba(30, 41, 59, 0.72); color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      cursor: pointer; font-weight: 600; font-size: 12.5px;
+      white-space: nowrap; flex-shrink: 0;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.1s ease;
+    }
+    .hud-btn:hover {
+      background: rgba(51, 65, 85, 0.95);
+      border-color: rgba(148, 163, 184, 0.45);
+      color: #ffffff;
+    }
+    .hud-btn:active { transform: scale(0.97); }
+    .hud-btn.icon-only { width: 32px; padding: 0; }
+    .hud-btn.primary {
+      background: rgba(37, 99, 235, 0.85);
+      border-color: rgba(96, 165, 250, 0.45);
+      color: #ffffff;
+    }
+    .hud-btn.primary:hover {
+      background: #2563eb;
+      border-color: #93c5fd;
+    }
+    .hud-btn.active {
+      background: rgba(59, 130, 246, 0.28);
+      border-color: rgba(96, 165, 250, 0.65);
+      color: #ffffff;
+    }
+    .hud-status {
+      color: #cbd5e1;
+      font-size: 12.5px; font-weight: 500;
+      padding: 0 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 340px;
+    }
+    .hud-status strong {
+      color: #f8fafc; font-weight: 600;
+    }
+    .slide-picker-wrap {
+      position: relative; flex-shrink: 0;
+    }
+    .slide-picker-menu {
+      position: absolute; left: 0; bottom: calc(100% + 10px);
+      width: 320px; padding: 6px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      box-shadow: 0 18px 46px rgba(2, 6, 23, 0.65);
+      display: none; flex-direction: column; gap: 3px;
+      z-index: 70;
+    }
+    .slide-picker-menu.open { display: flex; }
+    .slide-picker-item {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      background: transparent; border: 1px solid transparent;
+      color: #cbd5e1; text-align: left; cursor: pointer;
+      font-size: 12.5px; font-weight: 500;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .slide-picker-item:hover {
+      background: rgba(51, 65, 85, 0.72); color: #ffffff;
+    }
+    .slide-picker-item.current {
+      background: rgba(37, 99, 235, 0.26);
+      border-color: rgba(96, 165, 250, 0.5);
+      color: #ffffff; font-weight: 600;
+    }
+    .slide-picker-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0;
+      background: rgba(148, 163, 184, 0.18);
+      color: #93c5fd; font-size: 11.5px; font-weight: 700;
+      font-family: ui-monospace, Consolas, monospace;
+    }
+    .slide-picker-item.current .slide-picker-num {
+      background: #2563eb; color: #ffffff;
+    }
+    .slide-picker-title {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    /* Controles minimalistas exclusivos del modo Pantalla Completa */
+    .fs-exit-btn, .fs-nav { display: none; }
+    body.is-fullscreen .presenter-hud { display: none; }
+    body.is-fullscreen .stage-1080 { border-radius: 0; }
+    body.is-fullscreen .capture-modal { padding-bottom: 0; }
+    body.is-fullscreen .fs-exit-btn {
+      position: fixed; top: 10px; right: 12px; z-index: 65;
+      display: flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 8px;
+      background: rgba(15, 23, 42, 0.22);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #f8fafc; cursor: pointer;
+      opacity: 0.34;
+      transition: opacity 0.18s ease, background 0.18s ease;
+    }
+    body.is-fullscreen .fs-exit-btn:hover {
+      opacity: 0.92;
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(148, 163, 184, 0.55);
+    }
+    body.is-fullscreen .fs-nav {
+      position: fixed; left: 50%; bottom: 4px; transform: translateX(-50%);
+      z-index: 65;
+      display: flex; align-items: center; gap: 22px;
+      pointer-events: none;
+    }
+    body.is-fullscreen .fs-arrow {
+      pointer-events: auto;
+      display: flex; align-items: center; justify-content: center;
+      width: 44px; height: 26px; border-radius: 999px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: rgba(15, 23, 42, 0.75);
+      filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.9)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+      cursor: pointer;
+      opacity: 0.38;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    body.is-fullscreen .fs-arrow:hover {
+      opacity: 0.92;
+      background: rgba(15, 23, 42, 0.45);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      filter: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <div id="stage1080" class="stage-1080"></div>
+  </div>
+
+  <div class="presenter-hud">
+    <button id="btnReset" class="hud-btn icon-only" title="Reiniciar diapositiva actual (R)" aria-label="Reiniciar diapositiva actual">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+        <polyline points="3 3 3 8 8 8"></polyline>
+      </svg>
+    </button>
+
+    <div class="slide-picker-wrap">
+      <button id="btnPicker" class="hud-btn" title="Elegir diapositiva (1–6)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span id="pickerLabel">1 / 6</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </button>
+      <div id="slidePickerMenu" class="slide-picker-menu"></div>
+    </div>
+
+    <span class="hud-sep"></span>
+
+    <button id="btnPrev" class="hud-btn icon-only" title="Anterior (←)" aria-label="Anterior">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <span id="hudStatus" class="hud-status">Panorama general</span>
+
+    <button id="btnNext" class="hud-btn primary" title="Siguiente (→ / Espacio / Clic)">
+      <span>Siguiente</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <span class="hud-sep"></span>
+
+    <button id="btnFull" class="hud-btn" title="Pantalla Completa (F)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <polyline points="9 21 3 21 3 15"></polyline>
+        <line x1="21" y1="3" x2="14" y2="10"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
+      </svg>
+      <span>Full</span>
+    </button>
+  </div>
+
+  <button id="btnFsExit" class="fs-exit-btn" title="Salir de pantalla completa (Esc / F)" aria-label="Salir de pantalla completa">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="4 14 10 14 10 20"></polyline>
+      <polyline points="20 10 14 10 14 4"></polyline>
+      <line x1="14" y1="10" x2="21" y2="3"></line>
+      <line x1="3" y1="21" x2="10" y2="14"></line>
+    </svg>
+  </button>
+
+  <div class="fs-nav" aria-label="Navegación en pantalla completa">
+    <button id="btnFsPrev" class="fs-arrow" title="Anterior (←)" aria-label="Anterior">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button id="btnFsNext" class="fs-arrow" title="Siguiente (→)" aria-label="Siguiente">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const SLIDES = [{"id": "scene_01", "title": "Las tres formas de aplicar directivas de grupo en Windows Server dos mil doce erre dos", "img": "assets/infografias/infografia_01.jpg", "notes": "1. Consola real dsa.msc (Active Directory Users and Computers): muestra aasoCANOJUAN.com → EmpresaNOA → Administracion, Tecnologia y Ventas (seleccionada), con el usuario Carlos Gomez (User) y GG_Ventas (Security Group).\n2. Tres niveles progresivos:\n  • Nivel 1 (Raíz del Dominio): Default Domain Policy enlazada (nunca copiada) para políticas de contraseñas y bloqueo.\n  • Nivel 2 (Unidades Organizativas): GPO_Ventas_Desktop enlazada a OU=Ventas para aislar restricciones de escritorio.\n  • Nivel 3 (Excepción por Grupo): Delegación con Denegar 'Aplicar directiva de grupo' para GG_IT_Users.", "zones": [{"id": "z1", "label": "1 · Consola AD / gpmc.msc", "rx": 56.0, "ry": 300.0, "rw": 814.0, "rh": 636.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.32, "panX": 307.0, "panY": -60.0, "color": "#2563eb"}, {"id": "z2", "label": "Nivel 1 · Raíz del Dominio", "rx": 924.0, "ry": 306.0, "rw": 286.0, "rh": 620.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.48, "panX": -158.0, "panY": -112.0, "color": "#2563eb"}, {"id": "z3", "label": "Nivel 2 · Unidades Organizativas", "rx": 1244.0, "ry": 306.0, "rw": 286.0, "rh": 620.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.48, "panX": -460.0, "panY": -112.0, "color": "#16a34a"}, {"id": "z4", "label": "Nivel 3 · Excepción por Grupo", "rx": 1564.0, "ry": 306.0, "rw": 286.0, "rh": 620.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.48, "panX": -460.0, "panY": -112.0, "color": "#d97706"}]}, {"id": "scene_02", "title": "Paso a paso de la directiva de contraseñas y bloqueo en la raíz del dominio", "img": "assets/infografias/infografia_02.jpg", "notes": "• Paso 1 (gpmc.msc): clic derecho → Editar en Default Domain Policy (enlazada en la raíz del dominio).\n• Paso 2 (Configuración del equipo): Longitud mínima 10 caracteres, Complejidad habilitada, Vigencia máxima 42 días; Umbral de bloqueo 3 intentos fallidos, Duración 30 minutos.\n• Paso 3A: gpupdate /force refresca sin esperar el ciclo automático.\n• Paso 3B (Captura real Windows 8): tras 3 fallos, muestra 'La cuenta a que se hace referencia está bloqueada y no se puede utilizar'.\n• Paso 3C (dsa.msc): esperar 30 min o tildar 'Desbloquear cuenta' en Propiedades → Cuenta.", "zones": [{"id": "z1", "label": "Paso 1 · Editar Default Domain Policy", "rx": 50.0, "ry": 205.0, "rw": 580.0, "rh": 785.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.32, "panX": 307.0, "panY": -60.0, "color": "#2563eb"}, {"id": "z2", "label": "Paso 2 · Parámetros de Contraseña y Bloqueo", "rx": 670.0, "ry": 205.0, "rw": 580.0, "rh": 785.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.32, "panX": 0.0, "panY": -60.0, "color": "#0ea5e9"}, {"id": "z3a", "label": "3a · gpupdate /force Inmediato", "rx": 1312.0, "ry": 344.0, "rw": 540.0, "rh": 188.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.45, "panX": -432.0, "panY": 165.0, "color": "#334155"}, {"id": "z3b", "label": "3b · 3 Fallos → 4.º Intento Bloqueado", "rx": 1312.0, "ry": 548.0, "rw": 540.0, "rh": 214.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.45, "panX": -432.0, "panY": -140.0, "color": "#dc2626", "modal": {"img": "assets/extra/image7.png", "title": "Captura Real Windows 8 · Cuenta Bloqueada", "sub": "Tras 3 intentos fallidos, el 4.º intento muestra: «La cuenta a que se hace referencia está bloqueada y no se puede utilizar».", "color": "#dc2626"}}, {"id": "z3c", "label": "3c · Desbloquear Cuenta en dsa.msc", "rx": 1312.0, "ry": 774.0, "rw": 540.0, "rh": 236.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.45, "panX": -432.0, "panY": -285.0, "color": "#16a34a"}]}, {"id": "scene_03", "title": "Preparación previa de unidades organizativas, grupos y carpeta compartida en red", "img": "assets/infografias/infografia_03.jpg", "notes": "• Bloque 1 (dsa.msc): jerarquía EmpresaNOA con OU=Ventas (GG_Ventas + cgomez) y OU=Tecnologia (GG_IT_Users + tuser).\n• Bloque 2 (Carpeta compartida): carpeta Recursos en versionGui compartida con lectura para Usuarios del dominio (\\\\versionGui\\Recursos\\fondo_institucional.jpg).\n• Bloque 3 (3 Objetivos de blindaje): fondo institucional no modificable, bloqueo de Panel de Control/Configuración y redirección de Documentos al servidor.", "zones": [{"id": "z1", "label": "1 · Estructura en dsa.msc", "rx": 46.0, "ry": 224.0, "rw": 896.0, "rh": 540.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.34, "panX": 326.0, "panY": 50.0, "color": "#2563eb"}, {"id": "z2", "label": "2 · Carpeta Compartida UNC", "rx": 974.0, "ry": 224.0, "rw": 896.0, "rh": 540.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.34, "panX": -326.0, "panY": 50.0, "color": "#d97706"}, {"id": "z3", "label": "3 · 3 Objetivos de Blindaje en Ventas", "rx": 42.0, "ry": 778.0, "rw": 1836.0, "rh": 266.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.0, "panX": 0.0, "panY": 0.0, "color": "#16a34a"}]}, {"id": "scene_04", "title": "Creación, edición y enlace de la directiva de ventas con validación en vivo", "img": "assets/infografias/infografia_04.jpg", "notes": "• Bloque 1 (gpmc.msc): crear GPO_Ventas_Desktop y vincularla a OU=Ventas (nunca a grupos de seguridad).\n• Bloque 2 (Configuración de usuario → Plantillas administrativas): habilitar 'Tapiz del escritorio' con ruta UNC + Rellenar, y habilitar 'Prohibir el acceso a Panel de control y Configuración de PC'.\n• Bloque 3 (Capturas reales Windows 8): fondo institucional FACET bloqueado en escritorio y cartel rojo de Restricciones 'Esta operación ha sido cancelada debido a las restricciones especificadas para este equipo' al ejecutar control.", "zones": [{"id": "z1", "label": "1 · Crear y Vincular en OU=Ventas", "rx": 46.0, "ry": 216.0, "rw": 568.0, "rh": 800.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.3, "panX": 288.0, "panY": -70.0, "color": "#2563eb"}, {"id": "z2", "label": "2 · Tapiz UNC y Bloqueo Control", "rx": 654.0, "ry": 216.0, "rw": 610.0, "rh": 800.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.3, "panX": 0.0, "panY": -70.0, "color": "#16a34a"}, {"id": "z3", "label": "3 · Validación Real en WINDOWS8", "rx": 1304.0, "ry": 216.0, "rw": 570.0, "rh": 800.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.3, "panX": -288.0, "panY": -70.0, "color": "#7c3aed"}, {"id": "z3_modal_desk", "label": "Captura Real · Escritorio Corporativo FACET", "rx": 1304.0, "ry": 216.0, "rw": 570.0, "rh": 800.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.0, "panX": 0.0, "panY": 0.0, "color": "#2563eb", "modal": {"img": "assets/extra/image10.png", "color": "#2563eb"}}, {"id": "z3_modal_err", "label": "Captura Real · Error Bloqueo de Panel de Control", "rx": 1304.0, "ry": 216.0, "rw": 570.0, "rh": 800.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.0, "panX": 0.0, "panY": 0.0, "color": "#dc2626", "modal": {"img": "assets/extra/image10_restricciones.png", "color": "#dc2626", "wide": true}}]}, {"id": "scene_05", "title": "Cómo configurar la excepción de seguridad para el equipo de soporte técnico", "img": "assets/infografias/infografia_05.jpg", "notes": "• Bloque 1 (gpmc.msc → Delegación → Opciones avanzadas): abre la ACL de GPO_Ventas_Desktop.\n• Bloque 2 (Seguridad avanzada): agregar GG_IT_Users y marcar DENEGAR explícito en 'Aplicar directiva de grupo'.\n• Bloque 3 (Precedencia): cgomez (OU=Ventas, Usuarios autentificados = Permitir) recibe restricciones; tuser (miembro de GG_IT_Users) queda excluido porque en Windows Denegar explícito siempre vence a Permitir.", "zones": [{"id": "z1", "label": "1 · Pestaña Delegación → Avanzadas", "rx": 46.0, "ry": 214.0, "rw": 584.0, "rh": 794.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.3, "panX": 288.0, "panY": -65.0, "color": "#2563eb"}, {"id": "z2", "label": "2 · Denegar Aplicar GPO a GG_IT_Users", "rx": 666.0, "ry": 214.0, "rw": 588.0, "rh": 794.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.3, "panX": 0.0, "panY": -65.0, "color": "#dc2626"}, {"id": "z3", "label": "3 · Precedencia cgomez vs tuser", "rx": 1290.0, "ry": 214.0, "rw": 584.0, "rh": 794.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.3, "panX": -288.0, "panY": -65.0, "color": "#7c3aed"}]}, {"id": "scene_06", "title": "Auditoría completa de la salida real de ge pe risolt barra erre en windows ocho", "img": "assets/infografias/infografia_06.jpg", "notes": "Lectura literal de gpresult /r en Windows 8 (sesión de cgomez):\n1. 'RSOP datos para AASOCANOJUAN\\cgomez en WINDOWS8 : modo de inicio de sesión · 08/12/2026 15:20:21' → sesión interactiva real sin permisos de administrador, 12s tras refresco.\n2. 'Estación de trabajo miembro · Versión 6.3.9600 · Perfil local: C:\\cgomez · Vínculo baja velocidad: No (500 kbps)' → PC unida al dominio, Windows 8.1, red rápida sin omitir políticas.\n3. 'CONFIGURACIÓN DE USUARIO · CN=Carlos Gomez,OU=Ventas,OU=EmpresaNOA,DC=aasoCANOJUAN,DC=com · Aplicadas desde: versionGui.aasoCANOJUAN.com' → ubicación exacta en OU=Ventas y DC que respondió por DNS.\n4. 'GPO aplicados: GPO_Ventas_Desktop · No aplicados (filtrados): Directiva de grupo local (vacío)' → directiva departamental activa sin colisiones LSDOU.\n5. 'Grupos de seguridad: Domain Users, Usuarios autentificados, GG_Ventas, INTERACTIVE, Nivel obligatorio medio' → Usuarios autentificados aporta Allow, GG_Ventas valida sector, usuario estándar.\nObservaciones: Default Domain Policy no figura porque es Configuración de Equipo (oculta sin admin); cambios por versión GPC/GPT; alternativas: gpresult /h, /scope user /v y rsop.msc.", "zones": [{"id": "z_cmd", "label": "Captura Literal · gpresult /r", "rx": 44.0, "ry": 248.0, "rw": 896.0, "rh": 576.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.28, "panX": 268.0, "panY": 0.0, "color": "#0ea5e9"}, {"id": "z_b1", "label": "1 · Contexto de Sesión", "rx": 984.0, "ry": 254.0, "rw": 888.0, "rh": 96.0, "also_rx": 58.0, "also_ry": 298.0, "also_rw": 838.0, "also_rh": 94.0, "zoom": 1.0, "panX": 0.0, "panY": 0.0, "color": "#2563eb"}, {"id": "z_b2", "label": "2 · Sistema y Red (>500 kbps)", "rx": 984.0, "ry": 364.0, "rw": 888.0, "rh": 96.0, "also_rx": 58.0, "also_ry": 404.0, "also_rw": 838.0, "also_rh": 100.0, "zoom": 1.0, "panX": 0.0, "panY": 0.0, "color": "#16a34a"}, {"id": "z_b3", "label": "3 · DN LDAP y Origen SYSVOL", "rx": 984.0, "ry": 474.0, "rw": 888.0, "rh": 96.0, "also_rx": 58.0, "also_ry": 510.0, "also_rw": 838.0, "also_rh": 98.0, "zoom": 1.0, "panX": 0.0, "panY": 0.0, "color": "#d97706"}, {"id": "z_b4", "label": "4 · GPO Aplicadas vs Filtradas", "rx": 984.0, "ry": 584.0, "rw": 888.0, "rh": 96.0, "also_rx": 58.0, "also_ry": 614.0, "also_rw": 838.0, "also_rh": 76.0, "zoom": 1.0, "panX": 0.0, "panY": 0.0, "color": "#7c3aed"}, {"id": "z_b5", "label": "5 · Token de Grupos y Nivel Medio", "rx": 984.0, "ry": 694.0, "rw": 888.0, "rh": 112.0, "also_rx": 58.0, "also_ry": 694.0, "also_rw": 838.0, "also_rh": 98.0, "zoom": 1.0, "panX": 0.0, "panY": 0.0, "color": "#dc2626"}, {"id": "z_qa", "label": "3 · Observaciones y Auditoría", "rx": 42.0, "ry": 844.0, "rw": 1836.0, "rh": 202.0, "also_rx": 0.0, "also_ry": 0.0, "also_rw": 0.0, "also_rh": 0.0, "zoom": 1.0, "panX": 0.0, "panY": 0.0, "color": "#0f172a"}]}];
+    const stage1080 = document.getElementById("stage1080");
+    const hudStatus = document.getElementById("hudStatus");
+    const pickerLabel = document.getElementById("pickerLabel");
+    const btnPicker = document.getElementById("btnPicker");
+    const slidePickerMenu = document.getElementById("slidePickerMenu");
+
+    function fitStage() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const s = Math.min(vw / 1920, vh / 1080);
+      stage1080.style.transform = `scale(${s})`;
+    }
+    window.addEventListener("resize", fitStage);
+    fitStage();
+
+    const deck = [];
+    SLIDES.forEach((sl, idx) => {
+      const layer = document.createElement("section");
+      layer.className = "slide-layer" + (idx === 0 ? " active" : "");
+      layer.id = "slide_" + sl.id;
+      const maskId = `mask_${sl.id}`;
+      layer.innerHTML = `
+        <div class="camera-stage" id="cam_${sl.id}">
+          <img class="board-img" src="${sl.img}" alt="${sl.title}" />
+          <svg class="overlay-svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <mask id="${maskId}">
+                <rect x="0" y="0" width="1920" height="1080" fill="white" />
+                <rect id="cut1_${sl.id}" x="0" y="0" width="1920" height="1080" rx="22" ry="22" fill="black" />
+                <rect id="cut2_${sl.id}" x="0" y="0" width="0" height="0" rx="18" ry="18" fill="black" />
+              </mask>
+            </defs>
+            <rect id="dim_${sl.id}" x="0" y="0" width="1920" height="1080" fill="rgba(15, 23, 42, 0.56)" mask="url(#${maskId})" opacity="0" />
+            <rect id="frm1_${sl.id}" x="40" y="40" width="400" height="200" rx="22" ry="22" fill="none" stroke="#2563eb" stroke-width="7" opacity="0" />
+            <rect id="frm2_${sl.id}" x="0" y="0" width="0" height="0" rx="18" ry="18" fill="none" stroke="#2563eb" stroke-width="6" opacity="0" />
+            <path id="sk_${sl.id}" d="M 60 60 L 420 60" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" stroke-dasharray="1800" stroke-dashoffset="1800" opacity="0" />
+          </svg>
+        </div>
+        <div class="hud-badge" id="bdg_${sl.id}"></div>
+        <div class="capture-modal" id="mdl_${sl.id}">
+          <img class="capture-modal-img" id="mdli_${sl.id}" src="" alt="Captura real ampliada" />
+        </div>
+      `;
+      stage1080.appendChild(layer);
+
+      const cam = layer.querySelector(`#cam_${sl.id}`);
+      const dim = layer.querySelector(`#dim_${sl.id}`);
+      const cut1 = layer.querySelector(`#cut1_${sl.id}`);
+      const cut2 = layer.querySelector(`#cut2_${sl.id}`);
+      const frm1 = layer.querySelector(`#frm1_${sl.id}`);
+      const frm2 = layer.querySelector(`#frm2_${sl.id}`);
+      const sk = layer.querySelector(`#sk_${sl.id}`);
+      const bdg = layer.querySelector(`#bdg_${sl.id}`);
+      const mdl = layer.querySelector(`#mdl_${sl.id}`);
+      const mdli = layer.querySelector(`#mdli_${sl.id}`);
+
+      // Estado inicial visible desde t=0 (panorama completo limpio)
+      gsap.set(cam, { scale: 1, x: 0, y: 0 });
+      gsap.set([dim, frm1, frm2, sk, bdg, mdl], { opacity: 0 });
+      gsap.set(mdli, { scale: 0.92 });
+
+      const tl = gsap.timeline({ paused: true });
+      const stops = [{ t: 0, label: "Panorama general" }];
+
+      let prevZ = 1.0, prevX = 0, prevY = 0;
+      let prevHadModal = false;
+      sl.zones.forEach((z, zi) => {
+        const t = (zi + 1) * 2.0;
+        tl.fromTo(cam, { scale: prevZ, x: prevX, y: prevY }, { scale: z.zoom, x: z.panX, y: z.panY, duration: 0.75, ease: "power3.inOut", immediateRender: false }, t);
+        tl.to(cut1, { attr: { x: z.rx, y: z.ry, width: z.rw, height: z.rh }, duration: 0.55, ease: "power3.inOut" }, t);
+        if (zi === 0) tl.fromTo(dim, { opacity: 0 }, { opacity: 1, duration: 0.45, immediateRender: false }, t);
+        if (z.also_rw && z.also_rh) {
+          tl.set(cut2, { attr: { x: z.also_rx, y: z.also_ry, width: z.also_rw, height: z.also_rh } }, t);
+          tl.set(frm2, { attr: { x: z.also_rx, y: z.also_ry, width: z.also_rw, height: z.also_rh, stroke: z.color } }, t);
+          tl.fromTo(frm2, { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, t + 0.12);
+        } else {
+          tl.set(cut2, { attr: { width: 0, height: 0 } }, t);
+          tl.fromTo(frm2, { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, t);
+        }
+        const lineY = Math.round(z.ry + z.rh + 12);
+        const pathD = `M ${Math.round(z.rx + 18)} ${lineY} Q ${Math.round(z.rx + z.rw * 0.5)} ${lineY + 8} ${Math.round(z.rx + z.rw - 18)} ${lineY}`;
+        tl.set(frm1, { attr: { x: z.rx, y: z.ry, width: z.rw, height: z.rh, stroke: z.color } }, t);
+        tl.fromTo(frm1, { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, t + 0.12);
+        tl.set(sk, { attr: { d: pathD, stroke: z.color }, strokeDashoffset: 1800 }, t);
+        tl.fromTo(sk, { opacity: 0, strokeDashoffset: 1800 }, { opacity: 0.95, strokeDashoffset: 0, duration: 0.65, immediateRender: false }, t + 0.2);
+        tl.call(() => { bdg.textContent = z.label; bdg.style.borderColor = z.color; }, null, t);
+        tl.fromTo(bdg, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.4)", immediateRender: false }, t + 0.08);
+
+        if (z.modal) {
+          tl.call(() => {
+            mdli.src = z.modal.img;
+            mdli.style.borderColor = z.modal.color || z.color;
+            mdli.style.width = z.modal.wide ? "1280px" : "auto";
+          }, null, t + 0.15);
+          if (!prevHadModal) {
+            tl.fromTo(mdl, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, t + 0.2);
+          }
+          tl.fromTo(mdli, { scale: 0.92 }, { scale: 1, duration: 0.42, ease: "back.out(1.25)", immediateRender: false }, t + 0.2);
+          prevHadModal = true;
+        } else if (prevHadModal) {
+          tl.fromTo(mdl, { opacity: 1 }, { opacity: 0, duration: 0.28, ease: "power2.in", immediateRender: false }, t);
+          tl.fromTo(mdli, { scale: 1 }, { scale: 0.94, duration: 0.28, ease: "power2.in", immediateRender: false }, t);
+          prevHadModal = false;
+        }
+
+        stops.push({ t: t + 1.0, label: z.label });
+        prevZ = z.zoom; prevX = z.panX; prevY = z.panY;
+      });
+
+      // Stop final opcional: volver al panorama
+      const tOut = (sl.zones.length + 1) * 2.0;
+      tl.fromTo(cam, { scale: prevZ, x: prevX, y: prevY }, { scale: 1, x: 0, y: 0, duration: 0.75, ease: "power3.inOut", immediateRender: false }, tOut);
+      tl.fromTo([dim, frm1, frm2, sk, bdg], { opacity: 1 }, { opacity: 0, duration: 0.45, immediateRender: false }, tOut);
+      if (prevHadModal) {
+        tl.fromTo(mdl, { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, tOut);
+        tl.fromTo(mdli, { scale: 1 }, { scale: 0.94, duration: 0.3, immediateRender: false }, tOut);
+      }
+      stops.push({ t: tOut + 0.9, label: "Cierre de lámina" });
+
+      tl.seek(0);
+      deck.push({ layer, sl, tl, stops });
+    });
+
+    let curSlide = 0;
+    let curStep = 0;
+    let activeTween = null;
+
+    const pickerItems = [];
+    SLIDES.forEach((sl, idx) => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "slide-picker-item";
+      item.innerHTML = `<span class="slide-picker-num">${idx + 1}</span><span class="slide-picker-title">${sl.title}</span>`;
+      item.onclick = e => {
+        e.stopPropagation();
+        closePicker();
+        goToSlide(idx, false);
+      };
+      slidePickerMenu.appendChild(item);
+      pickerItems.push(item);
+    });
+
+    function closePicker() {
+      slidePickerMenu.classList.remove("open");
+      btnPicker.classList.remove("active");
+    }
+
+    function updateHud() {
+      const d = deck[curSlide];
+      const st = d.stops[curStep];
+      pickerLabel.textContent = `${curSlide + 1} / ${deck.length}`;
+      hudStatus.innerHTML = `<strong>Paso ${curStep}/${d.stops.length - 1}</strong> · ${st.label}`;
+      pickerItems.forEach((el, i) => el.classList.toggle("current", i === curSlide));
+    }
+
+    function goToSlide(newIdx, atEnd = false) {
+      if (activeTween) { activeTween.kill(); activeTween = null; }
+      deck[curSlide].layer.classList.remove("active");
+      curSlide = Math.max(0, Math.min(deck.length - 1, newIdx));
+      const d = deck[curSlide];
+      d.layer.classList.add("active");
+      curStep = atEnd ? d.stops.length - 1 : 0;
+      d.tl.seek(d.stops[curStep].t);
+      updateHud();
+    }
+
+    function tweenToStep(newStep) {
+      const d = deck[curSlide];
+      if (activeTween) { activeTween.progress(1); activeTween = null; }
+      const fromT = d.tl.time();
+      curStep = newStep;
+      const toT = d.stops[curStep].t;
+      activeTween = d.tl.tweenTo(toT, {
+        duration: Math.max(0.45, Math.min(0.95, Math.abs(toT - fromT) * 0.42)),
+        ease: "power2.out",
+        onComplete: () => { activeTween = null; }
+      });
+      updateHud();
+    }
+
+    function next() {
+      const d = deck[curSlide];
+      if (curStep < d.stops.length - 1) {
+        tweenToStep(curStep + 1);
+      } else if (curSlide < deck.length - 1) {
+        goToSlide(curSlide + 1, false);
+      }
+    }
+
+    function prev() {
+      if (curStep > 0) {
+        tweenToStep(curStep - 1);
+      } else if (curSlide > 0) {
+        goToSlide(curSlide - 1, true);
+      }
+    }
+
+    function resetSlide() {
+      closePicker();
+      goToSlide(curSlide, false);
+    }
+
+    document.getElementById("btnNext").onclick = e => { e.stopPropagation(); closePicker(); next(); };
+    document.getElementById("btnPrev").onclick = e => { e.stopPropagation(); closePicker(); prev(); };
+    document.getElementById("btnReset").onclick = e => { e.stopPropagation(); resetSlide(); };
+    btnPicker.onclick = e => {
+      e.stopPropagation();
+      const willOpen = !slidePickerMenu.classList.contains("open");
+      slidePickerMenu.classList.toggle("open", willOpen);
+      btnPicker.classList.toggle("active", willOpen);
+    };
+    document.getElementById("btnFsNext").onclick = e => { e.stopPropagation(); next(); };
+    document.getElementById("btnFsPrev").onclick = e => { e.stopPropagation(); prev(); };
+    function syncFullscreenState() {
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      document.body.classList.toggle("is-fullscreen", isFs);
+      if (isFs) closePicker();
+      fitStage();
+    }
+    document.addEventListener("fullscreenchange", syncFullscreenState);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenState);
+    function toggleFullscreen(e) {
+      if (e) e.stopPropagation();
+      closePicker();
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        const el = document.documentElement;
+        (el.requestFullscreen || el.webkitRequestFullscreen).call(el).catch?.(() => {});
+      } else {
+        (document.exitFullscreen || document.webkitExitFullscreen).call(document).catch?.(() => {});
+      }
+    }
+    document.getElementById("btnFull").onclick = toggleFullscreen;
+    document.getElementById("btnFsExit").onclick = toggleFullscreen;
+    document.addEventListener("click", closePicker);
+    stage1080.addEventListener("click", () => { closePicker(); next(); });
+    window.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") { e.preventDefault(); closePicker(); next(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); closePicker(); prev(); }
+      else if (e.key.toLowerCase() === "r") { e.preventDefault(); resetSlide(); }
+      else if (e.key.toLowerCase() === "f") { toggleFullscreen(); }
+      else if (e.key >= "1" && e.key <= String(deck.length)) { closePicker(); goToSlide(Number(e.key) - 1, false); }
+    });
+    updateHud();
+  </script>
+</body>
+</html>

@@ -63,6 +63,40 @@ function findWordSec(words, targetWord, minSec, maxSec) {
   return null;
 }
 
+function findPhraseSec(words, targetPhrase, minSec, maxSec) {
+  const tokens = String(targetPhrase || '').trim().split(/\s+/).map(norm).filter(Boolean);
+  if (!tokens.length) return null;
+  if (tokens.length === 1) return findWordSec(words, tokens[0], minSec, maxSec);
+
+  const tokenCandidates = tokens.map(t => getCandidateKeys(t));
+  const matchToken = (wKey, cands) => cands.some(k => wKey === k || (k.length >= 4 && wKey.includes(k)));
+
+  // 1) Coincidencia de frase contigua o con 1 palabra intermedia (por articulos/muletillas de Whisper)
+  for (let i = 0; i < words.length; i++) {
+    const w0 = words[i];
+    if (w0.start < minSec || w0.start > maxSec) continue;
+    if (!matchToken(w0.key, tokenCandidates[0])) continue;
+    let cursor = i;
+    let ok = true;
+    for (let j = 1; j < tokenCandidates.length; j++) {
+      let foundNext = -1;
+      for (let look = cursor + 1; look <= Math.min(words.length - 1, cursor + 3); look++) {
+        if (matchToken(words[look].key, tokenCandidates[j])) {
+          foundNext = look;
+          break;
+        }
+      }
+      if (foundNext === -1) { ok = false; break; }
+      cursor = foundNext;
+    }
+    if (ok) return w0.start;
+  }
+
+  // 2) Fallback: buscar la palabra mas larga/distintiva de la frase dentro de la ventana
+  const distinct = [...tokens].sort((a, b) => b.length - a.length)[0];
+  return findWordSec(words, distinct, minSec, maxSec);
+}
+
 function parseArgs(argv) {
   let project = '';
   for (let i = 0; i < argv.length; i++) {
@@ -125,71 +159,110 @@ function main() {
     }
     let html = fs.readFileSync(compPath, 'utf8');
 
-    // Actualizar data-duration en #root
+    // Actualizar data-duration en #root y const dur = ...;
     html = html.replace(/data-duration="[\d.]+"/, `data-duration="${sceneDur.toFixed(2)}"`);
     html = html.replace(/parseFloat\(root\.dataset\.duration\s*\|\|\s*"[\d.]+"\)/, `parseFloat(root.dataset.duration || "${sceneDur.toFixed(2)}")`);
+    html = html.replace(/(const\s+dur\s*=\s*)[\d.]+(\s*;)/, `$1${sceneDur.toFixed(2)}$2`);
 
-    // Extraer palabras objetivo por beat (#top-pill/#cap-1 = beat 1, #beat-2 = beat 2, #beat-3 = beat 3)
-    const mB1 = html.match(/q\("#cap-1"\)[^\n]*\/\*\s*@SYNC:\s*"([^"]+)"\s*\*\//);
-    const mB2 = html.match(/q\("#beat-2"\)[^\n]*\/\*\s*@SYNC:\s*"([^"]+)"\s*\*\//);
-    const mB3 = html.match(/q\("#beat-3"\)[^\n]*\/\*\s*@SYNC:\s*"([^"]+)"\s*\*\//);
+    const isLegacy3Beat = /q\("#cap-1"\)/.test(html) && /q\("#beat-2"\)/.test(html);
 
-    const w1 = mB1 ? mB1[1] : null;
-    const w2 = mB2 ? mB2[1] : null;
-    const w3 = mB3 ? mB3[1] : null;
+    if (isLegacy3Beat) {
+      // Extraer palabras objetivo por beat (#top-pill/#cap-1 = beat 1, #beat-2 = beat 2, #beat-3 = beat 3)
+      const mB1 = html.match(/q\("#cap-1"\)[^\n]*\/\*\s*@SYNC:\s*"([^"]+)"\s*\*\//);
+      const mB2 = html.match(/q\("#beat-2"\)[^\n]*\/\*\s*@SYNC:\s*"([^"]+)"\s*\*\//);
+      const mB3 = html.match(/q\("#beat-3"\)[^\n]*\/\*\s*@SYNC:\s*"([^"]+)"\s*\*\//);
 
-    // Beat 1 siempre visible rapido al iniciar la escena (0.20s) para evitar pantalla vacia
-    const t1 = Number((audioOffset > 0 ? audioOffset : 0.15).toFixed(2));
+      const w1 = mB1 ? mB1[1] : null;
+      const w2 = mB2 ? mB2[1] : null;
+      const w3 = mB3 ? mB3[1] : null;
 
-    // Beat 2: buscar DESPUES del titulo hablado (minimo max(8s, 18% de escena) hasta 68%)
-    const minB2 = Math.max(8.0, sceneDur * 0.18);
-    const maxB2 = sceneDur * 0.68;
-    let t2 = w2 ? findWordSec(words, w2, minB2, maxB2) : null;
-    let b2Fb = false;
-    if (t2 === null) {
-      t2 = Number((sceneDur * 0.34).toFixed(2));
-      b2Fb = true;
+      // Beat 1 siempre visible rapido al iniciar la escena (0.20s) para evitar pantalla vacia
+      const t1 = Number((audioOffset > 0 ? audioOffset : 0.15).toFixed(2));
+
+      // Beat 2: buscar DESPUES del titulo hablado (minimo max(8s, 18% de escena) hasta 68%)
+      const minB2 = Math.max(8.0, sceneDur * 0.18);
+      const maxB2 = sceneDur * 0.68;
+      let t2 = w2 ? findPhraseSec(words, w2, minB2, maxB2) : null;
+      let b2Fb = false;
+      if (t2 === null) {
+        t2 = Number((sceneDur * 0.34).toFixed(2));
+        b2Fb = true;
+      }
+
+      // Beat 3: buscar DESPUES de Beat 2 + 8s (o 45% de escena) hasta sceneDur - 4s
+      const minB3 = Math.max(t2 + 8.0, sceneDur * 0.45);
+      const maxB3 = sceneDur - 4.0;
+      let t3 = w3 ? findPhraseSec(words, w3, minB3, maxB3) : null;
+      let b3Fb = false;
+      if (t3 === null) {
+        t3 = Number(Math.max(t2 + 8.0, sceneDur * 0.67).toFixed(2));
+        b3Fb = true;
+      }
+
+      const beatMap = {};
+      if (w1) beatMap[w1] = t1;
+      if (w2) beatMap[w2] = t2;
+      if (w3) beatMap[w3] = t3;
+
+      html = html.replace(/\/\*\s*@SYNC:\s*"([^"]+)"\s*\*\/\s*([\d.]+)/g, (_full, w, oldNum) => {
+        const val = beatMap[w] !== undefined ? beatMap[w] : Number(oldNum);
+        return `/* @SYNC: "${w}" */ ${val.toFixed(2)}`;
+      });
+
+      const d1 = Math.max(2, Number((t2 + 0.6).toFixed(2)));
+      const d2 = Math.max(2, Number((t3 - t2 + 0.6).toFixed(2)));
+      const d3 = Math.max(2, Number((sceneDur - t3 + 0.2).toFixed(2)));
+      html = html.replace(/(q\("#img-1"\)[\s\S]*?duration:\s*)[\d.]+/, `$1${d1.toFixed(2)}`);
+      html = html.replace(/(q\("#img-2"\)[\s\S]*?duration:\s*)[\d.]+/, `$1${d2.toFixed(2)}`);
+      html = html.replace(/(q\("#img-3"\)[\s\S]*?duration:\s*)[\d.]+/, `$1${d3.toFixed(2)}`);
+
+      if (i === 7) sfxHighlights.s08 = Number((sc.startSec + t3 - peakLock).toFixed(2));
+      if (i === 13) sfxHighlights.s14 = Number((sc.startSec + t2 - peakLock).toFixed(2));
+      if (i === 15) sfxHighlights.s16 = Number((sc.startSec + t2 - peakOk).toFixed(2));
+
+      console.log(
+        `S${String(i + 1).padStart(2, '0')} (${sceneDur.toFixed(1)}s): ` +
+        `B1=${t1}s | B2(${w2 || '-'})=${t2}s${b2Fb ? '*' : ''} | B3(${w3 || '-'})=${t3}s${b3Fb ? '*' : ''}`
+      );
+    } else {
+      // Modo generico / Infografias Multi-Zona (N marcas /* @SYNC: "frase" */ en orden cronologico)
+      const matches = Array.from(html.matchAll(/\/\*\s*@SYNC:\s*"([^"]+)"\s*\*\/\s*([\d.]+)/g));
+      const totalMarks = matches.length;
+      let cursorSec = Math.max(3.0, audioOffset + 2.5);
+      const resolved = [];
+
+      matches.forEach((m, idx) => {
+        const phrase = m[1];
+        const remaining = totalMarks - idx - 1;
+        const maxSec = Math.max(cursorSec + 1.0, sceneDur - 3.2 - remaining * 2.0);
+        let found = findPhraseSec(words, phrase, cursorSec, maxSec);
+        let fb = false;
+        if (found === null) {
+          // Reintentar con ventana un poco mas amplia desde cursorSec - 1.0 hasta sceneDur - 2.5
+          found = findPhraseSec(words, phrase, Math.max(2.0, cursorSec - 1.0), Math.max(cursorSec + 1.0, sceneDur - 2.5));
+        }
+        if (found === null) {
+          const frac = (idx + 1) / (totalMarks + 1);
+          found = Number(Math.max(cursorSec + 1.5, sceneDur * frac).toFixed(2));
+          fb = true;
+        }
+        found = Number(Math.min(sceneDur - 2.8, Math.max(cursorSec, found)).toFixed(2));
+        resolved.push({ phrase, t: found, fb });
+        cursorSec = Number((found + 1.8).toFixed(2));
+      });
+
+      let rIdx = 0;
+      html = html.replace(/\/\*\s*@SYNC:\s*"([^"]+)"\s*\*\/\s*([\d.]+)/g, (_full, w, oldNum) => {
+        const item = resolved[rIdx++];
+        const val = item ? item.t : Number(oldNum);
+        return `/* @SYNC: "${w}" */ ${val.toFixed(2)}`;
+      });
+
+      const summary = resolved.map((r, idx) => `Z${idx + 1}(${r.phrase})=${r.t}s${r.fb ? '*' : ''}`).join(' | ');
+      console.log(`S${String(i + 1).padStart(2, '0')} (${sceneDur.toFixed(1)}s): ${summary}`);
     }
-
-    // Beat 3: buscar DESPUES de Beat 2 + 8s (o 45% de escena) hasta sceneDur - 4s
-    const minB3 = Math.max(t2 + 8.0, sceneDur * 0.45);
-    const maxB3 = sceneDur - 4.0;
-    let t3 = w3 ? findWordSec(words, w3, minB3, maxB3) : null;
-    let b3Fb = false;
-    if (t3 === null) {
-      t3 = Number(Math.max(t2 + 8.0, sceneDur * 0.67).toFixed(2));
-      b3Fb = true;
-    }
-
-    const beatMap = {};
-    if (w1) beatMap[w1] = t1;
-    if (w2) beatMap[w2] = t2;
-    if (w3) beatMap[w3] = t3;
-
-    // Reemplazar marcas /* @SYNC: "palabra" */ <num> manteniendo orden Beat 1 -> Beat 2 -> Beat 3
-    html = html.replace(/\/\*\s*@SYNC:\s*"([^"]+)"\s*\*\/\s*([\d.]+)/g, (_full, w, oldNum) => {
-      const val = beatMap[w] !== undefined ? beatMap[w] : Number(oldNum);
-      return `/* @SYNC: "${w}" */ ${val.toFixed(2)}`;
-    });
-
-    // Asegurar duraciones Ken Burns exactas entre beats
-    const d1 = Math.max(2, Number((t2 + 0.6).toFixed(2)));
-    const d2 = Math.max(2, Number((t3 - t2 + 0.6).toFixed(2)));
-    const d3 = Math.max(2, Number((sceneDur - t3 + 0.2).toFixed(2)));
-    html = html.replace(/(q\("#img-1"\)[\s\S]*?duration:\s*)[\d.]+/, `$1${d1.toFixed(2)}`);
-    html = html.replace(/(q\("#img-2"\)[\s\S]*?duration:\s*)[\d.]+/, `$1${d2.toFixed(2)}`);
-    html = html.replace(/(q\("#img-3"\)[\s\S]*?duration:\s*)[\d.]+/, `$1${d3.toFixed(2)}`);
 
     fs.writeFileSync(compPath, html, 'utf8');
-
-    if (i === 7) sfxHighlights.s08 = Number((sc.startSec + t3 - peakLock).toFixed(2));
-    if (i === 13) sfxHighlights.s14 = Number((sc.startSec + t2 - peakLock).toFixed(2));
-    if (i === 15) sfxHighlights.s16 = Number((sc.startSec + t2 - peakOk).toFixed(2));
-
-    console.log(
-      `S${String(i + 1).padStart(2, '0')} (${sceneDur.toFixed(1)}s): ` +
-      `B1=${t1}s | B2(${w2 || '-'})=${t2}s${b2Fb ? '*' : ''} | B3(${w3 || '-'})=${t3}s${b3Fb ? '*' : ''}`
-    );
   }
 
   // Actualizar index.html
@@ -215,7 +288,10 @@ function main() {
       `<!-- TTS_AUDIO_TRACKS_START -->\n${audioLines}\n      <!-- TTS_AUDIO_TRACKS_END -->`);
 
     const tlCompact = {
+      docSlug: project,
+      fps: Number(tl.fps || 30),
       totalDuration: tl.totalDurationSec,
+      totalDurationSec: tl.totalDurationSec,
       scenes: tl.scenes.map(sc => ({
         id: sc.id,
         title: sc.title,
@@ -230,11 +306,14 @@ function main() {
 
     if (fs.existsSync(path.join(projDir, 'assets', 'sfx', 'scene_cut.wav'))) {
       const sfxLines = [];
+      if (fs.existsSync(path.join(projDir, 'assets', 'sfx', 'focus_pop.wav'))) {
+        sfxLines.push(`      <audio id="sfx-open" class="clip" preload="none" src="assets/sfx/focus_pop.wav" data-start="0.10" data-duration="0.34" data-volume="0.34" data-track-index="3"></audio>`);
+      }
       for (let i = 1; i < tl.scenes.length; i++) {
         const sc = tl.scenes[i];
         const n = String(i + 1).padStart(2, '0');
-        const cutT = Math.max(0, sc.startSec - peakCut).toFixed(2);
-        sfxLines.push(`      <audio id="sfx-cut-${n}" class="clip" preload="none" src="assets/sfx/scene_cut.wav" data-start="${cutT}" data-duration="0.30" data-volume="0.36" data-track-index="3"></audio>`);
+        const cutT = Math.max(0, sc.startSec - 0.24).toFixed(2);
+        sfxLines.push(`      <audio id="sfx-cut-${n}" class="clip" preload="none" src="assets/sfx/scene_cut.wav" data-start="${cutT}" data-duration="0.39" data-volume="0.36" data-track-index="3"></audio>`);
         if (i === 7 && sfxHighlights.s08) {
           sfxLines.push(`      <audio id="sfx-lock-08" class="clip" preload="none" src="assets/sfx/lock_hit.wav" data-start="${sfxHighlights.s08.toFixed(2)}" data-duration="0.72" data-volume="0.42" data-track-index="3"></audio>`);
         }
@@ -245,8 +324,12 @@ function main() {
           sfxLines.push(`      <audio id="sfx-ok-16" class="clip" preload="none" src="assets/sfx/check_ok.wav" data-start="${sfxHighlights.s16.toFixed(2)}" data-duration="0.35" data-volume="0.40" data-track-index="3"></audio>`);
         }
       }
-      idxHtml = idxHtml.replace(/<!-- PISTA 3: SFX EARSHOT[\s\S]*?<\/div>/,
-        `<!-- PISTA 3: SFX EARSHOT (sincronizado a t_palabra_global - peak_s) -->\n${sfxLines.join('\n')}\n    </div>`);
+      if (fs.existsSync(path.join(projDir, 'assets', 'sfx', 'check_ok.wav')) && !sfxHighlights.s16) {
+        const endSfxT = Math.max(0, Number(tl.totalDurationSec) - 1.5).toFixed(2);
+        sfxLines.push(`      <audio id="sfx-end" class="clip" preload="none" src="assets/sfx/check_ok.wav" data-start="${endSfxT}" data-duration="0.38" data-volume="0.40" data-track-index="3"></audio>`);
+      }
+      idxHtml = idxHtml.replace(/<!-- (?:PISTA 3: SFX EARSHOT|EARSHOT SFX DE TRANSICI[ÓO]N Y FOCO)[\s\S]*?<\/div>/,
+        `<!-- EARSHOT SFX DE TRANSICIÓN Y FOCO (Track 3) -->\n${sfxLines.join('\n')}\n    </div>`);
     }
 
     fs.writeFileSync(indexPath, idxHtml, 'utf8');

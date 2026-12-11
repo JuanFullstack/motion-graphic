@@ -1,0 +1,190 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #f4f7fb;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    }
+    #root .camera-stage {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+    #root .board-img {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+    #root .overlay-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+    }
+    #root .hud-badge {
+      position: absolute;
+      left: 0;
+      top: 0;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.34);
+      border: 3px solid #38bdf8;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    #root .scene-pill {
+      position: absolute;
+      right: 42px;
+      bottom: 30px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #f8fafc;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_10" data-start="0" data-duration="111.63" data-width="1920" data-height="1080">
+    <div class="camera-stage" id="scene_10_stage">
+      <img class="board-img" src="assets/infografias/infografia_10.jpg" alt="Evidencia controlada del bloqueo de cuenta y mecanismos de recuperación" />
+
+      <svg class="overlay-svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <mask id="scene_10_spotmask">
+            <rect x="0" y="0" width="1920" height="1080" fill="white" />
+            <rect id="scene_10_cutout" x="0" y="0" width="1920" height="1080" rx="22" ry="22" fill="black" />
+          </mask>
+        </defs>
+        <rect id="scene_10_dim" x="0" y="0" width="1920" height="1080" fill="rgba(15, 23, 42, 0.56)" mask="url(#scene_10_spotmask)" opacity="0" />
+        <rect id="scene_10_frame" x="40" y="40" width="400" height="200" rx="22" ry="22" fill="none" stroke="#2563eb" stroke-width="7" opacity="0" />
+        <path id="scene_10_sketch" d="M 60 60 L 420 60" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" stroke-dasharray="1800" stroke-dashoffset="1800" opacity="0" />
+      </svg>
+    </div>
+
+    <div class="hud-badge" id="scene_10_badge">Panorama general</div>
+    <div class="scene-pill" id="scene_10_pill">10 / 11</div>
+  </div>
+
+  <script>
+    (function () {
+      const cid = "scene_10";
+      const dur = 111.63;
+      const stage = document.getElementById(cid + "_stage");
+      const dim = document.getElementById(cid + "_dim");
+      const cutout = document.getElementById(cid + "_cutout");
+      const frame = document.getElementById(cid + "_frame");
+      const sketch = document.getElementById(cid + "_sketch");
+      const badge = document.getElementById(cid + "_badge");
+      const pill = document.getElementById(cid + "_pill");
+
+      const ZONES = [
+      { id: "z1", label: "1 · Evidencia Controlada en Captura", rx: 65.3, ry: 264.6, rw: 1017.6, rh: 232.2, zoom: 1.32, panX: 307.2, panY: 172.8, color: "#16a34a", t: /* @SYNC: "bloque uno" */ 29.62 },
+      { id: "z2_p1", label: "Paso 1 · 3 Fallos Seguidos", rx: 69.1, ry: 588.6, rw: 414.7, rh: 437.4, zoom: 1.48, panX: 460.8, panY: -259.2, color: "#2563eb", t: /* @SYNC: "paso uno" */ 56.44 },
+      { id: "z2_p2", label: "Paso 2 · Umbral PDC · 30 min", rx: 524.2, ry: 588.6, rw: 414.7, rh: 437.4, zoom: 1.48, panX: 338.2, panY: -259.2, color: "#d97706", t: /* @SYNC: "paso dos" */ 64.16 },
+      { id: "z2_p3", label: "Paso 3 · 4.º Intento Rechazado", rx: 979.2, ry: 588.6, rw: 414.7, rh: 437.4, zoom: 1.48, panX: -335.3, panY: -259.2, color: "#7c3aed", t: /* @SYNC: "paso tres" */ 77.16 },
+      { id: "z2_p4", label: "Paso 4 · Recuperación dsa.msc", rx: 1436.2, ry: 588.6, rw: 414.7, rh: 437.4, zoom: 1.48, panX: -460.8, panY: -259.2, color: "#dc2626", t: /* @SYNC: "paso cuatro" */ 95.24 }
+      ];
+
+      gsap.set(stage, { scale: 1, x: 0, y: 0 });
+      gsap.set([dim, frame, sketch, badge], { opacity: 0 });
+      gsap.set(badge, { x: 80, y: 48 });
+      gsap.set(pill, { opacity: 0, y: 18 });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Fase 0: Panorama general con contexto inicial (scale 1.0 -> 1.025 suave)
+      tl.fromTo(pill, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.15);
+      tl.fromTo(stage, { scale: 1.0 }, { scale: 1.022, duration: Math.max(1.5, ZONES[0].t - 0.3), ease: "none" }, 0);
+
+      let prevZoom = 1.022;
+      let prevX = 0;
+      let prevY = 0;
+
+      ZONES.forEach((z, zi) => {
+        const t = z.t;
+        // 1) Cámara Pan & Zoom suave hacia el bloque hablado
+        tl.fromTo(
+          stage,
+          { scale: prevZoom, x: prevX, y: prevY },
+          { scale: z.zoom, x: z.panX, y: z.panY, duration: 0.85, ease: "power3.inOut", immediateRender: false },
+          t
+        );
+
+        // 2) Máscara Spotlight iluminando únicamente la zona activa
+        tl.to(
+          cutout,
+          { attr: { x: z.rx, y: z.ry, width: z.rw, height: z.rh }, duration: 0.65, ease: "power3.inOut" },
+          t
+        );
+        if (zi === 0) {
+          tl.fromTo(dim, { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out", immediateRender: false }, t);
+        }
+
+        // 3) Recuadro luminoso + trazo sketch determinista + badge indicador (>=28px)
+        const lineY = Math.round(z.ry + z.rh + 12);
+        const pathD = `M ${Math.round(z.rx + 18)} ${lineY} Q ${Math.round(z.rx + z.rw * 0.5)} ${lineY + 8} ${Math.round(z.rx + z.rw - 18)} ${lineY}`;
+        tl.set(frame, { attr: { x: z.rx, y: z.ry, width: z.rw, height: z.rh, stroke: z.color } }, t);
+        tl.fromTo(frame, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "expo.out", immediateRender: false }, t + 0.15);
+
+        tl.set(sketch, { attr: { d: pathD, stroke: z.color }, strokeDashoffset: 1800 }, t);
+        tl.fromTo(
+          sketch,
+          { opacity: 0, strokeDashoffset: 1800 },
+          { opacity: 0.95, strokeDashoffset: 0, duration: 0.75, ease: "power2.out", immediateRender: false },
+          t + 0.25
+        );
+
+        tl.call(() => {
+          badge.textContent = z.label;
+          badge.style.borderColor = z.color;
+        }, null, t);
+        tl.fromTo(
+          badge,
+          { opacity: 0, y: 62, scale: 0.94 },
+          { opacity: 1, y: 48, scale: 1, duration: 0.45, ease: "back.out(1.4)", immediateRender: false },
+          t + 0.08
+        );
+
+        prevZoom = z.zoom;
+        prevX = z.panX;
+        prevY = z.panY;
+      });
+
+      // Cierre: Zoom-out integrador al panorama completo
+      const tEnd = Math.max(ZONES[ZONES.length - 1].t + 3.0, dur - 2.6);
+      tl.fromTo(
+        stage,
+        { scale: prevZoom, x: prevX, y: prevY },
+        { scale: 1.0, x: 0, y: 0, duration: 0.95, ease: "power3.inOut", immediateRender: false },
+        tEnd
+      );
+      tl.fromTo(dim, { opacity: 1 }, { opacity: 0, duration: 0.65, immediateRender: false }, tEnd);
+      tl.fromTo(frame, { opacity: 1 }, { opacity: 0, duration: 0.45, immediateRender: false }, tEnd);
+      tl.fromTo(sketch, { opacity: 0.95 }, { opacity: 0, duration: 0.45, immediateRender: false }, tEnd);
+      tl.fromTo(badge, { opacity: 1 }, { opacity: 0, duration: 0.45, immediateRender: false }, tEnd);
+
+      tl.to({}, { duration: 0.1 }, Math.max(dur - 0.1, tEnd + 1.0));
+      window.__timelines = window.__timelines || {};
+      window.__timelines[cid] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

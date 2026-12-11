@@ -1,0 +1,176 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --tok-kw: #c084fc;
+      --tok-def: #60a5fa;
+      --tok-builtin: #22d3ee;
+      --tok-str: #34d399;
+      --tok-num: #fb923c;
+      --tok-comment: #64748b;
+    }
+    #root .code-svg .code-line text { font-family: var(--font-mono, "JetBrains Mono", monospace); white-space: pre; }
+    #root .code-svg .code-line .ln  { fill: var(--text-muted); opacity: .55; }
+    #root .code-svg .tok-plain   { fill: var(--text); }
+    #root .code-svg .tok-kw      { fill: var(--tok-kw, #7c3aed); font-weight: 600; }
+    #root .code-svg .tok-def     { fill: var(--tok-def, #2563eb); font-weight: 600; }
+    #root .code-svg .tok-builtin { fill: var(--tok-builtin, #0891b2); }
+    #root .code-svg .tok-str     { fill: var(--tok-str, #059669); }
+    #root .code-svg .tok-num     { fill: var(--tok-num, #ea580c); }
+    #root .code-svg .tok-comment { fill: var(--tok-comment, #94a3b8); font-style: italic; }
+    #root .code-svg .tok-deco    { fill: var(--tok-deco, #c026d3); }
+    #root .code-svg .tok-op      { fill: var(--text-muted); }
+    #root .code-svg #code-hl     { fill: var(--accent); opacity: 0; pointer-events: none; }
+    #root .wrap {
+      position: absolute;
+      inset: 48px 68px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #root .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #root .title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 38px;
+      color: #f8fafc;
+    }
+    #root .title span { color: #38bdf8; }
+    #root .badge {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    #root .editor-card {
+      background: #1e293b;
+      border: 2px solid rgba(148, 163, 184, 0.25);
+      border-radius: 20px;
+      overflow: hidden;
+      height: 455px;
+      display: flex;
+      flex-direction: column;
+    }
+    #root .editor-bar {
+      padding: 12px 20px;
+      background: #0b1120;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      color: #94a3b8;
+    }
+    #root .editor-body {
+      flex: 1;
+      padding: 12px 20px;
+      overflow: hidden;
+    }
+    #root .foot-note {
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      justify-content: space-between;
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      color: #e2e8f0;
+    }
+    #root .foot-note strong { color: #38bdf8; }
+  </style>
+
+  <div id="root" data-composition-id="scene_03_codigo_cierre" data-width="1280" data-height="720" data-duration="50.73">
+    <div class="wrap">
+      <div class="topbar">
+        <div id="d3-title" class="title">Code Walkthrough SVG <span>+ Cámara Guiada</span></div>
+        <div class="badge">code_to_svg.py + #code-hl</div>
+      </div>
+
+      <div class="editor-card">
+        <div class="editor-bar">
+          <span>procesar_flujo.py · 9 líneas vectoriales (#line-1..9)</span>
+          <span id="d3-step" style="color:#38bdf8;">Paso activo: Vista general</span>
+        </div>
+        <div class="editor-body">
+          <svg id="code-svg-el" class="code-svg" viewBox="0 0 1120 410" style="width:100%;height:100%;">
+            <rect id="code-hl" x="76.0" y="32.0" width="1400" height="41.6" rx="6" opacity="0"/>
+<g id="code-block">
+<g class="code-line" id="line-1"><text xml:space="preserve" x="6.799999999999997" y="58.0" font-size="26.0"><tspan class="ln">   1 </tspan><tspan class="tok-kw">def</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-def">procesar_flujo</tspan><tspan class="tok-op">(</tspan><tspan class="tok-plain">evento</tspan><tspan class="tok-op">)</tspan><tspan class="tok-op">:</tspan></text></g>
+<g class="code-line" id="line-2"><text xml:space="preserve" x="6.799999999999997" y="99.6" font-size="26.0"><tspan class="ln">   2 </tspan><tspan class="tok-plain">    </tspan><tspan class="tok-comment"># 1. Validar entrada</tspan></text></g>
+<g class="code-line" id="line-3"><text xml:space="preserve" x="6.799999999999997" y="141.2" font-size="26.0"><tspan class="ln">   3 </tspan><tspan class="tok-plain">    </tspan><tspan class="tok-plain">datos</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-op">=</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-plain">validar_schema</tspan><tspan class="tok-op">(</tspan><tspan class="tok-plain">evento</tspan><tspan class="tok-op">)</tspan></text></g>
+<g class="code-line" id="line-4"><text xml:space="preserve" x="6.799999999999997" y="182.8" font-size="26.0"><tspan class="ln">   4 </tspan><tspan class="tok-plain">    </tspan><tspan class="tok-kw">if</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-kw">not</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-plain">datos</tspan><tspan class="tok-op">.</tspan><tspan class="tok-plain">ok</tspan><tspan class="tok-op">:</tspan></text></g>
+<g class="code-line" id="line-5"><text xml:space="preserve" x="6.799999999999997" y="224.4" font-size="26.0"><tspan class="ln">   5 </tspan><tspan class="tok-plain">        </tspan><tspan class="tok-kw">return</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-op">{</tspan><tspan class="tok-str">"estado"</tspan><tspan class="tok-op">:</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-str">"rechazado"</tspan><tspan class="tok-op">}</tspan></text></g>
+<g class="code-line" id="line-6"><text xml:space="preserve" x="6.799999999999997" y="266.0" font-size="26.0"><tspan class="ln">   6 </tspan><tspan class="tok-plain">    </tspan><tspan class="tok-comment"># 2. Guardar y notificar</tspan></text></g>
+<g class="code-line" id="line-7"><text xml:space="preserve" x="6.799999999999997" y="307.6" font-size="26.0"><tspan class="ln">   7 </tspan><tspan class="tok-plain">    </tspan><tspan class="tok-plain">db</tspan><tspan class="tok-op">.</tspan><tspan class="tok-plain">guardar</tspan><tspan class="tok-op">(</tspan><tspan class="tok-plain">datos</tspan><tspan class="tok-op">.</tspan><tspan class="tok-plain">payload</tspan><tspan class="tok-op">)</tspan></text></g>
+<g class="code-line" id="line-8"><text xml:space="preserve" x="6.799999999999997" y="349.2" font-size="26.0"><tspan class="ln">   8 </tspan><tspan class="tok-plain">    </tspan><tspan class="tok-plain">bus</tspan><tspan class="tok-op">.</tspan><tspan class="tok-plain">publicar</tspan><tspan class="tok-op">(</tspan><tspan class="tok-str">"flujo.listo"</tspan><tspan class="tok-op">,</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-plain">datos</tspan><tspan class="tok-op">.</tspan><tspan class="tok-builtin">id</tspan><tspan class="tok-op">)</tspan></text></g>
+<g class="code-line" id="line-9"><text xml:space="preserve" x="6.799999999999997" y="390.8" font-size="26.0"><tspan class="ln">   9 </tspan><tspan class="tok-plain">    </tspan><tspan class="tok-kw">return</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-op">{</tspan><tspan class="tok-str">"estado"</tspan><tspan class="tok-op">:</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-str">"completado"</tspan><tspan class="tok-op">}</tspan></text></g>
+</g>
+          </svg>
+        </div>
+      </div>
+
+      <div id="d3-foot" class="foot-note">
+        <span><strong>6 Patrones de cámara:</strong> Guided Tour · Follow-Cam · Vertical Scroll · Reveal-Pan</span>
+        <span>Precisión editorial de principio a fin</span>
+      </div>
+    </div>
+  </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+            const tl = gsap.timeline({ paused: true });
+      const q = (s) => document.querySelector(s);
+
+      const hl = q("#code-hl");
+      const lines = Array.from(document.querySelectorAll(".code-line"));
+      const stepLabel = q("#d3-step");
+      const lineY = (n) => 58 + (n - 1) * 41.6 - 26;
+
+      gsap.set(hl, { attr: { y: lineY(1), width: 1020 }, opacity: 0 });
+
+      function focusLine(at, n, label) {
+        tl.to(hl, {
+          attr: { y: lineY(n) },
+          opacity: 0.22,
+          duration: 0.45,
+          ease: "power3.out",
+          onUpdate: () => { if (tl.time() >= at) stepLabel.textContent = label; }
+        }, at);
+        lines.forEach((ln, idx) => {
+          tl.to(ln, { opacity: idx + 1 === n ? 1 : 0.32, duration: 0.35 }, at);
+        });
+      }
+
+      /* @SYNC: "fragmento" */
+      focusLine(15.2, 1, "Línea 1 · Definición del flujo");
+      /* @SYNC: "resalta" */
+      focusLine(21.7, 3, "Línea 3 · Validación de entrada");
+      /* @SYNC: "camara" */
+      focusLine(28.0, 7, "Línea 7 · Persistencia en DB");
+      focusLine(35.1, 8, "Línea 8 · Publicar evento");
+
+      /* @SYNC: "principio" */
+      tl.to(hl, { opacity: 0, duration: 0.4, onUpdate: () => { if (tl.time() >= 40.8) stepLabel.textContent = "Resumen completo del código"; } }, 40.8);
+      tl.to(lines, { opacity: 1, duration: 0.5 }, 40.8);
+
+      tl.to({}, { duration: 50.73 }, 0);
+      window.__timelines["scene_03_codigo_cierre"] = tl;
+    </script>
+</template>

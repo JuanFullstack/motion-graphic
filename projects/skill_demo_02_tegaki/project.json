@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_02_tegaki",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 102,
+  "title": "02 · Tegaki (Escritura a Mano Real)",
+  "subtitle": "Habilidad: tegaki-handwriting · Trazos caligráficos desde cualquier fuente",
+  "category": "Bloque A · Visual y Cámara",
+  "description": "Esta habilidad es ideal para títulos caligráficos, firmas y notas manuscritas que se escriben trazo por trazo desde fuentes reales.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano con tono moderno, entusiasta y muy claro, marcando pausas breves entre cada concepto técnico",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/skill_demo_02_tegaki/index.html",
+  "ttsPath": "projects/skill_demo_02_tegaki/script.tts",
+  "renderPath": "renders/skill_demo_02_tegaki.mp4"
+}

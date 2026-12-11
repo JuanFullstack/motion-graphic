@@ -1,0 +1,323 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #070d1a;
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+    }
+    #root #cam2d-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #root #cam2d-camera {
+      position: absolute;
+      inset: 0;
+    }
+    /* MUNDO REALMENTE GIGANTE: 2800x1450 (mucho mayor que 1280x720) */
+    #root #cam2d-world {
+      position: absolute;
+      width: 2800px;
+      height: 1450px;
+      transform-origin: 0 0;
+      background:
+        radial-gradient(700px 500px at 20% 45%, rgba(56, 189, 248, 0.16), transparent 70%),
+        radial-gradient(700px 500px at 50% 45%, rgba(167, 139, 250, 0.15), transparent 70%),
+        radial-gradient(700px 500px at 80% 45%, rgba(16, 185, 129, 0.16), transparent 70%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    }
+    #root .conn-svg {
+      position: absolute;
+      inset: 0;
+      width: 2800px;
+      height: 1450px;
+      pointer-events: none;
+    }
+    #root .zone {
+      position: absolute;
+      width: 720px;
+      height: 460px;
+      border-radius: 26px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 3px solid rgba(56, 189, 248, 0.55);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+    #root .z-left  { left: 160px;  top: 480px; border-color: #38bdf8; }
+    #root .z-mid   { left: 1040px; top: 480px; border-color: #a78bfa; }
+    #root .z-right { left: 1920px; top: 480px; border-color: #10b981; }
+    #root .z-top-a { left: 600px;  top: 130px; width: 640px; height: 240px; border-color: #f59e0b; padding: 26px; }
+    #root .z-top-b { left: 1560px; top: 130px; width: 640px; height: 240px; border-color: #ec4899; padding: 26px; }
+
+    #root .z-kicker {
+      font-family: "Space Mono", monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+    #root .z-mid .z-kicker { color: #c4b5fd; }
+    #root .z-right .z-kicker { color: #6ee7b7; }
+    #root .z-top-a .z-kicker { color: #fbbf24; }
+    #root .z-top-b .z-kicker { color: #f472b6; }
+    #root .z-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 46px;
+      line-height: 1.08;
+    }
+    #root .z-top-a .z-title, #root .z-top-b .z-title { font-size: 34px; }
+    #root .z-body {
+      font-size: 24px;
+      line-height: 1.4;
+      color: #cbd5e1;
+    }
+    #root .z-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      align-items: end;
+      height: 110px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(2, 6, 23, 0.78);
+    }
+    #root .zbar {
+      border-radius: 8px 8px 0 0;
+      background: linear-gradient(180deg, #38bdf8, #2563eb);
+    }
+    #root .z-mid .zbar { background: linear-gradient(180deg, #c084fc, #7c3aed); }
+    #root .z-right .zbar { background: linear-gradient(180deg, #34d399, #059669); }
+
+    /* HUD FIJO */
+    #root #cam2d-hud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #root .hud-bar {
+      position: absolute;
+      top: 24px;
+      left: 40px;
+      right: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: rgba(7, 13, 26, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    #root .hud-label {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 20px;
+    }
+    #root .hud-telemetry {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      color: #38bdf8;
+    }
+    #root .hud-race {
+      position: absolute;
+      top: 90px;
+      left: 40px;
+      width: 540px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 2px solid #f59e0b;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #root .race-title {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+    #root .race-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 19px;
+      color: #e2e8f0;
+    }
+    #root .race-track {
+      height: 14px;
+      border-radius: 999px;
+      background: #020617;
+      overflow: hidden;
+    }
+    #root .race-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      background: #fb7185;
+    }
+    #root .race-fill.log { background: #34d399; }
+
+    #root .hud-rules {
+      position: absolute;
+      bottom: 24px;
+      left: 40px;
+      right: 40px;
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: rgba(7, 13, 26, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      color: #cbd5e1;
+    }
+    #root .hud-rules strong { color: #fbbf24; }
+  </style>
+
+  <div id="root" data-composition-id="scene_02_rig_2d" data-width="1280" data-height="720" data-duration="54.09">
+    <div id="cam2d-viewport">
+      <div id="cam2d-camera">
+        <div id="cam2d-world">
+          <svg class="conn-svg" viewBox="0 0 2800 1450">
+            <path d="M 880 710 L 1040 710" stroke="#38bdf8" stroke-width="6" stroke-dasharray="14 10" />
+            <path d="M 1760 710 L 1920 710" stroke="#a78bfa" stroke-width="6" stroke-dasharray="14 10" />
+            <path d="M 520 480 C 520 350, 600 250, 600 250" fill="none" stroke="#f59e0b" stroke-width="5" />
+            <path d="M 2280 480 C 2280 350, 2200 250, 2200 250" fill="none" stroke="#ec4899" stroke-width="5" />
+          </svg>
+
+          <div class="zone z-top-a">
+            <div class="z-kicker">SUBSISTEMA A · TELEMETRÍA</div>
+            <div class="z-title">Latencia en Vivo: 14 ms</div>
+            <div class="z-body">Mundo de 2800×1450 píxeles recorrido con una sola cámara.</div>
+          </div>
+
+          <div class="zone z-top-b">
+            <div class="z-kicker">SUBSISTEMA B · AUDIO SYNC</div>
+            <div class="z-title">Pausas naturales de voz</div>
+            <div class="z-body">La cámara espera entre lecturas densas para no marear.</div>
+          </div>
+
+          <div class="zone z-left">
+            <div class="z-kicker">01 · ZONA IZQUIERDA DE ENTRADA</div>
+            <div class="z-title">Ingesta de Datos</div>
+            <div class="z-body">Acercamiento 1.25x directo al origen del mapa gigante.</div>
+            <div class="z-bars">
+              <div class="zbar" style="height:45%"></div>
+              <div class="zbar" style="height:78%"></div>
+              <div class="zbar" style="height:60%"></div>
+              <div class="zbar" style="height:94%"></div>
+            </div>
+          </div>
+
+          <div class="zone z-mid">
+            <div class="z-kicker">02 · BLOQUE CENTRAL DE CÁLCULO</div>
+            <div class="z-title">Motor Logarítmico</div>
+            <div class="z-body">Cruza 880 píxeles manteniendo velocidad visual uniforme.</div>
+            <div class="z-bars">
+              <div class="zbar" style="height:65%"></div>
+              <div class="zbar" style="height:90%"></div>
+              <div class="zbar" style="height:82%"></div>
+              <div class="zbar" style="height:100%"></div>
+            </div>
+          </div>
+
+          <div class="zone z-right">
+            <div class="z-kicker">03 · PANEL DE RESULTADOS</div>
+            <div class="z-title">Salida Validada</div>
+            <div class="z-body">Luego de ≥ 3 segundos, abre a plano general completo.</div>
+            <div class="z-bars">
+              <div class="zbar" style="height:70%"></div>
+              <div class="zbar" style="height:85%"></div>
+              <div class="zbar" style="height:92%"></div>
+              <div class="zbar" style="height:98%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cam2d-hud" data-layout-allow-overlap>
+        <div class="hud-bar" data-layout-allow-overlap>
+          <div class="hud-label">MUNDO 2800×1450 · ZOOM Y PANEO 2D EN VIVO</div>
+          <div id="hud-tel" class="hud-telemetry">zoom: 0.44x · cx: 1400 · cy: 700</div>
+        </div>
+
+        <div id="hud-race" class="hud-race" data-layout-allow-overlap>
+          <div class="race-title">COMPARATIVA · DURACIÓN DE ZOOM</div>
+          <div class="race-row">
+            <span>✕ Duración fija: corta lento / profunda brusca</span>
+            <div class="race-track"><div id="race-bad" class="race-fill"></div></div>
+          </div>
+          <div class="race-row">
+            <span>✓ zoomDur(z1, z2): velocidad logarítmica pareja</span>
+            <div class="race-track"><div id="race-good" class="race-fill log"></div></div>
+          </div>
+        </div>
+
+        <div class="hud-rules">
+          <span><strong>zoomDur:</strong> logarítmico</span>
+          <span><strong>Espera:</strong> ≥ 3.0s</span>
+          <span><strong>Zoom mín:</strong> ≥ 1.25x</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const world = document.querySelector("#cam2d-world");
+    const hudTel = document.querySelector("#hud-tel");
+    const race = document.querySelector("#hud-race");
+
+    const CX = 640, CY = 360;
+    const cam = { cx: 1400, cy: 620, zoom: 0.44 };
+
+    function applyCam() {
+      world.style.transform = `translate(${CX - cam.cx * cam.zoom}px, ${CY - cam.cy * cam.zoom}px) scale(${cam.zoom})`;
+      hudTel.textContent = `zoom: ${cam.zoom.toFixed(2)}x · cx: ${Math.round(cam.cx)} · cy: ${Math.round(cam.cy)}`;
+    }
+    function zoomDur(z1, z2) {
+      return gsap.utils.clamp(0.45, 1.15, 0.55 * Math.abs(Math.log(z2 / z1)) / Math.LN2);
+    }
+    applyCam();
+
+    gsap.set(race, { autoAlpha: 0, y: -16 });
+
+    // 0.2s..10s: Desde plano general gigante (0.44x) hace paneo y zoom sobre el bloque superior
+    tl.to(cam, { cx: 920, cy: 250, zoom: 0.96, duration: 4.0, ease: "power2.inOut", onUpdate: applyCam }, 1.2);
+    tl.to(cam, { cx: 1880, cy: 250, zoom: 0.96, duration: 3.6, ease: "power2.inOut", onUpdate: applyCam }, 5.8);
+
+    // 10.6s..20.5s: Muestra comparativa logarítmica y vuelve a plano general
+    tl.fromTo(race, { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, 10.6);
+    tl.fromTo(document.querySelector("#race-bad"), { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "none", immediateRender: false }, 12.2);
+    tl.fromTo(document.querySelector("#race-good"), { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "power3.inOut", immediateRender: false }, 12.2);
+    tl.to(cam, { cx: 1400, cy: 620, zoom: 0.44, duration: 1.2, ease: "power3.inOut", onUpdate: applyCam }, 16.0);
+    tl.to(race, { autoAlpha: 0, y: -12, duration: 0.4, ease: "power2.in" }, 20.3);
+
+    // 21.2s: "viajar hacia la zona izquierda de entrada" -> Llena la pantalla (1.32x sobre card de 720px!)
+    tl.to(cam, { cx: 520, cy: 710, zoom: 1.32, duration: zoomDur(0.44, 1.32), ease: "power3.inOut", onUpdate: applyCam }, 21.2);
+
+    // 24.8s: "cruzar luego hasta el bloque central de calculo"
+    tl.to(cam, { cx: 1400, cy: 710, zoom: 1.32, duration: 1.25, ease: "power3.inOut", onUpdate: applyCam }, 24.8);
+
+    // 28.2s: "y enfocar finalmente el panel de resultados"
+    tl.to(cam, { cx: 2280, cy: 710, zoom: 1.32, duration: 1.25, ease: "power3.inOut", onUpdate: applyCam }, 28.2);
+
+    // 33.5s: "para evitar que el espectador se maree..." -> Pull-out épico mostrando todo el sistema
+    tl.to(cam, { cx: 1400, cy: 520, zoom: 0.44, duration: 1.35, ease: "power3.inOut", onUpdate: applyCam }, 33.5);
+
+    // 45.1s..53.5s: Enfoque sereno final entre pausa
+    tl.to(cam, { cx: 1400, cy: 620, zoom: 0.48, duration: 2.2, ease: "power2.inOut", onUpdate: applyCam }, 45.5);
+
+    tl.to({}, { duration: 54.09 }, 0);
+    window.__timelines["scene_02_rig_2d"] = tl;
+  </script>
+</template>

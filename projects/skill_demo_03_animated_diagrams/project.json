@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_03_animated_diagrams",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 103,
+  "title": "03 · Diagramas SVG Auto-Dibujables",
+  "subtitle": "Habilidad: animated-diagrams · Arquitecturas, flujos y código paso a paso",
+  "category": "Bloque A · Visual y Cámara",
+  "description": "Esta habilidad es ideal para animar diagramas técnicos, arquitecturas cloud, pulsos de datos y recorridos de código fuente.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano con tono moderno, entusiasta y muy claro, marcando pausas breves entre cada concepto técnico",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/skill_demo_03_animated_diagrams/index.html",
+  "ttsPath": "projects/skill_demo_03_animated_diagrams/script.tts",
+  "renderPath": "renders/skill_demo_03_animated_diagrams.mp4"
+}

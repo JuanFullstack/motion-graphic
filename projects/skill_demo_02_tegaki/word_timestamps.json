@@ -1,0 +1,4069 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_ideal",
+      "startSec": 0.15,
+      "sceneDurationSec": 60.53,
+      "audioDurationSec": 60.08,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 4.34,
+          "text": "¿Para qué sirve a animar escrituras real desde fuentes comunes?",
+          "words": [
+            {
+              "word": "¿Para",
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "word": "qué",
+              "start": 0.4,
+              "end": 0.62
+            },
+            {
+              "word": "sirve",
+              "start": 0.62,
+              "end": 1.06
+            },
+            {
+              "word": "a",
+              "start": 1.06,
+              "end": 1.22
+            },
+            {
+              "word": "animar",
+              "start": 1.22,
+              "end": 1.64
+            },
+            {
+              "word": "escrituras",
+              "start": 1.64,
+              "end": 2.24
+            },
+            {
+              "word": "real",
+              "start": 2.24,
+              "end": 2.64
+            },
+            {
+              "word": "desde",
+              "start": 2.64,
+              "end": 3.18
+            },
+            {
+              "word": "fuentes",
+              "start": 3.18,
+              "end": 3.7
+            },
+            {
+              "word": "comunes?",
+              "start": 3.7,
+              "end": 4.34
+            }
+          ]
+        },
+        {
+          "start": 4.92,
+          "end": 11.3,
+          "text": "Esta habilidad es ideal para títulos caligráficos, firmas de cierre, pisarras explicativas,",
+          "words": [
+            {
+              "word": "Esta",
+              "start": 4.92,
+              "end": 5.26
+            },
+            {
+              "word": "habilidad",
+              "start": 5.26,
+              "end": 5.74
+            },
+            {
+              "word": "es",
+              "start": 5.74,
+              "end": 6.14
+            },
+            {
+              "word": "ideal",
+              "start": 6.14,
+              "end": 6.6
+            },
+            {
+              "word": "para",
+              "start": 6.6,
+              "end": 6.94
+            },
+            {
+              "word": "títulos",
+              "start": 6.94,
+              "end": 7.32
+            },
+            {
+              "word": "caligráficos,",
+              "start": 7.32,
+              "end": 8.4
+            },
+            {
+              "word": "firmas",
+              "start": 8.68,
+              "end": 8.94
+            },
+            {
+              "word": "de",
+              "start": 8.94,
+              "end": 9.08
+            },
+            {
+              "word": "cierre,",
+              "start": 9.08,
+              "end": 9.62
+            },
+            {
+              "word": "pisarras",
+              "start": 10.0,
+              "end": 10.5
+            },
+            {
+              "word": "explicativas,",
+              "start": 10.5,
+              "end": 11.3
+            }
+          ]
+        },
+        {
+          "start": 11.44,
+          "end": 17.32,
+          "text": "y anotaciones manuscritas que se dibujan sola sobre la pantalla, sin tener que trazarle",
+          "words": [
+            {
+              "word": "y",
+              "start": 11.44,
+              "end": 11.76
+            },
+            {
+              "word": "anotaciones",
+              "start": 11.76,
+              "end": 12.32
+            },
+            {
+              "word": "manuscritas",
+              "start": 12.32,
+              "end": 13.2
+            },
+            {
+              "word": "que",
+              "start": 13.2,
+              "end": 13.4
+            },
+            {
+              "word": "se",
+              "start": 13.4,
+              "end": 13.56
+            },
+            {
+              "word": "dibujan",
+              "start": 13.56,
+              "end": 14.16
+            },
+            {
+              "word": "sola",
+              "start": 14.16,
+              "end": 14.52
+            },
+            {
+              "word": "sobre",
+              "start": 14.52,
+              "end": 14.92
+            },
+            {
+              "word": "la",
+              "start": 14.92,
+              "end": 15.08
+            },
+            {
+              "word": "pantalla,",
+              "start": 15.08,
+              "end": 15.5
+            },
+            {
+              "word": "sin",
+              "start": 15.84,
+              "end": 16.08
+            },
+            {
+              "word": "tener",
+              "start": 16.08,
+              "end": 16.52
+            },
+            {
+              "word": "que",
+              "start": 16.52,
+              "end": 16.72
+            },
+            {
+              "word": "trazarle",
+              "start": 16.72,
+              "end": 17.32
+            }
+          ]
+        },
+        {
+          "start": 17.32,
+          "end": 19.22,
+          "text": "tras a mano en un programa de diseño.",
+          "words": [
+            {
+              "word": "tras",
+              "start": 17.32,
+              "end": 17.56
+            },
+            {
+              "word": "a",
+              "start": 17.56,
+              "end": 17.7
+            },
+            {
+              "word": "mano",
+              "start": 17.7,
+              "end": 18.0
+            },
+            {
+              "word": "en",
+              "start": 18.0,
+              "end": 18.2
+            },
+            {
+              "word": "un",
+              "start": 18.2,
+              "end": 18.32
+            },
+            {
+              "word": "programa",
+              "start": 18.32,
+              "end": 18.58
+            },
+            {
+              "word": "de",
+              "start": 18.58,
+              "end": 18.82
+            },
+            {
+              "word": "diseño.",
+              "start": 18.82,
+              "end": 19.22
+            }
+          ]
+        },
+        {
+          "start": 19.82,
+          "end": 26.16,
+          "text": "Normalmente, una herramienta de dibujo rápido solo logra trazar cajas, círculos o flechas",
+          "words": [
+            {
+              "word": "Normalmente,",
+              "start": 19.82,
+              "end": 20.58
+            },
+            {
+              "word": "una",
+              "start": 20.84,
+              "end": 21.04
+            },
+            {
+              "word": "herramienta",
+              "start": 21.04,
+              "end": 21.7
+            },
+            {
+              "word": "de",
+              "start": 21.7,
+              "end": 21.8
+            },
+            {
+              "word": "dibujo",
+              "start": 21.8,
+              "end": 22.2
+            },
+            {
+              "word": "rápido",
+              "start": 22.2,
+              "end": 22.6
+            },
+            {
+              "word": "solo",
+              "start": 22.6,
+              "end": 23.08
+            },
+            {
+              "word": "logra",
+              "start": 23.08,
+              "end": 23.48
+            },
+            {
+              "word": "trazar",
+              "start": 23.48,
+              "end": 23.9
+            },
+            {
+              "word": "cajas,",
+              "start": 23.9,
+              "end": 24.44
+            },
+            {
+              "word": "círculos",
+              "start": 24.98,
+              "end": 25.36
+            },
+            {
+              "word": "o",
+              "start": 25.36,
+              "end": 25.78
+            },
+            {
+              "word": "flechas",
+              "start": 25.78,
+              "end": 26.16
+            }
+          ]
+        },
+        {
+          "start": 26.16,
+          "end": 31.36,
+          "text": "geométricas, pero falla cuando queremos que una palabra completa se escriba como una",
+          "words": [
+            {
+              "word": "geométricas,",
+              "start": 26.16,
+              "end": 26.86
+            },
+            {
+              "word": "pero",
+              "start": 27.22,
+              "end": 27.38
+            },
+            {
+              "word": "falla",
+              "start": 27.38,
+              "end": 27.86
+            },
+            {
+              "word": "cuando",
+              "start": 27.86,
+              "end": 28.1
+            },
+            {
+              "word": "queremos",
+              "start": 28.1,
+              "end": 28.48
+            },
+            {
+              "word": "que",
+              "start": 28.48,
+              "end": 28.72
+            },
+            {
+              "word": "una",
+              "start": 28.72,
+              "end": 28.98
+            },
+            {
+              "word": "palabra",
+              "start": 28.98,
+              "end": 29.36
+            },
+            {
+              "word": "completa",
+              "start": 29.36,
+              "end": 30.08
+            },
+            {
+              "word": "se",
+              "start": 30.08,
+              "end": 30.4
+            },
+            {
+              "word": "escriba",
+              "start": 30.4,
+              "end": 30.84
+            },
+            {
+              "word": "como",
+              "start": 30.84,
+              "end": 31.08
+            },
+            {
+              "word": "una",
+              "start": 31.08,
+              "end": 31.36
+            }
+          ]
+        },
+        {
+          "start": 31.36,
+          "end": 32.46,
+          "text": "la piserra real.",
+          "words": [
+            {
+              "word": "la",
+              "start": 31.36,
+              "end": 31.5
+            },
+            {
+              "word": "piserra",
+              "start": 31.5,
+              "end": 32.06
+            },
+            {
+              "word": "real.",
+              "start": 32.06,
+              "end": 32.46
+            }
+          ]
+        },
+        {
+          "start": 33.02,
+          "end": 39.46,
+          "text": "Tegaki resuelve ese límite procesando directamente cualquier archivo de tipografía con un",
+          "words": [
+            {
+              "word": "Tegaki",
+              "start": 33.02,
+              "end": 33.62
+            },
+            {
+              "word": "resuelve",
+              "start": 33.62,
+              "end": 34.56
+            },
+            {
+              "word": "ese",
+              "start": 34.56,
+              "end": 34.84
+            },
+            {
+              "word": "límite",
+              "start": 34.84,
+              "end": 35.24
+            },
+            {
+              "word": "procesando",
+              "start": 35.24,
+              "end": 35.98
+            },
+            {
+              "word": "directamente",
+              "start": 35.98,
+              "end": 36.42
+            },
+            {
+              "word": "cualquier",
+              "start": 36.42,
+              "end": 37.28
+            },
+            {
+              "word": "archivo",
+              "start": 37.28,
+              "end": 38.06
+            },
+            {
+              "word": "de",
+              "start": 38.06,
+              "end": 38.2
+            },
+            {
+              "word": "tipografía",
+              "start": 38.2,
+              "end": 38.86
+            },
+            {
+              "word": "con",
+              "start": 38.86,
+              "end": 39.26
+            },
+            {
+              "word": "un",
+              "start": 39.26,
+              "end": 39.46
+            }
+          ]
+        },
+        {
+          "start": 39.46,
+          "end": 45.54,
+          "text": "motor de moldeado de texto, respetando tildes, ligaduras del español, y trazos continuos.",
+          "words": [
+            {
+              "word": "motor",
+              "start": 39.46,
+              "end": 39.8
+            },
+            {
+              "word": "de",
+              "start": 39.8,
+              "end": 39.98
+            },
+            {
+              "word": "moldeado",
+              "start": 39.98,
+              "end": 40.44
+            },
+            {
+              "word": "de",
+              "start": 40.44,
+              "end": 40.66
+            },
+            {
+              "word": "texto,",
+              "start": 40.66,
+              "end": 41.0
+            },
+            {
+              "word": "respetando",
+              "start": 41.46,
+              "end": 41.96
+            },
+            {
+              "word": "tildes,",
+              "start": 41.96,
+              "end": 42.72
+            },
+            {
+              "word": "ligaduras",
+              "start": 42.92,
+              "end": 43.34
+            },
+            {
+              "word": "del",
+              "start": 43.34,
+              "end": 43.54
+            },
+            {
+              "word": "español,",
+              "start": 43.54,
+              "end": 43.94
+            },
+            {
+              "word": "y",
+              "start": 44.28,
+              "end": 44.36
+            },
+            {
+              "word": "trazos",
+              "start": 44.36,
+              "end": 44.78
+            },
+            {
+              "word": "continuos.",
+              "start": 44.78,
+              "end": 45.54
+            }
+          ]
+        },
+        {
+          "start": 46.06,
+          "end": 51.62,
+          "text": "Es como contar con un caligrafo invisible que calca el contorno exacto de cada letra en",
+          "words": [
+            {
+              "word": "Es",
+              "start": 46.06,
+              "end": 46.28
+            },
+            {
+              "word": "como",
+              "start": 46.28,
+              "end": 46.46
+            },
+            {
+              "word": "contar",
+              "start": 46.46,
+              "end": 46.8
+            },
+            {
+              "word": "con",
+              "start": 46.8,
+              "end": 47.0
+            },
+            {
+              "word": "un",
+              "start": 47.0,
+              "end": 47.22
+            },
+            {
+              "word": "caligrafo",
+              "start": 47.22,
+              "end": 47.88
+            },
+            {
+              "word": "invisible",
+              "start": 47.88,
+              "end": 48.3
+            },
+            {
+              "word": "que",
+              "start": 48.3,
+              "end": 48.68
+            },
+            {
+              "word": "calca",
+              "start": 48.68,
+              "end": 49.16
+            },
+            {
+              "word": "el",
+              "start": 49.16,
+              "end": 49.32
+            },
+            {
+              "word": "contorno",
+              "start": 49.32,
+              "end": 49.68
+            },
+            {
+              "word": "exacto",
+              "start": 49.68,
+              "end": 50.44
+            },
+            {
+              "word": "de",
+              "start": 50.44,
+              "end": 50.54
+            },
+            {
+              "word": "cada",
+              "start": 50.54,
+              "end": 50.88
+            },
+            {
+              "word": "letra",
+              "start": 50.88,
+              "end": 51.32
+            },
+            {
+              "word": "en",
+              "start": 51.32,
+              "end": 51.62
+            }
+          ]
+        },
+        {
+          "start": 51.62,
+          "end": 53.26,
+          "text": "el orden natural de escritura.",
+          "words": [
+            {
+              "word": "el",
+              "start": 51.62,
+              "end": 51.76
+            },
+            {
+              "word": "orden",
+              "start": 51.76,
+              "end": 52.12
+            },
+            {
+              "word": "natural",
+              "start": 52.12,
+              "end": 52.56
+            },
+            {
+              "word": "de",
+              "start": 52.56,
+              "end": 52.78
+            },
+            {
+              "word": "escritura.",
+              "start": 52.78,
+              "end": 53.26
+            }
+          ]
+        },
+        {
+          "start": 53.26,
+          "end": 59.54,
+          "text": "Por eso, puedes pasar de una simple frase estática a una firma viva en cuestión de segundos.",
+          "words": [
+            {
+              "word": "Por",
+              "start": 53.26,
+              "end": 54.02
+            },
+            {
+              "word": "eso,",
+              "start": 54.02,
+              "end": 54.28
+            },
+            {
+              "word": "puedes",
+              "start": 54.46,
+              "end": 54.64
+            },
+            {
+              "word": "pasar",
+              "start": 54.64,
+              "end": 54.98
+            },
+            {
+              "word": "de",
+              "start": 54.98,
+              "end": 55.12
+            },
+            {
+              "word": "una",
+              "start": 55.12,
+              "end": 55.3
+            },
+            {
+              "word": "simple",
+              "start": 55.3,
+              "end": 55.78
+            },
+            {
+              "word": "frase",
+              "start": 55.78,
+              "end": 56.1
+            },
+            {
+              "word": "estática",
+              "start": 56.1,
+              "end": 56.68
+            },
+            {
+              "word": "a",
+              "start": 56.68,
+              "end": 56.98
+            },
+            {
+              "word": "una",
+              "start": 56.98,
+              "end": 57.18
+            },
+            {
+              "word": "firma",
+              "start": 57.18,
+              "end": 57.68
+            },
+            {
+              "word": "viva",
+              "start": 57.68,
+              "end": 58.12
+            },
+            {
+              "word": "en",
+              "start": 58.12,
+              "end": 58.4
+            },
+            {
+              "word": "cuestión",
+              "start": 58.4,
+              "end": 58.88
+            },
+            {
+              "word": "de",
+              "start": 58.88,
+              "end": 59.12
+            },
+            {
+              "word": "segundos.",
+              "start": 59.12,
+              "end": 59.54
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "¿Para",
+          "start": 0.0,
+          "end": 0.4
+        },
+        {
+          "word": "qué",
+          "start": 0.4,
+          "end": 0.62
+        },
+        {
+          "word": "sirve",
+          "start": 0.62,
+          "end": 1.06
+        },
+        {
+          "word": "a",
+          "start": 1.06,
+          "end": 1.22
+        },
+        {
+          "word": "animar",
+          "start": 1.22,
+          "end": 1.64
+        },
+        {
+          "word": "escrituras",
+          "start": 1.64,
+          "end": 2.24
+        },
+        {
+          "word": "real",
+          "start": 2.24,
+          "end": 2.64
+        },
+        {
+          "word": "desde",
+          "start": 2.64,
+          "end": 3.18
+        },
+        {
+          "word": "fuentes",
+          "start": 3.18,
+          "end": 3.7
+        },
+        {
+          "word": "comunes?",
+          "start": 3.7,
+          "end": 4.34
+        },
+        {
+          "word": "Esta",
+          "start": 4.92,
+          "end": 5.26
+        },
+        {
+          "word": "habilidad",
+          "start": 5.26,
+          "end": 5.74
+        },
+        {
+          "word": "es",
+          "start": 5.74,
+          "end": 6.14
+        },
+        {
+          "word": "ideal",
+          "start": 6.14,
+          "end": 6.6
+        },
+        {
+          "word": "para",
+          "start": 6.6,
+          "end": 6.94
+        },
+        {
+          "word": "títulos",
+          "start": 6.94,
+          "end": 7.32
+        },
+        {
+          "word": "caligráficos,",
+          "start": 7.32,
+          "end": 8.4
+        },
+        {
+          "word": "firmas",
+          "start": 8.68,
+          "end": 8.94
+        },
+        {
+          "word": "de",
+          "start": 8.94,
+          "end": 9.08
+        },
+        {
+          "word": "cierre,",
+          "start": 9.08,
+          "end": 9.62
+        },
+        {
+          "word": "pisarras",
+          "start": 10.0,
+          "end": 10.5
+        },
+        {
+          "word": "explicativas,",
+          "start": 10.5,
+          "end": 11.3
+        },
+        {
+          "word": "y",
+          "start": 11.44,
+          "end": 11.76
+        },
+        {
+          "word": "anotaciones",
+          "start": 11.76,
+          "end": 12.32
+        },
+        {
+          "word": "manuscritas",
+          "start": 12.32,
+          "end": 13.2
+        },
+        {
+          "word": "que",
+          "start": 13.2,
+          "end": 13.4
+        },
+        {
+          "word": "se",
+          "start": 13.4,
+          "end": 13.56
+        },
+        {
+          "word": "dibujan",
+          "start": 13.56,
+          "end": 14.16
+        },
+        {
+          "word": "sola",
+          "start": 14.16,
+          "end": 14.52
+        },
+        {
+          "word": "sobre",
+          "start": 14.52,
+          "end": 14.92
+        },
+        {
+          "word": "la",
+          "start": 14.92,
+          "end": 15.08
+        },
+        {
+          "word": "pantalla,",
+          "start": 15.08,
+          "end": 15.5
+        },
+        {
+          "word": "sin",
+          "start": 15.84,
+          "end": 16.08
+        },
+        {
+          "word": "tener",
+          "start": 16.08,
+          "end": 16.52
+        },
+        {
+          "word": "que",
+          "start": 16.52,
+          "end": 16.72
+        },
+        {
+          "word": "trazarle",
+          "start": 16.72,
+          "end": 17.32
+        },
+        {
+          "word": "tras",
+          "start": 17.32,
+          "end": 17.56
+        },
+        {
+          "word": "a",
+          "start": 17.56,
+          "end": 17.7
+        },
+        {
+          "word": "mano",
+          "start": 17.7,
+          "end": 18.0
+        },
+        {
+          "word": "en",
+          "start": 18.0,
+          "end": 18.2
+        },
+        {
+          "word": "un",
+          "start": 18.2,
+          "end": 18.32
+        },
+        {
+          "word": "programa",
+          "start": 18.32,
+          "end": 18.58
+        },
+        {
+          "word": "de",
+          "start": 18.58,
+          "end": 18.82
+        },
+        {
+          "word": "diseño.",
+          "start": 18.82,
+          "end": 19.22
+        },
+        {
+          "word": "Normalmente,",
+          "start": 19.82,
+          "end": 20.58
+        },
+        {
+          "word": "una",
+          "start": 20.84,
+          "end": 21.04
+        },
+        {
+          "word": "herramienta",
+          "start": 21.04,
+          "end": 21.7
+        },
+        {
+          "word": "de",
+          "start": 21.7,
+          "end": 21.8
+        },
+        {
+          "word": "dibujo",
+          "start": 21.8,
+          "end": 22.2
+        },
+        {
+          "word": "rápido",
+          "start": 22.2,
+          "end": 22.6
+        },
+        {
+          "word": "solo",
+          "start": 22.6,
+          "end": 23.08
+        },
+        {
+          "word": "logra",
+          "start": 23.08,
+          "end": 23.48
+        },
+        {
+          "word": "trazar",
+          "start": 23.48,
+          "end": 23.9
+        },
+        {
+          "word": "cajas,",
+          "start": 23.9,
+          "end": 24.44
+        },
+        {
+          "word": "círculos",
+          "start": 24.98,
+          "end": 25.36
+        },
+        {
+          "word": "o",
+          "start": 25.36,
+          "end": 25.78
+        },
+        {
+          "word": "flechas",
+          "start": 25.78,
+          "end": 26.16
+        },
+        {
+          "word": "geométricas,",
+          "start": 26.16,
+          "end": 26.86
+        },
+        {
+          "word": "pero",
+          "start": 27.22,
+          "end": 27.38
+        },
+        {
+          "word": "falla",
+          "start": 27.38,
+          "end": 27.86
+        },
+        {
+          "word": "cuando",
+          "start": 27.86,
+          "end": 28.1
+        },
+        {
+          "word": "queremos",
+          "start": 28.1,
+          "end": 28.48
+        },
+        {
+          "word": "que",
+          "start": 28.48,
+          "end": 28.72
+        },
+        {
+          "word": "una",
+          "start": 28.72,
+          "end": 28.98
+        },
+        {
+          "word": "palabra",
+          "start": 28.98,
+          "end": 29.36
+        },
+        {
+          "word": "completa",
+          "start": 29.36,
+          "end": 30.08
+        },
+        {
+          "word": "se",
+          "start": 30.08,
+          "end": 30.4
+        },
+        {
+          "word": "escriba",
+          "start": 30.4,
+          "end": 30.84
+        },
+        {
+          "word": "como",
+          "start": 30.84,
+          "end": 31.08
+        },
+        {
+          "word": "una",
+          "start": 31.08,
+          "end": 31.36
+        },
+        {
+          "word": "la",
+          "start": 31.36,
+          "end": 31.5
+        },
+        {
+          "word": "piserra",
+          "start": 31.5,
+          "end": 32.06
+        },
+        {
+          "word": "real.",
+          "start": 32.06,
+          "end": 32.46
+        },
+        {
+          "word": "Tegaki",
+          "start": 33.02,
+          "end": 33.62
+        },
+        {
+          "word": "resuelve",
+          "start": 33.62,
+          "end": 34.56
+        },
+        {
+          "word": "ese",
+          "start": 34.56,
+          "end": 34.84
+        },
+        {
+          "word": "límite",
+          "start": 34.84,
+          "end": 35.24
+        },
+        {
+          "word": "procesando",
+          "start": 35.24,
+          "end": 35.98
+        },
+        {
+          "word": "directamente",
+          "start": 35.98,
+          "end": 36.42
+        },
+        {
+          "word": "cualquier",
+          "start": 36.42,
+          "end": 37.28
+        },
+        {
+          "word": "archivo",
+          "start": 37.28,
+          "end": 38.06
+        },
+        {
+          "word": "de",
+          "start": 38.06,
+          "end": 38.2
+        },
+        {
+          "word": "tipografía",
+          "start": 38.2,
+          "end": 38.86
+        },
+        {
+          "word": "con",
+          "start": 38.86,
+          "end": 39.26
+        },
+        {
+          "word": "un",
+          "start": 39.26,
+          "end": 39.46
+        },
+        {
+          "word": "motor",
+          "start": 39.46,
+          "end": 39.8
+        },
+        {
+          "word": "de",
+          "start": 39.8,
+          "end": 39.98
+        },
+        {
+          "word": "moldeado",
+          "start": 39.98,
+          "end": 40.44
+        },
+        {
+          "word": "de",
+          "start": 40.44,
+          "end": 40.66
+        },
+        {
+          "word": "texto,",
+          "start": 40.66,
+          "end": 41.0
+        },
+        {
+          "word": "respetando",
+          "start": 41.46,
+          "end": 41.96
+        },
+        {
+          "word": "tildes,",
+          "start": 41.96,
+          "end": 42.72
+        },
+        {
+          "word": "ligaduras",
+          "start": 42.92,
+          "end": 43.34
+        },
+        {
+          "word": "del",
+          "start": 43.34,
+          "end": 43.54
+        },
+        {
+          "word": "español,",
+          "start": 43.54,
+          "end": 43.94
+        },
+        {
+          "word": "y",
+          "start": 44.28,
+          "end": 44.36
+        },
+        {
+          "word": "trazos",
+          "start": 44.36,
+          "end": 44.78
+        },
+        {
+          "word": "continuos.",
+          "start": 44.78,
+          "end": 45.54
+        },
+        {
+          "word": "Es",
+          "start": 46.06,
+          "end": 46.28
+        },
+        {
+          "word": "como",
+          "start": 46.28,
+          "end": 46.46
+        },
+        {
+          "word": "contar",
+          "start": 46.46,
+          "end": 46.8
+        },
+        {
+          "word": "con",
+          "start": 46.8,
+          "end": 47.0
+        },
+        {
+          "word": "un",
+          "start": 47.0,
+          "end": 47.22
+        },
+        {
+          "word": "caligrafo",
+          "start": 47.22,
+          "end": 47.88
+        },
+        {
+          "word": "invisible",
+          "start": 47.88,
+          "end": 48.3
+        },
+        {
+          "word": "que",
+          "start": 48.3,
+          "end": 48.68
+        },
+        {
+          "word": "calca",
+          "start": 48.68,
+          "end": 49.16
+        },
+        {
+          "word": "el",
+          "start": 49.16,
+          "end": 49.32
+        },
+        {
+          "word": "contorno",
+          "start": 49.32,
+          "end": 49.68
+        },
+        {
+          "word": "exacto",
+          "start": 49.68,
+          "end": 50.44
+        },
+        {
+          "word": "de",
+          "start": 50.44,
+          "end": 50.54
+        },
+        {
+          "word": "cada",
+          "start": 50.54,
+          "end": 50.88
+        },
+        {
+          "word": "letra",
+          "start": 50.88,
+          "end": 51.32
+        },
+        {
+          "word": "en",
+          "start": 51.32,
+          "end": 51.62
+        },
+        {
+          "word": "el",
+          "start": 51.62,
+          "end": 51.76
+        },
+        {
+          "word": "orden",
+          "start": 51.76,
+          "end": 52.12
+        },
+        {
+          "word": "natural",
+          "start": 52.12,
+          "end": 52.56
+        },
+        {
+          "word": "de",
+          "start": 52.56,
+          "end": 52.78
+        },
+        {
+          "word": "escritura.",
+          "start": 52.78,
+          "end": 53.26
+        },
+        {
+          "word": "Por",
+          "start": 53.26,
+          "end": 54.02
+        },
+        {
+          "word": "eso,",
+          "start": 54.02,
+          "end": 54.28
+        },
+        {
+          "word": "puedes",
+          "start": 54.46,
+          "end": 54.64
+        },
+        {
+          "word": "pasar",
+          "start": 54.64,
+          "end": 54.98
+        },
+        {
+          "word": "de",
+          "start": 54.98,
+          "end": 55.12
+        },
+        {
+          "word": "una",
+          "start": 55.12,
+          "end": 55.3
+        },
+        {
+          "word": "simple",
+          "start": 55.3,
+          "end": 55.78
+        },
+        {
+          "word": "frase",
+          "start": 55.78,
+          "end": 56.1
+        },
+        {
+          "word": "estática",
+          "start": 56.1,
+          "end": 56.68
+        },
+        {
+          "word": "a",
+          "start": 56.68,
+          "end": 56.98
+        },
+        {
+          "word": "una",
+          "start": 56.98,
+          "end": 57.18
+        },
+        {
+          "word": "firma",
+          "start": 57.18,
+          "end": 57.68
+        },
+        {
+          "word": "viva",
+          "start": 57.68,
+          "end": 58.12
+        },
+        {
+          "word": "en",
+          "start": 58.12,
+          "end": 58.4
+        },
+        {
+          "word": "cuestión",
+          "start": 58.4,
+          "end": 58.88
+        },
+        {
+          "word": "de",
+          "start": 58.88,
+          "end": 59.12
+        },
+        {
+          "word": "segundos.",
+          "start": 59.12,
+          "end": 59.54
+        }
+      ]
+    },
+    {
+      "id": "scene_02_trazo_vivo",
+      "startSec": 60.68,
+      "sceneDurationSec": 51.29,
+      "audioDurationSec": 50.84,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.38,
+          "text": "Dos estilos de trazo funcionando en tiempo real.",
+          "words": [
+            {
+              "word": "Dos",
+              "start": 0.0,
+              "end": 0.58
+            },
+            {
+              "word": "estilos",
+              "start": 0.58,
+              "end": 0.98
+            },
+            {
+              "word": "de",
+              "start": 0.98,
+              "end": 1.22
+            },
+            {
+              "word": "trazo",
+              "start": 1.22,
+              "end": 1.54
+            },
+            {
+              "word": "funcionando",
+              "start": 1.54,
+              "end": 2.34
+            },
+            {
+              "word": "en",
+              "start": 2.34,
+              "end": 2.52
+            },
+            {
+              "word": "tiempo",
+              "start": 2.52,
+              "end": 2.94
+            },
+            {
+              "word": "real.",
+              "start": 2.94,
+              "end": 3.38
+            }
+          ]
+        },
+        {
+          "start": 4.06,
+          "end": 9.34,
+          "text": "Veamos en pantalla dos maneras concretas de aprovechar este sistema según el estilo del video.",
+          "words": [
+            {
+              "word": "Veamos",
+              "start": 4.06,
+              "end": 4.34
+            },
+            {
+              "word": "en",
+              "start": 4.34,
+              "end": 4.52
+            },
+            {
+              "word": "pantalla",
+              "start": 4.52,
+              "end": 4.88
+            },
+            {
+              "word": "dos",
+              "start": 4.88,
+              "end": 5.32
+            },
+            {
+              "word": "maneras",
+              "start": 5.32,
+              "end": 5.74
+            },
+            {
+              "word": "concretas",
+              "start": 5.74,
+              "end": 6.36
+            },
+            {
+              "word": "de",
+              "start": 6.36,
+              "end": 6.52
+            },
+            {
+              "word": "aprovechar",
+              "start": 6.52,
+              "end": 6.98
+            },
+            {
+              "word": "este",
+              "start": 6.98,
+              "end": 7.46
+            },
+            {
+              "word": "sistema",
+              "start": 7.46,
+              "end": 7.92
+            },
+            {
+              "word": "según",
+              "start": 7.92,
+              "end": 8.36
+            },
+            {
+              "word": "el",
+              "start": 8.36,
+              "end": 8.58
+            },
+            {
+              "word": "estilo",
+              "start": 8.58,
+              "end": 8.84
+            },
+            {
+              "word": "del",
+              "start": 8.84,
+              "end": 9.1
+            },
+            {
+              "word": "video.",
+              "start": 9.1,
+              "end": 9.34
+            }
+          ]
+        },
+        {
+          "start": 10.12,
+          "end": 14.1,
+          "text": "Arriba, tenemos una fuente cursiva gruesa con textura de marcador,",
+          "words": [
+            {
+              "word": "Arriba,",
+              "start": 10.12,
+              "end": 10.64
+            },
+            {
+              "word": "tenemos",
+              "start": 10.86,
+              "end": 11.06
+            },
+            {
+              "word": "una",
+              "start": 11.06,
+              "end": 11.34
+            },
+            {
+              "word": "fuente",
+              "start": 11.34,
+              "end": 11.66
+            },
+            {
+              "word": "cursiva",
+              "start": 11.66,
+              "end": 12.22
+            },
+            {
+              "word": "gruesa",
+              "start": 12.22,
+              "end": 12.74
+            },
+            {
+              "word": "con",
+              "start": 12.74,
+              "end": 13.0
+            },
+            {
+              "word": "textura",
+              "start": 13.0,
+              "end": 13.5
+            },
+            {
+              "word": "de",
+              "start": 13.5,
+              "end": 13.64
+            },
+            {
+              "word": "marcador,",
+              "start": 13.64,
+              "end": 14.1
+            }
+          ]
+        },
+        {
+          "start": 14.48,
+          "end": 21.12,
+          "text": "donde el motor recorta cada trazo dentro de la silueta de la letra para conservar el grosor original del pincel.",
+          "words": [
+            {
+              "word": "donde",
+              "start": 14.48,
+              "end": 14.72
+            },
+            {
+              "word": "el",
+              "start": 14.72,
+              "end": 14.92
+            },
+            {
+              "word": "motor",
+              "start": 14.92,
+              "end": 15.18
+            },
+            {
+              "word": "recorta",
+              "start": 15.18,
+              "end": 15.7
+            },
+            {
+              "word": "cada",
+              "start": 15.7,
+              "end": 16.2
+            },
+            {
+              "word": "trazo",
+              "start": 16.2,
+              "end": 16.62
+            },
+            {
+              "word": "dentro",
+              "start": 16.62,
+              "end": 17.06
+            },
+            {
+              "word": "de",
+              "start": 17.06,
+              "end": 17.24
+            },
+            {
+              "word": "la",
+              "start": 17.24,
+              "end": 17.38
+            },
+            {
+              "word": "silueta",
+              "start": 17.38,
+              "end": 17.88
+            },
+            {
+              "word": "de",
+              "start": 17.88,
+              "end": 18.04
+            },
+            {
+              "word": "la",
+              "start": 18.04,
+              "end": 18.18
+            },
+            {
+              "word": "letra",
+              "start": 18.18,
+              "end": 18.48
+            },
+            {
+              "word": "para",
+              "start": 18.48,
+              "end": 18.76
+            },
+            {
+              "word": "conservar",
+              "start": 18.76,
+              "end": 19.34
+            },
+            {
+              "word": "el",
+              "start": 19.34,
+              "end": 19.52
+            },
+            {
+              "word": "grosor",
+              "start": 19.52,
+              "end": 20.0
+            },
+            {
+              "word": "original",
+              "start": 20.0,
+              "end": 20.4
+            },
+            {
+              "word": "del",
+              "start": 20.4,
+              "end": 20.72
+            },
+            {
+              "word": "pincel.",
+              "start": 20.72,
+              "end": 21.12
+            }
+          ]
+        },
+        {
+          "start": 21.82,
+          "end": 25.94,
+          "text": "Abajo, en cambio, vemos una fuente de línea única, estilo plotter,",
+          "words": [
+            {
+              "word": "Abajo,",
+              "start": 21.82,
+              "end": 22.32
+            },
+            {
+              "word": "en",
+              "start": 22.5,
+              "end": 22.56
+            },
+            {
+              "word": "cambio,",
+              "start": 22.56,
+              "end": 22.9
+            },
+            {
+              "word": "vemos",
+              "start": 23.26,
+              "end": 23.4
+            },
+            {
+              "word": "una",
+              "start": 23.4,
+              "end": 23.64
+            },
+            {
+              "word": "fuente",
+              "start": 23.64,
+              "end": 23.98
+            },
+            {
+              "word": "de",
+              "start": 23.98,
+              "end": 24.14
+            },
+            {
+              "word": "línea",
+              "start": 24.14,
+              "end": 24.4
+            },
+            {
+              "word": "única,",
+              "start": 24.4,
+              "end": 24.86
+            },
+            {
+              "word": "estilo",
+              "start": 25.16,
+              "end": 25.44
+            },
+            {
+              "word": "plotter,",
+              "start": 25.44,
+              "end": 25.94
+            }
+          ]
+        },
+        {
+          "start": 25.94,
+          "end": 31.5,
+          "text": "pensada para simulaciones técnicas o apuntes finos con aspecto de la pizarra sobre papel.",
+          "words": [
+            {
+              "word": "pensada",
+              "start": 25.94,
+              "end": 26.78
+            },
+            {
+              "word": "para",
+              "start": 26.78,
+              "end": 27.0
+            },
+            {
+              "word": "simulaciones",
+              "start": 27.0,
+              "end": 27.66
+            },
+            {
+              "word": "técnicas",
+              "start": 27.66,
+              "end": 28.28
+            },
+            {
+              "word": "o",
+              "start": 28.28,
+              "end": 28.58
+            },
+            {
+              "word": "apuntes",
+              "start": 28.58,
+              "end": 29.14
+            },
+            {
+              "word": "finos",
+              "start": 29.14,
+              "end": 29.54
+            },
+            {
+              "word": "con",
+              "start": 29.54,
+              "end": 29.74
+            },
+            {
+              "word": "aspecto",
+              "start": 29.74,
+              "end": 30.28
+            },
+            {
+              "word": "de",
+              "start": 30.28,
+              "end": 30.36
+            },
+            {
+              "word": "la",
+              "start": 30.36,
+              "end": 30.48
+            },
+            {
+              "word": "pizarra",
+              "start": 30.48,
+              "end": 30.96
+            },
+            {
+              "word": "sobre",
+              "start": 30.96,
+              "end": 31.18
+            },
+            {
+              "word": "papel.",
+              "start": 31.18,
+              "end": 31.5
+            }
+          ]
+        },
+        {
+          "start": 32.22,
+          "end": 35.12,
+          "text": "Para que el render cuadro por cuadro sea exacto,",
+          "words": [
+            {
+              "word": "Para",
+              "start": 32.22,
+              "end": 32.5
+            },
+            {
+              "word": "que",
+              "start": 32.5,
+              "end": 32.68
+            },
+            {
+              "word": "el",
+              "start": 32.68,
+              "end": 32.82
+            },
+            {
+              "word": "render",
+              "start": 32.82,
+              "end": 33.06
+            },
+            {
+              "word": "cuadro",
+              "start": 33.06,
+              "end": 33.64
+            },
+            {
+              "word": "por",
+              "start": 33.64,
+              "end": 33.82
+            },
+            {
+              "word": "cuadro",
+              "start": 33.82,
+              "end": 34.22
+            },
+            {
+              "word": "sea",
+              "start": 34.22,
+              "end": 34.48
+            },
+            {
+              "word": "exacto,",
+              "start": 34.48,
+              "end": 35.12
+            }
+          ]
+        },
+        {
+          "start": 35.44,
+          "end": 38.08,
+          "text": "generamos el gráfico vectorial en modo estático,",
+          "words": [
+            {
+              "word": "generamos",
+              "start": 35.44,
+              "end": 35.8
+            },
+            {
+              "word": "el",
+              "start": 35.8,
+              "end": 36.02
+            },
+            {
+              "word": "gráfico",
+              "start": 36.02,
+              "end": 36.46
+            },
+            {
+              "word": "vectorial",
+              "start": 36.46,
+              "end": 36.94
+            },
+            {
+              "word": "en",
+              "start": 36.94,
+              "end": 37.2
+            },
+            {
+              "word": "modo",
+              "start": 37.2,
+              "end": 37.46
+            },
+            {
+              "word": "estático,",
+              "start": 37.46,
+              "end": 38.08
+            }
+          ]
+        },
+        {
+          "start": 38.48,
+          "end": 42.96,
+          "text": "y luego animamos el desplazamiento de cada trazo con la línea de tiempo principal.",
+          "words": [
+            {
+              "word": "y",
+              "start": 38.48,
+              "end": 38.6
+            },
+            {
+              "word": "luego",
+              "start": 38.6,
+              "end": 38.84
+            },
+            {
+              "word": "animamos",
+              "start": 38.84,
+              "end": 39.52
+            },
+            {
+              "word": "el",
+              "start": 39.52,
+              "end": 39.7
+            },
+            {
+              "word": "desplazamiento",
+              "start": 39.7,
+              "end": 40.3
+            },
+            {
+              "word": "de",
+              "start": 40.3,
+              "end": 40.58
+            },
+            {
+              "word": "cada",
+              "start": 40.58,
+              "end": 40.9
+            },
+            {
+              "word": "trazo",
+              "start": 40.9,
+              "end": 41.3
+            },
+            {
+              "word": "con",
+              "start": 41.3,
+              "end": 41.56
+            },
+            {
+              "word": "la",
+              "start": 41.56,
+              "end": 41.7
+            },
+            {
+              "word": "línea",
+              "start": 41.7,
+              "end": 41.96
+            },
+            {
+              "word": "de",
+              "start": 41.96,
+              "end": 42.16
+            },
+            {
+              "word": "tiempo",
+              "start": 42.16,
+              "end": 42.46
+            },
+            {
+              "word": "principal.",
+              "start": 42.46,
+              "end": 42.96
+            }
+          ]
+        },
+        {
+          "start": 43.58,
+          "end": 50.46,
+          "text": "Así, logramos que el inicio y el final de cada palabra caigan exactamente en el segundo en que la voz la pronuncia.",
+          "words": [
+            {
+              "word": "Así,",
+              "start": 43.58,
+              "end": 43.98
+            },
+            {
+              "word": "logramos",
+              "start": 44.18,
+              "end": 44.6
+            },
+            {
+              "word": "que",
+              "start": 44.6,
+              "end": 44.72
+            },
+            {
+              "word": "el",
+              "start": 44.72,
+              "end": 44.84
+            },
+            {
+              "word": "inicio",
+              "start": 44.84,
+              "end": 45.3
+            },
+            {
+              "word": "y",
+              "start": 45.3,
+              "end": 45.48
+            },
+            {
+              "word": "el",
+              "start": 45.48,
+              "end": 45.6
+            },
+            {
+              "word": "final",
+              "start": 45.6,
+              "end": 45.88
+            },
+            {
+              "word": "de",
+              "start": 45.88,
+              "end": 46.1
+            },
+            {
+              "word": "cada",
+              "start": 46.1,
+              "end": 46.4
+            },
+            {
+              "word": "palabra",
+              "start": 46.4,
+              "end": 46.82
+            },
+            {
+              "word": "caigan",
+              "start": 46.82,
+              "end": 47.36
+            },
+            {
+              "word": "exactamente",
+              "start": 47.36,
+              "end": 48.16
+            },
+            {
+              "word": "en",
+              "start": 48.16,
+              "end": 48.6
+            },
+            {
+              "word": "el",
+              "start": 48.6,
+              "end": 48.74
+            },
+            {
+              "word": "segundo",
+              "start": 48.74,
+              "end": 49.12
+            },
+            {
+              "word": "en",
+              "start": 49.12,
+              "end": 49.34
+            },
+            {
+              "word": "que",
+              "start": 49.34,
+              "end": 49.48
+            },
+            {
+              "word": "la",
+              "start": 49.48,
+              "end": 49.6
+            },
+            {
+              "word": "voz",
+              "start": 49.6,
+              "end": 49.78
+            },
+            {
+              "word": "la",
+              "start": 49.78,
+              "end": 49.96
+            },
+            {
+              "word": "pronuncia.",
+              "start": 49.96,
+              "end": 50.46
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Dos",
+          "start": 0.0,
+          "end": 0.58
+        },
+        {
+          "word": "estilos",
+          "start": 0.58,
+          "end": 0.98
+        },
+        {
+          "word": "de",
+          "start": 0.98,
+          "end": 1.22
+        },
+        {
+          "word": "trazo",
+          "start": 1.22,
+          "end": 1.54
+        },
+        {
+          "word": "funcionando",
+          "start": 1.54,
+          "end": 2.34
+        },
+        {
+          "word": "en",
+          "start": 2.34,
+          "end": 2.52
+        },
+        {
+          "word": "tiempo",
+          "start": 2.52,
+          "end": 2.94
+        },
+        {
+          "word": "real.",
+          "start": 2.94,
+          "end": 3.38
+        },
+        {
+          "word": "Veamos",
+          "start": 4.06,
+          "end": 4.34
+        },
+        {
+          "word": "en",
+          "start": 4.34,
+          "end": 4.52
+        },
+        {
+          "word": "pantalla",
+          "start": 4.52,
+          "end": 4.88
+        },
+        {
+          "word": "dos",
+          "start": 4.88,
+          "end": 5.32
+        },
+        {
+          "word": "maneras",
+          "start": 5.32,
+          "end": 5.74
+        },
+        {
+          "word": "concretas",
+          "start": 5.74,
+          "end": 6.36
+        },
+        {
+          "word": "de",
+          "start": 6.36,
+          "end": 6.52
+        },
+        {
+          "word": "aprovechar",
+          "start": 6.52,
+          "end": 6.98
+        },
+        {
+          "word": "este",
+          "start": 6.98,
+          "end": 7.46
+        },
+        {
+          "word": "sistema",
+          "start": 7.46,
+          "end": 7.92
+        },
+        {
+          "word": "según",
+          "start": 7.92,
+          "end": 8.36
+        },
+        {
+          "word": "el",
+          "start": 8.36,
+          "end": 8.58
+        },
+        {
+          "word": "estilo",
+          "start": 8.58,
+          "end": 8.84
+        },
+        {
+          "word": "del",
+          "start": 8.84,
+          "end": 9.1
+        },
+        {
+          "word": "video.",
+          "start": 9.1,
+          "end": 9.34
+        },
+        {
+          "word": "Arriba,",
+          "start": 10.12,
+          "end": 10.64
+        },
+        {
+          "word": "tenemos",
+          "start": 10.86,
+          "end": 11.06
+        },
+        {
+          "word": "una",
+          "start": 11.06,
+          "end": 11.34
+        },
+        {
+          "word": "fuente",
+          "start": 11.34,
+          "end": 11.66
+        },
+        {
+          "word": "cursiva",
+          "start": 11.66,
+          "end": 12.22
+        },
+        {
+          "word": "gruesa",
+          "start": 12.22,
+          "end": 12.74
+        },
+        {
+          "word": "con",
+          "start": 12.74,
+          "end": 13.0
+        },
+        {
+          "word": "textura",
+          "start": 13.0,
+          "end": 13.5
+        },
+        {
+          "word": "de",
+          "start": 13.5,
+          "end": 13.64
+        },
+        {
+          "word": "marcador,",
+          "start": 13.64,
+          "end": 14.1
+        },
+        {
+          "word": "donde",
+          "start": 14.48,
+          "end": 14.72
+        },
+        {
+          "word": "el",
+          "start": 14.72,
+          "end": 14.92
+        },
+        {
+          "word": "motor",
+          "start": 14.92,
+          "end": 15.18
+        },
+        {
+          "word": "recorta",
+          "start": 15.18,
+          "end": 15.7
+        },
+        {
+          "word": "cada",
+          "start": 15.7,
+          "end": 16.2
+        },
+        {
+          "word": "trazo",
+          "start": 16.2,
+          "end": 16.62
+        },
+        {
+          "word": "dentro",
+          "start": 16.62,
+          "end": 17.06
+        },
+        {
+          "word": "de",
+          "start": 17.06,
+          "end": 17.24
+        },
+        {
+          "word": "la",
+          "start": 17.24,
+          "end": 17.38
+        },
+        {
+          "word": "silueta",
+          "start": 17.38,
+          "end": 17.88
+        },
+        {
+          "word": "de",
+          "start": 17.88,
+          "end": 18.04
+        },
+        {
+          "word": "la",
+          "start": 18.04,
+          "end": 18.18
+        },
+        {
+          "word": "letra",
+          "start": 18.18,
+          "end": 18.48
+        },
+        {
+          "word": "para",
+          "start": 18.48,
+          "end": 18.76
+        },
+        {
+          "word": "conservar",
+          "start": 18.76,
+          "end": 19.34
+        },
+        {
+          "word": "el",
+          "start": 19.34,
+          "end": 19.52
+        },
+        {
+          "word": "grosor",
+          "start": 19.52,
+          "end": 20.0
+        },
+        {
+          "word": "original",
+          "start": 20.0,
+          "end": 20.4
+        },
+        {
+          "word": "del",
+          "start": 20.4,
+          "end": 20.72
+        },
+        {
+          "word": "pincel.",
+          "start": 20.72,
+          "end": 21.12
+        },
+        {
+          "word": "Abajo,",
+          "start": 21.82,
+          "end": 22.32
+        },
+        {
+          "word": "en",
+          "start": 22.5,
+          "end": 22.56
+        },
+        {
+          "word": "cambio,",
+          "start": 22.56,
+          "end": 22.9
+        },
+        {
+          "word": "vemos",
+          "start": 23.26,
+          "end": 23.4
+        },
+        {
+          "word": "una",
+          "start": 23.4,
+          "end": 23.64
+        },
+        {
+          "word": "fuente",
+          "start": 23.64,
+          "end": 23.98
+        },
+        {
+          "word": "de",
+          "start": 23.98,
+          "end": 24.14
+        },
+        {
+          "word": "línea",
+          "start": 24.14,
+          "end": 24.4
+        },
+        {
+          "word": "única,",
+          "start": 24.4,
+          "end": 24.86
+        },
+        {
+          "word": "estilo",
+          "start": 25.16,
+          "end": 25.44
+        },
+        {
+          "word": "plotter,",
+          "start": 25.44,
+          "end": 25.94
+        },
+        {
+          "word": "pensada",
+          "start": 25.94,
+          "end": 26.78
+        },
+        {
+          "word": "para",
+          "start": 26.78,
+          "end": 27.0
+        },
+        {
+          "word": "simulaciones",
+          "start": 27.0,
+          "end": 27.66
+        },
+        {
+          "word": "técnicas",
+          "start": 27.66,
+          "end": 28.28
+        },
+        {
+          "word": "o",
+          "start": 28.28,
+          "end": 28.58
+        },
+        {
+          "word": "apuntes",
+          "start": 28.58,
+          "end": 29.14
+        },
+        {
+          "word": "finos",
+          "start": 29.14,
+          "end": 29.54
+        },
+        {
+          "word": "con",
+          "start": 29.54,
+          "end": 29.74
+        },
+        {
+          "word": "aspecto",
+          "start": 29.74,
+          "end": 30.28
+        },
+        {
+          "word": "de",
+          "start": 30.28,
+          "end": 30.36
+        },
+        {
+          "word": "la",
+          "start": 30.36,
+          "end": 30.48
+        },
+        {
+          "word": "pizarra",
+          "start": 30.48,
+          "end": 30.96
+        },
+        {
+          "word": "sobre",
+          "start": 30.96,
+          "end": 31.18
+        },
+        {
+          "word": "papel.",
+          "start": 31.18,
+          "end": 31.5
+        },
+        {
+          "word": "Para",
+          "start": 32.22,
+          "end": 32.5
+        },
+        {
+          "word": "que",
+          "start": 32.5,
+          "end": 32.68
+        },
+        {
+          "word": "el",
+          "start": 32.68,
+          "end": 32.82
+        },
+        {
+          "word": "render",
+          "start": 32.82,
+          "end": 33.06
+        },
+        {
+          "word": "cuadro",
+          "start": 33.06,
+          "end": 33.64
+        },
+        {
+          "word": "por",
+          "start": 33.64,
+          "end": 33.82
+        },
+        {
+          "word": "cuadro",
+          "start": 33.82,
+          "end": 34.22
+        },
+        {
+          "word": "sea",
+          "start": 34.22,
+          "end": 34.48
+        },
+        {
+          "word": "exacto,",
+          "start": 34.48,
+          "end": 35.12
+        },
+        {
+          "word": "generamos",
+          "start": 35.44,
+          "end": 35.8
+        },
+        {
+          "word": "el",
+          "start": 35.8,
+          "end": 36.02
+        },
+        {
+          "word": "gráfico",
+          "start": 36.02,
+          "end": 36.46
+        },
+        {
+          "word": "vectorial",
+          "start": 36.46,
+          "end": 36.94
+        },
+        {
+          "word": "en",
+          "start": 36.94,
+          "end": 37.2
+        },
+        {
+          "word": "modo",
+          "start": 37.2,
+          "end": 37.46
+        },
+        {
+          "word": "estático,",
+          "start": 37.46,
+          "end": 38.08
+        },
+        {
+          "word": "y",
+          "start": 38.48,
+          "end": 38.6
+        },
+        {
+          "word": "luego",
+          "start": 38.6,
+          "end": 38.84
+        },
+        {
+          "word": "animamos",
+          "start": 38.84,
+          "end": 39.52
+        },
+        {
+          "word": "el",
+          "start": 39.52,
+          "end": 39.7
+        },
+        {
+          "word": "desplazamiento",
+          "start": 39.7,
+          "end": 40.3
+        },
+        {
+          "word": "de",
+          "start": 40.3,
+          "end": 40.58
+        },
+        {
+          "word": "cada",
+          "start": 40.58,
+          "end": 40.9
+        },
+        {
+          "word": "trazo",
+          "start": 40.9,
+          "end": 41.3
+        },
+        {
+          "word": "con",
+          "start": 41.3,
+          "end": 41.56
+        },
+        {
+          "word": "la",
+          "start": 41.56,
+          "end": 41.7
+        },
+        {
+          "word": "línea",
+          "start": 41.7,
+          "end": 41.96
+        },
+        {
+          "word": "de",
+          "start": 41.96,
+          "end": 42.16
+        },
+        {
+          "word": "tiempo",
+          "start": 42.16,
+          "end": 42.46
+        },
+        {
+          "word": "principal.",
+          "start": 42.46,
+          "end": 42.96
+        },
+        {
+          "word": "Así,",
+          "start": 43.58,
+          "end": 43.98
+        },
+        {
+          "word": "logramos",
+          "start": 44.18,
+          "end": 44.6
+        },
+        {
+          "word": "que",
+          "start": 44.6,
+          "end": 44.72
+        },
+        {
+          "word": "el",
+          "start": 44.72,
+          "end": 44.84
+        },
+        {
+          "word": "inicio",
+          "start": 44.84,
+          "end": 45.3
+        },
+        {
+          "word": "y",
+          "start": 45.3,
+          "end": 45.48
+        },
+        {
+          "word": "el",
+          "start": 45.48,
+          "end": 45.6
+        },
+        {
+          "word": "final",
+          "start": 45.6,
+          "end": 45.88
+        },
+        {
+          "word": "de",
+          "start": 45.88,
+          "end": 46.1
+        },
+        {
+          "word": "cada",
+          "start": 46.1,
+          "end": 46.4
+        },
+        {
+          "word": "palabra",
+          "start": 46.4,
+          "end": 46.82
+        },
+        {
+          "word": "caigan",
+          "start": 46.82,
+          "end": 47.36
+        },
+        {
+          "word": "exactamente",
+          "start": 47.36,
+          "end": 48.16
+        },
+        {
+          "word": "en",
+          "start": 48.16,
+          "end": 48.6
+        },
+        {
+          "word": "el",
+          "start": 48.6,
+          "end": 48.74
+        },
+        {
+          "word": "segundo",
+          "start": 48.74,
+          "end": 49.12
+        },
+        {
+          "word": "en",
+          "start": 49.12,
+          "end": 49.34
+        },
+        {
+          "word": "que",
+          "start": 49.34,
+          "end": 49.48
+        },
+        {
+          "word": "la",
+          "start": 49.48,
+          "end": 49.6
+        },
+        {
+          "word": "voz",
+          "start": 49.6,
+          "end": 49.78
+        },
+        {
+          "word": "la",
+          "start": 49.78,
+          "end": 49.96
+        },
+        {
+          "word": "pronuncia.",
+          "start": 49.96,
+          "end": 50.46
+        }
+      ]
+    },
+    {
+      "id": "scene_03_cuando_usarla",
+      "startSec": 111.97,
+      "sceneDurationSec": 49.61,
+      "audioDurationSec": 49.16,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.64,
+          "text": "Cuando usarte Gaki, y cómo integrar los sinerrores.",
+          "words": [
+            {
+              "word": "Cuando",
+              "start": 0.0,
+              "end": 0.42
+            },
+            {
+              "word": "usarte",
+              "start": 0.42,
+              "end": 1.1
+            },
+            {
+              "word": "Gaki,",
+              "start": 1.1,
+              "end": 1.52
+            },
+            {
+              "word": "y",
+              "start": 1.88,
+              "end": 1.88
+            },
+            {
+              "word": "cómo",
+              "start": 1.88,
+              "end": 2.26
+            },
+            {
+              "word": "integrar",
+              "start": 2.26,
+              "end": 2.74
+            },
+            {
+              "word": "los",
+              "start": 2.74,
+              "end": 2.94
+            },
+            {
+              "word": "sinerrores.",
+              "start": 2.94,
+              "end": 3.64
+            }
+          ]
+        },
+        {
+          "start": 4.16,
+          "end": 9.28,
+          "text": "En la práctica, esta habilidad brilla cuando necesitas humanizar una escena fría,",
+          "words": [
+            {
+              "word": "En",
+              "start": 4.16,
+              "end": 4.4
+            },
+            {
+              "word": "la",
+              "start": 4.4,
+              "end": 4.48
+            },
+            {
+              "word": "práctica,",
+              "start": 4.48,
+              "end": 4.92
+            },
+            {
+              "word": "esta",
+              "start": 5.28,
+              "end": 5.48
+            },
+            {
+              "word": "habilidad",
+              "start": 5.48,
+              "end": 5.92
+            },
+            {
+              "word": "brilla",
+              "start": 5.92,
+              "end": 6.42
+            },
+            {
+              "word": "cuando",
+              "start": 6.42,
+              "end": 6.7
+            },
+            {
+              "word": "necesitas",
+              "start": 6.7,
+              "end": 7.36
+            },
+            {
+              "word": "humanizar",
+              "start": 7.36,
+              "end": 8.16
+            },
+            {
+              "word": "una",
+              "start": 8.16,
+              "end": 8.48
+            },
+            {
+              "word": "escena",
+              "start": 8.48,
+              "end": 8.82
+            },
+            {
+              "word": "fría,",
+              "start": 8.82,
+              "end": 9.28
+            }
+          ]
+        },
+        {
+          "start": 9.76,
+          "end": 12.48,
+          "text": "destacar una palabra clave sobre una infografía pastel,",
+          "words": [
+            {
+              "word": "destacar",
+              "start": 9.76,
+              "end": 10.14
+            },
+            {
+              "word": "una",
+              "start": 10.14,
+              "end": 10.3
+            },
+            {
+              "word": "palabra",
+              "start": 10.3,
+              "end": 10.58
+            },
+            {
+              "word": "clave",
+              "start": 10.58,
+              "end": 11.04
+            },
+            {
+              "word": "sobre",
+              "start": 11.04,
+              "end": 11.34
+            },
+            {
+              "word": "una",
+              "start": 11.34,
+              "end": 11.58
+            },
+            {
+              "word": "infografía",
+              "start": 11.58,
+              "end": 12.08
+            },
+            {
+              "word": "pastel,",
+              "start": 12.08,
+              "end": 12.48
+            }
+          ]
+        },
+        {
+          "start": 12.94,
+          "end": 17.6,
+          "text": "o construir una pizarra de matemáticas junto con trazos geométricos auxiliares.",
+          "words": [
+            {
+              "word": "o",
+              "start": 12.94,
+              "end": 13.02
+            },
+            {
+              "word": "construir",
+              "start": 13.02,
+              "end": 13.46
+            },
+            {
+              "word": "una",
+              "start": 13.46,
+              "end": 13.82
+            },
+            {
+              "word": "pizarra",
+              "start": 13.82,
+              "end": 14.3
+            },
+            {
+              "word": "de",
+              "start": 14.3,
+              "end": 14.42
+            },
+            {
+              "word": "matemáticas",
+              "start": 14.42,
+              "end": 15.04
+            },
+            {
+              "word": "junto",
+              "start": 15.04,
+              "end": 15.46
+            },
+            {
+              "word": "con",
+              "start": 15.46,
+              "end": 15.78
+            },
+            {
+              "word": "trazos",
+              "start": 15.78,
+              "end": 16.12
+            },
+            {
+              "word": "geométricos",
+              "start": 16.12,
+              "end": 16.9
+            },
+            {
+              "word": "auxiliares.",
+              "start": 16.9,
+              "end": 17.6
+            }
+          ]
+        },
+        {
+          "start": 18.14,
+          "end": 24.12,
+          "text": "El único cuidado obligatorio es evitar el modo de repetición infinita que trae la herramienta por defecto,",
+          "words": [
+            {
+              "word": "El",
+              "start": 18.14,
+              "end": 18.36
+            },
+            {
+              "word": "único",
+              "start": 18.36,
+              "end": 18.7
+            },
+            {
+              "word": "cuidado",
+              "start": 18.7,
+              "end": 19.14
+            },
+            {
+              "word": "obligatorio",
+              "start": 19.14,
+              "end": 19.76
+            },
+            {
+              "word": "es",
+              "start": 19.76,
+              "end": 20.18
+            },
+            {
+              "word": "evitar",
+              "start": 20.18,
+              "end": 20.46
+            },
+            {
+              "word": "el",
+              "start": 20.46,
+              "end": 20.68
+            },
+            {
+              "word": "modo",
+              "start": 20.68,
+              "end": 20.88
+            },
+            {
+              "word": "de",
+              "start": 20.88,
+              "end": 21.1
+            },
+            {
+              "word": "repetición",
+              "start": 21.1,
+              "end": 21.8
+            },
+            {
+              "word": "infinita",
+              "start": 21.8,
+              "end": 22.5
+            },
+            {
+              "word": "que",
+              "start": 22.5,
+              "end": 22.64
+            },
+            {
+              "word": "trae",
+              "start": 22.64,
+              "end": 22.88
+            },
+            {
+              "word": "la",
+              "start": 22.88,
+              "end": 23.02
+            },
+            {
+              "word": "herramienta",
+              "start": 23.02,
+              "end": 23.5
+            },
+            {
+              "word": "por",
+              "start": 23.5,
+              "end": 23.66
+            },
+            {
+              "word": "defecto,",
+              "start": 23.66,
+              "end": 24.12
+            }
+          ]
+        },
+        {
+          "start": 24.38,
+          "end": 28.64,
+          "text": "ya que los bucles sin fin rompen la verificación determinista de fotogramas.",
+          "words": [
+            {
+              "word": "ya",
+              "start": 24.38,
+              "end": 24.58
+            },
+            {
+              "word": "que",
+              "start": 24.58,
+              "end": 24.72
+            },
+            {
+              "word": "los",
+              "start": 24.72,
+              "end": 24.88
+            },
+            {
+              "word": "bucles",
+              "start": 24.88,
+              "end": 25.22
+            },
+            {
+              "word": "sin",
+              "start": 25.22,
+              "end": 25.42
+            },
+            {
+              "word": "fin",
+              "start": 25.42,
+              "end": 25.62
+            },
+            {
+              "word": "rompen",
+              "start": 25.62,
+              "end": 26.34
+            },
+            {
+              "word": "la",
+              "start": 26.34,
+              "end": 26.5
+            },
+            {
+              "word": "verificación",
+              "start": 26.5,
+              "end": 26.94
+            },
+            {
+              "word": "determinista",
+              "start": 26.94,
+              "end": 27.9
+            },
+            {
+              "word": "de",
+              "start": 27.9,
+              "end": 28.04
+            },
+            {
+              "word": "fotogramas.",
+              "start": 28.04,
+              "end": 28.64
+            }
+          ]
+        },
+        {
+          "start": 28.64,
+          "end": 34.92,
+          "text": "En su lugar, siempre generamos trazos de una sola pasada o controlados directamente por código,",
+          "words": [
+            {
+              "word": "En",
+              "start": 28.64,
+              "end": 29.38
+            },
+            {
+              "word": "su",
+              "start": 29.38,
+              "end": 29.5
+            },
+            {
+              "word": "lugar,",
+              "start": 29.5,
+              "end": 29.72
+            },
+            {
+              "word": "siempre",
+              "start": 30.16,
+              "end": 30.48
+            },
+            {
+              "word": "generamos",
+              "start": 30.48,
+              "end": 30.96
+            },
+            {
+              "word": "trazos",
+              "start": 30.96,
+              "end": 31.36
+            },
+            {
+              "word": "de",
+              "start": 31.36,
+              "end": 31.54
+            },
+            {
+              "word": "una",
+              "start": 31.54,
+              "end": 31.8
+            },
+            {
+              "word": "sola",
+              "start": 31.8,
+              "end": 32.16
+            },
+            {
+              "word": "pasada",
+              "start": 32.16,
+              "end": 32.66
+            },
+            {
+              "word": "o",
+              "start": 32.66,
+              "end": 33.02
+            },
+            {
+              "word": "controlados",
+              "start": 33.02,
+              "end": 33.66
+            },
+            {
+              "word": "directamente",
+              "start": 33.66,
+              "end": 34.1
+            },
+            {
+              "word": "por",
+              "start": 34.1,
+              "end": 34.58
+            },
+            {
+              "word": "código,",
+              "start": 34.58,
+              "end": 34.92
+            }
+          ]
+        },
+        {
+          "start": 35.4,
+          "end": 39.5,
+          "text": "ajustando el sol apamiento entre letras para acelerar o frenar la cadencia.",
+          "words": [
+            {
+              "word": "ajustando",
+              "start": 35.4,
+              "end": 35.88
+            },
+            {
+              "word": "el",
+              "start": 35.88,
+              "end": 36.02
+            },
+            {
+              "word": "sol",
+              "start": 36.02,
+              "end": 36.14
+            },
+            {
+              "word": "apamiento",
+              "start": 36.14,
+              "end": 36.56
+            },
+            {
+              "word": "entre",
+              "start": 36.56,
+              "end": 36.94
+            },
+            {
+              "word": "letras",
+              "start": 36.94,
+              "end": 37.32
+            },
+            {
+              "word": "para",
+              "start": 37.32,
+              "end": 37.64
+            },
+            {
+              "word": "acelerar",
+              "start": 37.64,
+              "end": 38.18
+            },
+            {
+              "word": "o",
+              "start": 38.18,
+              "end": 38.48
+            },
+            {
+              "word": "frenar",
+              "start": 38.48,
+              "end": 38.88
+            },
+            {
+              "word": "la",
+              "start": 38.88,
+              "end": 39.06
+            },
+            {
+              "word": "cadencia.",
+              "start": 39.06,
+              "end": 39.5
+            }
+          ]
+        },
+        {
+          "start": 40.1,
+          "end": 43.96,
+          "text": "Con un solo comando, podéis producir títulos manuscritos elegantes,",
+          "words": [
+            {
+              "word": "Con",
+              "start": 40.1,
+              "end": 40.32
+            },
+            {
+              "word": "un",
+              "start": 40.32,
+              "end": 40.52
+            },
+            {
+              "word": "solo",
+              "start": 40.52,
+              "end": 40.76
+            },
+            {
+              "word": "comando,",
+              "start": 40.76,
+              "end": 41.2
+            },
+            {
+              "word": "podéis",
+              "start": 41.48,
+              "end": 41.66
+            },
+            {
+              "word": "producir",
+              "start": 41.66,
+              "end": 42.12
+            },
+            {
+              "word": "títulos",
+              "start": 42.12,
+              "end": 42.58
+            },
+            {
+              "word": "manuscritos",
+              "start": 42.58,
+              "end": 43.32
+            },
+            {
+              "word": "elegantes,",
+              "start": 43.32,
+              "end": 43.96
+            }
+          ]
+        },
+        {
+          "start": 44.3,
+          "end": 48.78,
+          "text": "livianos y listos para reutilizar en cualquier proyecto futuro del estudio.",
+          "words": [
+            {
+              "word": "livianos",
+              "start": 44.3,
+              "end": 44.86
+            },
+            {
+              "word": "y",
+              "start": 44.86,
+              "end": 45.2
+            },
+            {
+              "word": "listos",
+              "start": 45.2,
+              "end": 45.66
+            },
+            {
+              "word": "para",
+              "start": 45.66,
+              "end": 45.84
+            },
+            {
+              "word": "reutilizar",
+              "start": 45.84,
+              "end": 46.48
+            },
+            {
+              "word": "en",
+              "start": 46.48,
+              "end": 46.76
+            },
+            {
+              "word": "cualquier",
+              "start": 46.76,
+              "end": 47.2
+            },
+            {
+              "word": "proyecto",
+              "start": 47.2,
+              "end": 47.78
+            },
+            {
+              "word": "futuro",
+              "start": 47.78,
+              "end": 48.14
+            },
+            {
+              "word": "del",
+              "start": 48.14,
+              "end": 48.4
+            },
+            {
+              "word": "estudio.",
+              "start": 48.4,
+              "end": 48.78
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Cuando",
+          "start": 0.0,
+          "end": 0.42
+        },
+        {
+          "word": "usarte",
+          "start": 0.42,
+          "end": 1.1
+        },
+        {
+          "word": "Gaki,",
+          "start": 1.1,
+          "end": 1.52
+        },
+        {
+          "word": "y",
+          "start": 1.88,
+          "end": 1.88
+        },
+        {
+          "word": "cómo",
+          "start": 1.88,
+          "end": 2.26
+        },
+        {
+          "word": "integrar",
+          "start": 2.26,
+          "end": 2.74
+        },
+        {
+          "word": "los",
+          "start": 2.74,
+          "end": 2.94
+        },
+        {
+          "word": "sinerrores.",
+          "start": 2.94,
+          "end": 3.64
+        },
+        {
+          "word": "En",
+          "start": 4.16,
+          "end": 4.4
+        },
+        {
+          "word": "la",
+          "start": 4.4,
+          "end": 4.48
+        },
+        {
+          "word": "práctica,",
+          "start": 4.48,
+          "end": 4.92
+        },
+        {
+          "word": "esta",
+          "start": 5.28,
+          "end": 5.48
+        },
+        {
+          "word": "habilidad",
+          "start": 5.48,
+          "end": 5.92
+        },
+        {
+          "word": "brilla",
+          "start": 5.92,
+          "end": 6.42
+        },
+        {
+          "word": "cuando",
+          "start": 6.42,
+          "end": 6.7
+        },
+        {
+          "word": "necesitas",
+          "start": 6.7,
+          "end": 7.36
+        },
+        {
+          "word": "humanizar",
+          "start": 7.36,
+          "end": 8.16
+        },
+        {
+          "word": "una",
+          "start": 8.16,
+          "end": 8.48
+        },
+        {
+          "word": "escena",
+          "start": 8.48,
+          "end": 8.82
+        },
+        {
+          "word": "fría,",
+          "start": 8.82,
+          "end": 9.28
+        },
+        {
+          "word": "destacar",
+          "start": 9.76,
+          "end": 10.14
+        },
+        {
+          "word": "una",
+          "start": 10.14,
+          "end": 10.3
+        },
+        {
+          "word": "palabra",
+          "start": 10.3,
+          "end": 10.58
+        },
+        {
+          "word": "clave",
+          "start": 10.58,
+          "end": 11.04
+        },
+        {
+          "word": "sobre",
+          "start": 11.04,
+          "end": 11.34
+        },
+        {
+          "word": "una",
+          "start": 11.34,
+          "end": 11.58
+        },
+        {
+          "word": "infografía",
+          "start": 11.58,
+          "end": 12.08
+        },
+        {
+          "word": "pastel,",
+          "start": 12.08,
+          "end": 12.48
+        },
+        {
+          "word": "o",
+          "start": 12.94,
+          "end": 13.02
+        },
+        {
+          "word": "construir",
+          "start": 13.02,
+          "end": 13.46
+        },
+        {
+          "word": "una",
+          "start": 13.46,
+          "end": 13.82
+        },
+        {
+          "word": "pizarra",
+          "start": 13.82,
+          "end": 14.3
+        },
+        {
+          "word": "de",
+          "start": 14.3,
+          "end": 14.42
+        },
+        {
+          "word": "matemáticas",
+          "start": 14.42,
+          "end": 15.04
+        },
+        {
+          "word": "junto",
+          "start": 15.04,
+          "end": 15.46
+        },
+        {
+          "word": "con",
+          "start": 15.46,
+          "end": 15.78
+        },
+        {
+          "word": "trazos",
+          "start": 15.78,
+          "end": 16.12
+        },
+        {
+          "word": "geométricos",
+          "start": 16.12,
+          "end": 16.9
+        },
+        {
+          "word": "auxiliares.",
+          "start": 16.9,
+          "end": 17.6
+        },
+        {
+          "word": "El",
+          "start": 18.14,
+          "end": 18.36
+        },
+        {
+          "word": "único",
+          "start": 18.36,
+          "end": 18.7
+        },
+        {
+          "word": "cuidado",
+          "start": 18.7,
+          "end": 19.14
+        },
+        {
+          "word": "obligatorio",
+          "start": 19.14,
+          "end": 19.76
+        },
+        {
+          "word": "es",
+          "start": 19.76,
+          "end": 20.18
+        },
+        {
+          "word": "evitar",
+          "start": 20.18,
+          "end": 20.46
+        },
+        {
+          "word": "el",
+          "start": 20.46,
+          "end": 20.68
+        },
+        {
+          "word": "modo",
+          "start": 20.68,
+          "end": 20.88
+        },
+        {
+          "word": "de",
+          "start": 20.88,
+          "end": 21.1
+        },
+        {
+          "word": "repetición",
+          "start": 21.1,
+          "end": 21.8
+        },
+        {
+          "word": "infinita",
+          "start": 21.8,
+          "end": 22.5
+        },
+        {
+          "word": "que",
+          "start": 22.5,
+          "end": 22.64
+        },
+        {
+          "word": "trae",
+          "start": 22.64,
+          "end": 22.88
+        },
+        {
+          "word": "la",
+          "start": 22.88,
+          "end": 23.02
+        },
+        {
+          "word": "herramienta",
+          "start": 23.02,
+          "end": 23.5
+        },
+        {
+          "word": "por",
+          "start": 23.5,
+          "end": 23.66
+        },
+        {
+          "word": "defecto,",
+          "start": 23.66,
+          "end": 24.12
+        },
+        {
+          "word": "ya",
+          "start": 24.38,
+          "end": 24.58
+        },
+        {
+          "word": "que",
+          "start": 24.58,
+          "end": 24.72
+        },
+        {
+          "word": "los",
+          "start": 24.72,
+          "end": 24.88
+        },
+        {
+          "word": "bucles",
+          "start": 24.88,
+          "end": 25.22
+        },
+        {
+          "word": "sin",
+          "start": 25.22,
+          "end": 25.42
+        },
+        {
+          "word": "fin",
+          "start": 25.42,
+          "end": 25.62
+        },
+        {
+          "word": "rompen",
+          "start": 25.62,
+          "end": 26.34
+        },
+        {
+          "word": "la",
+          "start": 26.34,
+          "end": 26.5
+        },
+        {
+          "word": "verificación",
+          "start": 26.5,
+          "end": 26.94
+        },
+        {
+          "word": "determinista",
+          "start": 26.94,
+          "end": 27.9
+        },
+        {
+          "word": "de",
+          "start": 27.9,
+          "end": 28.04
+        },
+        {
+          "word": "fotogramas.",
+          "start": 28.04,
+          "end": 28.64
+        },
+        {
+          "word": "En",
+          "start": 28.64,
+          "end": 29.38
+        },
+        {
+          "word": "su",
+          "start": 29.38,
+          "end": 29.5
+        },
+        {
+          "word": "lugar,",
+          "start": 29.5,
+          "end": 29.72
+        },
+        {
+          "word": "siempre",
+          "start": 30.16,
+          "end": 30.48
+        },
+        {
+          "word": "generamos",
+          "start": 30.48,
+          "end": 30.96
+        },
+        {
+          "word": "trazos",
+          "start": 30.96,
+          "end": 31.36
+        },
+        {
+          "word": "de",
+          "start": 31.36,
+          "end": 31.54
+        },
+        {
+          "word": "una",
+          "start": 31.54,
+          "end": 31.8
+        },
+        {
+          "word": "sola",
+          "start": 31.8,
+          "end": 32.16
+        },
+        {
+          "word": "pasada",
+          "start": 32.16,
+          "end": 32.66
+        },
+        {
+          "word": "o",
+          "start": 32.66,
+          "end": 33.02
+        },
+        {
+          "word": "controlados",
+          "start": 33.02,
+          "end": 33.66
+        },
+        {
+          "word": "directamente",
+          "start": 33.66,
+          "end": 34.1
+        },
+        {
+          "word": "por",
+          "start": 34.1,
+          "end": 34.58
+        },
+        {
+          "word": "código,",
+          "start": 34.58,
+          "end": 34.92
+        },
+        {
+          "word": "ajustando",
+          "start": 35.4,
+          "end": 35.88
+        },
+        {
+          "word": "el",
+          "start": 35.88,
+          "end": 36.02
+        },
+        {
+          "word": "sol",
+          "start": 36.02,
+          "end": 36.14
+        },
+        {
+          "word": "apamiento",
+          "start": 36.14,
+          "end": 36.56
+        },
+        {
+          "word": "entre",
+          "start": 36.56,
+          "end": 36.94
+        },
+        {
+          "word": "letras",
+          "start": 36.94,
+          "end": 37.32
+        },
+        {
+          "word": "para",
+          "start": 37.32,
+          "end": 37.64
+        },
+        {
+          "word": "acelerar",
+          "start": 37.64,
+          "end": 38.18
+        },
+        {
+          "word": "o",
+          "start": 38.18,
+          "end": 38.48
+        },
+        {
+          "word": "frenar",
+          "start": 38.48,
+          "end": 38.88
+        },
+        {
+          "word": "la",
+          "start": 38.88,
+          "end": 39.06
+        },
+        {
+          "word": "cadencia.",
+          "start": 39.06,
+          "end": 39.5
+        },
+        {
+          "word": "Con",
+          "start": 40.1,
+          "end": 40.32
+        },
+        {
+          "word": "un",
+          "start": 40.32,
+          "end": 40.52
+        },
+        {
+          "word": "solo",
+          "start": 40.52,
+          "end": 40.76
+        },
+        {
+          "word": "comando,",
+          "start": 40.76,
+          "end": 41.2
+        },
+        {
+          "word": "podéis",
+          "start": 41.48,
+          "end": 41.66
+        },
+        {
+          "word": "producir",
+          "start": 41.66,
+          "end": 42.12
+        },
+        {
+          "word": "títulos",
+          "start": 42.12,
+          "end": 42.58
+        },
+        {
+          "word": "manuscritos",
+          "start": 42.58,
+          "end": 43.32
+        },
+        {
+          "word": "elegantes,",
+          "start": 43.32,
+          "end": 43.96
+        },
+        {
+          "word": "livianos",
+          "start": 44.3,
+          "end": 44.86
+        },
+        {
+          "word": "y",
+          "start": 44.86,
+          "end": 45.2
+        },
+        {
+          "word": "listos",
+          "start": 45.2,
+          "end": 45.66
+        },
+        {
+          "word": "para",
+          "start": 45.66,
+          "end": 45.84
+        },
+        {
+          "word": "reutilizar",
+          "start": 45.84,
+          "end": 46.48
+        },
+        {
+          "word": "en",
+          "start": 46.48,
+          "end": 46.76
+        },
+        {
+          "word": "cualquier",
+          "start": 46.76,
+          "end": 47.2
+        },
+        {
+          "word": "proyecto",
+          "start": 47.2,
+          "end": 47.78
+        },
+        {
+          "word": "futuro",
+          "start": 47.78,
+          "end": 48.14
+        },
+        {
+          "word": "del",
+          "start": 48.14,
+          "end": 48.4
+        },
+        {
+          "word": "estudio.",
+          "start": 48.4,
+          "end": 48.78
+        }
+      ]
+    }
+  ]
+}

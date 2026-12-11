@@ -1,0 +1,19 @@
+{
+  "slug": "gpo_paso_a_paso_ws2012r2",
+  "order": 1,
+  "title": "Implementación Paso a Paso de GPOs en Windows Server 2012 R2 + Auditoría gpresult /r",
+  "subtitle": "6 Infografías con Ventanas Reales de Windows Server 2012 R2 en Español · Charon + Whisper + Earshot",
+  "category": "Facultad · Sistemas Operativos y Redes",
+  "description": "Guía paso a paso en Windows Server 2012 R2 (gpmc.msc y dsa.msc) de Default Domain Policy, GPO_Ventas_Desktop, excepción IT y auditoría completa de gpresult /r.",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "voice": "Charon",
+  "style": "Lee en español neutro latinoamericano con ritmo claro y didáctico, marcando cada concepto clave con énfasis natural",
+  "mode": "tts",
+  "introPadSec": 0.08,
+  "tailPauseSec": 0.25,
+  "compositionPath": "projects/gpo_paso_a_paso_ws2012r2/index.html",
+  "ttsPath": "projects/gpo_paso_a_paso_ws2012r2/script.tts",
+  "renderPath": "renders/gpo_paso_a_paso_ws2012r2.mp4"
+}

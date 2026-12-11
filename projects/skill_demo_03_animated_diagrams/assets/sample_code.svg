@@ -1,0 +1,26 @@
+<style>
+  .code-line text { font-family: var(--font-mono, "JetBrains Mono", monospace); white-space: pre; }
+  .code-line .ln  { fill: var(--text-muted); opacity: .55; }
+  .tok-plain   { fill: var(--text); }
+  .tok-kw      { fill: var(--tok-kw, #7c3aed); font-weight: 600; }
+  .tok-def     { fill: var(--tok-def, #2563eb); font-weight: 600; }
+  .tok-builtin { fill: var(--tok-builtin, #0891b2); }
+  .tok-str     { fill: var(--tok-str, #059669); }
+  .tok-num     { fill: var(--tok-num, #ea580c); }
+  .tok-comment { fill: var(--tok-comment, #94a3b8); font-style: italic; }
+  .tok-deco    { fill: var(--tok-deco, #c026d3); }
+  .tok-op      { fill: var(--text-muted); }
+  #code-hl     { fill: var(--accent); opacity: 0; pointer-events: none; }
+</style>
+<rect id="code-hl" x="76.0" y="32.0" width="1400" height="41.6" rx="6" opacity="0"/>
+<g id="code-block">
+<g class="code-line" id="line-1"><text xml:space="preserve" x="6.799999999999997" y="58.0" font-size="26.0"><tspan class="ln">   1 </tspan><tspan class="tok-kw">def</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-def">procesar_flujo</tspan><tspan class="tok-op">(</tspan><tspan class="tok-plain">evento</tspan><tspan class="tok-op">)</tspan><tspan class="tok-op">:</tspan></text></g>
+<g class="code-line" id="line-2"><text xml:space="preserve" x="6.799999999999997" y="99.6" font-size="26.0"><tspan class="ln">   2 </tspan><tspan class="tok-plain">    </tspan><tspan class="tok-comment"># 1. Validar entrada</tspan></text></g>
+<g class="code-line" id="line-3"><text xml:space="preserve" x="6.799999999999997" y="141.2" font-size="26.0"><tspan class="ln">   3 </tspan><tspan class="tok-plain">    </tspan><tspan class="tok-plain">datos</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-op">=</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-plain">validar_schema</tspan><tspan class="tok-op">(</tspan><tspan class="tok-plain">evento</tspan><tspan class="tok-op">)</tspan></text></g>
+<g class="code-line" id="line-4"><text xml:space="preserve" x="6.799999999999997" y="182.8" font-size="26.0"><tspan class="ln">   4 </tspan><tspan class="tok-plain">    </tspan><tspan class="tok-kw">if</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-kw">not</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-plain">datos</tspan><tspan class="tok-op">.</tspan><tspan class="tok-plain">ok</tspan><tspan class="tok-op">:</tspan></text></g>
+<g class="code-line" id="line-5"><text xml:space="preserve" x="6.799999999999997" y="224.4" font-size="26.0"><tspan class="ln">   5 </tspan><tspan class="tok-plain">        </tspan><tspan class="tok-kw">return</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-op">{</tspan><tspan class="tok-str">"estado"</tspan><tspan class="tok-op">:</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-str">"rechazado"</tspan><tspan class="tok-op">}</tspan></text></g>
+<g class="code-line" id="line-6"><text xml:space="preserve" x="6.799999999999997" y="266.0" font-size="26.0"><tspan class="ln">   6 </tspan><tspan class="tok-plain">    </tspan><tspan class="tok-comment"># 2. Guardar y notificar</tspan></text></g>
+<g class="code-line" id="line-7"><text xml:space="preserve" x="6.799999999999997" y="307.6" font-size="26.0"><tspan class="ln">   7 </tspan><tspan class="tok-plain">    </tspan><tspan class="tok-plain">db</tspan><tspan class="tok-op">.</tspan><tspan class="tok-plain">guardar</tspan><tspan class="tok-op">(</tspan><tspan class="tok-plain">datos</tspan><tspan class="tok-op">.</tspan><tspan class="tok-plain">payload</tspan><tspan class="tok-op">)</tspan></text></g>
+<g class="code-line" id="line-8"><text xml:space="preserve" x="6.799999999999997" y="349.2" font-size="26.0"><tspan class="ln">   8 </tspan><tspan class="tok-plain">    </tspan><tspan class="tok-plain">bus</tspan><tspan class="tok-op">.</tspan><tspan class="tok-plain">publicar</tspan><tspan class="tok-op">(</tspan><tspan class="tok-str">"flujo.listo"</tspan><tspan class="tok-op">,</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-plain">datos</tspan><tspan class="tok-op">.</tspan><tspan class="tok-builtin">id</tspan><tspan class="tok-op">)</tspan></text></g>
+<g class="code-line" id="line-9"><text xml:space="preserve" x="6.799999999999997" y="390.8" font-size="26.0"><tspan class="ln">   9 </tspan><tspan class="tok-plain">    </tspan><tspan class="tok-kw">return</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-op">{</tspan><tspan class="tok-str">"estado"</tspan><tspan class="tok-op">:</tspan><tspan class="tok-plain"> </tspan><tspan class="tok-str">"completado"</tspan><tspan class="tok-op">}</tspan></text></g>
+</g>

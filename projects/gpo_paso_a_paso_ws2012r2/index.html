@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Implementación Paso a Paso de GPOs en Windows Server 2012 R2 + Auditoría gpresult /r</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #f4f7fb; color: #0f172a; font-family: "Inter", sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #f4f7fb; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="847.21" data-width="1920" data-height="1080">
+      <!-- 6 ESCENAS PASO A PASO WINDOWS SERVER 2012 R2 + GPRESULT /R (Track 1: Graphics) -->
+      <div id="scene_01" class="clip" data-composition-id="scene_01" data-composition-src="compositions/scene_01.html" data-start="0.00" data-duration="111.49" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene_02" class="clip" data-composition-id="scene_02" data-composition-src="compositions/scene_02.html" data-start="111.49" data-duration="122.61" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene_03" class="clip" data-composition-id="scene_03" data-composition-src="compositions/scene_03.html" data-start="234.10" data-duration="113.75" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene_04" class="clip" data-composition-id="scene_04" data-composition-src="compositions/scene_04.html" data-start="347.85" data-duration="130.81" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene_05" class="clip" data-composition-id="scene_05" data-composition-src="compositions/scene_05.html" data-start="478.67" data-duration="110.19" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene_06" class="clip" data-composition-id="scene_06" data-composition-src="compositions/scene_06.html" data-start="588.86" data-duration="258.35" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <!-- TTS_AUDIO_TRACKS_START -->
+      <audio id="voice-01" class="clip" preload="none" src="assets/voice/voice_01.wav" data-start="0.08" data-duration="111.16" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-02" class="clip" preload="none" src="assets/voice/voice_02.wav" data-start="111.49" data-duration="122.36" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-03" class="clip" preload="none" src="assets/voice/voice_03.wav" data-start="234.10" data-duration="113.50" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-04" class="clip" preload="none" src="assets/voice/voice_04.wav" data-start="347.85" data-duration="130.56" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-05" class="clip" preload="none" src="assets/voice/voice_05.wav" data-start="478.67" data-duration="109.94" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-06" class="clip" preload="none" src="assets/voice/voice_06.wav" data-start="588.86" data-duration="258.10" data-volume="1" data-track-index="2"></audio>
+      <!-- TTS_AUDIO_TRACKS_END -->
+
+      <!-- EARSHOT SFX DE TRANSICIÓN Y FOCO (Track 3) -->
+      <audio id="sfx-open" class="clip" preload="none" src="assets/sfx/focus_pop.wav" data-start="0.10" data-duration="0.34" data-volume="0.34" data-track-index="3"></audio>
+      <audio id="sfx-cut-02" class="clip" preload="none" src="assets/sfx/scene_cut.wav" data-start="111.25" data-duration="0.39" data-volume="0.36" data-track-index="3"></audio>
+      <audio id="sfx-cut-03" class="clip" preload="none" src="assets/sfx/scene_cut.wav" data-start="233.86" data-duration="0.39" data-volume="0.36" data-track-index="3"></audio>
+      <audio id="sfx-cut-04" class="clip" preload="none" src="assets/sfx/scene_cut.wav" data-start="347.61" data-duration="0.39" data-volume="0.36" data-track-index="3"></audio>
+      <audio id="sfx-cut-05" class="clip" preload="none" src="assets/sfx/scene_cut.wav" data-start="478.43" data-duration="0.39" data-volume="0.36" data-track-index="3"></audio>
+      <audio id="sfx-cut-06" class="clip" preload="none" src="assets/sfx/scene_cut.wav" data-start="588.62" data-duration="0.39" data-volume="0.36" data-track-index="3"></audio>
+      <audio id="sfx-end" class="clip" preload="none" src="assets/sfx/check_ok.wav" data-start="845.71" data-duration="0.38" data-volume="0.40" data-track-index="3"></audio>
+    </div>
+
+    <!-- TTS_TIMELINE_DATA_START -->
+    <script id="tts-timeline-data">
+      window.__TTS_TIMELINE__ = {"docSlug":"gpo_paso_a_paso_ws2012r2","fps":30,"totalDuration":847.21,"totalDurationSec":847.21,"scenes":[{"id":"scene_01","title":"Las tres formas de aplicar directivas de grupo en Windows Server dos mil doce erre dos","startSec":0.08,"endSec":111.492,"audioDurationSec":111.162,"sceneDurationSec":111.412},{"id":"scene_02","title":"Paso a paso de la directiva de contraseñas y bloqueo en la raíz del dominio","startSec":111.492,"endSec":234.104,"audioDurationSec":122.362,"sceneDurationSec":122.612},{"id":"scene_03","title":"Preparación previa de unidades organizativas, grupos y carpeta compartida en red","startSec":234.104,"endSec":347.854,"audioDurationSec":113.5,"sceneDurationSec":113.75},{"id":"scene_04","title":"Creación, edición y enlace de la directiva de ventas con validación en vivo","startSec":347.854,"endSec":478.666,"audioDurationSec":130.562,"sceneDurationSec":130.812},{"id":"scene_05","title":"Cómo configurar la excepción de seguridad para el equipo de soporte técnico","startSec":478.666,"endSec":588.856,"audioDurationSec":109.94,"sceneDurationSec":110.19},{"id":"scene_06","title":"Auditoría completa de la salida real de ge pe risolt barra erre en windows ocho","startSec":588.856,"endSec":847.21,"audioDurationSec":258.104,"sceneDurationSec":258.354}]};
+    </script>
+    <!-- TTS_TIMELINE_DATA_END -->
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const totalDur = Math.max(1, Number((window.__TTS_TIMELINE__ || {}).totalDurationSec) || 396.0);
+      document.getElementById("root").setAttribute("data-duration", String(totalDur));
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.to({}, { duration: totalDur }, 0);
+      window.__timelines["main"] = mainTl;
+
+      // Fallback automático para Canvas Vivo en localhost:3100
+      if (!window.__hyperframes) {
+        (async () => {
+          const hosts = Array.from(document.querySelectorAll("[data-composition-src]"));
+          const loaded = [];
+          for (const host of hosts) {
+            const src = host.getAttribute("data-composition-src");
+            const compId = host.getAttribute("data-composition-id");
+            const start = parseFloat(host.getAttribute("data-start") || "0");
+            const duration = parseFloat(host.getAttribute("data-duration") || "5");
+            host.style.position = "absolute";
+            host.style.inset = "0";
+            host.style.display = "none";
+            const res = await fetch(src);
+            const html = await res.text();
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const tpl = doc.querySelector("template");
+            if (!tpl) continue;
+            const frag = tpl.content.cloneNode(true);
+            const styleEl = frag.querySelector("style");
+            if (styleEl) {
+              styleEl.textContent = styleEl.textContent.replace(/#root\b/g, `#${compId}`);
+              host.appendChild(styleEl);
+            }
+            const innerRoot = frag.querySelector("#root");
+            if (innerRoot) {
+              innerRoot.removeAttribute("id");
+              innerRoot.style.position = "absolute";
+              innerRoot.style.inset = "0";
+              host.appendChild(innerRoot);
+            }
+            const scriptEl = frag.querySelector("script");
+            if (scriptEl) {
+              const run = document.createElement("script");
+              run.textContent = `(function(){${scriptEl.textContent}})();`;
+              document.body.appendChild(run);
+            }
+            loaded.push({ host, compId, start, duration });
+          }
+          const syncScenes = () => {
+            const t = mainTl.time();
+            for (const s of loaded) {
+              const active = t >= s.start && t < s.start + s.duration;
+              s.host.style.display = active ? "block" : "none";
+              const subTl = window.__timelines[s.compId];
+              if (active && subTl) subTl.time(Math.max(0, Math.min(s.duration, t - s.start)), false);
+            }
+          };
+          mainTl.to({ t: 0 }, { t: totalDur, duration: totalDur, ease: "none", onUpdate: syncScenes }, 0);
+          const origTime = mainTl.time.bind(mainTl);
+          mainTl.time = function (...args) {
+            const r = origTime(...args);
+            if (args.length > 0) syncScenes();
+            return r;
+          };
+          const origSeek = mainTl.seek.bind(mainTl);
+          mainTl.seek = function (...args) {
+            const r = origSeek(...args);
+            syncScenes();
+            return r;
+          };
+          syncScenes();
+        })();
+      }
+    </script>
+  </body>
+</html>

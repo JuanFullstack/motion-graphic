@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <title>03 · Diagramas SVG Auto-Dibujables</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body, #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #f1f5f9;
+        color: #0f172a;
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="165.26" data-width="1280" data-height="720">
+      <div id="scene_01_ideal" class="clip" data-composition-id="scene_01_ideal" data-composition-src="compositions/scene_01_ideal.html" data-start="0.00" data-duration="59.48" data-track-index="1" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+      <div id="scene_02_arquitectura_vivo" class="clip" data-composition-id="scene_02_arquitectura_vivo" data-composition-src="compositions/scene_02_arquitectura_vivo.html" data-start="59.48" data-duration="55.05" data-track-index="1" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+      <div id="scene_03_codigo_cierre" class="clip" data-composition-id="scene_03_codigo_cierre" data-composition-src="compositions/scene_03_codigo_cierre.html" data-start="114.53" data-duration="50.73" data-track-index="1" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+
+      <!-- LOCUCIÓN PUCK -->
+      <audio id="voice-01" class="clip" src="assets/voice/voice_01.wav" data-start="0.15" data-duration="58.88" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-02" class="clip" src="assets/voice/voice_02.wav" data-start="59.48" data-duration="54.60" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-03" class="clip" src="assets/voice/voice_03.wav" data-start="114.53" data-duration="50.28" data-volume="1" data-track-index="2"></audio>
+
+      <!-- EARSHOT SFX -->
+      <audio id="sfx-open" class="clip" src="assets/sfx/title_hit.wav" data-start="0.1" data-duration="0.51" data-volume="0.52" data-track-index="3"></audio>
+      <audio id="sfx-cut-2" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="59.42" data-duration="0.30" data-volume="0.52" data-track-index="3"></audio>
+      <audio id="sfx-cut-3" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="114.48" data-duration="0.30" data-volume="0.52" data-track-index="3"></audio>
+      <audio id="sfx-end" class="clip" src="assets/sfx/logo_payoff.wav" data-start="156.0" data-duration="0.50" data-volume="0.58" data-track-index="3"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.to({}, { duration: 165.26 }, 0);
+      window.__timelines["main"] = mainTl;
+
+      if (!window.__hyperframes) {
+        (async () => {
+          const hosts = Array.from(document.querySelectorAll("[data-composition-src]"));
+          const loaded = [];
+          for (const host of hosts) {
+            const src = host.getAttribute("data-composition-src");
+            const compId = host.getAttribute("data-composition-id");
+            const start = parseFloat(host.getAttribute("data-start") || "0");
+            const duration = parseFloat(host.getAttribute("data-duration") || "5");
+            host.style.position = "absolute";
+            host.style.inset = "0";
+            host.style.display = "none";
+            try {
+              const res = await fetch(src);
+              const html = await res.text();
+              const doc = new DOMParser().parseFromString(html, "text/html");
+              const tpl = doc.querySelector("template");
+              if (!tpl) continue;
+              const frag = tpl.content.cloneNode(true);
+              const styleEl = frag.querySelector("style");
+              if (styleEl) {
+                styleEl.textContent = styleEl.textContent.replace(/#root\b/g, `#${compId}`);
+                host.appendChild(styleEl);
+              }
+              const scriptEl = frag.querySelector("script");
+              if (scriptEl) scriptEl.remove();
+              const innerRoot = frag.querySelector("#root");
+              if (innerRoot) {
+                innerRoot.removeAttribute("id");
+                innerRoot.style.position = "absolute";
+                innerRoot.style.inset = "0";
+                host.appendChild(innerRoot);
+              }
+              if (scriptEl) {
+                const run = document.createElement("script");
+                run.textContent = `(function(){${scriptEl.textContent}})();`;
+                document.body.appendChild(run);
+              }
+              loaded.push({ host, compId, start, duration });
+            } catch (e) {
+              console.error("Error cargando sub-composición:", src, e);
+            }
+          }
+          const syncScenes = () => {
+            const t = mainTl.time();
+            for (const s of loaded) {
+              const active = t >= s.start && t < s.start + s.duration;
+              s.host.style.display = active ? "block" : "none";
+              const subTl = window.__timelines[s.compId];
+              if (active && subTl) {
+                subTl.time(Math.max(0, Math.min(s.duration, t - s.start)), false);
+              }
+            }
+          };
+          const driver = { t: 0 };
+          mainTl.to(driver, { t: 165.26, duration: 165.26, ease: "none", onUpdate: syncScenes }, 0);
+          const origTime = mainTl.time.bind(mainTl);
+          mainTl.time = function (...args) {
+            const res = origTime(...args);
+            if (args.length > 0) syncScenes();
+            return res;
+          };
+          const origSeek = mainTl.seek.bind(mainTl);
+          mainTl.seek = function (...args) {
+            const res = origSeek(...args);
+            syncScenes();
+            return res;
+          };
+          syncScenes();
+        })();
+      }
+    </script>
+  </body>
+</html>

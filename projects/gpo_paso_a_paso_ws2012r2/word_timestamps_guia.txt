@@ -1,0 +1,147 @@
+=== scene_01 (dur=111.162s) ===
+  [  0.00s ->   5.54s] Las tres formas de aplicar directivas de grupo en Windows Server 2012-R2.
+  [  6.10s ->  10.16s] Para llevar la administración centralizada de cuentas y escritorios a la práctica,
+  [ 10.56s ->  16.34s] necesitamos entender primero cómo se estructuran las reglas en Windows Server 2012-R2.
+  [ 16.92s ->  19.68s] Esta lamina nos muestra dos paneles complementarios.
+  [ 20.26s ->  24.80s] A la izquierda vemos la ventana real de la consola usuarios y equipos de Active Directory,
+  [ 25.30s ->  28.00s] llamada dsa.msc.
+  [ 28.00s ->  32.38s] Y a la derecha las tres formas progresivas en que aplicaremos las políticas.
+  [ 33.26s ->  35.42s] Miremos primero el bloque 1 a la izquierda.
+  [ 36.10s ->  40.62s] En el árbol de directorios vemos desplegado el dominio azocanojuan.com,
+  [ 41.14s ->  43.96s] debajo la unidad organizativa empresa NOA.
+  [ 44.38s ->  49.96s] Y adentro tres carpetas, administración, tecnología y ventas seleccionada en azul.
+  [ 50.86s ->  55.62s] A la derecha de la misma ventana vemos exactamente qué objetos viven dentro de ventas,
+  [ 55.62s ->  61.56s] el usuario Carlos Gomes de tipo usuario y el grupo GG ventas de tipo grupo de seguridad.
+  [ 62.18s ->  67.12s] Esta separación ordenada por áreas es la base obligatoria para aplicar reglas distintas
+  [ 67.12s ->  68.70s] sin mezclar departamentos.
+  [ 69.18s ->  74.40s] Ahora pasemos al bloque 2 a la derecha para recorrer los tres niveles de aplicación.
+  [ 74.88s ->  80.34s] En el nivel 1 trabajamos en la raíz del dominio, enlazando y nunca copiando,
+  [ 80.76s ->  84.20s] directivas que afectan a todos los usuarios y equipos por igual.
+  [ 84.20s ->  89.64s] En el nivel 2 bajamos a las unidades organizativas, llamadas OU,
+  [ 90.00s ->  94.60s] para segmentar restricciones según el perfil de cada departamento, como ventas.
+  [ 95.24s -> 100.36s] Finalmente, en el nivel 3 aplicamos una excepción por grupo en la delegación,
+  [100.76s -> 105.96s] permitiendo o denegándola directiva a un grupo puntual como GGIT-users.
+  [106.64s -> 110.94s] Con este mapa claro, entremos a configurar el primer nivel paso a paso.
+
+=== scene_02 (dur=122.362s) ===
+  [  0.00s ->   4.68s] Paso a paso de la directiva de contraseñas y bloqueo en la raíz del dominio.
+  [  5.24s ->   6.74s] Arrancamos por el primer nivel,
+  [  7.24s ->  10.76s] proteger todas las cuentas de usuario del dominio desde la raíz.
+  [ 11.54s ->  17.34s] Esta lámina muestra en tres pasos exactos las ventanas reales de Windows Server 2012 R2
+  [ 17.34s ->  21.44s] desde la apertura de la consola hasta la prueba de bloqueo y el desbloqueo manual.
+  [ 22.36s ->  24.20s] Observemos el paso 1 a la izquierda.
+  [ 24.88s ->  28.32s] Abrimos gpmc.msc desde ejecutar.
+  [ 28.32s ->  35.04s] Hacemos clic derecho sobre default domain policy bajo azokanojuan.com y elegimos editar.
+  [ 35.72s ->  40.28s] Es clave recordar que esta directiva ya viene en la sada a la raíz, nunca copiada,
+  [ 40.62s ->  44.68s] porque las políticas de contraseñas de dominio solo surten efecto desde este punto.
+  [ 45.36s ->  50.48s] Pasemos al paso 2 en el centro, la ventana del editor de directivas en configuración del equipo.
+  [ 51.24s ->  54.64s] Dentro de directivas de cuenta fijamos 5 parámetros strictos.
+  [ 54.64s ->  58.34s] En directiva de contraseñas exigimos 10 caracteres mínimos,
+  [ 58.68s ->  63.42s] complecidad, habilidad a consímbolos y números y una vigencia máxima de 42 días.
+  [ 63.90s ->  70.40s] De bajo, en directiva de bloqueo de cuenta fijamos un umbral de tres intentos fallidos consecutivos
+  [ 70.40s ->  73.34s] y una duración de bloqueo de 30 minutos.
+  [ 74.36s ->  79.42s] Ahora, miremos el paso 3 a la derecha para ver la aplicación y la prueba en vivo.
+  [ 80.16s ->  86.56s] Primero, corremos GP Update Barra Force en consola para forzar el refresco inmediato
+  [ 86.56s ->  88.56s] sin esperar el ciclo automático.
+  [ 89.68s ->  96.14s] En el bloque 3B, vemos la captura real del cliente Windows 8 tras fallar 3 veces la clave.
+  [ 96.88s -> 101.02s] Incluso en el cuarto intento aparece en pantalla el mensaje literal,
+  [101.52s -> 105.90s] la cuenta a la que se hace referencia está bloqueada y no se puede utilizar,
+  [105.90s -> 108.76s] demostrando que la protección freno el acceso.
+  [109.82s -> 118.14s] Por último, entre C tenemos 2 salidas, esperar 30 minutos o abrir DSA.msc,
+  [118.70s -> 122.26s] entrar a la pestaña cuenta y marcar desbloquear cuenta.
+
+=== scene_03 (dur=113.5s) ===
+  [  0.00s ->   6.36s] Preparación previa de unidades organizativas, grupos y carpeta compartida en red.
+  [  7.12s ->  17.66s] Con la seguridad global del dominio resuelta pasamos al segundo nivel, personalizar y blindar el entorno de escritorio únicamente para el sector de ventas.
+  [ 18.46s ->  27.76s] Antes de crear la directiva, esta lámina muestra en tres columnas toda la infraestructura previa que debe existir lista en el servidor versión gui.
+  [ 27.76s ->  38.72s] Miremos el bloque 1 a la izquierda, la ventana de usuarios y equipos de Active Directory, conocida como dsa.msc.
+  [ 38.76s ->  47.92s] Bajo el dominio a azokanojuan.com creamos la unidad organizativa principal, empresa NOA, con 2 subunidades adentro.
+  [ 48.58s ->  55.46s] En ventas ubicamos el grupo global GG ventas y al usuario C gomes como su miembro.
+  [ 55.46s ->  63.82s] En tecnología ubicamos el grupo global GGITUSERS y al técnico TUSERS como su miembro.
+  [ 64.52s ->  70.34s] Ahora pasemos al bloque 2 en el centro, la carpeta compartida en el servidor versión gui.
+  [ 71.02s ->  79.12s] Creamos la carpeta Recursos y desde su pestaña compartir la publicamos en red con permiso de lectura para usuarios del dominio.
+  [ 79.12s ->  91.84s] Así, el archivo fondoinstitucional.jpg queda accesible mediante su ruta de red UNC apuntando a versión guión barra Recursos.
+  [ 92.36s ->  99.42s] Por último, el bloque 3 a la derecha resume los tres objetivos concretos de blindaje para ventas.
+  [ 99.42s -> 113.14s] Imponer el fondo corporativo sin que puedan alterarlo, prohibir el acceso al panel de control y a configuración y redirigir la carpeta documentos hacia el servidor para centralizar los respaldos.
+
+=== scene_04 (dur=130.562s) ===
+  [  0.00s ->   5.46s] creación, edición y enlace de la directiva de ventas con validación en vivo.
+  [  6.50s ->  10.28s] Con las unidades organizativas y la carpeta compartida listas,
+  [ 10.76s ->  16.46s] ya podemos construir y aplicar la directiva departamental GPO Ventas Desktop.
+  [ 17.28s ->  21.00s] Esta lámina muestra el procedimiento completo en tres columnas,
+  [ 21.58s ->  23.66s] creación y enlace a la izquierda,
+  [ 24.26s ->  29.58s] edición de reglas en el centro y verificación real en Windows 8 a la derecha.
+  [ 30.00s ->  37.36s] Empecemos por el bloque 1 a la izquierda, en la consola gpmc.msc.
+  [ 37.36s ->  43.06s] Primero, creamos GPO Ventas Desktop dentro de objetos de directiva de grupo.
+  [ 43.98s ->  47.66s] Luego hacemos clic derecho sobre la unidad organizativa Ventas
+  [ 47.66s ->  54.10s] y elegimos vincular un GPO Existente. Fíjense en la nota amarilla inferior.
+  [ 54.10s ->  59.90s] Una directiva siempre se enlaza a unidades organizativas, sitios o dominios,
+  [ 60.44s ->  61.88s] nunca a grupos de seguridad.
+  [ 62.82s ->  69.98s] Pasemos ahora al bloque 2 en el centro, dentro del editor en configuración de usuario y plantillas administrativas.
+  [ 70.56s ->  76.10s] En la ventana superior, abrimos tapis del escritorio, marcamos habilitada,
+  [ 77.26s ->  81.82s] pegamos la ruta de red hacia versión guía, barra, recursos,
+  [ 81.82s ->  88.60s] barra, fondo institucional, punto JPG y seleccionamos el estilo rellenar.
+  [ 89.18s ->  96.50s] Debajo, en la misma directiva, habilitamos prohibir el acceso a panel de control y configuración de PC.
+  [ 97.38s -> 103.62s] Finalmente, miremos el bloque 3 a la derecha para comprobar los resultados en vivo con SEGOMES.
+  [104.28s -> 110.50s] Ejecutamos GPAPDET, barra, force y reiniciamos sesión.
+  [110.50s -> 117.64s] En el punto A, aparece el escritorio real con el tapis institucional de facet bloqueado por ruta de red.
+  [118.20s -> 124.44s] Y en el punto B, al ejecutar control, salta la ventana roja de restricciones con el texto literal.
+  [124.94s -> 130.26s] Esta operación ha sido cancelada debido a las restricciones específicadas para este equipo.
+
+=== scene_05 (dur=109.94s) ===
+  [  0.00s ->   5.30s] ¿Cómo configurar la excepción de seguridad para el equipo de soporte técnico?
+  [  6.10s ->  10.00s] Ya comprobamos que las restricciones protejen el escritorio de ventas,
+  [ 10.40s ->  12.94s] pero falta el tercer nivel de aplicación,
+  [ 13.40s ->  17.54s] crear una excepción limpia para el personal de soporte técnico.
+  [ 18.22s ->  26.46s] Esta lámina muestra en tres pasos exactos cómo excluir al grupo GGITusers sin romper la directiva.
+  [ 27.26s ->  33.54s] Miremos el bloque 1 a la izquierda dentro de gpmc.msc.
+  [ 33.58s ->  38.92s] Seleccionamos gpo ventas desktop, abrimos la pestaña de legación,
+  [ 39.34s ->  42.72s] donde figuran los usuarios autentificados con permiso de lectura
+  [ 43.00s ->  47.38s] y hacemos clic en el botón opciones avanzadas abajo a la derecha.
+  [ 48.18s ->  53.32s] Pasemos al bloque 2 en el centro, la ventana de configuración de seguridad avanzada.
+  [ 53.92s ->  58.00s] Agregamos al grupo GGITusers en la lista superior,
+  [ 58.54s ->  62.60s] bajamos a la tabla de permisos hasta la fila aplicar directiva de grupo
+  [ 62.60s ->  67.52s] y tildamos explícitamente la casilla roja en la columna de negar.
+  [ 68.04s ->  74.12s] Por último, observemos el bloque 3 a la derecha para comparar el efecto real entre ambos usuarios.
+  [ 74.82s ->  78.16s] Mientras se gómez, pertenece a ventas
+  [ 78.16s ->  81.74s] y solo recibe permisos de usuarios autentificados,
+  [ 81.74s ->  85.52s] quedan activas todas las restricciones de escritorio.
+  [ 86.06s ->  93.30s] En cambio, cuando inicia sesión el técnico TUSER, miembro de GGITusers,
+  [ 93.64s ->  97.64s] se dispara la regla de presidencia inquebrantable de Windows.
+  [ 98.34s -> 103.96s] Un permiso de negar explícito siempre prevalece sobre cualquier permitir,
+  [104.50s -> 109.48s] excluyéndolo de la directiva y conservando acceso libre al panel de control.
+
+=== scene_06 (dur=258.104s) ===
+  [  0.00s ->   6.30s] Auditoría completa de la salida real de GPR-R-R en Windows 8.
+  [  6.88s ->  11.08s] Para cerrar la demostración con evidencia técnica indiscutible,
+  [ 11.60s ->  20.84s] leemos línea por línea la captura real de la consola del comando GPR-R-R en Windows 8 bajo la sesión de Segames.
+  [ 21.84s ->  28.00s] El parámetro BAR-R pide el conjunto resultante de directivas aplicadas sobre el usuario.
+  [ 28.00s ->  35.98s] A la izquierda tenemos la captura literal de la terminal numerada del 1 al 5, a la derecha el significado
+  [ 35.98s ->  43.70s] técnico de cada línea y abajo tres observaciones clave de Auditoría. Empecemos por el bloque 1 con
+  [ 43.70s ->  53.14s] texto de sesión. En la captura leemos R-S-O-P datos para a Socano Juan Barla Segames en Windows 8,
+  [ 53.14s ->  64.22s] seguido de modo de inicio de sesión y la fecha 8 del 12 de 2021. Esto demuestra que auditamos
+  [ 64.22s ->  71.38s] una sesión interactiva real sin privilegios de administrador ejecutada apenas 12 segundos después de
+  [ 71.38s ->  79.22s] refrescar directivas. Pasemos al bloque 2, sistema y red. Donde dice estación de trabajo miembro,
+  [ 79.22s ->  85.18s] significa que la computadora está unida al dominio y obedece al controlador, no trabaja
+  [ 85.18s ->  96.54s] islada. Luego leemos versión 6.3.9600 que es la compilación interna de Windows 8.1 y perfil local
+  [ 96.54s -> 104.54s] cedos puntos BAR-R-S-GOMES, la carpeta física donde se carga el usuario. Al final figura vínculo
+  [104.54s -> 111.82s] baja velocidad igual no, con 500 kilobits por segundo, lo que prueba que la red es rápida y no
+  [111.82s -> 118.90s] omitió ninguna política pesada. Ahora miremos el bloque 3, configuración de usuario y origen.
+  [119.62s -> 128.18s] La consola imprime la ruta LDAP completa, CN igual, Carlos GOMES, OU igual ventas, OU igual
+  [128.18s -> 136.06s] empresa NOA, DSE igual a ASOCANO, DSE igual COM. Esa ruta demuestra que la cuenta vive
+  [136.06s -> 142.54s] exactamente dentro de la unidad organizativa ventas requisito indispensable para recibir su directiva.
+  [143.28s -> 152.16s] Debajo dice aplicadas desde DHGI.AASOCANO.com, confirmando que servidor entregó las políticas por
+  [152.16s -> 160.92s] DNS. Vajemos al bloque 4, aplicadas frente a filtradas. Donde dice GPO aplicados, aparece
+  [160.92s -> 169.76s] GPO ventas desktop. La prueba directa de que nuestra directiva departamental está activa. Justo debajo
+  [169.76s -> 177.74s] en no aplicados o filtrados, leemos directiva de grupo local vacío, indicando que no existían
+  [177.74s -> 185.46s] reglas locales compitiendo ni filtros que bloquearan ASOGOMES según el orden LESDO. Finalmente,
+  [185.68s -> 193.52s] en el bloque 5, leemos grupos de seguridad. Domain Users, usuarios autenticados, GG ventas,
+  [193.94s -> 201.50s] Interactive y nivel obligatorio medio. Usuarios autenticados es el grupo que otorga el permiso permitir
+  [201.50s -> 208.20s] para leer y aplicar la directiva. GG ventas valida su pertenencia al sector, mientras que
+  [208.20s -> 214.96s] Interactive y nivel obligatorio medio confirman una sesión estándar frente a pantalla sin permisos
+  [214.96s -> 221.56s] de administrador. Cerramos en la franja inferior, respondiendo tres observaciones clave. Primero,
+  [222.00s -> 228.90s] default domain policy no figura en este reporte porque afecta configuración de equipo y Windows la oculta
+  [228.90s -> 235.70s] cuando un usuario estándar ejecuta el comando. Segundo, la computadora detecta cambios comparando
+  [235.70s -> 245.40s] el número de versión entre GPC en Active Directory y GPT en CISBOR. Y tercero, como alternativas de auditoría,
+  [245.76s -> 253.70s] existen GP Result Barra H para exportar en página web, el modo detallado por usuario y la consola
+  [253.70s -> 257.32s] gráfica rsop.ms.

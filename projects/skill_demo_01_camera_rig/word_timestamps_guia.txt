@@ -1,0 +1,39 @@
+=== scene_01_problema (dur=56.44s) ===
+  [  0.00s ->   2.82s] ¿Para qué sirve una cámara independiente en tus videos?
+  [  3.64s ->   7.22s] Esta habilidad es ideal para viajar por infografías grandes,
+  [  7.80s ->  10.26s] paneles complejos o escenas con profundidad,
+  [ 10.54s ->  13.86s] sin que los elementos choquen ni los textos pierdan y tides.
+  [ 14.46s ->  18.22s] Cuando animamos una escena completa moviendo cada tarjeta por separado,
+  [ 18.60s ->  23.06s] el código se vuelve frágil y los subtítulos terminan desplazándose fuera del lugar.
+  [ 23.70s ->  28.10s] Por el contrario, el sistema de cámara separa el mundo visual del encuadre,
+  [ 28.10s ->  31.92s] igual que una cámara de cine sobre rieles que recorre una maqueta,
+  [ 32.26s ->  35.00s] mientras los rótulos quedan pegados al vidrio del lente.
+  [ 35.68s ->  39.44s] Así, el visor principal contiene un bloque exclusivo para la cámara,
+  [ 39.96s ->  45.10s] otro interno para todo el escenario y una capa externa fija para sócados y subtítulos.
+  [ 45.70s ->  47.62s] Gracias a esa separación estricta,
+  [ 47.92s ->  52.72s] cualquier salto en la línea de tiempo recalcula la posición exacta del lente al instante,
+  [ 53.08s ->  56.10s] sin errores al retroceder o exportar cuadro por cuadro.
+
+=== scene_02_rig_2d (dur=53.64s) ===
+  [  0.24s ->   4.12s] ¿Cómo funciona el acercamiento fluido en dos dimensiones?
+  [  4.64s ->  10.04s] Ahora observemos cómo actúa este riel en dos dimensiones sobre un mapa de proceso sample.
+  [ 10.58s ->  15.42s] En lugar de aplicar duraciones fijas que hacen que un acercamiento corto parezcalento
+  [ 15.42s ->  20.68s] y uno profundo se sienta brusco, el sistema usa una fórmula logarítmica de tiempo.
+  [ 21.20s ->  27.08s] De ese modo, viajar hacia la zona izquierda de entrada, cruzar luego hasta el bloque central de cálculo
+  [ 27.08s ->  32.90s] y enfocar finalmente el panel de resultados mantiene siempre la misma velocidad percibida.
+  [ 33.52s ->  36.44s] Al mismo tiempo, para evitar que el espectador se maree,
+  [ 36.82s ->  41.32s] la regla de dirección exige esperar al menos tres segundos entre cambios de plano
+  [ 41.32s ->  44.56s] y usar acercamientos mínimos de 1,25.
+  [ 45.10s ->  48.94s] Además, la cámara evita moverse en medio de lecturas densas,
+  [ 48.94s ->  53.32s] eligiendo las pausas naturales de la voz para guiar la mirada con precisión.
+
+=== scene_03_rig_3d (dur=55.44s) ===
+  [  0.00s ->   4.84s] Rotación en tres dimensiones sin letras borrosas y cierre práctico.
+  [  5.34s ->  11.50s] Pero cuando inclinamos el escenario en tres dimensiones, aparece una trampa clásica de los navegadores web.
+  [ 12.10s ->  19.02s] Al escalar un bloque rotado con transformaciones tradicionales, el texto se estira como una foto vieja y se ve borroso.
+  [ 19.58s ->  26.32s] Para resolverlo, el modo tridimensional aplica la propiedad Zoom de CSS sobre el contenedor del mundo.
+  [ 26.32s ->  32.16s] Obligando al motor gráfico a redibujar cada letra con nitidez real en cada cuadro.
+  [ 32.82s ->  39.56s] En resumen, elegí el modo plano para infografías, tablas y tableros de datos y reserva el modo tridimensional
+  [ 39.92s ->  43.42s] para destacar una interfaz protagonista con perspectiva real.
+  [ 44.24s ->  50.56s] Finalmente, cerrar siempre con un alejamiento suave de medio segundo y un instante de calma total,
+  [ 51.12s ->  54.94s] dejando al espectador con la vista completa y clara de todo el sistema.

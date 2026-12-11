@@ -1,0 +1,19 @@
+{
+  "format": "wav",
+  "sounds": [
+    {
+      "name": "scene_cut",
+      "want": "a soft short whoosh transition",
+      "dur": 0.45
+    },
+    {
+      "name": "focus_pop",
+      "want": "gentle soft wooden UI tap click when a card highlights"
+    },
+    {
+      "name": "check_ok",
+      "want": "warm minimal soft marimba confirmation chime, calm success",
+      "dur": 0.38
+    }
+  ]
+}

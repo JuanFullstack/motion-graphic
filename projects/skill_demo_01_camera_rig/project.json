@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_01_camera_rig",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 101,
+  "title": "01 · Camera Rig Seek-Safe (Cámara 2D y 3D)",
+  "subtitle": "Habilidad: seek-safe-camera-rig · Encuadres sin mareo y 3D sin texto borroso",
+  "category": "Bloque A · Visual y Cámara",
+  "description": "Esta habilidad es ideal para viajar por infografías grandes o rotar interfaces en 3D sin marear al espectador ni emborronar el texto.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano con tono moderno, entusiasta y muy claro, marcando pausas breves entre cada concepto técnico",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/skill_demo_01_camera_rig/index.html",
+  "ttsPath": "projects/skill_demo_01_camera_rig/script.tts",
+  "renderPath": "renders/skill_demo_01_camera_rig.mp4"
+}

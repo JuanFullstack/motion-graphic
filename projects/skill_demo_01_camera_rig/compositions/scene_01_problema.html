@@ -1,0 +1,401 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #070d1a;
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+    }
+    #root #s1-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #root #s1-camera {
+      position: absolute;
+      inset: 0;
+      perspective: 1200px;
+    }
+    #root #s1-world {
+      position: absolute;
+      width: 2200px;
+      height: 1300px;
+      transform-origin: 0 0;
+      background:
+        radial-gradient(900px 600px at 30% 35%, rgba(56, 189, 248, 0.14), transparent 70%),
+        radial-gradient(800px 600px at 78% 70%, rgba(16, 185, 129, 0.12), transparent 70%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    }
+    /* Mapa enorme de fondo que recorre la camara en el arranque (0s - 14s) */
+    #root .macro-board {
+      position: absolute;
+      inset: 90px 100px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+    }
+    #root .macro-card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 2px solid rgba(56, 189, 248, 0.42);
+      border-radius: 24px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    #root .macro-card.m-green { border-color: rgba(16, 185, 129, 0.55); }
+    #root .macro-card.m-violet { border-color: rgba(167, 139, 250, 0.55); }
+    #root .m-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+    #root .m-green .m-tag { color: #34d399; }
+    #root .m-violet .m-tag { color: #c4b5fd; }
+    #root .m-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 40px;
+      line-height: 1.08;
+    }
+    #root .m-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #root .m-bar {
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.95);
+      overflow: hidden;
+    }
+    #root .m-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+    }
+    #root .m-green .m-fill { background: linear-gradient(90deg, #10b981, #34d399); }
+    #root .m-violet .m-fill { background: linear-gradient(90deg, #8b5cf6, #ec4899); }
+    #root .m-desc {
+      font-size: 24px;
+      color: #cbd5e1;
+      line-height: 1.38;
+    }
+
+    /* Overlay comparativo (14s - 56s) sobre #hud estable o capa dedicada */
+    #root #s1-hud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #root .hud-top {
+      position: absolute;
+      top: 24px;
+      left: 44px;
+      right: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: rgba(7, 13, 26, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    #root .badge {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+    #root .tel {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      color: #fbbf24;
+    }
+    #root .hud-bottom {
+      position: absolute;
+      bottom: 24px;
+      left: 44px;
+      right: 44px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      background: rgba(7, 13, 26, 0.9);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 21px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    #root .hud-bottom span {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      color: #34d399;
+    }
+
+    /* Stage comparativo que entra a los 14.4s */
+    #root #s1-stage-compare {
+      position: absolute;
+      inset: 92px 44px 92px 44px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+    }
+    #root .cmp-panel {
+      background: rgba(15, 23, 42, 0.95);
+      border: 2px solid rgba(148, 163, 184, 0.3);
+      border-radius: 20px;
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    #root .cmp-bad { border-color: rgba(244, 63, 94, 0.65); }
+    #root .cmp-good { border-color: rgba(16, 185, 129, 0.65); }
+    #root .cmp-head {
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    #root .cmp-bad .cmp-head { color: #fda4af; }
+    #root .cmp-good .cmp-head { color: #6ee7b7; }
+    #root .chaos-box {
+      position: relative;
+      height: 330px;
+      border-radius: 14px;
+      background: #020617;
+      border: 2px dashed rgba(244, 63, 94, 0.45);
+      overflow: hidden;
+      padding: 20px;
+    }
+    #root .chaos-card {
+      width: 290px;
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(244, 63, 94, 0.22);
+      border: 2px solid #fb7185;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    #root .chaos-card2 {
+      width: 260px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(251, 146, 60, 0.2);
+      border: 2px solid #fb923c;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    #root .chaos-sub {
+      position: absolute;
+      bottom: 18px;
+      left: 20px;
+      right: 20px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #be123c;
+      color: #fff1f2;
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      text-align: center;
+    }
+    #root .rig-layers {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #root .rig-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 2px solid rgba(56, 189, 248, 0.4);
+      font-size: 20px;
+    }
+    #root .rig-row code {
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+      color: #38bdf8;
+      font-size: 20px;
+    }
+    #root .rig-row.hud-r {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: #10b981;
+    }
+    #root .rig-row.hud-r code { color: #34d399; }
+    #root .scrub-bar {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #020617;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      color: #7dd3fc;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_01_problema" data-width="1280" data-height="720" data-duration="56.89">
+    <div id="s1-viewport">
+      <div id="s1-camera">
+        <div id="s1-world">
+          <div class="macro-board">
+            <div class="macro-card">
+              <div class="m-tag">PANEL 01 · LIENZO 2200×1300</div>
+              <div class="m-title">Infografías Gigantes</div>
+              <div class="m-bars">
+                <div class="m-bar"><div class="m-fill" style="width:86%"></div></div>
+                <div class="m-bar"><div class="m-fill" style="width:64%"></div></div>
+              </div>
+              <div class="m-desc">La cámara recorre un mapa gigante mientras el #hud queda fijo arriba y abajo.</div>
+            </div>
+            <div class="macro-card m-violet">
+              <div class="m-tag">PANEL 02 · CERO DERIVA</div>
+              <div class="m-title">Encuadre Exacto</div>
+              <div class="m-bars">
+                <div class="m-bar"><div class="m-fill" style="width:92%"></div></div>
+                <div class="m-bar"><div class="m-fill" style="width:74%"></div></div>
+              </div>
+              <div class="m-desc">Cada cuadro recalcula cx, cy y zoom desde cero sin depender del frame previo.</div>
+            </div>
+            <div class="macro-card m-green">
+              <div class="m-tag">PANEL 03 · 3D NÍTIDO</div>
+              <div class="m-title">Texto Sin Blur</div>
+              <div class="m-bars">
+                <div class="m-bar"><div class="m-fill" style="width:95%"></div></div>
+                <div class="m-bar"><div class="m-fill" style="width:81%"></div></div>
+              </div>
+              <div class="m-desc">Propiedad CSS zoom fuerza re-rasterización real en perspectivas 3D.</div>
+            </div>
+            <div class="macro-card m-green">
+              <div class="m-tag">PANEL 04 · ZOOM LOGARÍTMICO</div>
+              <div class="m-title">Velocidad Uniforme</div>
+              <div class="m-bars">
+                <div class="m-bar"><div class="m-fill" style="width:78%"></div></div>
+              </div>
+              <div class="m-desc">zoomDur(z1, z2) evita zooms bruscos o lentos.</div>
+            </div>
+            <div class="macro-card">
+              <div class="m-tag">PANEL 05 · RITMO</div>
+              <div class="m-title">Presupuesto Anti-Mareo</div>
+              <div class="m-bars">
+                <div class="m-bar"><div class="m-fill" style="width:88%"></div></div>
+              </div>
+              <div class="m-desc">Pausas mínimas de 3 segundos entre planos.</div>
+            </div>
+            <div class="macro-card m-violet">
+              <div class="m-tag">PANEL 06 · REEL SEEK-SAFE</div>
+              <div class="m-title">Scrubbing Instantáneo</div>
+              <div class="m-bars">
+                <div class="m-bar"><div class="m-fill" style="width:96%"></div></div>
+              </div>
+              <div class="m-desc">Saltá a cualquier segundo sin romper posiciones.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage comparativo que entra a los 14.4s -->
+      <div id="s1-stage-compare">
+        <div id="s1-cmp-bad" class="cmp-panel cmp-bad">
+          <div class="cmp-head">✕ Sin Camera Rig (colisión y deriva)</div>
+          <div class="chaos-box">
+            <div id="s1-ch-1" class="chaos-card">Tarjeta movida a mano</div>
+            <div id="s1-ch-2" class="chaos-card2">Otro bloque compitiendo</div>
+            <div id="s1-ch-sub" class="chaos-sub">¡Subtítulo arrastrado fuera del cuadro!</div>
+          </div>
+          <div style="font-size:19px;color:#cbd5e1;">Mover elementos uno por uno rompe la posición de rótulos.</div>
+        </div>
+
+        <div id="s1-cmp-good" class="cmp-panel cmp-good">
+          <div class="cmp-head">✓ Riel por Capas Independientes</div>
+          <div class="rig-layers">
+            <div id="s1-rl-1" class="rig-row"><code>#viewport</code><span>Marco fijo (overflow hidden)</span></div>
+            <div id="s1-rl-2" class="rig-row"><code>#camera</code><span>Lente y perspectiva 3D</span></div>
+            <div id="s1-rl-3" class="rig-row"><code>#world</code><span>Escenario móvil gigante</span></div>
+            <div id="s1-rl-4" class="rig-row hud-r"><code>#hud</code><span>Rótulos clavados al vidrio</span></div>
+          </div>
+          <div id="s1-scrub" class="scrub-bar">
+            <span>SEEK DETERMINISTA:</span>
+            <span id="s1-scrub-val">t = 48.0s · cuadro exacto ✓</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="s1-hud">
+        <div class="hud-top">
+          <div class="badge">HABILIDAD 01 · SEEK-SAFE-CAMERA-RIG (HUD FIJO)</div>
+          <div id="s1-tel" class="tel">zoom: 0.56x · cx: 1100 · cy: 650</div>
+        </div>
+        <div class="hud-bottom">
+          <div>El mundo se mueve abajo; este zócalo #hud nunca tiembla ni se sale de cuadro.</div>
+          <span>1280×720 · 24 FPS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+    const world = q("#s1-world");
+    const tel = q("#s1-tel");
+
+    const CX = 640, CY = 360;
+    const cam = { cx: 430, cy: 360, zoom: 0.92 };
+    function applyS1Cam() {
+      world.style.transform = `translate(${CX - cam.cx * cam.zoom}px, ${CY - cam.cy * cam.zoom}px) scale(${cam.zoom})`;
+      tel.textContent = `zoom: ${cam.zoom.toFixed(2)}x · cx: ${Math.round(cam.cx)} · cy: ${Math.round(cam.cy)}`;
+    }
+    applyS1Cam();
+
+    gsap.set([q("#s1-stage-compare"), q("#s1-cmp-bad"), q("#s1-cmp-good"), q("#s1-rl-1"), q("#s1-rl-2"), q("#s1-rl-3"), q("#s1-rl-4"), q("#s1-scrub")], {
+      autoAlpha: 0,
+      y: 22
+    });
+
+    // 0s..14s: Paseo en vivo inmediato por el mundo gigante 2200x1300!
+    tl.to(cam, { cx: 1100, cy: 370, zoom: 0.85, duration: 4.5, ease: "power2.inOut", onUpdate: applyS1Cam }, 0.2);
+    tl.to(cam, { cx: 1740, cy: 860, zoom: 0.95, duration: 4.5, ease: "power2.inOut", onUpdate: applyS1Cam }, 5.0);
+    tl.to(cam, { cx: 1100, cy: 650, zoom: 0.54, duration: 3.2, ease: "power3.inOut", onUpdate: applyS1Cam }, 10.0);
+
+    // 14.4s: "Cuando animamos una escena completa moviendo cada tarjeta por separado..."
+    tl.to(world, { autoAlpha: 0, duration: 0.4 }, 14.1);
+    tl.fromTo(q("#s1-stage-compare"), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.4, immediateRender: false }, 14.3);
+    tl.fromTo(q("#s1-cmp-bad"), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, 14.4);
+
+    // 18.6s: Choque real y subtitulo fuera de lugar
+    tl.fromTo(q("#s1-ch-1"), { x: 0, y: 0, rotation: 0 }, { x: 145, y: 58, scale: 1.18, rotation: -6, duration: 2.2, ease: "power2.inOut", immediateRender: false }, 18.2);
+    tl.fromTo(q("#s1-ch-2"), { x: 0, y: 0, rotation: 0 }, { x: 75, y: -45, rotation: 8, duration: 2.2, ease: "power2.inOut", immediateRender: false }, 18.4);
+    tl.fromTo(q("#s1-ch-sub"), { x: 0, y: 0 }, { x: 120, y: 38, rotation: 3, duration: 2.2, ease: "power2.inOut", immediateRender: false }, 18.6);
+
+    // 23.7s: "Por el contrario, el sistema de camara separa..."
+    tl.fromTo(q("#s1-cmp-good"), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: "expo.out", immediateRender: false }, 23.7);
+    tl.fromTo(q("#s1-rl-1"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "expo.out", immediateRender: false }, 35.6);
+    tl.fromTo(q("#s1-rl-2"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "expo.out", immediateRender: false }, 37.8);
+    tl.fromTo(q("#s1-rl-3"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "expo.out", immediateRender: false }, 40.0);
+    tl.fromTo(q("#s1-rl-4"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, 42.3);
+
+    // 47.9s: Demostración de salto determinista de línea de tiempo
+    tl.fromTo(q("#s1-scrub"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "expo.out", immediateRender: false }, 47.6);
+    tl.to(q("#s1-rl-4"), { scale: 1.03, duration: 0.45, yoyo: true, repeat: 2, ease: "power2.inOut" }, 48.2);
+
+    tl.to({}, { duration: 56.89 }, 0);
+    window.__timelines["scene_01_problema"] = tl;
+  </script>
+</template>

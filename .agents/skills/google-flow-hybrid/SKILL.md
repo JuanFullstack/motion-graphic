@@ -101,7 +101,7 @@ En lugar de dejar la infografía quieta o mostrar todo a la vez sin guía, Hyper
 2. **Mapa de Zonas (`ZONES`):**
    - Definir al inicio del script un objeto declarativo con cada zona de la infografía (`{ id: 'bloque_1', x, y, w, h, zoom, panX, panY, color }`) correspondiente a los bloques reales observados en el análisis visual.
 3. **Triple Señalización Sincronizada en la Parte Activa:**
-   - **Cámara Pan & Zoom suave:** `tl.fromTo(board, { scale: prevZoom, x: prevX, y: prevY }, { scale: z.zoom, x: z.panX, y: z.panY, duration: 0.85, ease: "power3.inOut", immediateRender: false }, tSync)`.
+   - **Cámara Pan & Zoom suave (con Safe Fit obligatorio):** `tl.fromTo(board, { scale: prevZoom, x: prevX, y: prevY }, { scale: z.zoom, x: z.panX, y: z.panY, duration: 0.85, ease: "power3.inOut", immediateRender: false }, tSync)`. **REGLA ANTI-RECORTE:** si una zona abarca casi todo el ancho (`rw > 1650 px`) o alto (`rh > 920 px`), usar **`zoom: 1.0, panX: 0, panY: 0`** (o asegurar `zoom <= min(1880/rw, 1040/rh)`) para destacar con *spotlight* y borde luminoso **sin cortar jamás los bordes del texto**.
    - **Máscara Spotlight (Foco Selectivo):** capa oscura semitransparente (`rgba(15, 23, 42, 0.58)`) con SVG `<mask>` o recorte animado que **ilumina al 100% únicamente la zona activa** y atenúa el resto de la infografía para eliminar ruido visual.
    - **Marcador Vivo sobre el Sub-elemento Hablado:**
      - Recuadro luminoso con borde animado o badge numerado pulsante sobre el bloque activo.

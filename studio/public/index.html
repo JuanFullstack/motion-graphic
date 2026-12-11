@@ -250,6 +250,44 @@
         overflow: hidden;
       }
 
+      .section-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        background: #090e1a;
+        padding: 4px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+      }
+      .section-tab {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 6px 8px;
+        border-radius: 7px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+      .section-tab:hover { color: var(--text); }
+      .section-tab.active {
+        background: rgba(56, 189, 248, 0.18);
+        border-color: rgba(56, 189, 248, 0.45);
+        color: #e0f2fe;
+      }
+      .section-tab-count {
+        font-size: 10px;
+        padding: 1px 6px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.16);
+        color: inherit;
+      }
+
       .lib-toolbar {
         display: flex;
         flex-direction: column;
@@ -860,8 +898,16 @@
             <button id="btnCollapseSidebar" class="btn" style="padding:4px 8px; font-size:11px;" title="Ocultar menú lateral">◀</button>
           </div>
         </div>
+        <div id="sectionTabs" class="section-tabs" role="tablist" aria-label="Sección de videos">
+          <button class="section-tab active" data-section="projects" role="tab" aria-selected="true">
+            🎬 Proyectos <span id="projectsTabCount" class="section-tab-count">0</span>
+          </button>
+          <button class="section-tab" data-section="skills" role="tab" aria-selected="false">
+            🧩 Habilidades <span id="skillsTabCount" class="section-tab-count">0</span>
+          </button>
+        </div>
         <div class="lib-toolbar">
-          <input id="projectSearch" class="lib-search" type="search" placeholder="🔍 Buscar proyecto..." />
+          <input id="projectSearch" class="lib-search" type="search" placeholder="🔍 Buscar proyecto o habilidad..." />
           <div id="categoryPills" class="cat-pills"></div>
         </div>
         <div id="projectList" class="project-list"></div>
@@ -1052,6 +1098,7 @@
       const state = {
         projects: [],
         categories: [],
+        selectedSection: 'projects',
         selectedCategory: 'Todas',
         searchQuery: '',
         activeProject: null,
@@ -1097,6 +1144,9 @@
         btnSync: document.getElementById('btnSync'),
         btnRender: document.getElementById('btnRender'),
         categoryPills: document.getElementById('categoryPills'),
+        sectionTabs: document.getElementById('sectionTabs'),
+        projectsTabCount: document.getElementById('projectsTabCount'),
+        skillsTabCount: document.getElementById('skillsTabCount'),
         projectList: document.getElementById('projectList'),
         projectSearch: document.getElementById('projectSearch'),
         projectCountPill: document.getElementById('projectCountPill'),
@@ -1308,9 +1358,19 @@
         }
       }
 
+      function isSkillDemoProject(p) {
+        return p?.section === 'skills' || Boolean(p?.isSkillDemo);
+      }
+
+      function getSectionProjects() {
+        return state.projects.filter(p =>
+          state.selectedSection === 'skills' ? isSkillDemoProject(p) : !isSkillDemoProject(p)
+        );
+      }
+
       function getFilteredProjects() {
         const q = (state.searchQuery || '').trim().toLowerCase();
-        return state.projects.filter(p => {
+        return getSectionProjects().filter(p => {
           const matchCat = state.selectedCategory === 'Todas' || p.category === state.selectedCategory;
           if (!matchCat) return false;
           if (!q) return true;
@@ -1321,7 +1381,24 @@
       }
 
       function renderSidebar() {
-        const cats = ['Todas', ...state.categories];
+        const realCount = state.projects.filter(p => !isSkillDemoProject(p)).length;
+        const skillCount = state.projects.filter(isSkillDemoProject).length;
+        if (el.projectsTabCount) el.projectsTabCount.textContent = String(realCount);
+        if (el.skillsTabCount) el.skillsTabCount.textContent = String(skillCount);
+        if (el.sectionTabs) {
+          el.sectionTabs.querySelectorAll('.section-tab').forEach(btn => {
+            const active = btn.dataset.section === state.selectedSection;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+        }
+
+        const sectionProjects = getSectionProjects();
+        const sectionCats = Array.from(new Set(sectionProjects.map(p => p.category).filter(Boolean)));
+        if (state.selectedCategory !== 'Todas' && !sectionCats.includes(state.selectedCategory)) {
+          state.selectedCategory = 'Todas';
+        }
+        const cats = ['Todas', ...sectionCats];
         el.categoryPills.innerHTML = '';
         cats.forEach(cat => {
           const b = document.createElement('button');
@@ -2157,9 +2234,23 @@
         state.projects = data.projects || [];
         state.categories = data.categories || [];
         renderSidebar();
-        if (autoSelectFirst && state.projects.length > 0 && !state.activeProject) {
-          await selectProject(state.projects[0].slug);
+        const sectionProjects = getSectionProjects();
+        if (autoSelectFirst && !state.activeProject) {
+          const first = sectionProjects[0] || state.projects[0];
+          if (first) await selectProject(first.slug);
         }
+      }
+
+      if (el.sectionTabs) {
+        el.sectionTabs.querySelectorAll('.section-tab').forEach(btn => {
+          btn.onclick = () => {
+            const next = btn.dataset.section || 'projects';
+            if (state.selectedSection === next) return;
+            state.selectedSection = next;
+            state.selectedCategory = 'Todas';
+            renderSidebar();
+          };
+        });
       }
 
       el.btnRefreshProjects.onclick = () => loadProjects(false);
@@ -2460,7 +2551,7 @@
           lines.push('   - **PROHIBIDO pedir imágenes genéricas de fondo** (fondos decorativos, oficinas borrosas, salas de servidores vacías, maquetas oscuras sci-fi, clipart 3D brillante/dorado). Solo pedí fondos o ilustraciones de escena en casos muy específicos o cuando el usuario pida explícitamente una **narrativa/historia** con escenas ilustradas para animar.');
           lines.push('   - **USÁ FLOW DE FORMA INTELIGENTE PARA AHORRAR TOKENS:** Generar imágenes en Flow es gratis, mientras que maquetar bloques de información estáticos en HTML consume muchos tokens. Priorizá pedir **infografías editoriales modulares de nivel premium** en Flow para que HyperFrames **interactúe sobre ellas** y reservá código puro (`katex`, `echarts`, `shiki`, SVG) solo para lo que realmente deba mutar paso a paso en vivo.');
           lines.push('   - **ORDEN OBLIGATORIO CUANDO SE CREA UNA INFOGRAFÍA / IMAGEN (NUNCA CREAR `.tts` A CIEGAS):** Primero entregá/generá la imagen de Flow → **analizá visualmente la imagen real** → definí la **Estrategia de Marcado Progresivo por Zonas** → **recién ahí redactá el `.tts`** (dando primero una explicación contextual de qué se ve en la imagen completa antes de bajar al detalle) → y luego el resto (`compositions/scene_XX.html`, `index.html`, runbook). Si el usuario todavía no subió la imagen generada, entregá primero los prompts limpios para Flow y frená para recibir y analizar la imagen antes de crear el `.tts` y el `.rar` final.');
-          lines.push('   - **ESTRATEGIA DE MARCADO PARA IMÁGENES COMPLEJAS CON MUCHAS PARTES:** Mapeá cada bloque de la infografía real (`x%, y%, w%, h%`, zoom, pan) y programá en HyperFrames triple señalización sincronizada a `/* @SYNC: "palabra" */`: (a) plano general inicial con contexto, (b) cámara pan/zoom suave hacia el bloque hablado + máscara *spotlight* oscureciendo el resto, y (c) marcador vivo (`roughjs` círculo/subrayado/flecha, recuadro luminoso o badge pulsante) señalando exactamente la parte que estamos nombrando.');
+          lines.push('   - **ESTRATEGIA DE MARCADO PARA IMÁGENES COMPLEJAS CON MUCHAS PARTES:** Mapeá cada bloque de la infografía real (`x%, y%, w%, h%`, zoom, pan) y programá en HyperFrames triple señalización sincronizada a `/* @SYNC: "palabra" */`: (a) plano general inicial con contexto, (b) cámara pan/zoom suave hacia el bloque hablado + máscara *spotlight* oscureciendo el resto (**REGLA ANTI-RECORTE:** si un bloque abarca casi todo el ancho `rw > 1650` o alto `rh > 920`, dejá `zoom: 1.0, panX: 0, panY: 0` para resaltar con spotlight sin cortar los costados), y (c) marcador vivo (`roughjs` círculo/subrayado/flecha, recuadro luminoso o badge pulsante) señalando exactamente la parte que estamos nombrando.');
           lines.push('   - **IDIOMA Y ESTILO DE PROMPTS DE INFOGRAFÍAS EN FLOW:** Escribí las **instrucciones del prompt en INGLÉS**, pero exigiendo que **TODO el texto visible (títulos, etiquetas, tablas, diagramas) esté estrictamente en ESPAÑOL correcto con tildes y ñ**. Usá siempre esta base estética: *"Create a deeply researched, editorial-style infographic that transforms [TOPIC] into a crystal-clear explanation. Premium visual design: clean modular grid with generous spacing between numbered panels, subtle gradients, refined light pastel color palette, elegant icons, data visualizations, layered diagrams, and clear hierarchy. Represent the entire problem visually with charts and diagrams tailored to the content. CRITICAL: ALL visible text, titles, labels, and tables MUST be strictly in natural Spanish with proper accents (tildes and ñ)."*');
         } else {
           lines.push('4. **Google Flow Híbrido (Orden Imagen → Análisis → `.tts`):** Prohibidos fondos genéricos. Priorizá infografías editoriales (prompt en inglés + texto visible en español). Si se crea una imagen/infografía, analizala primero antes de crear el `.tts`, explicá en contexto qué se ve en la imagen y creá una estrategia de marcado por zonas (zoom + *spotlight* + `roughjs`) para marcar la parte que se va hablando.');

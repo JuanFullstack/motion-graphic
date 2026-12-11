@@ -1,0 +1,289 @@
+=== scene_01 (dur=130.06s) ===
+  [  0.02s ->   4.30s] ¿Por qué no alcanza con configurar cada computadora por separado?
+  [  5.14s ->   7.86s] Antes de explicar qué restricciones configuramos,
+  [  8.32s ->  12.14s] ubicamos el problema real que motiva toda esta arquitectura.
+  [ 12.92s ->  18.04s] En pantalla vemos tres columnas que comparan cómo se administran equipos en red,
+  [ 18.52s ->  23.14s] desde el caos aislado a la izquierda hasta el control unificado en el centro,
+  [ 23.80s ->  26.48s] cerrando a la derecha con una analogía cotidiana.
+  [ 27.36s ->  32.64s] Miremos primero el bloque 1 a la izquierda, el modelo aislado o grupo de trabajo.
+  [ 33.36s ->  40.42s] Aquí cada computadora se configura a mano mediante la consola local gpedit.msc.
+  [ 40.42s ->  47.02s] Sin embargo, trabajar equipo por equipo desata cuatro debilidades críticas que señalan las tarjetas rojas.
+  [ 47.76s ->  53.56s] Aparecen contra señas débiles sin control, ausencia total de defensa ante accesos repetidos,
+  [ 53.56s ->  60.44s] escritorios desordenados que cada persona altera a gusto y archivos laborales dispersos sin respaldo.
+  [ 61.06s ->  66.30s] Por eso pasamos al bloque 2 en el centro, el modelo centralizado con Active Directory.
+  [ 66.98s ->  75.02s] Su corazón es ADDS, el servicio de directorio de Windows Server que centraliza cuentas,
+  [ 75.36s ->  82.50s] equipos y credenciales en una única base de datos. Para ordenar la empresa usamos o uves,
+  [ 82.50s ->  89.54s] unidades organizativas que agrupan áreas como ventas o tecnología. Sobre ellas desplegamos
+  [ 89.54s ->  95.16s] GPO, paquetes de reglas automáticas que el servidor impone a toda la red.
+  [ 95.84s -> 101.68s] Finalmente, el bloque 3 a la derecha resume la diferencia con una imagen muy simple.
+  [102.30s -> 108.28s] El modelo aislado equivale a casas sueltas donde cada inquilino inventa sus llaves y normas.
+  [108.69s -> 114.54s] En cambio, Active Directory funciona como un edificio corporativo unificado, con
+  [114.54s -> 122.48s] recepción central en ADDS, pisos por departamento en las o oves y reglamentos automáticos por piso
+  [122.48s -> 129.70s] en las GPO. Así logramos una red segura, estandarizada y escalable desde un único punto.
+
+=== scene_02 (dur=140.7s) ===
+  [  0.00s ->   4.76s] topología del laboratorio y jerarquía de unidades organizativas.
+  [  5.46s ->  13.08s] Con el modelo centralizado claro, bajamos ahora al laboratorio real del dominio a azokano Juan.com.
+  [ 13.58s ->  17.04s] Esta lámina se divide en dos paneles complementarios.
+  [ 17.78s ->  22.96s] A la izquierda vemos la red física y la dependencia crítica del servidor de nombres.
+  [ 23.58s ->  28.88s] Y a la derecha observamos el árbol de departamentos con sus grupos y usuarios de prueba.
+  [ 28.88s ->  34.16s] Enfocemos el bloque 1 a la izquierda, la topología del dominio.
+  [ 34.86s ->  40.86s] El controlador de dominio, al que llamamos DC, es el servidor central que valida identidades.
+  [ 41.50s ->  46.52s] Corre Windows Server 2012 R2 bajo el nombre Versión Guy.
+  [ 46.98s ->  52.66s] En la dirección IP, 192.168.1.10.
+  [ 52.66s ->  56.92s] Frente a él, se conecta la estación cliente Windows 8.
+  [ 57.24s ->  65.12s] En la dirección, 192.168.1.30, donde realizaremos la demostración en vivo.
+  [ 65.98s ->  69.62s] Miremos el recuadro central destacado en amarillo, el DNS.
+  [ 70.50s ->  76.22s] El DNS es el sistema que traduce nombres de dominio y localiza servicios internos.
+  [ 76.22s ->  83.24s] En Windows 8, debe apuntar exclusivamente a la IP del servidor Versión Guy.
+  [ 83.92s ->  88.00s] Funcione como la recepcionista con el directorio interno del edificio.
+  [ 88.64s ->  96.86s] Si el cliente pregunta a un servidor externo en la calle, queda ciego y jamás logra autenticar usuarios ni descargar directivas.
+  [ 97.82s -> 100.14s] Ahora pasemos al bloque 2 a la derecha.
+  [100.70s -> 104.32s] La jerarquía bajo la unidad organizativa, empresa NOAA.
+  [104.32s -> 110.26s] Dividimos la compañía en tres áreas para aplicar reglas distintas sin interferencias.
+  [110.90s -> 120.26s] En administración está el grupo GGadministración con el usuario A-User, sin restricciones de escritorio para validar el aislamiento.
+  [121.06s -> 126.68s] En el centro está ventas con el grupo GGbentas y el usuario C-GOMES,
+  [126.68s -> 129.68s] objetivo principal de la directiva restrictiva.
+  [130.30s -> 136.36s] Y a la derecha está tecnología, con GG-IT-User y el usuario T-User.
+  [136.88s -> 140.38s] Clave para demostrar luego la excepción de soporte técnico.
+
+=== scene_03 (dur=131.7s) ===
+  [  0.00s ->   5.32s] ¿Por qué enlasamos directivas a unidades organizativas y nunca a grupos?
+  [  6.56s ->  12.96s] Una vez diseñada la estructura de empresa NOA, aparece una pregunta estructural clave en Active Directory.
+  [ 13.52s ->  20.42s] Para que una directiva funcione, hay que separar dos decisiones distintas que esta lámina divide en tres bloques.
+  [ 21.16s ->  24.78s] Arriba a la izquierda, vemos dónde se enlas a una directiva.
+  [ 24.78s ->  31.82s] Arriba a la derecha cómo actúan los grupos y abajo un caso práctico real de diagnóstico.
+  [ 32.44s ->  38.70s] Empecemos por el bloque 1, el enlace o link que define el alcance territorial en el árbol.
+  [ 39.60s ->  46.26s] La columna verde muestra los únicos tres contenedores donde Microsoft permite colgar una GPO.
+  [ 46.96s ->  53.24s] Sólo se enlasan a sitios físicos de red a la raíz completa del dominio o a unidades organizativas.
+  [ 53.24s ->  58.34s] En contraste la columna roja marca lo que está técnicamente prohibido.
+  [ 59.02s ->  66.70s] Nunca se puede enlasar una directiva a un grupo de seguridad, a un usuario individual, ni a los contenedores genericos por defecto,
+  [ 66.70s ->  69.32s] como CN users o CN computers.
+  [ 70.22s ->  75.92s] Entonces, miremos el bloque 2, arriba a la derecha para entender el rol real de los grupos.
+  [ 76.92s ->  83.82s] Grupos como GG ventas o GG IT users cumplen dos tareas prácticas.
+  [ 84.42s ->  90.62s] Asignan permisos sobre carpetas compartidas y actúan como llave de paso en el filtrado de seguridad,
+  [ 91.24s ->  96.56s] decidiendo quién aplica o queda excluido dentro de una directiva ya en la sada.
+  [ 97.44s -> 101.90s] Para bajar esto a la práctica, observemos el bloque 3 en la franja inferior.
+  [102.88s -> 109.46s] Imaginemos que unimos Windows 8 al dominio, pero las restricciones jamás bajan al escritorio de SEGOMES.
+  [110.04s -> 121.58s] La trampa más común es dejar el DNS en automático, apuntando a 8.8.8.8 o dejar la cuenta atrapada dentro del contenedor genérico users.
+  [122.34s -> 131.38s] La resolución es directa, fijar el DNS en el controlador versión GUI y mover la cuenta hacia su unidad organizativa de ventas.
+
+=== scene_04 (dur=125.82s) ===
+  [  0.00s ->   1.96s] Política global de dominio,
+  [  2.36s ->   5.18s] contraseñas y rol del emilador maestro.
+  [  5.88s ->   8.80s] Con la topología y las reglas de enlace resuelta,
+  [  9.14s ->  12.08s] pasamos a las políticas configuradas en el servidor.
+  [ 12.80s ->  15.24s] No todas las normas tienen el mismo alcance,
+  [ 15.66s ->  18.66s] porque algunas protejen toda la identidad corporativa
+  [ 18.66s ->  21.54s] y otras solo restringen un departamento.
+  [ 22.18s ->  24.02s] En esta lámina de tres columnas,
+  [ 24.40s ->  26.40s] analizamos primero el perímetro global,
+  [ 26.88s ->  28.84s] la Default Domain Policie.
+  [ 29.28s ->  31.26s] En el bloque 1, a la izquierda,
+  [ 31.68s ->  35.86s] vemos el escudo en la sado a la raíz de a-a-so-cano-juan.com.
+  [ 36.40s ->  37.58s] Alobicarse en la cima,
+  [ 38.04s ->  39.62s] protege por igual a a-user,
+  [ 40.18s ->  41.60s] segones y-tay-user,
+  [ 42.04s ->  43.98s] antes de entrar a cualquier escritorio,
+  [ 44.34s ->  46.88s] frenando ataques automatizados de fuerza bruta
+  [ 46.88s ->  48.40s] y ataques de diccionario.
+  [ 49.18s ->  51.70s] Ahora enfoquemos el bloque 2 en el centro,
+  [ 52.08s ->  54.66s] con los 4 parámetros obligatorios de seguridad.
+  [ 55.32s ->  55.84s] Primero,
+  [ 55.84s ->  58.84s] fijamos una longitud mínima de 10 caracteres
+  [ 58.84s ->  60.60s] para elevar el costo de desifrado.
+  [ 61.10s ->  61.70s] Segundo,
+  [ 62.08s ->  63.40s] habilitamos la complejidad,
+  [ 63.74s ->  65.84s] combinando mayúsculas, minúsculas,
+  [ 66.14s ->  67.32s] números y símbolos.
+  [ 67.84s ->  68.40s] Tercero,
+  [ 68.70s ->  71.60s] establecemos una vigencia máxima de 42 días
+  [ 71.60s ->  73.48s] para forzar rotación periódica.
+  [ 74.16s ->  74.60s] Cuarto,
+  [ 75.16s ->  77.32s] configuramos el bloqueo de cuentas
+  [ 77.32s ->  80.08s] tras tres intentos fallidos consecutivos,
+  [ 80.58s ->  82.14s] manteniendo la cuenta bloqueada
+  [ 82.14s ->  83.58s] durante 30 minutos.
+  [ 84.37s ->  87.66s] Pero ¿por qué estas reglas van obligatoriamente
+  [ 87.66s ->  90.72s] en la raíz y no en una unidad organizativa?
+  [ 91.40s ->  94.40s] La respuesta está en el bloque 3 a la derecha.
+  [ 95.16s ->  98.40s] Active Directory mantiene una base de cuentas única
+  [ 98.40s -> 101.00s] gobernada por el protocolo Kerberos,
+  [101.34s -> 103.96s] que autentica mediante tíquets criptográficos,
+  [104.24s -> 107.14s] junto con el rol maestro PDC emulator.
+  [107.66s -> 110.80s] Este rol procesa cambios de clave y bloqueos
+  [110.80s -> 111.84s] en tiempo real.
+  [112.30s -> 115.30s] Por eso, la advertencia roja es categorica.
+  [115.78s -> 118.68s] Si alguien enlaza a esta política dentro de ventas,
+  [118.92s -> 120.96s] no afectará a las cuentas del dominio,
+  [121.18s -> 123.44s] sino únicamente a cuentas locales
+  [123.44s -> 125.52s] guardadas en la computadora cliente.
+
+=== scene_05 (dur=127.74s) ===
+  [  0.00s ->   5.36s] Restricciones departamentales para ventas y comparativa con la política de dominio.
+  [  6.08s ->   8.72s] A diferencia del escudo global que acabamos de ver,
+  [  9.20s ->  12.84s] el área comercial necesita restricciones propias de escritorio,
+  [ 13.10s ->  15.62s] sin molestar a administración ni a tecnología.
+  [ 16.38s ->  22.88s] Para resolverlo, creamos GPO Ventas Desktop, que esta lamina despliega en tres bloques.
+  [ 23.70s ->  27.22s] Arriba a la izquierda, distinguimos el tipo de regla elegida.
+  [ 27.22s ->  30.74s] Arriba a la derecha, vemos las tres restricciones.
+  [ 31.32s ->  35.30s] Y abajo, cerramos con una tabla comparativa frente a la política global.
+  [ 36.14s ->  38.64s] Miremos el bloque uno arriba a la izquierda.
+  [ 39.06s ->  42.14s] Políticas Standard, frente a preferencias GPP.
+  [ 42.76s ->  46.80s] Las preferencias son sugerencias iniciales que el empleado puede cambiar
+  [ 46.80s ->  48.94s] y que dejan tatuado en el registro.
+  [ 49.52s ->  54.82s] En cambio, elegimos políticas Standard porque escriben en ramas protegidas del registro.
+  [ 54.82s ->  59.94s] Son obligatorias y se limpian solas al desvincular la directiva sin dejar rastros.
+  [ 60.74s ->  63.36s] Pasemos ahora al bloque 2 arriba a la derecha.
+  [ 63.74s ->  67.22s] Enlazado exclusivamente a la unidad organizativa ventas.
+  [ 67.90s ->  74.66s] Afecta solo a Segomics, dejando intactos a IUSER y TUSER, mediante tres controles concretos.
+  [ 75.34s ->  83.68s] Primero, impone el fondo de pantalla institucional en modo relleno desde una ruta de red compartida en versión GUI.
+  [ 83.68s ->  88.74s] Segundo, bloquea el acceso al panel de control y a configuración,
+  [ 89.20s ->  92.58s] impidiendo ejecutar control.exe.
+  [ 92.68s ->  98.78s] Tercero, activa la redirección de carpetas para guardar documentos directamente en el servidor,
+  [ 99.28s -> 103.48s] asegurando respaldo central y disponibilidad desde cualquier equipo.
+  [104.36s -> 110.72s] Finalmente, anclemos la tabla del bloque 3 abajo que contrasta ambas directivas protagonistas.
+  [110.72s -> 115.00s] La columna clave es la tercera, sección y carga.
+  [115.78s -> 121.16s] Mientras default domain policy actúa desde la raíz en configuración de equipo a la arrancar,
+  [121.74s -> 127.44s] GPO ventas desktop vive en ventas bajo configuración de usuario al iniciar sesión.
+
+=== scene_06 (dur=134.54s) ===
+  [  0.02s ->   5.94s] ¿Cómo funciona una directiva de grupo por debajo en el servidor y en el registro?
+  [  6.62s ->  10.30s] Ya sabemos qué reglas configuramos y dónde se enlazan,
+  [ 10.66s ->  17.08s] pero para demostrar dominio técnico, conviene abrir la caja negra y ver qué ocurre por debajo.
+  [ 17.64s ->  21.74s] Esta lámina apila dos diagramas horizontales complementarios.
+  [ 22.38s ->  27.78s] Arriba, seguimos el viaje desde una plantilla administrativa hasta el registro de Windows
+  [ 27.78s ->  35.18s] y abajo descubrimos por qué cada directiva vive simultáneamente en dos almacenes sincronizados.
+  [ 35.94s ->  41.92s] Observemos primero el bloque uno en la mitad superior. Las plantillas administrativas no son
+  [ 41.92s ->  50.04s] programas ejecutables, sino archivos XML divididos en dos partes. Los archivos punto ADMX
+  [ 50.04s ->  56.50s] definen la lógica neutra, mientras que los puntos ADML aportan los textos traducidos.
+  [ 57.02s ->  64.12s] Al habilitar una restricción en consola, el servidor traduce la orden al archivo binario Registry.pol.
+  [ 64.46s ->  72.42s] Luego, el motor cliente en Windows 8 lee ese binario y escribe claves protegidas en el registro.
+  [ 72.86s ->  82.08s] Tanto en HKCU para usuario como en HKLM para equipo, zonas de solo lectura que un empleado estándar
+  [ 82.08s ->  89.36s] no puede alterar. Ahora, bajemos al bloque 2 en la mitad inferior, el almacenamiento dual
+  [ 89.36s ->  97.42s] sincronizado. Toda directiva de dominio, comparte un identificador único, GUID y un mismo número de
+  [ 97.42s -> 104.38s] versión entre dos piezas. Como muestra la analogía central del expediente, a la izquierda está el
+  [104.38s -> 114.04s] GPC, la ficha índice en la base NTS.dit, con metadatos, versión y permisos, replicada de forma nativa
+  [114.04s -> 121.12s] por activa directoria. A la derecha está el GPC, la carpeta física en el recurso compartido
+  [121.12s -> 130.76s] CISBOL que guarda GPC.ini, Registry.pol y scripts, replicada por DIFICIRRE. Si las versiones no
+  [130.76s -> 134.08s] consideren, el cliente espera antes de aplicar nada.
+
+=== scene_07 (dur=136.22s) ===
+  [  0.05s ->   5.75s] orden de procesamiento, excepción de soporte técnico y límite de bloqueos.
+  [  6.57s ->  12.31s] Cuando un usuario queda alcanzado por varias directivas a la vez, surge una pregunta inevitable.
+  [ 13.13s ->  20.75s] ¿Cuál regla gana ante un conflicto y cómo dejamos fuera al personal de soporte técnico sin romper la política de ventas?
+  [ 21.71s ->  24.51s] Esta lámina responde en tres columnas claras.
+  [ 24.51s ->  32.21s] El orden de precedencia a la izquierda, la excepción por permisos en el centro y un caso práctico clave a la derecha.
+  [ 33.07s ->  39.51s] Empecemos por el bloque 1 a la izquierda, la secuencia de feminista LSDOO.
+  [ 40.53s ->  49.91s] Windows se valúa siempre en cuatro peldaños ascendentes, primero la política local del equipo, luego el sitio de red, después el dominio,
+  [ 49.91s ->  55.13s] y por último las unidades organizativas, desde empresa NOA hasta ventas.
+  [ 55.97s ->  61.37s] Si las reglas no chocan, se suman. Si se contradicen, rige la regla de oro.
+  [ 62.01s ->  67.61s] La última que se aplica sobre escribe a las anteriores. Es como pintar una pared por capas.
+  [ 68.11s ->  72.57s] Si el edificio pide blanco, pero ventas pinta azul al final, queda azul.
+  [ 73.51s ->  78.31s] Ahora pasemos al bloque 2 en el centro para resolver el dilema del técnico THuser.
+  [ 78.31s ->  84.27s] Toda directiva tiene una lista de control de acceso llamada ACL.
+  [ 85.11s ->  90.69s] Por defecto, los usuarios autenticados tienen permiso para leer y aplicar la directiva.
+  [ 91.39s ->  98.99s] Sin embargo, agregamos al grupo GGITUXERS con denegación explícita sobre aplicar directiva.
+  [ 99.85s -> 107.35s] Como en Windows un dinay explícito, siempre vense a cualquier allow, soporte técnico queda excluido lentiamente.
+  [107.35s -> 114.35s] Por último, miremos el bloque 3 a la derecha, para evitar una trampa clásica de examen.
+  [115.09s -> 120.07s] Aunque la escalera LESD OU da prioridad a las unidades organizativas,
+  [120.67s -> 125.41s] poner un bloqueo de contraseñas dentro de ventas nunca bloquea asegómes.
+  [126.25s -> 132.13s] En producción real, las claves diferenciadas por grupo requieren objetos especiales PSO,
+  [132.65s -> 135.85s] nunca una directiva común en una unidad organizativa.
+
+=== scene_08 (dur=122.58s) ===
+  [  0.00s ->   3.54s] ¿Qué ocurre por detrás cuando el usuario de ventas
+  [  3.54s ->   5.44s] inicia sesión en el cliente?
+  [  6.22s ->   9.48s] Terminada toda la arquitectura del servidor Versión Guy,
+  [ 10.12s ->  14.78s] pasamos ahora a la demostración en vivo sobre la estación cliente Windows 8
+  [ 14.78s ->  16.88s] con la cuenta C Gomes.
+  [ 17.60s ->  20.36s] Para entender qué pasa detrás de pantalla,
+  [ 20.74s ->  23.92s] esta lamina organiza el proceso en dos bandas.
+  [ 24.44s ->  28.52s] En la banda superior distinguimos los dos momentos de carga de Windows
+  [ 28.52s ->  34.06s] y en la banda inferior recorremos los cinco pasos exactos del inicio de sesión.
+  [ 34.86s ->  39.12s] Miremos el bloque 1 arriba, la separación temporal de directivas.
+  [ 39.82s ->  42.94s] Toda directiva tiene dos mitades independientes.
+  [ 43.54s ->  48.32s] A la izquierda, la configuración de equipo se aplica a la encender la computadora
+  [ 48.32s ->  50.92s] antes de que nadie escriba su contraseña.
+  [ 51.70s ->  56.12s] A la derecha, la configuración de usuario espera hasta la pantalla de login
+  [ 56.12s ->  60.52s] y se ejecuta recién cuando C Gomes ingresa sus credenciales.
+  [ 61.26s ->  65.80s] Ahora bajemos al bloque 2 para seguir la cadena causa efecto paso por paso.
+  [ 66.54s ->  72.26s] En el paso 1, C Gomes escribe su usuario y contraseña en la pantalla de Windows 8.
+  [ 72.94s ->  78.54s] En el paso 2, el cliente consulta de inmediato a su único servidor de NS
+  [ 78.54s ->  86.14s] en 192.168.1.10 para ubicar el dominio.
+  [ 86.62s ->  92.62s] En el paso 3, el controlador versión GUI autentica la identidad mediante querberos
+  [ 92.62s ->  98.92s] y confirma su pertenencia al grupo GG ventas y a la unidad organizativa ventas.
+  [ 99.64s -> 104.64s] En el paso 4, el equipo descarga los metadatos y archivos desde CISBOL
+  [104.64s -> 109.92s] y comprueba en la lista de acceso que no exista ningún deny para C Gomes.
+  [110.94s -> 117.16s] Finalmente, en el paso 5, Windows Proyecta Registry.pol en el registro del usuario
+  [117.16s -> 122.20s] y monta el escritorio con el fondo corporativo y todas las restricciones activas.
+
+=== scene_09 (dur=141.06s) ===
+  [  0.00s ->   5.22s] Validación funcional en el escritorio y auditoría formal en consola.
+  [  5.88s ->  13.02s] Una política configurada en el servidor no prueba nada hasta comprobar sus efectos en vivo sobre Windows 8.
+  [ 13.86s ->  17.88s] Esta lamina reune toda la evidencia práctica en tres bloques.
+  [ 18.56s ->  22.44s] Arriba a la izquierda vemos las pruebas visuales en el escritorio.
+  [ 23.10s ->  27.08s] Abajo a la izquierda comparamos los comandos clave de administración
+  [ 27.08s ->  33.62s] y a la derecha analizamos la auditoría formal en consola junto con la pregunta trampa del tribunal.
+  [ 34.34s ->  37.34s] Comencemos por el bloque 1 arriba a la izquierda.
+  [ 38.14s ->  44.40s] Apenas carga el perfil de Cegómes aparece el fondo institucional descargado por red en modo relleno
+  [ 44.40s ->  51.18s] con la personalización bloqueada por el registro. Luego hacemos la prueba de fuego presionando Windows
+  [ 51.18s ->  53.28s] Macerre y ejecutando Control.
+  [ 53.94s ->  60.32s] El sistema corta la acción al instante con el aviso oficial de operación cancelada por restricciones del equipo.
+  [ 61.24s ->  67.22s] Bajemos ahora al bloque 2 la tabla que separa herramientas de acción frente a herramientas de diagnóstico.
+  [ 67.88s ->  70.16s] Observen la columna central de categoría.
+  [ 70.58s ->  81.00s] GP Update Barra Force es acción porque obliga a reaplicar directivas sin esperar los 90 a 120 minutos normales.
+  [ 81.64s ->  89.40s] GP Result Barra R es diagnóstico porque reporta el conjunto resultante de directivas aplicadas.
+  [ 90.16s ->  98.28s] Y DSA.msc es la consola gráfica del servidor para desbloquear cuentas manualmente.
+  [ 98.88s -> 105.84s] Pasemos finalmente al bloque 3 a la derecha para leer los cuatro hallazgos de GP Result Barra R.
+  [106.46s -> 112.70s] Confirmamos la ruta LDAP dentro de ventas y empresa nueva, el servidor versión gui,
+  [113.16s -> 119.80s] la directiva GPO ventas desktop en configuración de usuario y el grupo GG ventas.
+  [120.34s -> 124.74s] Y atención al recuadro amarillo inferior ante la pregunta clásica del tribunal.
+  [125.12s -> 128.98s] ¿Por qué no figura default domain policía en este reporte?
+  [129.60s -> 137.32s] Como Segomes es un usuario standard sin privilegios de administrador, Windows oculta por seguridad toda la configuración de equipo,
+  [137.80s -> 140.78s] aunque la política de dominio sigue plenamente activa.
+
+=== scene_10 (dur=111.38s) ===
+  [  0.00s ->   5.24s] Evidencia controlada del bloqueo de cuenta y mecanismos de recuperación.
+  [  5.98s ->   9.90s] Trasvalidar en vivo las restricciones departamentales de ventas,
+  [ 10.38s ->  16.24s] resta de mostrar que la política global de bloqueo de cuentas realmente protege el dominio.
+  [ 17.02s ->  20.62s] Esta lamina ordena el cierre práctico en dos niveles,
+  [ 21.04s ->  27.56s] la justificación metodológica en la franja superior y la secuencia exacta de cuatro pasos debajo.
+  [ 27.56s ->  32.92s] Miremos primero el bloqueo uno arriba. Por recomendación docente,
+  [ 33.34s ->  37.12s] validamos el bloqueo mediante la captura documentada en el informe,
+  [ 37.44s ->  41.94s] y no bloqueando asegó mes en vivo. Así evitamos travar la sesión
+  [ 41.94s ->  46.20s] justo si el tribunal pide verificar algún detalle extra en el cliente,
+  [ 46.62s ->  50.06s] manteniendo una demostración limpia y sin tiempos muertos.
+  [ 51.04s ->  55.38s] Ahora recorramos los cuatro pasos del bloque 2 de izquierda a derecha.
+  [ 55.38s ->  63.08s] En el paso 1 ingresamos deliberadamente tres contraseñas incorrectas seguidas con la cuenta segó mes.
+  [ 63.76s ->  69.18s] En el paso 2 al alcanzar el umbral de tres fallos fijado en default domain policy,
+  [ 69.74s ->  73.40s] el emulador maestro PDC marca la cuenta como bloqueada
+  [ 73.40s ->  75.92s] e inicia el temporizador de 30 minutos.
+  [ 76.70s ->  80.34s] En el paso 3 ocurre la comprobación definitiva,
+  [ 81.10s ->  84.60s] incluso al ingresar la contraseña correcta en el cuarto intento,
+  [ 84.60s ->  90.56s] Windows rechaza el acceso con el mensaje literal de que la cuenta está bloqueada
+  [ 90.56s ->  93.08s] y no se puede usar para iniciar sesión.
+  [ 94.00s ->  98.52s] Por último, el paso 4 muestra los dos caminos de recuperación.
+  [ 99.20s -> 102.68s] La cuenta se libera sola al cumplirse los 30 minutos
+  [102.68s -> 108.64s] o antes si el administrador abre dsa.msc en el servidor
+  [108.64s -> 111.00s] y marca desbloquear cuenta.
+
+=== scene_11 (dur=123.42s) ===
+  [  0.00s ->   5.60s] Conclusión arquitectónica, automatización con PowerShell y al más central.
+  [  6.38s ->  13.60s] Para cerrar la exposición, proyectamos todo lo probado en el laboratorio hacia una empresa real en producción.
+  [ 14.38s ->  18.22s] Esta última lámina integra el cierre en tres columnas.
+  [ 18.68s ->  25.94s] El valor logrado a la izquierda, la automatización a escala en el centro y la centralización de plantillas a la derecha.
+  [ 25.94s ->  32.84s] En el bloque 1 a la izquierda vemos cómo convergen los tres pilares de nuestra arquitectura.
+  [ 33.56s ->  36.80s] Las unidades organizativas segmentan departamentos.
+  [ 37.48s ->  45.00s] Las directivas estandarizan configuraciones y el filtrado por listas de acceso resuelve excepciones precisas.
+  [ 45.82s ->  52.88s] Juntos transforman equipos dispersos en un entorno seguro, homogéneo y gobernable desde un solo servidor.
+  [ 53.88s ->  58.40s] Pasemos al bloque 2 en el centro, la automatización con PowerShell.
+  [ 59.32s ->  64.94s] Aunque en el laboratorio creamos cada objeto paso a paso, en empresas con cientos de empleados,
+  [ 65.22s ->  73.72s] conviene ejecutar scripts de PowerShell para crear masivamente unidades organizativas, grupos, cuentas y enlaces de directivas,
+  [ 74.34s ->  77.88s] acelerando despiegues y eliminando errores humanos de tipeo.
+  [ 79.66s ->  86.94s] Finalmente, miremos el bloque 3 a la derecha para resolver un fallo clásico cuando hay varios servidores.
+  [ 87.72s ->  93.24s] Por defecto, cada controlador lee sus plantillas administrativas desde su disco local,
+  [ 93.62s -> 100.44s] lo que provoca diferencias de opciones si dos administradores editan la misma directiva desde equipos distintos.
+  [101.44s -> 106.56s] La solución profesional es crear un almacén central dentro de CISBOL.
+  [107.22s -> 115.74s] A la lojar allí un único juego maestro de plantillas, el motor de FESRR lo replica a todos los servidores,
+  [116.30s -> 122.90s] garantizando que toda la consola GPMC muestra exactamente el mismo catalogo unificado.

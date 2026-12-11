@@ -1,0 +1,216 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #070d1a;
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+    }
+    #root #cam3d-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #root #cam3d-camera {
+      position: absolute;
+      inset: 0;
+      perspective: 1200px;
+      perspective-origin: 50% 50%;
+    }
+    #root #cam3d-world {
+      position: absolute;
+      inset: 0;
+      transform-origin: 640px 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+    #root .card-3d {
+      width: 520px;
+      height: 360px;
+      padding: 26px;
+      border-radius: 22px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+    }
+    #root .card-3d.blur-trap { border-color: rgba(244, 63, 94, 0.65); }
+    #root .card-3d.crisp-ok { border-color: rgba(16, 185, 129, 0.72); }
+    #root .c-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    #root .blur-trap .c-tag { color: #fda4af; }
+    #root .crisp-ok .c-tag { color: #6ee7b7; }
+    #root .c-head {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 30px;
+      line-height: 1.1;
+    }
+    #root .c-ui-mock {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(2, 6, 23, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    #root .c-stat {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      color: #f8fafc;
+    }
+    #root .c-stat span {
+      display: block;
+      font-size: 24px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+    #root .blur-trap .c-stat span { color: #fb7185; }
+    #root .crisp-ok .c-stat span { color: #34d399; }
+    #root .c-pill {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.8);
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      color: #38bdf8;
+    }
+    #root #cam3d-hud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #root .hud-top {
+      position: absolute;
+      top: 24px;
+      left: 44px;
+      right: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #root .hud-badge {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      color: #6ee7b7;
+    }
+    #root .hud-summary {
+      position: absolute;
+      bottom: 24px;
+      left: 44px;
+      right: 44px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    #root .sum-box {
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 19px;
+      color: #e2e8f0;
+    }
+    #root .sum-box strong {
+      color: #38bdf8;
+      display: block;
+      margin-bottom: 4px;
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_03_rig_3d" data-width="1280" data-height="720" data-duration="55.89">
+    <div id="cam3d-viewport">
+      <div id="cam3d-camera">
+        <div id="cam3d-world">
+          <div id="c3d-bad" class="card-3d blur-trap">
+            <div class="c-tag">✕ Trampa: scale() en 3D</div>
+            <div class="c-head">Texto estirado y borroso</div>
+            <div class="c-ui-mock">
+              <div class="c-stat">NITIDEZ<span>42%</span></div>
+              <div class="c-stat">ESCALA<span>Textura vieja</span></div>
+            </div>
+            <div class="c-pill">scale(1.4) + rotateY</div>
+          </div>
+
+          <div id="c3d-good" class="card-3d crisp-ok">
+            <div class="c-tag">✓ Solución: applyCam3d()</div>
+            <div class="c-head">Letras nítidas en cada cuadro</div>
+            <div class="c-ui-mock">
+              <div class="c-stat">NITIDEZ<span>100%</span></div>
+              <div class="c-stat">MOTOR<span>CSS zoom real</span></div>
+            </div>
+            <div class="c-pill">world.style.zoom = zoom</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cam3d-hud">
+        <div class="hud-top">
+          <div class="hud-badge">MODO 3D SEEK-SAFE · CERO BLUR</div>
+          <div id="hud-3d-tel" style="font-family:'Space Mono',monospace;font-size:19px;color:#94a3b8;">rotY: 0° · zoom: 1.00x</div>
+        </div>
+        <div id="hud-summary" class="hud-summary">
+          <div class="sum-box"><strong>MODO 2D PLANO</strong>Infografías, tablas y tableros.</div>
+          <div class="sum-box"><strong>MODO 3D PROTAGONISTA</strong>Interfaces con perspectiva real.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const camEl = document.querySelector("#cam3d-camera");
+    const world = document.querySelector("#cam3d-world");
+    const badCard = document.querySelector("#c3d-bad");
+    const hudTel = document.querySelector("#hud-3d-tel");
+    const summary = document.querySelector("#hud-summary");
+
+    const CX = 640, CY = 360;
+    const cam = { cx: CX, cy: CY, zoom: 1, rotX: 0, rotY: 0, persp: 1200, badBlur: 0 };
+
+    function applyCam3d() {
+      camEl.style.perspective = `${cam.persp * cam.zoom}px`;
+      world.style.zoom = cam.zoom;
+      world.style.transformOrigin = `${cam.cx}px ${cam.cy}px`;
+      world.style.transform = `translate(${CX / cam.zoom - cam.cx}px, ${CY / cam.zoom - cam.cy}px) rotateY(${cam.rotY}deg) rotateX(${cam.rotX}deg)`;
+      badCard.style.filter = cam.badBlur > 0.05 ? `blur(${cam.badBlur.toFixed(2)}px)` : "none";
+      hudTel.textContent = `rotY: ${cam.rotY.toFixed(1)}° · zoom: ${cam.zoom.toFixed(2)}x`;
+    }
+    applyCam3d();
+
+    gsap.set(summary, { autoAlpha: 0, y: 20 });
+
+    // 4.5s: Inclinación 3D inmediata y muestra visualmente como se emborrona el scale() tradicional
+    tl.to(cam, { cx: 430, cy: 330, rotX: 8, rotY: -18, zoom: 1.24, badBlur: 2.8, duration: 1.5, ease: "power3.inOut", onUpdate: applyCam3d }, 4.5);
+
+    // 19.5s: Cruza en órbita 3D al lado nítido (CSS zoom sin blur)
+    tl.to(cam, { cx: 880, cy: 318, rotX: 5, rotY: 14, zoom: 1.32, badBlur: 2.2, duration: 1.6, ease: "power3.inOut", onUpdate: applyCam3d }, 19.5);
+
+    // 32.8s: Abre vista comparativa + resumen 2D vs 3D
+    tl.to(cam, { cx: CX, cy: 330, rotX: 3, rotY: -5, zoom: 0.95, badBlur: 0, duration: 1.4, ease: "power3.inOut", onUpdate: applyCam3d }, 32.5);
+    tl.fromTo(summary, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: "expo.out", immediateRender: false }, 33.2);
+
+    // 44.3s: Alejamiento suave de 0.55s y calma total final
+    tl.to(cam, { cx: CX, cy: CY, rotX: 0, rotY: 0, zoom: 1.0, badBlur: 0, duration: 0.55, ease: "power3.inOut", onUpdate: applyCam3d }, 44.3);
+
+    tl.to({}, { duration: 55.89 }, 0);
+    window.__timelines["scene_03_rig_3d"] = tl;
+  </script>
+</template>

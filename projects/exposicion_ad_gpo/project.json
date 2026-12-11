@@ -1,0 +1,19 @@
+{
+  "slug": "exposicion_ad_gpo",
+  "order": 1,
+  "title": "Exposición Active Directory, OUs y Directivas de Grupo (GPO)",
+  "subtitle": "11 Infografías Editoriales con Marcado Activo por Zonas · Charon + Whisper + Earshot",
+  "category": "Facultad · Sistemas Operativos y Redes",
+  "description": "Guía completa de exposición del laboratorio aasoCANOJUAN.com: arquitectura, Default Domain Policy, GPO_Ventas_Desktop, LSDOU, demo en windows8, bloqueo y Central Store.",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "voice": "Charon",
+  "style": "Lee en español neutro latinoamericano con ritmo claro y didáctico, marcando cada concepto clave con énfasis natural",
+  "mode": "tts",
+  "introPadSec": 0.08,
+  "tailPauseSec": 0.25,
+  "compositionPath": "projects/exposicion_ad_gpo/index.html",
+  "ttsPath": "projects/exposicion_ad_gpo/script.tts",
+  "renderPath": "renders/exposicion_ad_gpo.mp4"
+}
