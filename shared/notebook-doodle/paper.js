@@ -56,11 +56,11 @@
         width: 720,
         height: 1280,
         gridSize: 28,
-        paperColor: "#f9fbff",
-        gridColor: "#dbeafe",
+        paperColor: "#fbfdff",
+        gridColor: "#e2ecf9",
         marginColor: "#f87171",
         spiral: true,
-        boilScale: 1.8,
+        boilScale: 0,
         filterId: "doodle-boil"
       },
       opts || {}
@@ -91,32 +91,36 @@
       style: "position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;"
     });
 
-    const defs = svgEl("defs");
-    const filter = svgEl("filter", {
-      id: o.filterId,
-      x: "-8%",
-      y: "-8%",
-      width: "116%",
-      height: "116%"
-    });
-    const turb = svgEl("feTurbulence", {
-      type: "turbulence",
-      baseFrequency: "0.024",
-      numOctaves: "2",
-      seed: "1",
-      result: "noise"
-    });
-    const disp = svgEl("feDisplacementMap", {
-      in: "SourceGraphic",
-      in2: "noise",
-      scale: String(o.boilScale),
-      xChannelSelector: "R",
-      yChannelSelector: "G"
-    });
-    filter.appendChild(turb);
-    filter.appendChild(disp);
-    defs.appendChild(filter);
-    svg.appendChild(defs);
+    // Filtro line-boil solo si boilScale > 0 (por defecto 0 = trazo limpio y prolijo sin temblor)
+    let turb = null;
+    if (o.boilScale > 0) {
+      const defs = svgEl("defs");
+      const filter = svgEl("filter", {
+        id: o.filterId,
+        x: "-8%",
+        y: "-8%",
+        width: "116%",
+        height: "116%"
+      });
+      turb = svgEl("feTurbulence", {
+        type: "turbulence",
+        baseFrequency: "0.024",
+        numOctaves: "2",
+        seed: "1",
+        result: "noise"
+      });
+      const disp = svgEl("feDisplacementMap", {
+        in: "SourceGraphic",
+        in2: "noise",
+        scale: String(o.boilScale),
+        xChannelSelector: "R",
+        yChannelSelector: "G"
+      });
+      filter.appendChild(turb);
+      filter.appendChild(disp);
+      defs.appendChild(filter);
+      svg.appendChild(defs);
+    }
 
     // Sombra sutil junto al espiral
     svg.appendChild(
@@ -182,7 +186,7 @@
 
     bg.appendChild(svg);
     container.insertBefore(bg, container.firstChild);
-    return { bgLayer: bg, filterId: o.filterId, turbEl: turb };
+    return { bgLayer: bg, filterId: o.boilScale > 0 ? o.filterId : "", turbEl: turb };
   }
 
   /**

@@ -1,11 +1,21 @@
 ---
 name: notebook-doodle-2d
-description: Producción 100% 2D estilo Notebook Doodle / Sketchnote animado en cuaderno cuadriculado (cero 3D/WebGL, ultra rápido en CPU). Combina hoja con espiral, monigotes y mini robots SVG articulados, Rough.js determinista con rayado hachure, sellos con rebote, line boil a 6fps, escape híbrido mix-blend-mode multiply, creación completa de voz TTS neuronal (Google AI Studio) + subtítulos Whisper + SFX earshot, delegación a chatbots externos con lectura de arquitectura en GitHub y entrega en paquete .rar/.zip + preprocesado local en 1 comando.
+description: Producción 100% 2D estilo Notebook Doodle Editorial / Sketchnote prolijo en cuaderno cuadriculado (cero 3D/WebGL, ultra rápido en CPU). Combina hoja con espiral, monigotes y mini robots SVG articulados, tarjetas y utilería vectorial de marcador limpio sin temblor ni distorsión de texto (cero line boil sobre texto, esquinas redondeadas, sombras editoriales suaves y patrones hatch ordenados), sellos con rebote, escape híbrido mix-blend-mode multiply, creación completa de voz TTS neuronal (Google AI Studio) + subtítulos Whisper + SFX earshot, delegación a chatbots externos con lectura de arquitectura en GitHub y entrega en paquete .rar/.zip + preprocesado local en 1 comando.
 ---
 
-# Notebook Doodle 2D — Animación en Cuaderno (Cero 3D · Ultra Rápida en CPU)
+# Notebook Doodle 2D — Animación Editorial en Cuaderno (Prolija · Cero 3D · Ultra Rápida)
 
-Usa esta habilidad cuando el usuario pida videos explicativos, Reels/TikTok/Shorts (`720×1280` 9:16) o clases horizontales (`1280×720` 16:9) con estética de **cuaderno cuadriculado dibujado a mano**: espiral metálico, línea roja de margen, monigotes expresivos, mini robots, sellos con rebote (`GRATIS`, `PRO`, `CLAVE`), libros/manuales, cofres, candados, flechas auto-dibujables, destellos y trazo vibrante (*line boil*), **sin usar Three.js ni WebGL**.
+Usa esta habilidad cuando el usuario pida videos explicativos, Reels/TikTok/Shorts (`720×1280` 9:16) o clases horizontales (`1280×720` 16:9) con estética de **cuaderno cuadriculado prolijo y editorial**: espiral metálico, línea roja de margen, monigotes expresivos, mini robots, tarjetas limpias con bordes de marcador redondeados y sombras suaves, sellos con rebote (`GRATIS`, `PRO`, `REGLA DE ORO`), libros/manuales, cofres, candados, flechas auto-dibujables y destellos, **sin usar Three.js ni WebGL** y **sin filtros que deformen ni hagan temblar el texto**.
+
+---
+
+## 0. Estética Editorial Prolija (OBLIGATORIA — Anti-Temblor y Anti-Garabato)
+
+1. **PROHIBIDO hacer temblar el texto, los números o los puntos:** `boilScale: 0` es obligatorio por defecto. **NUNCA** apliques `feTurbulence` / `feDisplacementMap` (`boilFilterId`) sobre el `<svg>` principal ni sobre textos o diagramas; la vida viene del movimiento de personajes, aparición fluida, flechas auto-dibujables, sellos con rebote y cámara 2D, no de deformar letras.
+2. **Trazo vectorial de marcador limpio > garabatos chuecos de `rough.js`:** para tarjetas, tablas, monitores, routers, paneles y badges usar siempre `DoodleLib.drawCard(...)` o `<rect rx="10..16">` con trazo limpio (`2.6px–3.6px`), sombra editorial suave (`rgba(15, 23, 42, 0.11)`) y relleno diagonal ordenado con `hatch: "blue" | "orange" | "green" | "red" | "yellow"` (o `<pattern>` con ID único por escena). **PROHIBIDO** usar `rc.rectangle(..., { roughness: 1.3 })` con doble línea superpuesta en tarjetas/tablas.
+3. **Patrones SVG con ID único por escena:** si creás `<pattern>` o `<defs>` en `custom_props.js`, generá siempre un prefijo único por SVG (`let patSeq = 0; const pfx = "p" + (++patSeq) + "-";`) para que una escena oculta no secuestre el `url(#...)` de otra escena.
+4. **Tipografía 100% nítida y bundled en HyperFrames:** usar exclusivamente `"Nunito"`, `"Inter"`, `"Archivo Black"` y `"Space Mono"` (con `<link>` a Google Fonts en `index.html`). **PROHIBIDO** `"Comic Sans MS"`, `"Segoe Print"` o `"Bradley Hand"` (generan error `font_family_without_font_face` en `hyperframes check`).
+5. **Subtítulos despejados en 16:9 y 9:16:** en `1280×720`, mantener todo el contenido gráfico por encima de `y = 585px` (los subtítulos sticker viven abajo en `bottom: 16px`, `font-size: 27px`). En `720×1280`, respetar `left >= 82px`, `right <= 615px`, `bottom <= 1020px`.
 
 ---
 
@@ -49,27 +59,28 @@ Cada escena `compositions/scene_XX.html` carga en orden:
 ```
 
 ### `window.PaperLib` (`compositions/lib/paper.js`)
-- `mountNotebookPaper(rootEl, { width, height, gridSize, paperColor, gridColor, marginColor, spiral, boilScale, filterId })` → devuelve `{ bgLayer, filterId, turbEl }`.
-- `updateBoil(turbEl, t, boilFps = 6)` → vibra el trazo a 6 fps de forma 100% determinista (llamar dentro de `renderAt(t)`).
+- `mountNotebookPaper(rootEl, { width, height, gridSize, paperColor, gridColor, marginColor, spiral: true, boilScale: 0 })` → devuelve `{ bgLayer, filterId, turbEl }`. Mantener `boilScale: 0` para máxima nitidez.
 - `applyCamera2D(stageEl, keyframes, t)` → cámara 2D seek-safe `{ t, x, y, scale, rot }`. Mantener títulos fijos y subtítulos fuera de `stageEl`.
 - `getSafeBox(width, height)` → devuelve el área segura sin espiral, sin botones de Reels/TikTok a la derecha y sin pisar subtítulos abajo.
 
 ### `window.DoodleLib` (`compositions/lib/doodle.js`)
-- `createStageSvg(stageEl, width, height, { boilFilterId })` → crea el `<svg>` con *line boil*.
-- Primitivas y utilería (siempre con `seed` entero determinista, cero `Math.random()`):
-  - `drawBox(svg, x, y, w, h, opts)` / `drawCircle(svg, cx, cy, diameter, opts)`
-  - `drawArrow(svg, x1, y1, x2, y2, { color, strokeWidth, curve, headSize })`
-  - `drawStamp(svg, x, y, "GRATIS", { width, height, color, rot, fontSize })`
-  - `drawSparkles(svg, [{ x, y, size, dot }], color)`
-  - `drawHighlight(svg, x, y, w, h, color)`
-  - `drawBadgeCheck(svg, cx, cy, r, { color })`
+- `createStageSvg(stageEl, width, height, {})` → crea el `<svg>` nítido (sin filtro de distorsión).
+- **Todas las primitivas aceptan firma posicional u objeto `{ x, y, ... }`** y son 100% limpias/prolijas por defecto:
+  - `drawCard(svg, { x, y, w, h, rx: 12, fill, stroke, strokeWidth: 3, shadow: true, dash, hatch: "blue"|"orange"|"green"|"red"|"yellow" })` (tarjeta editorial limpia; preferida para paneles, tablas y badges)
+  - `drawBox(svg, ...)` / `drawCircle(svg, ...)` (trazo vectorial limpio por defecto; solo usa Rough.js si se pasa `rough: true`)
+  - `drawArrow(svg, { x1, y1, x2, y2, color, strokeWidth, curve, headSize })`
+  - `drawStamp(svg, { x, y, text: "GRATIS", color, rot, fontSize })` (doble borde limpio auto-ajustado al largo del texto + sombra suave)
+  - `drawSparkles(svg, { x, y, r, color })` o `drawSparkles(svg, [{ x, y, size, dot }], color)`
+  - `drawHighlight(svg, { x, y, w, h, color })` (resaltador redondeado limpio)
+  - `drawBadgeCheck(svg, { x, y, r, color })`
   - `drawOpenBook(svg, x, y, w, h, { title, accent })`
   - `drawChest(svg, x, y, w, h, { label, accent, labelColor })`
   - `drawPadlock(svg, x, y, { color, open, scale })`
-  - `drawSpeechBubble(svg, x, y, w, h, "Texto\n2 líneas", { tail: "bottom-left" | "bottom-right" })`
+  - `drawSpeechBubble(svg, { x, y, w, h, text: "Línea 1\nLínea 2", stroke, fill, tail: "bottom-left" | "bottom-right" })`
+  - `ensureHatchPatterns(svg)` → devuelve prefijo único de patrones diagonales limpios (`blue`, `orange`, `green`, `red`, `yellow`) sin colisión entre escenas.
 - **Escape Híbrido 2D (para dibujos complejos que no conviene codificar en SVG):**
   - `mountInkImage(stageEl, "assets/ink/objeto.png", { x, y, width, rot })` → usa `mix-blend-mode: multiply` para que el fondo blanco de una imagen de tinta negra desaparezca automáticamente sobre la cuadrícula del cuaderno (sin recorte ni chroma).
-- **Animaciones GSAP seek-safe (`immediateRender: false`):**
+- **Animaciones GSAP seek-safe (`immediateRender: false` y respetando `.nb-anim-inner` para no pisar `translate` SVG):**
   - `prepDrawOn(groupEl)` (llamar UNA sola vez al inicializar, nunca en `onUpdate`) + `animDrawOn(tl, groupEl, t, dur)`
   - `animPopIn(tl, el, t, dur)`
   - `animStampSlam(tl, el, t, finalRot)`
@@ -154,9 +165,9 @@ El prompt ya incluye las URLs exactas del repositorio público **`JuanFullstack/
 2. **Tiempo local estricto:** **PROHIBIDO** escuchar `window.addEventListener("hf-seek")` en subcomposiciones. Conducir `renderAt(tl.time())` únicamente desde `onUpdate` del timeline `tl` registrado en `window.__timelines[compId] = tl`.
 3. **Estados ocultos iniciales:** usar `gsap.set(el, { autoAlpha: 0 })` **fuera** del timeline (nunca `tl.set(..., 0)`) y `immediateRender: false` en todo `tl.fromTo(...)` que oculte o reemplace elementos.
 4. **Lectura DOM fuera de `onUpdate`:** llamar `DoodleLib.prepDrawOn(el)` una sola vez al inicializar la escena, nunca `getTotalLength()` dentro de `onUpdate`.
-5. **Aislamiento CSS:** cada escena empieza directo con `<template>` y prefija todas sus reglas con `#root `.
-6. **Zonas seguras 9:16 (`720×1280`):** respetar `PaperLib.getSafeBox(720, 1280)` (margen izquierdo `>= 82px` por el espiral, derecho `<= 615px` por íconos de Reels/TikTok, inferior `<= 1020px` por subtítulos).
-7. **Sin `preload="none"` en `<audio>`** y con el cargador secuencial `loadScriptSeq` en `index.html` para que **Canvas Vivo** (`http://localhost:3100/`) cargue `rough.min.js`, `paper.js`, `doodle.js` y `character2d.js` en orden.
+5. **Aislamiento CSS y metadatos de escena:** cada escena empieza directo con `<template>`, prefija todas sus reglas con `#root ` e incluye `data-composition-id`, `data-start="0"`, `data-duration`, `data-width` y `data-height` en `#root` (y `<div class="stage" data-layout-allow-overflow>`).
+6. **Zonas seguras y `frame 0` con contenido:** en `720×1280` respetar `PaperLib.getSafeBox(720, 1280)`; en `1280×720` mantener todo arriba de `y = 585px`. Mostrar el título/encuadre principal ya visible en `t = 0` de la escena 1 (evita `first_frame_empty`) y extender `tl.to({}, { duration: DUR }, 0)` para cubrir la duración completa de la escena.
+7. **Sin `preload="none"` en `<audio>`**, `sfx_spec.json` con `{ "sounds": [...] }` (SIN clave `"format"` dentro del JSON) y cargador secuencial `loadScriptSeq` en `index.html` con Google Fonts (`Archivo Black`, `Inter`, `Nunito`, `Space Mono`).
 8. **Sincronía exacta (`/* @SYNC */`):** declarar `const T_SELLO = /* @SYNC: "gratis" */ 4.2;` para que `prepare_notebook_project.js` reemplace automáticamente el segundo real desde Whisper.
 
 ---

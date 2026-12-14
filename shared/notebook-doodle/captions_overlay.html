@@ -19,10 +19,10 @@
       text-align: center;
     }
     #root.landscape .cap-wrap {
-      left: 120px;
-      right: 120px;
-      bottom: 42px;
-      gap: 10px 14px;
+      left: 88px;
+      right: 88px;
+      bottom: 18px;
+      gap: 8px 10px;
     }
     #root .cap-word {
       font-family: "Archivo Black", "Inter", sans-serif;
@@ -37,7 +37,10 @@
       box-shadow: 3px 3px 0 #111827;
     }
     #root.landscape .cap-word {
-      font-size: 36px;
+      font-size: 28px;
+      padding: 3px 9px;
+      border-width: 2.5px;
+      box-shadow: 2px 2px 0 #111827;
     }
     #root .cap-word.active {
       color: #ffffff;
@@ -59,7 +62,14 @@
       if (!root || !box || !window.CAPTIONS_DATA) return;
       const W = Number(root.getAttribute("data-width") || "720");
       const H = Number(root.getAttribute("data-height") || "1280");
-      if (W > H) root.classList.add("landscape");
+      if (W > H) {
+        root.classList.add("landscape");
+        if (box.parentElement) box.parentElement.classList.add("landscape");
+        box.style.left = "88px";
+        box.style.right = "88px";
+        box.style.bottom = "16px";
+        box.style.gap = "6px 10px";
+      }
       const DUR = 60.0;
       const cues = window.CAPTIONS_DATA;
       let lastKey = "";
@@ -89,7 +99,7 @@
         if (key === lastKey) return;
         lastKey = key;
         box.innerHTML = activeCue.words
-          .map((w, idx) => `<span class="cap-word${idx === activeIdx ? " active" : ""}">${w.text}</span>`)
+          .map((w, idx) => `<span class="cap-word${idx === activeIdx ? " active" : ""}" style="${W > H ? "font-size:27px;padding:3px 9px;" : ""}">${w.text}</span>`)
           .join("");
       }
 

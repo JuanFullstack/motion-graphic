@@ -61,8 +61,10 @@
     });
     if (!o.id) root.removeAttribute("id");
 
+    const animWrap = svgEl("g", { class: "nb-anim-inner" });
     const body = svgEl("g");
-    root.appendChild(body);
+    animWrap.appendChild(body);
+    root.appendChild(animWrap);
 
     // Piernas
     const legL = svgEl("path", {
@@ -231,6 +233,7 @@
     return {
       kind: "stick",
       root,
+      g: root,
       baseX: o.x,
       baseY: o.y,
       baseScale: o.scale,
@@ -261,8 +264,10 @@
     });
     if (!o.id) root.removeAttribute("id");
 
+    const animWrap = svgEl("g", { class: "nb-anim-inner" });
     const body = svgEl("g");
-    root.appendChild(body);
+    animWrap.appendChild(body);
+    root.appendChild(animWrap);
 
     // Piernas
     body.appendChild(svgEl("line", { x1: -18, y1: 52, x2: -18, y2: 88, stroke: o.ink, "stroke-width": 5.5, "stroke-linecap": "round" }));
@@ -384,6 +389,7 @@
     return {
       kind: "robot",
       root,
+      g: root,
       baseX: o.x,
       baseY: o.y,
       baseScale: o.scale,
