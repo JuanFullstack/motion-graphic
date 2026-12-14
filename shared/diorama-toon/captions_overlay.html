@@ -1,0 +1,103 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .cap-wrap {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      bottom: 58px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      text-align: center;
+    }
+    .cap-word {
+      font-family: "Archivo Black", "Inter", sans-serif;
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffffff;
+      -webkit-text-stroke: 3px #0f172a;
+      paint-order: stroke fill;
+      text-shadow:
+        -3px -3px 0 #0f172a,
+        3px -3px 0 #0f172a,
+        -3px 3px 0 #0f172a,
+        3px 3px 0 #0f172a,
+        0 5px 0 #0f172a;
+    }
+    .cap-word.active {
+      color: #fde047;
+      transform: scale(1.06);
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions_overlay" data-start="0" data-duration="149.31" data-width="1280" data-height="720">
+    <div class="cap-wrap" id="cap_box"></div>
+  </div>
+
+  <script src="compositions/lib/captions_data.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const root = document.querySelector('[data-composition-id="captions_overlay"]');
+      const box = root && root.querySelector("#cap_box");
+      if (!root || !box || !window.CAPTIONS_DATA) return;
+      const DUR = 149.31;
+      const cues = window.CAPTIONS_DATA;
+      let lastKey = "";
+
+      function renderCaptionsAt(t) {
+        let activeCue = null;
+        for (let i = 0; i < cues.length; i++) {
+          if (t >= cues[i].start && t <= cues[i].end) {
+            activeCue = cues[i];
+            break;
+          }
+        }
+        if (!activeCue) {
+          if (lastKey !== "empty") {
+            box.innerHTML = "";
+            lastKey = "empty";
+          }
+          return;
+        }
+        let activeIdx = -1;
+        for (let i = 0; i < activeCue.words.length; i++) {
+          if (t >= activeCue.words[i].start && t <= activeCue.words[i].end + 0.08) {
+            activeIdx = i;
+          }
+        }
+        const key = activeCue.start + "_" + activeIdx;
+        if (key === lastKey) return;
+        lastKey = key;
+        box.innerHTML = activeCue.words
+          .map((w, idx) => `<span class="cap-word${idx === activeIdx ? " active" : ""}">${w.text}</span>`)
+          .join("");
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.to(
+        { p: 0 },
+        {
+          p: DUR,
+          duration: DUR,
+          ease: "none",
+          onUpdate: function () {
+            renderCaptionsAt(tl.time());
+          }
+        },
+        0
+      );
+      renderCaptionsAt(0);
+      window.__timelines["captions_overlay"] = tl;
+    })();
+  </script>
+</template>
