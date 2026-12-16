@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_25_arp_diorama",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 125,
+  "title": "25 · ARP en Routers (Diorama 3D Toon)",
+  "subtitle": "Three.js Toon + Contornos + TTS Charon + Subtítulos Whisper",
+  "category": "Bloque C · Visualización Técnica",
+  "description": "Explicación visual en diorama 3D estilo maqueta toon sobre cómo funciona el protocolo ARP en routers cuando dos equipos están en distinta subred dentro de la misma empresa.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Charon",
+  "style": "Lee en español neutro latinoamericano como divulgador técnico claro, cercano y dinámico, marcando pausas breves entre cada cambio visual y enfatizando las palabras clave.",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.55,
+  "compositionPath": "projects/skill_demo_25_arp_diorama/index.html",
+  "ttsPath": "projects/skill_demo_25_arp_diorama/script.tts",
+  "renderPath": "renders/skill_demo_25_arp_diorama.mp4"
+}

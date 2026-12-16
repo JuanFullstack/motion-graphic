@@ -1,0 +1,18 @@
+=== scene_01_style_morph (dur=29.08s) ===
+  [  0.11s ->   6.13s] Una misma escena mutando entre estilos cinematográficos, esta habilidad es ideal para definir
+  [  6.13s ->  11.23s] una dirección de arte memorable sin inventar paletas desde cero. En lugar de cambiar el
+  [ 11.23s ->  16.73s] contenido, aplicamos perfiles completos de color, tipografía y contraste. Mirá como
+  [ 16.73s ->  22.35s] este mismo panel de lanzamiento se transforma en vivo. Arranca en editorial suizo, salta a
+  [ 22.35s ->  28.75s] neon futurista, pasa así en negro de alto contraste y cierra en pastel minimalistas sin cortar jamás.
+
+=== scene_02_palette_type (dur=19.2s) ===
+  [  0.00s ->   6.56s] Fichas de color y jerarquía tipográfica coherentes, cada uno de los 99 estilos trae sus reglas
+  [  6.56s ->  12.98s] exactas de fondo, asento y lectura cómoda. Observa abajo cómo cambian las 5 muestras de color
+  [ 12.98s ->  18.74s] y el peso del titular al mismo tiempo, manteniendo siempre un contraste mítido para cualquier pantalla.
+
+=== scene_03_gallery_99 (dur=22.6s) ===
+  [  0.00s ->   3.02s] Catálogo listo para cualquier marca o género.
+  [  3.38s ->   8.70s] Ya sea un documental serio, una clase universitaria o un lanzamiento comercial vibrante,
+  [  9.08s ->  12.76s] la galería deslizable permite elegir el perfil exacto en segundos
+  [ 12.76s ->  17.44s] y aplicarlo de punta a punta en todo el proyecto con identidad visual unificada,
+  [ 17.92s ->  22.26s] logrando piezas memorables con estética profesional desde el primer cuadro.

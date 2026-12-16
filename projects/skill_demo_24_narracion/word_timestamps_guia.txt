@@ -1,0 +1,24 @@
+=== scene_01_broken_vs_connected (dur=29.32s) ===
+  [  0.11s ->   3.39s] guión roto frente a prosa conectada con contexto.
+  [  3.93s ->   6.85s] Esta habilidad es ideal para que cualquier explicación
+  [  6.85s ->  10.41s] se entienda a la primera, sin sonar robótica ni desordenada.
+  [ 11.09s ->  12.97s] Mira la comparativa lado a lado.
+  [ 13.53s ->  16.67s] A la izquierda, un guión roto sueltado aislados
+  [ 16.67s ->  19.61s] consigue la sin explicar que confunden al oyente.
+  [ 20.31s ->  22.65s] A la derecha, nuestra regla de conectores
+  [ 22.65s ->  25.61s] une cada idea con puentes causales claros,
+  [ 26.11s ->  28.93s] guiando al espectador desde el problema hasta la solución.
+
+=== scene_02_phonetic_clean (dur=22.44s) ===
+  [  0.00s ->   3.48s] Limpieza fonética estricta para voz natural en español.
+  [  4.20s ->   9.34s] Los motores de voz se traban cuando leen barras, símbolos o siglas inglesas crudas.
+  [  9.82s ->  15.00s] Por eso, el protocolo convierte cada expresión a fonética española pura antes de sintetizar.
+  [ 15.72s ->  19.86s] Observa cómo los símbolos técnicos se transforman en vivo en palabras pronunciables
+  [ 19.86s ->  22.06s] que fluyen con naturalidad al oído.
+
+=== scene_03_whisper_karaoke (dur=20.24s) ===
+  [  0.05s ->   3.55s] Sincronización exacta palabra por palabra con Whisper.
+  [  4.09s ->   7.79s] Finalmente, nunca adivinamos en qué segundo entra una animación.
+  [  8.19s ->  11.31s] Al transcribir el audio real con marcas exactas por palabra,
+  [ 11.69s ->  16.35s] cada palabra iluminada en dorado dispara al milicegundo su evento visual en pantalla,
+  [ 16.81s ->  19.75s] logrando sincronía perfecta de principio a fin.

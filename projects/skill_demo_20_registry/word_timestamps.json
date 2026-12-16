@@ -1,0 +1,1831 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_assemble_blocks",
+      "startSec": 0.15,
+      "sceneDurationSec": 27.33,
+      "audioDurationSec": 26.88,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.12,
+          "text": "Ensemble en vivo de bloques listos sobre el lienzo.",
+          "words": [
+            {
+              "word": "Ensemble",
+              "start": 0.0,
+              "end": 0.7
+            },
+            {
+              "word": "en",
+              "start": 0.7,
+              "end": 1.06
+            },
+            {
+              "word": "vivo",
+              "start": 1.06,
+              "end": 1.24
+            },
+            {
+              "word": "de",
+              "start": 1.24,
+              "end": 1.46
+            },
+            {
+              "word": "bloques",
+              "start": 1.46,
+              "end": 1.84
+            },
+            {
+              "word": "listos",
+              "start": 1.84,
+              "end": 2.32
+            },
+            {
+              "word": "sobre",
+              "start": 2.32,
+              "end": 2.58
+            },
+            {
+              "word": "el",
+              "start": 2.58,
+              "end": 2.74
+            },
+            {
+              "word": "lienzo.",
+              "start": 2.74,
+              "end": 3.12
+            }
+          ]
+        },
+        {
+          "start": 3.54,
+          "end": 9.98,
+          "text": "Esta habilidad es ideal para armar composiciones complejas en minutos sin programar cada pieza desde cero.",
+          "words": [
+            {
+              "word": "Esta",
+              "start": 3.54,
+              "end": 4.06
+            },
+            {
+              "word": "habilidad",
+              "start": 4.06,
+              "end": 4.52
+            },
+            {
+              "word": "es",
+              "start": 4.52,
+              "end": 4.74
+            },
+            {
+              "word": "ideal",
+              "start": 4.74,
+              "end": 5.12
+            },
+            {
+              "word": "para",
+              "start": 5.12,
+              "end": 5.38
+            },
+            {
+              "word": "armar",
+              "start": 5.38,
+              "end": 5.66
+            },
+            {
+              "word": "composiciones",
+              "start": 5.66,
+              "end": 6.28
+            },
+            {
+              "word": "complejas",
+              "start": 6.28,
+              "end": 6.9
+            },
+            {
+              "word": "en",
+              "start": 6.9,
+              "end": 7.12
+            },
+            {
+              "word": "minutos",
+              "start": 7.12,
+              "end": 7.58
+            },
+            {
+              "word": "sin",
+              "start": 7.58,
+              "end": 8.02
+            },
+            {
+              "word": "programar",
+              "start": 8.02,
+              "end": 8.58
+            },
+            {
+              "word": "cada",
+              "start": 8.58,
+              "end": 8.92
+            },
+            {
+              "word": "pieza",
+              "start": 8.92,
+              "end": 9.38
+            },
+            {
+              "word": "desde",
+              "start": 9.38,
+              "end": 9.54
+            },
+            {
+              "word": "cero.",
+              "start": 9.54,
+              "end": 9.98
+            }
+          ]
+        },
+        {
+          "start": 10.52,
+          "end": 14.88,
+          "text": "El registro incluye unos 450 bloques listos para instalar.",
+          "words": [
+            {
+              "word": "El",
+              "start": 10.52,
+              "end": 10.76
+            },
+            {
+              "word": "registro",
+              "start": 10.76,
+              "end": 11.22
+            },
+            {
+              "word": "incluye",
+              "start": 11.22,
+              "end": 11.62
+            },
+            {
+              "word": "unos",
+              "start": 11.62,
+              "end": 11.84
+            },
+            {
+              "word": "450",
+              "start": 11.84,
+              "end": 12.76
+            },
+            {
+              "word": "bloques",
+              "start": 12.76,
+              "end": 13.62
+            },
+            {
+              "word": "listos",
+              "start": 13.62,
+              "end": 14.24
+            },
+            {
+              "word": "para",
+              "start": 14.24,
+              "end": 14.42
+            },
+            {
+              "word": "instalar.",
+              "start": 14.42,
+              "end": 14.88
+            }
+          ]
+        },
+        {
+          "start": 15.38,
+          "end": 17.82,
+          "text": "Mirá cómo se encastran en vivo sobre el escenario.",
+          "words": [
+            {
+              "word": "Mirá",
+              "start": 15.38,
+              "end": 15.74
+            },
+            {
+              "word": "cómo",
+              "start": 15.74,
+              "end": 15.96
+            },
+            {
+              "word": "se",
+              "start": 15.96,
+              "end": 16.12
+            },
+            {
+              "word": "encastran",
+              "start": 16.12,
+              "end": 16.58
+            },
+            {
+              "word": "en",
+              "start": 16.58,
+              "end": 16.74
+            },
+            {
+              "word": "vivo",
+              "start": 16.74,
+              "end": 16.98
+            },
+            {
+              "word": "sobre",
+              "start": 16.98,
+              "end": 17.28
+            },
+            {
+              "word": "el",
+              "start": 17.28,
+              "end": 17.44
+            },
+            {
+              "word": "escenario.",
+              "start": 17.44,
+              "end": 17.82
+            }
+          ]
+        },
+        {
+          "start": 18.36,
+          "end": 23.18,
+          "text": "Primero cae el título cinético arriba, luego encaja el gráfico circular al centro",
+          "words": [
+            {
+              "word": "Primero",
+              "start": 18.36,
+              "end": 18.78
+            },
+            {
+              "word": "cae",
+              "start": 18.78,
+              "end": 19.08
+            },
+            {
+              "word": "el",
+              "start": 19.08,
+              "end": 19.28
+            },
+            {
+              "word": "título",
+              "start": 19.28,
+              "end": 19.52
+            },
+            {
+              "word": "cinético",
+              "start": 19.52,
+              "end": 20.06
+            },
+            {
+              "word": "arriba,",
+              "start": 20.06,
+              "end": 20.56
+            },
+            {
+              "word": "luego",
+              "start": 21.02,
+              "end": 21.2
+            },
+            {
+              "word": "encaja",
+              "start": 21.2,
+              "end": 21.74
+            },
+            {
+              "word": "el",
+              "start": 21.74,
+              "end": 21.88
+            },
+            {
+              "word": "gráfico",
+              "start": 21.88,
+              "end": 22.3
+            },
+            {
+              "word": "circular",
+              "start": 22.3,
+              "end": 22.68
+            },
+            {
+              "word": "al",
+              "start": 22.68,
+              "end": 22.86
+            },
+            {
+              "word": "centro",
+              "start": 22.86,
+              "end": 23.18
+            }
+          ]
+        },
+        {
+          "start": 23.18,
+          "end": 26.4,
+          "text": "y finalmente se fija la barra de subtítulos abajo.",
+          "words": [
+            {
+              "word": "y",
+              "start": 23.18,
+              "end": 23.64
+            },
+            {
+              "word": "finalmente",
+              "start": 23.64,
+              "end": 24.2
+            },
+            {
+              "word": "se",
+              "start": 24.2,
+              "end": 24.54
+            },
+            {
+              "word": "fija",
+              "start": 24.54,
+              "end": 24.86
+            },
+            {
+              "word": "la",
+              "start": 24.86,
+              "end": 25.02
+            },
+            {
+              "word": "barra",
+              "start": 25.02,
+              "end": 25.32
+            },
+            {
+              "word": "de",
+              "start": 25.32,
+              "end": 25.42
+            },
+            {
+              "word": "subtítulos",
+              "start": 25.42,
+              "end": 25.98
+            },
+            {
+              "word": "abajo.",
+              "start": 25.98,
+              "end": 26.4
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Ensemble",
+          "start": 0.0,
+          "end": 0.7
+        },
+        {
+          "word": "en",
+          "start": 0.7,
+          "end": 1.06
+        },
+        {
+          "word": "vivo",
+          "start": 1.06,
+          "end": 1.24
+        },
+        {
+          "word": "de",
+          "start": 1.24,
+          "end": 1.46
+        },
+        {
+          "word": "bloques",
+          "start": 1.46,
+          "end": 1.84
+        },
+        {
+          "word": "listos",
+          "start": 1.84,
+          "end": 2.32
+        },
+        {
+          "word": "sobre",
+          "start": 2.32,
+          "end": 2.58
+        },
+        {
+          "word": "el",
+          "start": 2.58,
+          "end": 2.74
+        },
+        {
+          "word": "lienzo.",
+          "start": 2.74,
+          "end": 3.12
+        },
+        {
+          "word": "Esta",
+          "start": 3.54,
+          "end": 4.06
+        },
+        {
+          "word": "habilidad",
+          "start": 4.06,
+          "end": 4.52
+        },
+        {
+          "word": "es",
+          "start": 4.52,
+          "end": 4.74
+        },
+        {
+          "word": "ideal",
+          "start": 4.74,
+          "end": 5.12
+        },
+        {
+          "word": "para",
+          "start": 5.12,
+          "end": 5.38
+        },
+        {
+          "word": "armar",
+          "start": 5.38,
+          "end": 5.66
+        },
+        {
+          "word": "composiciones",
+          "start": 5.66,
+          "end": 6.28
+        },
+        {
+          "word": "complejas",
+          "start": 6.28,
+          "end": 6.9
+        },
+        {
+          "word": "en",
+          "start": 6.9,
+          "end": 7.12
+        },
+        {
+          "word": "minutos",
+          "start": 7.12,
+          "end": 7.58
+        },
+        {
+          "word": "sin",
+          "start": 7.58,
+          "end": 8.02
+        },
+        {
+          "word": "programar",
+          "start": 8.02,
+          "end": 8.58
+        },
+        {
+          "word": "cada",
+          "start": 8.58,
+          "end": 8.92
+        },
+        {
+          "word": "pieza",
+          "start": 8.92,
+          "end": 9.38
+        },
+        {
+          "word": "desde",
+          "start": 9.38,
+          "end": 9.54
+        },
+        {
+          "word": "cero.",
+          "start": 9.54,
+          "end": 9.98
+        },
+        {
+          "word": "El",
+          "start": 10.52,
+          "end": 10.76
+        },
+        {
+          "word": "registro",
+          "start": 10.76,
+          "end": 11.22
+        },
+        {
+          "word": "incluye",
+          "start": 11.22,
+          "end": 11.62
+        },
+        {
+          "word": "unos",
+          "start": 11.62,
+          "end": 11.84
+        },
+        {
+          "word": "450",
+          "start": 11.84,
+          "end": 12.76
+        },
+        {
+          "word": "bloques",
+          "start": 12.76,
+          "end": 13.62
+        },
+        {
+          "word": "listos",
+          "start": 13.62,
+          "end": 14.24
+        },
+        {
+          "word": "para",
+          "start": 14.24,
+          "end": 14.42
+        },
+        {
+          "word": "instalar.",
+          "start": 14.42,
+          "end": 14.88
+        },
+        {
+          "word": "Mirá",
+          "start": 15.38,
+          "end": 15.74
+        },
+        {
+          "word": "cómo",
+          "start": 15.74,
+          "end": 15.96
+        },
+        {
+          "word": "se",
+          "start": 15.96,
+          "end": 16.12
+        },
+        {
+          "word": "encastran",
+          "start": 16.12,
+          "end": 16.58
+        },
+        {
+          "word": "en",
+          "start": 16.58,
+          "end": 16.74
+        },
+        {
+          "word": "vivo",
+          "start": 16.74,
+          "end": 16.98
+        },
+        {
+          "word": "sobre",
+          "start": 16.98,
+          "end": 17.28
+        },
+        {
+          "word": "el",
+          "start": 17.28,
+          "end": 17.44
+        },
+        {
+          "word": "escenario.",
+          "start": 17.44,
+          "end": 17.82
+        },
+        {
+          "word": "Primero",
+          "start": 18.36,
+          "end": 18.78
+        },
+        {
+          "word": "cae",
+          "start": 18.78,
+          "end": 19.08
+        },
+        {
+          "word": "el",
+          "start": 19.08,
+          "end": 19.28
+        },
+        {
+          "word": "título",
+          "start": 19.28,
+          "end": 19.52
+        },
+        {
+          "word": "cinético",
+          "start": 19.52,
+          "end": 20.06
+        },
+        {
+          "word": "arriba,",
+          "start": 20.06,
+          "end": 20.56
+        },
+        {
+          "word": "luego",
+          "start": 21.02,
+          "end": 21.2
+        },
+        {
+          "word": "encaja",
+          "start": 21.2,
+          "end": 21.74
+        },
+        {
+          "word": "el",
+          "start": 21.74,
+          "end": 21.88
+        },
+        {
+          "word": "gráfico",
+          "start": 21.88,
+          "end": 22.3
+        },
+        {
+          "word": "circular",
+          "start": 22.3,
+          "end": 22.68
+        },
+        {
+          "word": "al",
+          "start": 22.68,
+          "end": 22.86
+        },
+        {
+          "word": "centro",
+          "start": 22.86,
+          "end": 23.18
+        },
+        {
+          "word": "y",
+          "start": 23.18,
+          "end": 23.64
+        },
+        {
+          "word": "finalmente",
+          "start": 23.64,
+          "end": 24.2
+        },
+        {
+          "word": "se",
+          "start": 24.2,
+          "end": 24.54
+        },
+        {
+          "word": "fija",
+          "start": 24.54,
+          "end": 24.86
+        },
+        {
+          "word": "la",
+          "start": 24.86,
+          "end": 25.02
+        },
+        {
+          "word": "barra",
+          "start": 25.02,
+          "end": 25.32
+        },
+        {
+          "word": "de",
+          "start": 25.32,
+          "end": 25.42
+        },
+        {
+          "word": "subtítulos",
+          "start": 25.42,
+          "end": 25.98
+        },
+        {
+          "word": "abajo.",
+          "start": 25.98,
+          "end": 26.4
+        }
+      ]
+    },
+    {
+      "id": "scene_02_transitions_shaders",
+      "startSec": 27.48,
+      "sceneDurationSec": 20.17,
+      "audioDurationSec": 19.72,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.16,
+          "text": "Transiciones y efectos visuales listos para conectar.",
+          "words": [
+            {
+              "word": "Transiciones",
+              "start": 0.0,
+              "end": 0.8
+            },
+            {
+              "word": "y",
+              "start": 0.8,
+              "end": 1.06
+            },
+            {
+              "word": "efectos",
+              "start": 1.06,
+              "end": 1.46
+            },
+            {
+              "word": "visuales",
+              "start": 1.46,
+              "end": 1.94
+            },
+            {
+              "word": "listos",
+              "start": 1.94,
+              "end": 2.44
+            },
+            {
+              "word": "para",
+              "start": 2.44,
+              "end": 2.62
+            },
+            {
+              "word": "conectar.",
+              "start": 2.62,
+              "end": 3.16
+            }
+          ]
+        },
+        {
+          "start": 3.74,
+          "end": 7.72,
+          "text": "Además de componentes de datos, el catálogo trae transiciones profesionales",
+          "words": [
+            {
+              "word": "Además",
+              "start": 3.74,
+              "end": 3.98
+            },
+            {
+              "word": "de",
+              "start": 3.98,
+              "end": 4.14
+            },
+            {
+              "word": "componentes",
+              "start": 4.14,
+              "end": 4.68
+            },
+            {
+              "word": "de",
+              "start": 4.68,
+              "end": 4.78
+            },
+            {
+              "word": "datos,",
+              "start": 4.78,
+              "end": 5.02
+            },
+            {
+              "word": "el",
+              "start": 5.38,
+              "end": 5.5
+            },
+            {
+              "word": "catálogo",
+              "start": 5.5,
+              "end": 5.92
+            },
+            {
+              "word": "trae",
+              "start": 5.92,
+              "end": 6.22
+            },
+            {
+              "word": "transiciones",
+              "start": 6.22,
+              "end": 6.82
+            },
+            {
+              "word": "profesionales",
+              "start": 6.82,
+              "end": 7.72
+            }
+          ]
+        },
+        {
+          "start": 7.72,
+          "end": 9.56,
+          "text": "y capas de acabado listas para usar.",
+          "words": [
+            {
+              "word": "y",
+              "start": 7.72,
+              "end": 7.86
+            },
+            {
+              "word": "capas",
+              "start": 7.86,
+              "end": 8.24
+            },
+            {
+              "word": "de",
+              "start": 8.24,
+              "end": 8.32
+            },
+            {
+              "word": "acabado",
+              "start": 8.32,
+              "end": 8.68
+            },
+            {
+              "word": "listas",
+              "start": 8.68,
+              "end": 9.16
+            },
+            {
+              "word": "para",
+              "start": 9.16,
+              "end": 9.32
+            },
+            {
+              "word": "usar.",
+              "start": 9.32,
+              "end": 9.56
+            }
+          ]
+        },
+        {
+          "start": 10.1,
+          "end": 14.04,
+          "text": "Observa cómo el escenario cambia suavemente entre un barrido degradado,",
+          "words": [
+            {
+              "word": "Observa",
+              "start": 10.1,
+              "end": 10.74
+            },
+            {
+              "word": "cómo",
+              "start": 10.74,
+              "end": 11.0
+            },
+            {
+              "word": "el",
+              "start": 11.0,
+              "end": 11.14
+            },
+            {
+              "word": "escenario",
+              "start": 11.14,
+              "end": 11.5
+            },
+            {
+              "word": "cambia",
+              "start": 11.5,
+              "end": 11.96
+            },
+            {
+              "word": "suavemente",
+              "start": 11.96,
+              "end": 12.58
+            },
+            {
+              "word": "entre",
+              "start": 12.58,
+              "end": 12.94
+            },
+            {
+              "word": "un",
+              "start": 12.94,
+              "end": 13.14
+            },
+            {
+              "word": "barrido",
+              "start": 13.14,
+              "end": 13.5
+            },
+            {
+              "word": "degradado,",
+              "start": 13.5,
+              "end": 14.04
+            }
+          ]
+        },
+        {
+          "start": 14.4,
+          "end": 16.92,
+          "text": "una apertura circular y una cortina dividida,",
+          "words": [
+            {
+              "word": "una",
+              "start": 14.4,
+              "end": 14.58
+            },
+            {
+              "word": "apertura",
+              "start": 14.58,
+              "end": 15.0
+            },
+            {
+              "word": "circular",
+              "start": 15.0,
+              "end": 15.4
+            },
+            {
+              "word": "y",
+              "start": 15.4,
+              "end": 15.8
+            },
+            {
+              "word": "una",
+              "start": 15.8,
+              "end": 16.0
+            },
+            {
+              "word": "cortina",
+              "start": 16.0,
+              "end": 16.42
+            },
+            {
+              "word": "dividida,",
+              "start": 16.42,
+              "end": 16.92
+            }
+          ]
+        },
+        {
+          "start": 17.3,
+          "end": 19.32,
+          "text": "sin escribir fórmulas complejas a mano.",
+          "words": [
+            {
+              "word": "sin",
+              "start": 17.3,
+              "end": 17.52
+            },
+            {
+              "word": "escribir",
+              "start": 17.52,
+              "end": 17.98
+            },
+            {
+              "word": "fórmulas",
+              "start": 17.98,
+              "end": 18.4
+            },
+            {
+              "word": "complejas",
+              "start": 18.4,
+              "end": 18.94
+            },
+            {
+              "word": "a",
+              "start": 18.94,
+              "end": 19.08
+            },
+            {
+              "word": "mano.",
+              "start": 19.08,
+              "end": 19.32
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Transiciones",
+          "start": 0.0,
+          "end": 0.8
+        },
+        {
+          "word": "y",
+          "start": 0.8,
+          "end": 1.06
+        },
+        {
+          "word": "efectos",
+          "start": 1.06,
+          "end": 1.46
+        },
+        {
+          "word": "visuales",
+          "start": 1.46,
+          "end": 1.94
+        },
+        {
+          "word": "listos",
+          "start": 1.94,
+          "end": 2.44
+        },
+        {
+          "word": "para",
+          "start": 2.44,
+          "end": 2.62
+        },
+        {
+          "word": "conectar.",
+          "start": 2.62,
+          "end": 3.16
+        },
+        {
+          "word": "Además",
+          "start": 3.74,
+          "end": 3.98
+        },
+        {
+          "word": "de",
+          "start": 3.98,
+          "end": 4.14
+        },
+        {
+          "word": "componentes",
+          "start": 4.14,
+          "end": 4.68
+        },
+        {
+          "word": "de",
+          "start": 4.68,
+          "end": 4.78
+        },
+        {
+          "word": "datos,",
+          "start": 4.78,
+          "end": 5.02
+        },
+        {
+          "word": "el",
+          "start": 5.38,
+          "end": 5.5
+        },
+        {
+          "word": "catálogo",
+          "start": 5.5,
+          "end": 5.92
+        },
+        {
+          "word": "trae",
+          "start": 5.92,
+          "end": 6.22
+        },
+        {
+          "word": "transiciones",
+          "start": 6.22,
+          "end": 6.82
+        },
+        {
+          "word": "profesionales",
+          "start": 6.82,
+          "end": 7.72
+        },
+        {
+          "word": "y",
+          "start": 7.72,
+          "end": 7.86
+        },
+        {
+          "word": "capas",
+          "start": 7.86,
+          "end": 8.24
+        },
+        {
+          "word": "de",
+          "start": 8.24,
+          "end": 8.32
+        },
+        {
+          "word": "acabado",
+          "start": 8.32,
+          "end": 8.68
+        },
+        {
+          "word": "listas",
+          "start": 8.68,
+          "end": 9.16
+        },
+        {
+          "word": "para",
+          "start": 9.16,
+          "end": 9.32
+        },
+        {
+          "word": "usar.",
+          "start": 9.32,
+          "end": 9.56
+        },
+        {
+          "word": "Observa",
+          "start": 10.1,
+          "end": 10.74
+        },
+        {
+          "word": "cómo",
+          "start": 10.74,
+          "end": 11.0
+        },
+        {
+          "word": "el",
+          "start": 11.0,
+          "end": 11.14
+        },
+        {
+          "word": "escenario",
+          "start": 11.14,
+          "end": 11.5
+        },
+        {
+          "word": "cambia",
+          "start": 11.5,
+          "end": 11.96
+        },
+        {
+          "word": "suavemente",
+          "start": 11.96,
+          "end": 12.58
+        },
+        {
+          "word": "entre",
+          "start": 12.58,
+          "end": 12.94
+        },
+        {
+          "word": "un",
+          "start": 12.94,
+          "end": 13.14
+        },
+        {
+          "word": "barrido",
+          "start": 13.14,
+          "end": 13.5
+        },
+        {
+          "word": "degradado,",
+          "start": 13.5,
+          "end": 14.04
+        },
+        {
+          "word": "una",
+          "start": 14.4,
+          "end": 14.58
+        },
+        {
+          "word": "apertura",
+          "start": 14.58,
+          "end": 15.0
+        },
+        {
+          "word": "circular",
+          "start": 15.0,
+          "end": 15.4
+        },
+        {
+          "word": "y",
+          "start": 15.4,
+          "end": 15.8
+        },
+        {
+          "word": "una",
+          "start": 15.8,
+          "end": 16.0
+        },
+        {
+          "word": "cortina",
+          "start": 16.0,
+          "end": 16.42
+        },
+        {
+          "word": "dividida,",
+          "start": 16.42,
+          "end": 16.92
+        },
+        {
+          "word": "sin",
+          "start": 17.3,
+          "end": 17.52
+        },
+        {
+          "word": "escribir",
+          "start": 17.52,
+          "end": 17.98
+        },
+        {
+          "word": "fórmulas",
+          "start": 17.98,
+          "end": 18.4
+        },
+        {
+          "word": "complejas",
+          "start": 18.4,
+          "end": 18.94
+        },
+        {
+          "word": "a",
+          "start": 18.94,
+          "end": 19.08
+        },
+        {
+          "word": "mano.",
+          "start": 19.08,
+          "end": 19.32
+        }
+      ]
+    },
+    {
+      "id": "scene_03_editable_source",
+      "startSec": 47.65,
+      "sceneDurationSec": 18.69,
+      "audioDurationSec": 18.24,
+      "phrases": [
+        {
+          "start": 0.02,
+          "end": 3.22,
+          "text": "Código fuente propio y 100% editable.",
+          "words": [
+            {
+              "word": "Código",
+              "start": 0.02,
+              "end": 0.6
+            },
+            {
+              "word": "fuente",
+              "start": 0.6,
+              "end": 1.0
+            },
+            {
+              "word": "propio",
+              "start": 1.0,
+              "end": 1.36
+            },
+            {
+              "word": "y",
+              "start": 1.36,
+              "end": 1.7
+            },
+            {
+              "word": "100",
+              "start": 1.7,
+              "end": 2.08
+            },
+            {
+              "word": "%",
+              "start": 2.08,
+              "end": 2.68
+            },
+            {
+              "word": "editable.",
+              "start": 2.68,
+              "end": 3.22
+            }
+          ]
+        },
+        {
+          "start": 3.5,
+          "end": 6.84,
+          "text": "Lo mejor del registro es que no instala cajas negras erradas,",
+          "words": [
+            {
+              "word": "Lo",
+              "start": 3.5,
+              "end": 3.68
+            },
+            {
+              "word": "mejor",
+              "start": 3.68,
+              "end": 3.94
+            },
+            {
+              "word": "del",
+              "start": 3.94,
+              "end": 4.16
+            },
+            {
+              "word": "registro",
+              "start": 4.16,
+              "end": 4.62
+            },
+            {
+              "word": "es",
+              "start": 4.62,
+              "end": 4.82
+            },
+            {
+              "word": "que",
+              "start": 4.82,
+              "end": 4.94
+            },
+            {
+              "word": "no",
+              "start": 4.94,
+              "end": 5.14
+            },
+            {
+              "word": "instala",
+              "start": 5.14,
+              "end": 5.58
+            },
+            {
+              "word": "cajas",
+              "start": 5.58,
+              "end": 6.02
+            },
+            {
+              "word": "negras",
+              "start": 6.02,
+              "end": 6.46
+            },
+            {
+              "word": "erradas,",
+              "start": 6.46,
+              "end": 6.84
+            }
+          ]
+        },
+        {
+          "start": 7.04,
+          "end": 9.34,
+          "text": "sino Código limpio directo en tu proyecto.",
+          "words": [
+            {
+              "word": "sino",
+              "start": 7.04,
+              "end": 7.3
+            },
+            {
+              "word": "Código",
+              "start": 7.3,
+              "end": 7.8
+            },
+            {
+              "word": "limpio",
+              "start": 7.8,
+              "end": 8.26
+            },
+            {
+              "word": "directo",
+              "start": 8.26,
+              "end": 8.86
+            },
+            {
+              "word": "en",
+              "start": 8.86,
+              "end": 8.92
+            },
+            {
+              "word": "tu",
+              "start": 8.92,
+              "end": 9.02
+            },
+            {
+              "word": "proyecto.",
+              "start": 9.02,
+              "end": 9.34
+            }
+          ]
+        },
+        {
+          "start": 9.92,
+          "end": 11.0,
+          "text": "Mira la pantalla dividida.",
+          "words": [
+            {
+              "word": "Mira",
+              "start": 9.92,
+              "end": 10.08
+            },
+            {
+              "word": "la",
+              "start": 10.08,
+              "end": 10.22
+            },
+            {
+              "word": "pantalla",
+              "start": 10.22,
+              "end": 10.5
+            },
+            {
+              "word": "dividida.",
+              "start": 10.5,
+              "end": 11.0
+            }
+          ]
+        },
+        {
+          "start": 11.42,
+          "end": 13.94,
+          "text": "Al cambiar el color de acento en el archivo de la izquierda,",
+          "words": [
+            {
+              "word": "Al",
+              "start": 11.42,
+              "end": 11.54
+            },
+            {
+              "word": "cambiar",
+              "start": 11.54,
+              "end": 11.8
+            },
+            {
+              "word": "el",
+              "start": 11.8,
+              "end": 12.02
+            },
+            {
+              "word": "color",
+              "start": 12.02,
+              "end": 12.24
+            },
+            {
+              "word": "de",
+              "start": 12.24,
+              "end": 12.42
+            },
+            {
+              "word": "acento",
+              "start": 12.42,
+              "end": 12.74
+            },
+            {
+              "word": "en",
+              "start": 12.74,
+              "end": 12.84
+            },
+            {
+              "word": "el",
+              "start": 12.84,
+              "end": 12.94
+            },
+            {
+              "word": "archivo",
+              "start": 12.94,
+              "end": 13.28
+            },
+            {
+              "word": "de",
+              "start": 13.28,
+              "end": 13.42
+            },
+            {
+              "word": "la",
+              "start": 13.42,
+              "end": 13.5
+            },
+            {
+              "word": "izquierda,",
+              "start": 13.5,
+              "end": 13.94
+            }
+          ]
+        },
+        {
+          "start": 14.22,
+          "end": 17.86,
+          "text": "la vista previa de la derecha se actualiza al instante con tu propia marca.",
+          "words": [
+            {
+              "word": "la",
+              "start": 14.22,
+              "end": 14.28
+            },
+            {
+              "word": "vista",
+              "start": 14.28,
+              "end": 14.54
+            },
+            {
+              "word": "previa",
+              "start": 14.54,
+              "end": 14.88
+            },
+            {
+              "word": "de",
+              "start": 14.88,
+              "end": 15.0
+            },
+            {
+              "word": "la",
+              "start": 15.0,
+              "end": 15.1
+            },
+            {
+              "word": "derecha",
+              "start": 15.1,
+              "end": 15.4
+            },
+            {
+              "word": "se",
+              "start": 15.4,
+              "end": 15.58
+            },
+            {
+              "word": "actualiza",
+              "start": 15.58,
+              "end": 16.12
+            },
+            {
+              "word": "al",
+              "start": 16.12,
+              "end": 16.26
+            },
+            {
+              "word": "instante",
+              "start": 16.26,
+              "end": 16.78
+            },
+            {
+              "word": "con",
+              "start": 16.78,
+              "end": 17.0
+            },
+            {
+              "word": "tu",
+              "start": 17.0,
+              "end": 17.18
+            },
+            {
+              "word": "propia",
+              "start": 17.18,
+              "end": 17.56
+            },
+            {
+              "word": "marca.",
+              "start": 17.56,
+              "end": 17.86
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Código",
+          "start": 0.02,
+          "end": 0.6
+        },
+        {
+          "word": "fuente",
+          "start": 0.6,
+          "end": 1.0
+        },
+        {
+          "word": "propio",
+          "start": 1.0,
+          "end": 1.36
+        },
+        {
+          "word": "y",
+          "start": 1.36,
+          "end": 1.7
+        },
+        {
+          "word": "100",
+          "start": 1.7,
+          "end": 2.08
+        },
+        {
+          "word": "%",
+          "start": 2.08,
+          "end": 2.68
+        },
+        {
+          "word": "editable.",
+          "start": 2.68,
+          "end": 3.22
+        },
+        {
+          "word": "Lo",
+          "start": 3.5,
+          "end": 3.68
+        },
+        {
+          "word": "mejor",
+          "start": 3.68,
+          "end": 3.94
+        },
+        {
+          "word": "del",
+          "start": 3.94,
+          "end": 4.16
+        },
+        {
+          "word": "registro",
+          "start": 4.16,
+          "end": 4.62
+        },
+        {
+          "word": "es",
+          "start": 4.62,
+          "end": 4.82
+        },
+        {
+          "word": "que",
+          "start": 4.82,
+          "end": 4.94
+        },
+        {
+          "word": "no",
+          "start": 4.94,
+          "end": 5.14
+        },
+        {
+          "word": "instala",
+          "start": 5.14,
+          "end": 5.58
+        },
+        {
+          "word": "cajas",
+          "start": 5.58,
+          "end": 6.02
+        },
+        {
+          "word": "negras",
+          "start": 6.02,
+          "end": 6.46
+        },
+        {
+          "word": "erradas,",
+          "start": 6.46,
+          "end": 6.84
+        },
+        {
+          "word": "sino",
+          "start": 7.04,
+          "end": 7.3
+        },
+        {
+          "word": "Código",
+          "start": 7.3,
+          "end": 7.8
+        },
+        {
+          "word": "limpio",
+          "start": 7.8,
+          "end": 8.26
+        },
+        {
+          "word": "directo",
+          "start": 8.26,
+          "end": 8.86
+        },
+        {
+          "word": "en",
+          "start": 8.86,
+          "end": 8.92
+        },
+        {
+          "word": "tu",
+          "start": 8.92,
+          "end": 9.02
+        },
+        {
+          "word": "proyecto.",
+          "start": 9.02,
+          "end": 9.34
+        },
+        {
+          "word": "Mira",
+          "start": 9.92,
+          "end": 10.08
+        },
+        {
+          "word": "la",
+          "start": 10.08,
+          "end": 10.22
+        },
+        {
+          "word": "pantalla",
+          "start": 10.22,
+          "end": 10.5
+        },
+        {
+          "word": "dividida.",
+          "start": 10.5,
+          "end": 11.0
+        },
+        {
+          "word": "Al",
+          "start": 11.42,
+          "end": 11.54
+        },
+        {
+          "word": "cambiar",
+          "start": 11.54,
+          "end": 11.8
+        },
+        {
+          "word": "el",
+          "start": 11.8,
+          "end": 12.02
+        },
+        {
+          "word": "color",
+          "start": 12.02,
+          "end": 12.24
+        },
+        {
+          "word": "de",
+          "start": 12.24,
+          "end": 12.42
+        },
+        {
+          "word": "acento",
+          "start": 12.42,
+          "end": 12.74
+        },
+        {
+          "word": "en",
+          "start": 12.74,
+          "end": 12.84
+        },
+        {
+          "word": "el",
+          "start": 12.84,
+          "end": 12.94
+        },
+        {
+          "word": "archivo",
+          "start": 12.94,
+          "end": 13.28
+        },
+        {
+          "word": "de",
+          "start": 13.28,
+          "end": 13.42
+        },
+        {
+          "word": "la",
+          "start": 13.42,
+          "end": 13.5
+        },
+        {
+          "word": "izquierda,",
+          "start": 13.5,
+          "end": 13.94
+        },
+        {
+          "word": "la",
+          "start": 14.22,
+          "end": 14.28
+        },
+        {
+          "word": "vista",
+          "start": 14.28,
+          "end": 14.54
+        },
+        {
+          "word": "previa",
+          "start": 14.54,
+          "end": 14.88
+        },
+        {
+          "word": "de",
+          "start": 14.88,
+          "end": 15.0
+        },
+        {
+          "word": "la",
+          "start": 15.0,
+          "end": 15.1
+        },
+        {
+          "word": "derecha",
+          "start": 15.1,
+          "end": 15.4
+        },
+        {
+          "word": "se",
+          "start": 15.4,
+          "end": 15.58
+        },
+        {
+          "word": "actualiza",
+          "start": 15.58,
+          "end": 16.12
+        },
+        {
+          "word": "al",
+          "start": 16.12,
+          "end": 16.26
+        },
+        {
+          "word": "instante",
+          "start": 16.26,
+          "end": 16.78
+        },
+        {
+          "word": "con",
+          "start": 16.78,
+          "end": 17.0
+        },
+        {
+          "word": "tu",
+          "start": 17.0,
+          "end": 17.18
+        },
+        {
+          "word": "propia",
+          "start": 17.18,
+          "end": 17.56
+        },
+        {
+          "word": "marca.",
+          "start": 17.56,
+          "end": 17.86
+        }
+      ]
+    }
+  ]
+}

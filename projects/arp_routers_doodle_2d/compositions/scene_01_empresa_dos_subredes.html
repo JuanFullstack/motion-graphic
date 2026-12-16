@@ -1,0 +1,390 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #f9fbff;
+      font-family: "Nunito", "Inter", sans-serif;
+    }
+    #root .stage {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      transform-origin: 640px 360px;
+    }
+  </style>
+
+  <div id="root" class="scene-root" data-composition-id="scene_01_empresa_dos_subredes" data-start="0" data-duration="48.37" data-width="1280" data-height="720">
+    <div class="stage" data-layout-allow-overflow></div>
+  </div>
+
+  <script src="assets/vendor/rough.min.js"></script>
+  <script src="compositions/lib/paper.js"></script>
+  <script src="compositions/lib/doodle.js"></script>
+  <script src="compositions/lib/character2d.js"></script>
+  <script src="compositions/lib/custom_props.js"></script>
+  <script>
+    (function () {
+      const COMP_ID = "scene_01_empresa_dos_subredes";
+      const rootEl =
+        document.querySelector("#" + COMP_ID + " .scene-root") ||
+        document.querySelector('[data-composition-id="' + COMP_ID + '"].scene-root') ||
+        document.getElementById("root");
+      if (!rootEl) return;
+      const stageEl = rootEl.querySelector(".stage");
+
+      const PaperLib = window.PaperLib;
+      const DoodleLib = window.DoodleLib;
+      const Char2DLib = window.Char2DLib;
+      const CustomProps = window.CustomProps;
+
+      const nodeOf = function (r) {
+        return r && (r.root || r.g) ? (r.root || r.g) : r;
+      };
+
+      // 1. Papel cuadriculado prolijo y nítido (sin temblor en texto ni trazos)
+      const paper = PaperLib.mountNotebookPaper(rootEl, {
+        width: 1280,
+        height: 720,
+        gridSize: 28,
+        spiral: true,
+        boilScale: 0,
+        filterId: "boil-s1"
+      });
+      const svg = DoodleLib.createStageSvg(stageEl, 1280, 720, {});
+      const rc = window.rough.svg(svg);
+
+      // 2. Título de cabecera (y <= 90, alto contraste)
+      const titleGroup = DoodleLib.svgEl("g", { class: "s1-title" });
+      const titleHl = nodeOf(
+        DoodleLib.drawHighlight(svg, {
+          x: 155,
+          y: 48,
+          w: 980,
+          h: 36,
+          color: "#fde047"
+        })
+      );
+      if (titleHl && titleHl.parentNode === svg) titleGroup.appendChild(titleHl);
+      titleGroup.appendChild(
+        DoodleLib.svgEl(
+          "text",
+          {
+            x: 645,
+            y: 66,
+            "text-anchor": "middle",
+            "dominant-baseline": "central",
+            "font-size": 25,
+            "font-weight": "800",
+            fill: "#111827"
+          },
+          "MISMA EMPRESA · DOS SUBREDES SEPARADAS POR UN ROUTER"
+        )
+      );
+      svg.appendChild(titleGroup);
+
+      // 3. Zonas de Subred A y Subred B
+      const zoneA = CustomProps.drawSubnetZone2D(svg, {
+        x: 120,
+        y: 126,
+        w: 404,
+        h: 320,
+        title: "SUBRED A · VENTAS",
+        cidr: "192.168.1.0 / 24",
+        accent: "#2563eb",
+        fill: "rgba(37, 99, 235, 0.06)",
+        seed: 111
+      });
+      const zoneB = CustomProps.drawSubnetZone2D(svg, {
+        x: 806,
+        y: 126,
+        w: 404,
+        h: 320,
+        title: "SUBRED B · SISTEMAS",
+        cidr: "192.168.2.0 / 24",
+        accent: "#f97316",
+        fill: "rgba(249, 115, 22, 0.07)",
+        seed: 121
+      });
+
+      // 4. Personajes y PCs (con margen limpio para las tarjetas del router en el centro)
+      const charA = Char2DLib.createStickFigure(svg, {
+        x: 184,
+        y: 288,
+        scale: 0.85,
+        accent: "#2563eb",
+        hat: "hardhat",
+        glasses: false
+      });
+      const pcA = CustomProps.drawPC2D(svg, {
+        x: 356,
+        y: 278,
+        label: "PC-A",
+        ip: "192.168.1.10",
+        mac: "AA:11",
+        accent: "#2563eb",
+        seed: 211
+      });
+
+      const charB = Char2DLib.createMiniRobot(svg, {
+        x: 1146,
+        y: 292,
+        scale: 0.85,
+        accent: "#f97316",
+        screenBg: "#ffedd5"
+      });
+      const pcB = CustomProps.drawPC2D(svg, {
+        x: 974,
+        y: 278,
+        label: "PC-B",
+        ip: "192.168.2.20",
+        mac: "BB:22",
+        accent: "#f97316",
+        seed: 221
+      });
+
+      // 5. Router central + enlaces (badges apilados al centro para cero solapamiento con PC-A/PC-B)
+      const router = CustomProps.drawRouter2D(svg, {
+        x: 665,
+        y: 232,
+        title: "ROUTER",
+        badgeY: 306,
+        stackedBadges: true,
+        leftIf: { line1: "G0/0 · 192.168.1.1", line2: "MAC R1:01" },
+        rightIf: { line1: "G0/1 · 192.168.2.1", line2: "MAC R2:02" },
+        seed: 311
+      });
+
+      const linkLeft = nodeOf(
+        DoodleLib.drawArrow(svg, {
+          x1: 446,
+          y1: 246,
+          x2: 590,
+          y2: 246,
+          stroke: "#2563eb",
+          strokeWidth: 3.2
+        })
+      );
+      const linkRight = nodeOf(
+        DoodleLib.drawArrow(svg, {
+          x1: 740,
+          y1: 246,
+          x2: 882,
+          y2: 246,
+          stroke: "#f97316",
+          strokeWidth: 3.2
+        })
+      );
+
+      // 6. Tarjetas didácticas de analogía (y = 468..568, encima de y = 585)
+      function makeConceptCard(x, y, w, h, accent, bg, title, line1, line2) {
+        const g = CustomProps.drawCard2D(null, x, y, w, h, {
+          className: "s1-concept-card",
+          rx: 12,
+          fill: bg,
+          stroke: accent,
+          strokeWidth: 2.8
+        });
+        g.appendChild(
+          DoodleLib.svgEl(
+            "text",
+            {
+              x: x + w / 2,
+              y: y + 24,
+              "text-anchor": "middle",
+              "dominant-baseline": "central",
+              "font-size": 21,
+              "font-weight": "800",
+              fill: accent === "#2563eb" ? "#1e3a8a" : accent === "#f97316" ? "#9a3412" : "#14532d"
+            },
+            title
+          )
+        );
+        g.appendChild(
+          DoodleLib.svgEl(
+            "text",
+            {
+              x: x + w / 2,
+              y: y + 54,
+              "text-anchor": "middle",
+              "dominant-baseline": "central",
+              "font-size": 20,
+              "font-weight": "700",
+              fill: "#111827"
+            },
+            line1
+          )
+        );
+        g.appendChild(
+          DoodleLib.svgEl(
+            "text",
+            {
+              x: x + w / 2,
+              y: y + 80,
+              "text-anchor": "middle",
+              "dominant-baseline": "central",
+              "font-size": 20,
+              "font-weight": "700",
+              fill: "#111827"
+            },
+            line2
+          )
+        );
+        svg.appendChild(g);
+        return g;
+      }
+
+      const cardIp = makeConceptCard(
+        120,
+        452,
+        348,
+        100,
+        "#2563eb",
+        "#eff6ff",
+        "IP = Dirección Lógica",
+        "Oficina y piso en la",
+        "red de la empresa",
+        411
+      );
+      const cardMac = makeConceptCard(
+        491,
+        452,
+        348,
+        100,
+        "#f97316",
+        "#fff7ed",
+        "MAC = Identificador Físico",
+        "Número único grabado",
+        "en la tarjeta de red",
+        421
+      );
+      const cardArp = makeConceptCard(
+        862,
+        452,
+        348,
+        100,
+        "#16a34a",
+        "#f0fdf4",
+        "ARP = Traductor Local",
+        "Convierte IP → MAC",
+        "dentro de la misma LAN",
+        431
+      );
+
+      // Sello de alerta al final de escena
+      const alertStamp = nodeOf(
+        DoodleLib.drawStamp(svg, {
+          x: 665,
+          y: 148,
+          text: "¡OTRO LADO DEL ROUTER!",
+          color: "#dc2626"
+        })
+      );
+
+      // 7. Preparación drawOn + ocultado inicial FUERA del timeline
+      const charANode = nodeOf(charA);
+      const charBNode = nodeOf(charB);
+
+      DoodleLib.prepDrawOn(linkLeft);
+      DoodleLib.prepDrawOn(linkRight);
+
+      gsap.set(
+        [
+          charANode,
+          pcA.g,
+          charBNode,
+          pcB.g,
+          linkLeft,
+          linkRight,
+          cardIp,
+          cardMac,
+          cardArp,
+          alertStamp
+        ],
+        { autoAlpha: 0 }
+      );
+      // Zonas y router ya presentes al inicio (miniatura limpia en t=0, cero first_frame_empty)
+      gsap.set([zoneA.g, zoneB.g, router.g], { autoAlpha: 0.85 });
+
+      // 8. Marcas @SYNC para sincronización Whisper
+      const T_SUBNET_A = /* @SYNC: "izquierda" */ 9.75;
+      const T_SUBNET_B = /* @SYNC: "derecha" */ 14.59;
+      const T_ROUTER = /* @SYNC: "router" */ 20.55;
+      const T_CARD_IP = /* @SYNC: "lógica" */ 27.37;
+      const T_CARD_MAC = /* @SYNC: "físico" */ 33.95;
+      const T_CARD_ARP = /* @SYNC: "traduce" */ 39.89;
+      const T_ALERT = /* @SYNC: "cambia" */ 43.19;
+
+      const camKeyframes = [
+        { t: 0, x: 0, y: 0, scale: 1.0, rot: 0 },
+        { t: T_ROUTER, x: 0, y: 0, scale: 1.0, rot: 0 },
+        { t: T_ROUTER + 1.2, x: 0, y: -10, scale: 1.05, rot: 0 },
+        { t: T_CARD_IP, x: 0, y: 0, scale: 1.0, rot: 0 },
+        { t: T_ALERT, x: 0, y: 0, scale: 1.0, rot: 0 },
+        { t: T_ALERT + 1.0, x: -12, y: 12, scale: 1.06, rot: 0 }
+      ];
+
+      function renderAt(t) {
+        PaperLib.updateBoil(paper.turbEl, t, 6);
+        PaperLib.applyCamera2D(stageEl, camKeyframes, t);
+
+        if (t < T_CARD_IP) {
+          Char2DLib.setExpression(charA, "happy");
+          Char2DLib.setLook(charA, 1, 0);
+          Char2DLib.applyPose(charA, t, t > T_SUBNET_A + 0.5 ? "pointR" : "idle", 0);
+        } else if (t < T_ALERT) {
+          Char2DLib.setExpression(charA, "think");
+          Char2DLib.setLook(charA, 0.5, 0.5);
+          Char2DLib.applyPose(charA, t, "talk", 0.3);
+        } else {
+          Char2DLib.setExpression(charA, "wow");
+          Char2DLib.setLook(charA, 1, -0.3);
+          Char2DLib.applyPose(charA, t, "pointR", 0.6);
+        }
+
+        Char2DLib.setExpression(charB, t > T_ALERT ? "wow" : "normal");
+        Char2DLib.setLook(charB, -1, 0);
+        Char2DLib.applyPose(charB, t, t > T_SUBNET_B + 0.6 && t < T_ROUTER ? "wave" : "idle", 1.1);
+      }
+
+      // 9. Timeline GSAP determinista
+      const tl = gsap.timeline({
+        paused: true,
+        onUpdate: function () {
+          renderAt(tl.time());
+        }
+      });
+
+      // Título ya visible en t=0 (miniatura nítida sin frame 0 vacío)
+      tl.fromTo(titleGroup, { scale: 0.96, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 0);
+
+      DoodleLib.animPopIn(tl, zoneA.g, T_SUBNET_A, 0.55);
+      DoodleLib.animPopIn(tl, charANode, T_SUBNET_A + 0.35, 0.45);
+      DoodleLib.animPopIn(tl, pcA.g, T_SUBNET_A + 0.6, 0.5);
+
+      DoodleLib.animPopIn(tl, zoneB.g, T_SUBNET_B, 0.55);
+      DoodleLib.animPopIn(tl, pcB.g, T_SUBNET_B + 0.35, 0.5);
+      DoodleLib.animPopIn(tl, charBNode, T_SUBNET_B + 0.6, 0.45);
+
+      DoodleLib.animPopIn(tl, router.g, T_ROUTER, 0.6);
+      DoodleLib.animDrawOn(tl, linkLeft, T_ROUTER + 0.55, 0.65);
+      DoodleLib.animDrawOn(tl, linkRight, T_ROUTER + 0.85, 0.65);
+
+      DoodleLib.animPopIn(tl, cardIp, T_CARD_IP, 0.55);
+      DoodleLib.animPopIn(tl, cardMac, T_CARD_MAC, 0.55);
+      DoodleLib.animPopIn(tl, cardArp, T_CARD_ARP, 0.55);
+
+      DoodleLib.animStampSlam(tl, alertStamp, T_ALERT, -5);
+
+      tl.to({}, { duration: 48.37 }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines[COMP_ID] = tl;
+      tl.seek(0);
+      renderAt(0);
+    })();
+  </script>
+</template>

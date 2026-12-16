@@ -1,0 +1,22 @@
+=== scene_01 (dur=31.36s) ===
+  [  0.00s ->   3.12s] Un solo mapa continuo y tres altitudes de cámara.
+  [  3.56s ->   6.44s] Esta habilidad es ideal para explicar sistemas largos,
+  [  6.74s ->  10.50s] sino obligar al espectador a reorientarse con cortes cada cuatro segundos.
+  [ 11.04s ->  15.58s] En lugar de borrar la pantalla, todo vive en un único mapa con gramática fija.
+  [ 16.10s ->  21.96s] Arriba la capa de usuario, abajo la infraestructura y el flujo siempre de izquierda a derecha.
+  [ 22.56s ->  25.62s] Mirá en el radar cómo la cámara parte desde altitud de mundo,
+  [ 25.62s ->  30.92s] desciende a una región cercana y entra al detalle exacto sin perder nunca el contexto.
+
+=== scene_02 (dur=27.92s) ===
+  [  0.00s ->   3.36s] Foco con contraste atenuado y lazo abierto espacial.
+  [  3.94s ->   7.80s] Cuando acercamos el lente a un subsistema, no borramos los bloques vecinos.
+  [  8.26s ->  13.02s] Simplemente bajamos su opacidad a un cuarto para que el cerebro siga ubicado en el mapa.
+  [ 13.68s ->  20.30s] Al mismo tiempo observa a la derecha ese nodo bloqueado y vacío que dejamos visible desde el inicio como lazo abierto.
+  [ 20.78s ->  27.40s] Tras recorrer las etapas previas, la cámara regresa al finay para desbloquearlo y cerrar la historia con claridad total.
+
+=== scene_03 (dur=29.24s) ===
+  [  0.05s ->   7.53s] Zonas seguras en formato vertical 916. Si publicas en formato vertical 916, el gancho visual debe
+  [  7.53s ->  12.35s] ocurrir antes de dos segundos y ningún botón de la aplicación puede tapar tu mensaje.
+  [ 12.89s ->  17.95s] Observa en vivo sobre esta regla en pixeles los márgenes bloqueados 130 arriba,
+  [ 18.29s ->  25.85s] 260 abajo y 110 a la derecha. Mira como el subtítulo choca abajo y sube automáticamente a la franja central
+  [ 25.85s ->  28.89s] segura, donde se lee el limpio en cualquier teléfono.

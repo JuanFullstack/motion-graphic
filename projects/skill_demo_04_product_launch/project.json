@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_04_product_launch",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 104,
+  "title": "04 · Product Launch Motion (One Shape, Never Cut)",
+  "subtitle": "Habilidad: product-launch-motion · Continuidad sin cortes, resortes seek-safe, edge-split, cursor físico y odómetro",
+  "category": "Bloque B · Movimiento y Física",
+  "description": "Esta habilidad es ideal para demos de software y lanzamientos estilo Linear sin cortes duros, con resortes cerrados, estiramiento elástico, cursor con física real y odómetros sin saltos.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano como locutor de tecnología moderno: ritmo ágil, vibrante, entusiasta y muy claro, marcando pausas breves entre cada demostración visual",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/skill_demo_04_product_launch/index.html",
+  "ttsPath": "projects/skill_demo_04_product_launch/script.tts",
+  "renderPath": "renders/skill_demo_04_product_launch.mp4"
+}

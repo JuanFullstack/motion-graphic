@@ -1,0 +1,14 @@
+{
+  "sounds": [
+    {
+      "name": "blk_snap",
+      "want": "a crisp mechanical key tap",
+      "lufs": -16
+    },
+    {
+      "name": "reg_ok",
+      "want": "a soft success shutter sound",
+      "lufs": -15
+    }
+  ]
+}

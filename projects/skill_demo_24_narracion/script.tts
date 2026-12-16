@@ -1,0 +1,14 @@
+<!-- SCENE:scene_01_broken_vs_connected -->
+### Guion roto frente a prosa conectada con contexto
+
+Esta habilidad es ideal para que cualquier explicación se entienda a la primera sin sonar robótica ni desordenada. Mirá la comparativa lado a lado. A la izquierda, un guion roto suelta datos aislados con siglas sin explicar que confunden al oyente. A la derecha, nuestra regla de conectores une cada idea con puentes causales claros, guiando al espectador desde el problema hasta la solución.
+
+<!-- SCENE:scene_02_phonetic_clean -->
+### Limpieza fonética estricta para voz natural en español
+
+Los motores de voz se traban cuando leen barras, símbolos o siglas inglesas crudas. Por eso, el protocolo convierte cada expresión a fonética española pura antes de sintetizar. Observá cómo los símbolos técnicos se transforman en vivo en palabras pronunciables que fluyen con naturalidad al oído.
+
+<!-- SCENE:scene_03_whisper_karaoke -->
+### Sincronización exacta palabra por palabra con Whisper
+
+Finalmente, nunca adivinamos en qué segundo entra una animación. Al transcribir el audio real con marcas exactas por palabra, cada palabra iluminada en dorado dispara al milisegundo su evento visual en pantalla, logrando sincronía perfecta de principio a fin.

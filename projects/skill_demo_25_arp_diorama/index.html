@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <title>25 · Protocolo ARP en Routers (Diorama 3D Toon)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body,
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #dbeafe;
+        font-family: "Inter", system-ui, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="149.31"
+      data-width="1280"
+      data-height="720"
+    >
+      <div
+        id="scene_01_edificio"
+        class="clip"
+        data-composition-id="scene_01_edificio"
+        data-composition-src="compositions/scene_01_edificio.html"
+        data-start="0.00"
+        data-duration="33.10"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+      <div
+        id="scene_02_grito_gateway"
+        class="clip"
+        data-composition-id="scene_02_grito_gateway"
+        data-composition-src="compositions/scene_02_grito_gateway.html"
+        data-start="33.10"
+        data-duration="39.43"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+      <div
+        id="scene_03_sobre_router"
+        class="clip"
+        data-composition-id="scene_03_sobre_router"
+        data-composition-src="compositions/scene_03_sobre_router.html"
+        data-start="72.53"
+        data-duration="37.15"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+      <div
+        id="scene_04_entrega_final"
+        class="clip"
+        data-composition-id="scene_04_entrega_final"
+        data-composition-src="compositions/scene_04_entrega_final.html"
+        data-start="109.68"
+        data-duration="39.63"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <!-- Subtítulos sincronizados palabra por palabra -->
+      <div
+        id="captions_overlay"
+        class="clip"
+        data-composition-id="captions_overlay"
+        data-composition-src="compositions/captions_overlay.html"
+        data-start="0.00"
+        data-duration="149.31"
+        data-track-index="2"
+        data-track-kind="captions"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <!-- TTS_AUDIO_TRACKS_START -->
+      <audio id="voice-01" class="clip" src="assets/voice/voice_01.wav" data-start="0.15" data-duration="32.40" data-volume="1" data-track-index="3"></audio>
+      <audio id="voice-02" class="clip" src="assets/voice/voice_02.wav" data-start="33.10" data-duration="38.88" data-volume="1" data-track-index="3"></audio>
+      <audio id="voice-03" class="clip" src="assets/voice/voice_03.wav" data-start="72.53" data-duration="36.60" data-volume="1" data-track-index="3"></audio>
+      <audio id="voice-04" class="clip" src="assets/voice/voice_04.wav" data-start="109.68" data-duration="39.08" data-volume="1" data-track-index="3"></audio>
+      <!-- TTS_AUDIO_TRACKS_END -->
+
+      <!-- Música de fondo suave bajo voz -->
+      <audio id="bg-ambient" class="clip" src="assets/sfx/ambient_bed.wav" data-start="0.00" data-duration="149.31" data-volume="0.28" data-track-index="4"></audio>
+
+      <!-- SFX sincronizados con eventos clave -->
+      <audio id="sfx-s1-title" class="clip" src="assets/sfx/title_hit.wav" data-start="0.15" data-duration="0.51" data-volume="0.38" data-track-index="5"></audio>
+      <audio id="sfx-s1-open" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="13.20" data-duration="0.31" data-volume="0.42" data-track-index="5"></audio>
+      <audio id="sfx-s2-shout" class="clip" src="assets/sfx/ui_tick.wav" data-start="51.30" data-duration="0.07" data-volume="0.48" data-track-index="5"></audio>
+      <audio id="sfx-s2-block" class="clip" src="assets/sfx/card_thump.wav" data-start="54.00" data-duration="0.20" data-volume="0.52" data-track-index="5"></audio>
+      <audio id="sfx-s2-rep" class="clip" src="assets/sfx/shine_accent.wav" data-start="68.40" data-duration="0.36" data-volume="0.42" data-track-index="5"></audio>
+      <audio id="sfx-s3-travel" class="clip" src="assets/sfx/ui_tick.wav" data-start="84.53" data-duration="0.07" data-volume="0.45" data-track-index="5"></audio>
+      <audio id="sfx-s3-swap" class="clip" src="assets/sfx/shine_accent.wav" data-start="100.33" data-duration="0.36" data-volume="0.45" data-track-index="5"></audio>
+      <audio id="sfx-s4-arp2" class="clip" src="assets/sfx/ui_tick.wav" data-start="120.00" data-duration="0.07" data-volume="0.45" data-track-index="5"></audio>
+      <audio id="sfx-s4-deliver" class="clip" src="assets/sfx/shine_accent.wav" data-start="133.68" data-duration="0.36" data-volume="0.45" data-track-index="5"></audio>
+      <audio id="sfx-s4-payoff" class="clip" src="assets/sfx/logo_payoff.wav" data-start="135.70" data-duration="0.50" data-volume="0.50" data-track-index="5"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const rootEl = document.getElementById("root");
+      const totalDur = Math.max(1, parseFloat(rootEl.getAttribute("data-duration") || "149.31"));
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.to({}, { duration: totalDur }, 0);
+      window.__timelines["main"] = mainTl;
+
+      // Fallback automático para Canvas Vivo en localhost:3100 (carga secuencial sin rAF)
+      if (!window.__hyperframes) {
+        (async () => {
+          const loadedScripts = new Set();
+          function loadScriptSeq(src, inlineCode) {
+            return new Promise((resolve) => {
+              if (src) {
+                if (loadedScripts.has(src)) return resolve();
+                const s = document.createElement("script");
+                s.src = src;
+                s.onload = () => {
+                  loadedScripts.add(src);
+                  resolve();
+                };
+                s.onerror = () => resolve();
+                document.body.appendChild(s);
+              } else {
+                const s = document.createElement("script");
+                s.textContent = `(function(){${inlineCode}})();`;
+                document.body.appendChild(s);
+                resolve();
+              }
+            });
+          }
+
+          const hosts = Array.from(document.querySelectorAll("[data-composition-src]"));
+          const loaded = [];
+          for (const host of hosts) {
+            const src = host.getAttribute("data-composition-src");
+            const compId = host.getAttribute("data-composition-id");
+            const start = parseFloat(host.getAttribute("data-start") || "0");
+            const duration = parseFloat(host.getAttribute("data-duration") || "5");
+            host.style.position = "absolute";
+            host.style.inset = "0";
+            host.style.display = "none";
+            try {
+              const res = await fetch(src);
+              const html = await res.text();
+              const doc = new DOMParser().parseFromString(html, "text/html");
+              const tpl = doc.querySelector("template");
+              if (!tpl) continue;
+              const frag = tpl.content.cloneNode(true);
+              const styleEl = frag.querySelector("style");
+              if (styleEl) {
+                styleEl.textContent = styleEl.textContent.replace(/#root\b/g, `#${compId}`);
+                host.appendChild(styleEl);
+              }
+              const scriptEls = Array.from(frag.querySelectorAll("script"));
+              scriptEls.forEach((el) => el.remove());
+              const innerRoot = frag.querySelector("#root");
+              if (innerRoot) {
+                innerRoot.removeAttribute("id");
+                innerRoot.style.position = "absolute";
+                innerRoot.style.inset = "0";
+                host.appendChild(innerRoot);
+              }
+              for (const sc of scriptEls) {
+                await loadScriptSeq(sc.getAttribute("src"), sc.textContent);
+              }
+              loaded.push({ host, compId, start, duration });
+            } catch (err) {
+              console.error("Error cargando sub-composición:", src, err);
+            }
+          }
+
+          const syncScenes = () => {
+            const t = mainTl.time();
+            for (const s of loaded) {
+              const active = t >= s.start && t < s.start + s.duration;
+              s.host.style.display = active ? "block" : "none";
+              const subTl = window.__timelines[s.compId];
+              if (active && subTl) {
+                subTl.time(Math.max(0, Math.min(s.duration, t - s.start)), false);
+              }
+            }
+          };
+
+          const driver = { t: 0 };
+          mainTl.to(driver, { t: totalDur, duration: totalDur, ease: "none", onUpdate: syncScenes }, 0);
+          const origTime = mainTl.time.bind(mainTl);
+          mainTl.time = function (...args) {
+            const res = origTime(...args);
+            if (args.length > 0) syncScenes();
+            return res;
+          };
+          const origSeek = mainTl.seek.bind(mainTl);
+          mainTl.seek = function (...args) {
+            const res = origSeek(...args);
+            syncScenes();
+            return res;
+          };
+          syncScenes();
+        })();
+      }
+    </script>
+  </body>
+</html>

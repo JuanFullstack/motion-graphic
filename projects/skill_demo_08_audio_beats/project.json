@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_08_audio_beats",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 108,
+  "title": "08 · Audio-Reactive Beats (FFT y Grilla BPM)",
+  "subtitle": "Habilidad: audio-reactive-beats · 16 bandas FFT + RMS por cuadro y cortes exactos por BPM",
+  "category": "Bloque C · Audio y Ritmo",
+  "description": "Esta habilidad es ideal para animar espectros de frecuencia, energía por cuadro y cortes visuales clavados al pulso musical sin desfasarse.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano como locutor de tecnología moderno: ritmo ágil, vibrante, entusiasta y muy claro, marcando pausas breves entre cada demostración visual",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/skill_demo_08_audio_beats/index.html",
+  "ttsPath": "projects/skill_demo_08_audio_beats/script.tts",
+  "renderPath": "renders/skill_demo_08_audio_beats.mp4"
+}

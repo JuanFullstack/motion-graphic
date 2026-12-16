@@ -1,0 +1,93 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px; z-index:20;
+    }
+    #root #s1-floor { position:absolute; left:64px; right:64px; bottom:110px; height:4px; background:rgba(148,163,184,0.4); border-radius:2px; }
+    #root .s1-obj {
+      position:absolute; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      font-family:"Archivo Black",sans-serif; color:#ffffff; border-radius:20px; box-shadow:0 20px 50px rgba(0,0,0,0.55);
+    }
+    #root #s1-o1 { left:160px; width:140px; height:72px; border-radius:999px; background:linear-gradient(135deg,#0369a1,#1d4ed8); font-size:21px; }
+    #root #s1-o2 { left:500px; width:240px; height:140px; background:linear-gradient(135deg,#6366f1,#8b5cf6); font-size:25px; }
+    #root #s1-o3 { left:870px; width:310px; height:210px; background:linear-gradient(135deg,#059669,#10b981); font-size:28px; }
+    #root .s1-wave { position:absolute; border-radius:999px; border:4px solid #38bdf8; pointer-events:none; opacity:0; }
+    #root #s1-w2 { border-color:#a78bfa; }
+    #root #s1-w3 { border-color:#34d399; }
+    #root .s1-lbls {
+      position:absolute; left:64px; right:64px; bottom:24px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px;
+    }
+    #root .s1-card {
+      padding:12px 18px; border-radius:14px; background:rgba(15,23,42,0.92);
+      border:1px solid rgba(148,163,184,0.3); text-align:center; font-family:"Space Mono",monospace; font-size:19px;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_01_size_pitch" data-width="1280" data-height="720" data-duration="32.76">
+    <div class="s1-top">
+      <span style="color:#7dd3fc;font-weight:700;">07 · SOUND-FROM-MOTION · TAMAÑO → TONO</span>
+      <span id="s1-hz" style="color:#fbbf24;">frecuencia activa: 880 Hz</span>
+    </div>
+    <div id="s1-w1" class="s1-wave" style="left:170px;top:520px;width:120px;height:120px;"></div>
+    <div id="s1-w2" class="s1-wave" style="left:540px;top:480px;width:160px;height:160px;"></div>
+    <div id="s1-w3" class="s1-wave" style="left:925px;top:450px;width:200px;height:200px;"></div>
+    <div id="s1-o1" class="s1-obj">PILL</div>
+    <div id="s1-o2" class="s1-obj">TARJETA</div>
+    <div id="s1-o3" class="s1-obj">MODAL</div>
+    <div id="s1-floor"></div>
+    <div class="s1-lbls">
+      <div class="s1-card" style="color:#38bdf8;">Pequeño → 880 Hz · 80 ms</div>
+      <div class="s1-card" style="color:#c4b5fd;">Mediano → 440 Hz · 180 ms</div>
+      <div class="s1-card" style="color:#34d399;">Grande → 140 Hz · 360 ms</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 32.76;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tSmall = /* @SYNC: "cápsula pequeña" */ 22.53;
+    const tMed   = /* @SYNC: "tarjeta mediana" */ 25.95;
+    const tBig   = /* @SYNC: "bloque grande" */ 28.85;
+
+    const o1 = q("#s1-o1"), o2 = q("#s1-o2"), o3 = q("#s1-o3");
+    const w1 = q("#s1-w1"), w2 = q("#s1-w2"), w3 = q("#s1-w3");
+    const hz = q("#s1-hz");
+
+    function dropY(t, tHit, yStart, yFloor) {
+      const dt = t - tHit;
+      if (dt < -0.55) return yStart;
+      if (dt < 0) {
+        const p = (dt + 0.55) / 0.55;
+        return yStart + (yFloor - yStart) * (p * p);
+      }
+      return yFloor - Math.abs(Math.sin(dt * 9)) * 42 * Math.exp(-dt * 4.5);
+    }
+    function ring(el, t, tHit, maxScale) {
+      const dt = t - tHit;
+      if (dt <= 0 || dt > 1.2) { el.style.opacity = "0"; return; }
+      const p = dt / 1.2;
+      el.style.opacity = ((1 - p) * 0.9).toFixed(2);
+      el.style.transform = `scale(${(0.4 + maxScale * p).toFixed(2)})`;
+    }
+
+    const drv = { t: 0 };
+    function render(t) {
+      o1.style.top = `${dropY(t, t < tSmall - 1 ? 1.2 : tSmall, 140, 536).toFixed(1)}px`;
+      o2.style.top = `${dropY(t, t < tMed - 1 ? 2.4 : tMed, 130, 468).toFixed(1)}px`;
+      o3.style.top = `${dropY(t, t < tBig - 1 ? 3.6 : tBig, 120, 398).toFixed(1)}px`;
+      ring(w1, t, t < tSmall - 1 ? 1.2 : tSmall, 1.5);
+      ring(w2, t, t < tMed - 1 ? 2.4 : tMed, 2.0);
+      ring(w3, t, t < tBig - 1 ? 3.6 : tBig, 2.6);
+      if (t >= tBig) hz.textContent = "frecuencia activa: 140 Hz (grave)";
+      else if (t >= tMed) hz.textContent = "frecuencia activa: 440 Hz (media)";
+      else hz.textContent = "frecuencia activa: 880 Hz (aguda)";
+    }
+    render(0);
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => render(drv.t) }, 0);
+    window.__timelines["scene_01_size_pitch"] = tl;
+  </script>
+</template>

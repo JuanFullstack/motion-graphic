@@ -1,0 +1,18 @@
+=== scene_01_fragments (dur=24.96s) ===
+  [  0.00s ->   9.86s] Revelado gradual por fragmentos al ritmo del orador, esta habilidad es ideal para presentar en vivo con la fluidez del Motion Graphics pero bajo tu control total.
+  [ 10.36s ->  15.80s] En lugar de mostrar una lista entera de golpe, los fragmentos aparecen uno por uno a medida que hablas.
+  [ 16.34s ->  24.40s] Mirá como cada punto clave entra el limpio en pantalla solo cuando lo necesitas, manteniendo al público enfocado en una sola idea a la vez.
+
+=== scene_02_hotspots (dur=20.2s) ===
+  [  0.08s ->   3.16s] puntos interactivos para explorar ramas al instante.
+  [  3.60s ->   6.20s] Cuando alguien en la audiencia pregunta por un detalle técnico,
+  [  6.48s ->   9.56s] no hace falta salir de la charla ni buscar otra diapositiva.
+  [ 10.12s ->  13.78s] Observa el puntero haciendo clic sobre los puntos luminosos del diagrama.
+  [ 14.18s ->  16.72s] Cada punto abre al instante su tarjeta de detalle
+  [ 16.72s ->  19.80s] y luego vuelve a la vista general sin perder el hilo.
+
+=== scene_03_presenter_mode (dur=18.56s) ===
+  [  0.05s ->   3.27s] Modo presentador con notas y próxima lámina.
+  [  3.85s ->   9.15s] Finalmente, la vista de orador divide tu pantalla privada para que nunca te pierdas al exponer.
+  [  9.67s ->  11.45s] A la izquierda, ves la lámina actual.
+  [ 12.01s ->  18.01s] Arriba a la derecha anticipas la siguiente y abajo corren tus notas del orador junto al cronómetro en vivo.

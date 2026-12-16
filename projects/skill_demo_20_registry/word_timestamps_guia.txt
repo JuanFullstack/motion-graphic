@@ -1,0 +1,23 @@
+=== scene_01_assemble_blocks (dur=26.88s) ===
+  [  0.00s ->   3.12s] Ensemble en vivo de bloques listos sobre el lienzo.
+  [  3.54s ->   9.98s] Esta habilidad es ideal para armar composiciones complejas en minutos sin programar cada pieza desde cero.
+  [ 10.52s ->  14.88s] El registro incluye unos 450 bloques listos para instalar.
+  [ 15.38s ->  17.82s] Mirá cómo se encastran en vivo sobre el escenario.
+  [ 18.36s ->  23.18s] Primero cae el título cinético arriba, luego encaja el gráfico circular al centro
+  [ 23.18s ->  26.40s] y finalmente se fija la barra de subtítulos abajo.
+
+=== scene_02_transitions_shaders (dur=19.72s) ===
+  [  0.00s ->   3.16s] Transiciones y efectos visuales listos para conectar.
+  [  3.74s ->   7.72s] Además de componentes de datos, el catálogo trae transiciones profesionales
+  [  7.72s ->   9.56s] y capas de acabado listas para usar.
+  [ 10.10s ->  14.04s] Observa cómo el escenario cambia suavemente entre un barrido degradado,
+  [ 14.40s ->  16.92s] una apertura circular y una cortina dividida,
+  [ 17.30s ->  19.32s] sin escribir fórmulas complejas a mano.
+
+=== scene_03_editable_source (dur=18.24s) ===
+  [  0.02s ->   3.22s] Código fuente propio y 100% editable.
+  [  3.50s ->   6.84s] Lo mejor del registro es que no instala cajas negras erradas,
+  [  7.04s ->   9.34s] sino Código limpio directo en tu proyecto.
+  [  9.92s ->  11.00s] Mira la pantalla dividida.
+  [ 11.42s ->  13.94s] Al cambiar el color de acento en el archivo de la izquierda,
+  [ 14.22s ->  17.86s] la vista previa de la derecha se actualiza al instante con tu propia marca.

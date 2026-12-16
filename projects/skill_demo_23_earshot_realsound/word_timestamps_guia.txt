@@ -1,0 +1,24 @@
+=== scene_01_cpu_synth (dur=24.2s) ===
+  [  0.08s ->   3.30s] Sintes y realistas de efectos directo en tu procesador.
+  [  3.68s ->   6.28s] Esta habilidad es ideal para dotar a cada clic,
+  [  6.64s ->  10.84s] barrido o cierre de un sonido realista sin descargar librerías gigantes.
+  [ 11.44s ->  13.46s] En segundos y directo en procesador,
+  [ 13.80s ->  17.56s] el motor genera cada efecto con su pico exacto medido en milisegundos.
+  [ 18.10s ->  20.96s] Mirar a los cuatro oitos visuales encendiendose en pantalla,
+  [ 21.22s ->  23.86s] mientras dibujan su onda sintetizada al instante.
+
+=== scene_02_voice_ducking (dur=24.12s) ===
+  [  0.00s ->   2.62s] Nivelación automática bajo la voz del narrador.
+  [  3.00s ->   6.56s] Un efecto demasiado fuerte tapa la explicación y arruina el video.
+  [  7.06s ->  13.46s] Por eso, la consola de mezcla aplica a tenuación inteligente sobre música y efectos cada vez que entra la locución.
+  [ 14.04s ->  18.34s] Observa cómo los deslizadores bajan suavemente cuando la pista de voz se enciende
+  [ 18.34s ->  21.42s] y vuelven a subir con naturalidad en cada pausa.
+  [ 21.92s ->  23.74s] Observa ahora cómo pasa el audio.
+
+=== scene_03_lufs_master (dur=24.72s) ===
+  [  0.00s ->   3.24s] Masterización pareja lista para cualquier plataforma.
+  [  3.86s ->   7.82s] Finalmente, todas las pistas pasan por un medidor unificado de sonoridad
+  [  7.82s ->  10.74s] para asegurar volumen constante de principio a fin.
+  [ 11.24s ->  16.14s] Mirar las tres barras equilibradas clavando el objetivo estándar sin saturar jamás.
+  [ 16.60s ->  19.62s] Así tu video suena nitido, envolvente y profesional,
+  [ 19.94s ->  24.38s] tanto en celulares como en auriculares o pantallas grandes desde el primer segundo.

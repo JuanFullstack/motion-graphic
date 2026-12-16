@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s1-title-blk {
+      position:absolute; top:94px; left:84px; right:84px; height:112px; border-radius:20px;
+      background:linear-gradient(90deg,#4f46e5,#0ea5e9); display:flex; align-items:center; justify-content:space-between; padding:0 36px;
+    }
+    #root #s1-chart-blk {
+      position:absolute; top:230px; left:84px; right:84px; height:320px; border-radius:22px;
+      background:rgba(15,23,42,0.94); border:2px solid #818cf8; display:grid; grid-template-columns:1fr 1.2fr; gap:24px; padding:26px 36px; align-items:center;
+    }
+    #root #s1-cap-blk {
+      position:absolute; bottom:24px; left:180px; right:180px; height:110px; border-radius:20px;
+      background:#020617; border:3px solid #34d399; display:flex; align-items:center; justify-content:center;
+      font-family:"Archivo Black",sans-serif; font-size:32px; color:#ffffff;
+    }
+    #root .s1-hi { color:#34d399; margin:0 10px; }
+  </style>
+  <div id="root" data-composition-id="scene_01_assemble_blocks" data-width="1280" data-height="720" data-duration="27.48">
+    <div class="s1-top">
+      <span style="color:#7dd3fc;font-weight:700;">20 · HYPERFRAMES-REGISTRY · ~450 BLOQUES LISTOS</span>
+      <span id="s1-cnt" style="color:#34d399;">bloques montados: 1 / 3</span>
+    </div>
+    <div id="s1-title-blk">
+      <span style="font-family:'Archivo Black',sans-serif;font-size:36px;">BLOQUE: TÍTULO CINÉTICO</span>
+      <span style="font-family:'Space Mono',monospace;font-size:19px;background:rgba(0,0,0,0.28);padding:6px 14px;border-radius:10px;">@registry/title-hero</span>
+    </div>
+    <div id="s1-chart-blk">
+      <svg viewBox="0 0 220 220" style="width:220px;height:220px;margin:0 auto;">
+        <circle cx="110" cy="110" r="84" fill="none" stroke="#1e293b" stroke-width="24" />
+        <circle id="s1-arc" cx="110" cy="110" r="84" fill="none" stroke="#38bdf8" stroke-width="24" stroke-dasharray="528" stroke-dashoffset="130" transform="rotate(-90 110 110)" />
+        <text x="110" y="122" text-anchor="middle" fill="#ffffff" font-family="Archivo Black" font-size="38">78%</text>
+      </svg>
+      <div>
+        <div style="font-family:'Space Mono',monospace;font-size:20px;color:#a5b4fc;">@registry/radial-kpi</div>
+        <div style="font-family:'Archivo Black',sans-serif;font-size:34px;margin:10px 0;">Gráfico Circular Listo</div>
+        <div style="font-size:21px;color:#cbd5e1;">Se instala directo en tu carpeta de composiciones.</div>
+      </div>
+    </div>
+    <div id="s1-cap-blk">Subtítulos <span class="s1-hi">sincronizados</span> listos ✓</div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 27.48;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tTit = /* @SYNC: "título cinético" */ 19.43;
+    const tCha = /* @SYNC: "gráfico circular" */ 22.03;
+    const tCap = /* @SYNC: "barra de subtítulos" */ 24.68;
+
+    const tb = q("#s1-title-blk"), cb = q("#s1-chart-blk"), cap = q("#s1-cap-blk"), cnt = q("#s1-cnt");
+    gsap.set([cb, cap], { autoAlpha: 0, y: 36 });
+    tl.fromTo(tb, { y: -24 }, { y: 0, duration: 0.6, ease: "back.out(1.4)" }, 0.2);
+    tl.fromTo(cb, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "expo.out", immediateRender: false, onStart: () => { cnt.textContent = "bloques montados: 2 / 3"; } }, tCha);
+    tl.fromTo(cap, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.65, ease: "back.out(1.4)", immediateRender: false, onStart: () => { cnt.textContent = "bloques montados: 3 / 3 ✓"; } }, tCap);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_01_assemble_blocks"] = tl;
+  </script>
+</template>

@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s3-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(52,211,153,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s3-wrap {
+      position:absolute; top:104px; left:74px; right:74px; bottom:36px; border-radius:26px;
+      background:rgba(15,23,42,0.94); border:2px solid #38bdf8; padding:36px 44px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s3-tok-row { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    #root .s3-tok { padding:20px; border-radius:16px; background:#020617; border:2px solid #334155; font-family:"Space Mono",monospace; font-size:20px; }
+    #root #s3-brand-box {
+      padding:32px; border-radius:14px; background:#1e293b; border:3px solid #64748b;
+      text-align:center; font-family:"Archivo Black",sans-serif; font-size:44px;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_03_tokens_sync" data-width="1280" data-height="720" data-duration="17.65">
+    <div class="s3-top">
+      <span style="color:#6ee7b7;font-weight:700;">FIGMA BRAND TOKENS → CÓDIGO EN VIVO</span>
+      <span style="color:#fbbf24;">0 VALORES MANUALES</span>
+    </div>
+    <div id="s3-wrap">
+      <div class="s3-tok-row">
+        <div class="s3-tok" style="border-color:#38bdf8;">color.brand: #0ea5e9</div>
+        <div class="s3-tok" style="border-color:#34d399;">radius.lg: 28px</div>
+        <div class="s3-tok" style="border-color:#a78bfa;">font.display: Archivo</div>
+      </div>
+      <div id="s3-brand-box">IDENTIDAD OFICIAL APLICADA ✓</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 17.65;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tCol  = /* @SYNC: "colores, radios" */ 3.88;
+    const tFig  = /* @SYNC: "fichas de marca" */ 10.90;
+    const tOfic = /* @SYNC: "identidad oficial" */ 13.54;
+
+    const bb = q("#s3-brand-box");
+    tl.to(bb, { background: "linear-gradient(135deg,#0284c7,#10b981)", borderColor: "#34d399", borderRadius: 28, scale: 1.03, duration: 1.1, ease: "back.out(1.4)" }, tFig);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_03_tokens_sync"] = tl;
+  </script>
+</template>

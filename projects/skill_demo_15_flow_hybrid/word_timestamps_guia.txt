@@ -1,0 +1,23 @@
+=== scene_01_infografia_cam (dur=26.76s) ===
+  [  0.00s ->   3.38s] Recorrido vivo sobre una infografía editorial modular.
+  [  4.00s ->  10.76s] Estabilidades ideal para ahorrar tiempo y lograr calidad editorial combinando laminas visuales con animación interactiva.
+  [ 11.36s ->  16.72s] En lugar de programar bloques estáticos a mano, partimos de una infografía clara dividida en zonas.
+  [ 17.26s ->  26.42s] Mirá cómo la cámara recorre el tablero pastel, oscurece el entorno con focos electivo y trasa círculos a mano alzada sobre cada bloque justo al nombrarlo.
+
+=== scene_02_chroma_prop (dur=23.16s) ===
+  [  0.00s ->   3.10s] Recorte limpio de objetos en fondo verde puro.
+  [  3.66s ->   8.16s] Cuando un elemento protagonista necesita moverse libremente por encima del escenario,
+  [  8.56s ->  10.76s] lo generamos aislado sobre verde puro.
+  [ 11.32s ->  12.88s] Observa la barrida en vivo.
+  [ 13.42s ->  17.02s] El fondo verde desaparece al instante sin dejar bordes verdosos,
+  [ 17.54s ->  22.80s] liberando el objeto recortado para que flote y escale con su habilidad sobre cualquier lámina.
+
+=== scene_03_flujo_orden (dur=21.96s) ===
+  [  0.00s ->   2.66s] Orden obligatorio antes de escribir el guion.
+  [  3.10s ->   5.24s] Para evitar desfasajes entre imagen y voz,
+  [  5.62s ->   8.42s] el flujo respeta siempre cuatro pasos exactos,
+  [  8.54s ->  11.12s] primero se genera y analiza la lámina real.
+  [ 11.56s ->  12.96s] Luego se mapean sus zonas
+  [ 12.96s ->  16.10s] y recién después se redacta la narración sincronizada.
+  [ 16.72s ->  19.30s] Mira cómo el escáner valida cada bloque en orden
+  [ 19.30s ->  21.56s] dejando el proyecto listo para producir.

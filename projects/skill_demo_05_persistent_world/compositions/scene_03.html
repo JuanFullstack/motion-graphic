@@ -1,0 +1,1210 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #060913;
+      color: #f8fafc;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+
+    #root #pw3-stage {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background:
+        radial-gradient(760px 520px at 26% 52%, rgba(56, 189, 248, 0.14), transparent 70%),
+        radial-gradient(680px 480px at 78% 36%, rgba(99, 102, 241, 0.14), transparent 70%),
+        radial-gradient(640px 440px at 74% 82%, rgba(16, 185, 129, 0.12), transparent 70%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        #060913;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+    }
+
+    /* HUD superior consistente con scene_01 y scene_02 */
+    #root #pw3-hud {
+      position: absolute;
+      top: 16px;
+      left: 24px;
+      right: 24px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-radius: 16px;
+      background: rgba(10, 15, 30, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      z-index: 40;
+    }
+
+    #root .pw3-hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #e2e8f0;
+      letter-spacing: 0.03em;
+    }
+
+    #root .pw3-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: #38bdf8;
+      box-shadow: 0 0 12px #38bdf8;
+    }
+
+    #root .pw3-hud-format {
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #c7d2fe;
+    }
+
+    #root #pw3-hud-hook {
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #fcd34d;
+    }
+
+    /* Regla vertical en pixeles (0 -> 1280 px) alineada con el telefono */
+    #root #pw3-ruler {
+      position: absolute;
+      left: 28px;
+      top: 86px;
+      width: 142px;
+      height: 602px;
+      z-index: 20;
+    }
+
+    #root .pw3-ruler-rail {
+      position: absolute;
+      right: 12px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+    }
+
+    #root .pw3-tick {
+      position: absolute;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transform: translateY(-50%);
+    }
+
+    #root .pw3-tick-label {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    #root .pw3-tick-line {
+      width: 18px;
+      height: 2px;
+      background: #64748b;
+    }
+
+    #root .pw3-tick-danger .pw3-tick-label { color: #fda4af; }
+    #root .pw3-tick-danger .pw3-tick-line { background: #f43f5e; width: 24px; height: 3px; }
+    #root .pw3-tick-safe .pw3-tick-label { color: #6ee7b7; }
+    #root .pw3-tick-safe .pw3-tick-line { background: #10b981; width: 24px; height: 3px; }
+
+    #root #pw3-ruler-band-safe {
+      position: absolute;
+      right: 6px;
+      top: 103px;
+      height: 339px;
+      width: 15px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.24);
+      border: 2px solid #10b981;
+      opacity: 0.25;
+    }
+
+    #root #pw3-ruler-cursor {
+      position: absolute;
+      right: 0;
+      top: 517px;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 25;
+    }
+
+    #root #pw3-ruler-cursor-pill {
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: #f43f5e;
+      color: #ffffff;
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.65);
+    }
+
+    #root #pw3-ruler-cursor-arrow {
+      width: 16px;
+      height: 4px;
+      background: #f43f5e;
+      border-radius: 999px;
+    }
+
+    /* Marco del telefono 9:16 con lienzo nativo 720x1280 escalado a 0.47 */
+    #root #pw3-phone-bezel {
+      position: absolute;
+      left: 184px;
+      top: 78px;
+      width: 356px;
+      height: 618px;
+      border-radius: 34px;
+      padding: 8px;
+      background: linear-gradient(155deg, #1e293b 0%, #0f172a 55%, #1e293b 100%);
+      border: 2px solid rgba(148, 163, 184, 0.4);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(56, 189, 248, 0.16);
+      z-index: 22;
+    }
+
+    #root #pw3-phone-screen {
+      position: relative;
+      width: 338px;
+      height: 602px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #070d1c;
+    }
+
+    /* Lienzo interno real 720x1280 */
+    #root #pw3-canvas-916 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 720px;
+      height: 1280px;
+      transform: scale(0.47);
+      transform-origin: 0 0;
+      background: #070d1c;
+      overflow: hidden;
+    }
+
+    /* Mundo persistente vivo dentro del 9:16 (gancho <= 1.8s) */
+    #root #pw3-mini-world {
+      position: absolute;
+      left: -180px;
+      top: -120px;
+      width: 1080px;
+      height: 1520px;
+      transform-origin: 540px 640px;
+      background:
+        radial-gradient(520px 440px at 50% 42%, rgba(56, 189, 248, 0.25), transparent 68%),
+        radial-gradient(460px 420px at 32% 66%, rgba(16, 185, 129, 0.2), transparent 68%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+        #081022;
+      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px, 100% 100%;
+    }
+
+    #root .pw3-w-node {
+      position: absolute;
+      width: 220px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 3px solid rgba(56, 189, 248, 0.65);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    #root .pw3-w-node-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-bottom: 6px;
+    }
+
+    #root .pw3-w-node-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.15;
+    }
+
+    /* Gancho visual <= 1.8s dentro de la franja segura superior */
+    #root #pw3-hook-banner {
+      position: absolute;
+      left: 36px;
+      top: 240px;
+      width: 556px;
+      padding: 18px 24px;
+      border-radius: 22px;
+      background: rgba(10, 18, 36, 0.9);
+      border: 3px solid #38bdf8;
+      box-shadow: 0 16px 40px rgba(56, 189, 248, 0.28);
+      z-index: 12;
+    }
+
+    #root .pw3-hook-kicker {
+      font-family: "Space Mono", monospace;
+      font-size: 21px;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: 0.05em;
+    }
+
+    #root .pw3-hook-title {
+      margin-top: 6px;
+      font-size: 36px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.12;
+    }
+
+    /* Zonas bloqueadas de UI Reels/Shorts */
+    #root .pw3-danger-zone {
+      position: absolute;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(244, 63, 94, 0.28),
+        rgba(244, 63, 94, 0.28) 14px,
+        rgba(244, 63, 94, 0.12) 14px,
+        rgba(244, 63, 94, 0.12) 28px
+      );
+      border: 3px dashed #fb7185;
+      z-index: 18;
+      opacity: 0;
+    }
+
+    #root #pw3-zone-top {
+      left: 0;
+      top: 0;
+      width: 720px;
+      height: 130px;
+    }
+
+    #root #pw3-zone-bottom {
+      left: 0;
+      top: 1020px;
+      width: 720px;
+      height: 260px;
+    }
+
+    #root #pw3-zone-right {
+      left: 610px;
+      top: 560px;
+      width: 110px;
+      height: 460px;
+    }
+
+    #root .pw3-zone-badge {
+      position: absolute;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: #e11d48;
+      color: #ffffff;
+      font-family: "Space Mono", monospace;
+      font-size: 22px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.55);
+      white-space: nowrap;
+    }
+
+    /* UI realista de plataforma (Reels / Shorts) */
+    #root #pw3-ui-top {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 720px;
+      height: 130px;
+      padding: 24px 34px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.85), rgba(2, 6, 23, 0));
+      z-index: 16;
+    }
+
+    #root .pw3-ui-status {
+      display: flex;
+      justify-content: space-between;
+      font-family: "Space Mono", monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    #root .pw3-ui-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      font-size: 26px;
+      font-weight: 700;
+      color: rgba(248, 250, 252, 0.72);
+    }
+
+    #root .pw3-ui-tabs span:last-child {
+      color: #ffffff;
+      border-bottom: 4px solid #ffffff;
+      padding-bottom: 4px;
+    }
+
+    #root #pw3-ui-right {
+      position: absolute;
+      right: 16px;
+      top: 600px;
+      width: 86px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+      z-index: 16;
+    }
+
+    #root .pw3-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #root .pw3-action-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 2px solid rgba(248, 250, 252, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: #ffffff;
+    }
+
+    #root .pw3-action-count {
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    #root #pw3-ui-bottom {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 720px;
+      height: 260px;
+      padding: 28px 130px 26px 30px;
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.95) 60%, rgba(2, 6, 23, 0));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 12px;
+      z-index: 16;
+    }
+
+    #root .pw3-ui-handle {
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    #root .pw3-ui-desc {
+      font-size: 24px;
+      color: #cbd5e1;
+      line-height: 1.3;
+    }
+
+    #root .pw3-ui-audio {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.85);
+      font-family: "Space Mono", monospace;
+      font-size: 21px;
+      color: #e2e8f0;
+      width: fit-content;
+    }
+
+    /* Franja segura central (y = 220 -> 940 px, x = 22 -> 600 px) */
+    #root #pw3-safe-band {
+      position: absolute;
+      left: 22px;
+      top: 220px;
+      width: 578px;
+      height: 720px;
+      border-radius: 26px;
+      border: 4px solid #10b981;
+      background: rgba(16, 185, 129, 0.09);
+      box-shadow: inset 0 0 40px rgba(16, 185, 129, 0.16);
+      z-index: 14;
+      opacity: 0;
+    }
+
+    #root .pw3-safe-tag {
+      position: absolute;
+      left: 20px;
+      top: -22px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: #059669;
+      color: #ecfdf5;
+      font-family: "Space Mono", monospace;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* Subtitulo animado que choca abajo y sube a zona segura */
+    #root #pw3-subtitle {
+      position: absolute;
+      left: 44px;
+      top: 1095px;
+      width: 534px;
+      padding: 20px 24px;
+      border-radius: 22px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 4px solid #f43f5e;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
+      z-index: 26;
+      will-change: transform, top, border-color;
+    }
+
+    #root #pw3-sub-status {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #e11d48;
+      color: #ffffff;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    #root .pw3-sub-text {
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    #root #pw3-rescue-ring {
+      position: absolute;
+      left: 311px;
+      top: 830px;
+      width: 120px;
+      height: 120px;
+      margin-left: -60px;
+      margin-top: -60px;
+      border-radius: 999px;
+      border: 6px solid #10b981;
+      opacity: 0;
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    /* Panel derecho de telemetria viva (x: 568, w: 688, h: 618) */
+    #root #pw3-telemetry {
+      position: absolute;
+      left: 568px;
+      top: 78px;
+      width: 688px;
+      height: 618px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 22;
+    }
+
+    #root .pw3-card {
+      border-radius: 20px;
+      background: rgba(11, 18, 34, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      padding: 16px 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    #root .pw3-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    #root .pw3-card-title {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.04em;
+    }
+
+    #root .pw3-card-val {
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    /* Barra de gancho visual <= 1.8s */
+    #root .pw3-hook-track {
+      position: relative;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      overflow: hidden;
+    }
+
+    #root #pw3-hook-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8 0%, #10b981 100%);
+    }
+
+    #root .pw3-hook-limit {
+      position: absolute;
+      left: 72%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #fbbf24;
+    }
+
+    #root .pw3-hook-meta {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      color: #cbd5e1;
+    }
+
+    /* Matriz viva de 3 margenes bloqueados */
+    #root .pw3-margin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    #root .pw3-margin-box {
+      padding: 14px 14px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 2px solid rgba(148, 163, 184, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    #root .pw3-margin-dir {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    #root .pw3-margin-px {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    #root .pw3-margin-desc {
+      font-size: 19px;
+      color: #cbd5e1;
+      line-height: 1.2;
+    }
+
+    /* Osciloscopio en vivo de coordenada Y del subtitulo */
+    #root #pw3-plot-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    #root #pw3-plot-svg {
+      width: 100%;
+      height: 174px;
+      display: block;
+    }
+
+    #root .pw3-kpi-strip {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    #root .pw3-kpi {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+    }
+
+    #root .pw3-kpi span:first-child { color: #94a3b8; }
+    #root .pw3-kpi span:last-child { font-weight: 800; color: #f8fafc; }
+  </style>
+
+  <div id="root" data-composition-id="scene_03" data-width="1280" data-height="720" data-duration="29.69">
+    <div id="pw3-stage">
+      <!-- HUD superior -->
+      <div id="pw3-hud">
+        <div class="pw3-hud-brand">
+          <span class="pw3-dot"></span>
+          <span>SKILL 05 · ZONAS SEGURAS 9:16</span>
+        </div>
+        <div class="pw3-hud-format">720 × 1280 · 24 FPS</div>
+        <div id="pw3-hud-hook">GANCHO: 0.00s / 1.80s</div>
+      </div>
+
+      <!-- Regla vertical en pixeles 0 -> 1280 -->
+      <div id="pw3-ruler">
+        <div class="pw3-ruler-rail"></div>
+        <div id="pw3-ruler-band-safe"></div>
+
+        <div class="pw3-tick" style="top: 0px;">
+          <span class="pw3-tick-label">0 px</span>
+          <span class="pw3-tick-line"></span>
+        </div>
+        <div class="pw3-tick pw3-tick-danger" style="top: 61px;">
+          <span class="pw3-tick-label">130 px</span>
+          <span class="pw3-tick-line"></span>
+        </div>
+        <div class="pw3-tick pw3-tick-safe" style="top: 103px;">
+          <span class="pw3-tick-label">220 px</span>
+          <span class="pw3-tick-line"></span>
+        </div>
+        <div class="pw3-tick" style="top: 301px;">
+          <span class="pw3-tick-label">640 px</span>
+          <span class="pw3-tick-line"></span>
+        </div>
+        <div class="pw3-tick pw3-tick-safe" style="top: 442px;">
+          <span class="pw3-tick-label">940 px</span>
+          <span class="pw3-tick-line"></span>
+        </div>
+        <div class="pw3-tick pw3-tick-danger" style="top: 480px;">
+          <span class="pw3-tick-label">1020 px</span>
+          <span class="pw3-tick-line"></span>
+        </div>
+        <div class="pw3-tick" style="top: 602px;">
+          <span class="pw3-tick-label">1280 px</span>
+          <span class="pw3-tick-line"></span>
+        </div>
+
+        <div id="pw3-ruler-cursor">
+          <span id="pw3-ruler-cursor-pill">1095</span>
+          <span id="pw3-ruler-cursor-arrow"></span>
+        </div>
+      </div>
+
+      <!-- Telefono 9:16 real (720x1280 escalado) -->
+      <div id="pw3-phone-bezel">
+        <div id="pw3-phone-screen">
+          <div id="pw3-canvas-916">
+            <!-- Mapa persistente animado en vivo desde t=0 (gancho <= 1.8s) -->
+            <div id="pw3-mini-world">
+              <svg width="1080" height="1520" viewBox="0 0 1080 1520" style="position:absolute;inset:0;">
+                <defs>
+                  <linearGradient id="pw3-grad-line" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#10b981" />
+                  </linearGradient>
+                </defs>
+                <path id="pw3-route-a" d="M 320 520 C 480 520, 480 690, 620 690" fill="none" stroke="url(#pw3-grad-line)" stroke-width="6" stroke-dasharray="14 10" />
+                <path id="pw3-route-b" d="M 620 690 C 620 840, 420 840, 420 960" fill="none" stroke="#818cf8" stroke-width="6" stroke-dasharray="14 10" />
+                <circle id="pw3-pkt-1" cx="320" cy="520" r="11" fill="#38bdf8" />
+                <circle id="pw3-pkt-2" cx="620" cy="690" r="11" fill="#10b981" />
+              </svg>
+
+              <div class="pw3-w-node" style="left: 220px; top: 455px;">
+                <div class="pw3-w-node-tag">NODO 01</div>
+                <div class="pw3-w-node-title">Entrada API</div>
+              </div>
+              <div class="pw3-w-node" style="left: 520px; top: 625px; border-color: rgba(16, 185, 129, 0.75);">
+                <div class="pw3-w-node-tag" style="color:#6ee7b7;">NODO 02</div>
+                <div class="pw3-w-node-title">Motor Core</div>
+              </div>
+              <div class="pw3-w-node" style="left: 310px; top: 895px; border-color: rgba(129, 140, 248, 0.75);">
+                <div class="pw3-w-node-tag" style="color:#c7d2fe;">NODO 03</div>
+                <div class="pw3-w-node-title">Caché Vivo</div>
+              </div>
+            </div>
+
+            <!-- Gancho visual en <= 1.8s -->
+            <div id="pw3-hook-banner">
+              <div class="pw3-hook-kicker">GANCHO VISUAL · 0.0s → 1.65s</div>
+              <div class="pw3-hook-title">Cámara viva sin intro de logo</div>
+            </div>
+
+            <!-- Franja segura central 220 -> 940 px -->
+            <div id="pw3-safe-band">
+              <div class="pw3-safe-tag">✓ FRANJA SEGURA · 220–940 px</div>
+            </div>
+
+            <!-- UI realista Reels / Shorts -->
+            <div id="pw3-ui-top">
+              <div class="pw3-ui-status">
+                <span>9:41</span>
+                <span>5G · 100%</span>
+              </div>
+              <div class="pw3-ui-tabs">
+                <span>Siguiendo</span>
+                <span>Para ti</span>
+              </div>
+            </div>
+
+            <div id="pw3-ui-right">
+              <div class="pw3-action-btn">
+                <div class="pw3-action-circle">♥</div>
+                <div class="pw3-action-count">48.2K</div>
+              </div>
+              <div class="pw3-action-btn">
+                <div class="pw3-action-circle">💬</div>
+                <div class="pw3-action-count">1.4K</div>
+              </div>
+              <div class="pw3-action-btn">
+                <div class="pw3-action-circle">↗</div>
+                <div class="pw3-action-count">8.9K</div>
+              </div>
+              <div class="pw3-action-btn">
+                <div class="pw3-action-circle">★</div>
+                <div class="pw3-action-count">6.1K</div>
+              </div>
+            </div>
+
+            <div id="pw3-ui-bottom">
+              <div class="pw3-ui-handle">@motiongraphy · Seguir</div>
+              <div class="pw3-ui-desc">Un solo mapa continuo sin cortes bruscos #motion #reels</div>
+              <div class="pw3-ui-audio">♪ Audio original · Motion Graphy Studio</div>
+            </div>
+
+            <!-- Overlays de zonas bloqueadas -->
+            <div id="pw3-zone-top" class="pw3-danger-zone">
+              <div class="pw3-zone-badge" style="left: 24px; top: 42px;">✕ ARRIBA ≥ 130 px</div>
+            </div>
+            <div id="pw3-zone-bottom" class="pw3-danger-zone">
+              <div class="pw3-zone-badge" style="left: 24px; top: 24px;">✕ ABAJO ≥ 260 px</div>
+            </div>
+            <div id="pw3-zone-right" class="pw3-danger-zone">
+              <div class="pw3-zone-badge" style="right: 12px; top: 18px; font-size: 20px;">≥ 110 px</div>
+            </div>
+
+            <!-- Onda de rescate y Subtitulo vivo -->
+            <div id="pw3-rescue-ring"></div>
+            <div id="pw3-subtitle">
+              <div id="pw3-sub-status">✕ TAPADO POR UI · y = 1095 px</div>
+              <div class="pw3-sub-text">“Un solo mapa guía toda la historia”</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel derecho de telemetria en tiempo real -->
+      <div id="pw3-telemetry">
+        <!-- 1. Medidor de Gancho Visual <= 1.8s -->
+        <div class="pw3-card">
+          <div class="pw3-card-head">
+            <span class="pw3-card-title">01 · GANCHO VISUAL OBLIGATORIO</span>
+            <span id="pw3-hook-status" class="pw3-card-val">0.00s / 1.80s</span>
+          </div>
+          <div class="pw3-hook-track">
+            <div id="pw3-hook-fill"></div>
+            <div class="pw3-hook-limit"></div>
+          </div>
+          <div class="pw3-hook-meta">
+            <span>Movimiento desde t = 0</span>
+            <span style="color:#fcd34d;">Límite 1.80s</span>
+          </div>
+        </div>
+
+        <!-- 2. Matriz de 3 margenes bloqueados -->
+        <div class="pw3-card">
+          <div class="pw3-card-head">
+            <span class="pw3-card-title">02 · MÁRGENES BLOQUEADOS DE INTERFAZ</span>
+            <span id="pw3-margin-state" class="pw3-card-val" style="color:#fda4af;">ESPERANDO ESCANEO</span>
+          </div>
+          <div class="pw3-margin-grid">
+            <div id="pw3-m-top" class="pw3-margin-box">
+              <div class="pw3-margin-dir">ARRIBA</div>
+              <div class="pw3-margin-px">≥ 130 px</div>
+              <div class="pw3-margin-desc">Barra y pestañas</div>
+            </div>
+            <div id="pw3-m-bot" class="pw3-margin-box">
+              <div class="pw3-margin-dir">ABAJO</div>
+              <div class="pw3-margin-px">≥ 260 px</div>
+              <div class="pw3-margin-desc">Usuario y audio</div>
+            </div>
+            <div id="pw3-m-right" class="pw3-margin-box">
+              <div class="pw3-margin-dir">DERECHA</div>
+              <div class="pw3-margin-px">≥ 110 px</div>
+              <div class="pw3-margin-desc">Like y compartir</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Osciloscopio vivo de rescate de subtitulo -->
+        <div id="pw3-plot-card" class="pw3-card">
+          <div class="pw3-card-head">
+            <span class="pw3-card-title">03 · POSICIÓN Y DEL SUBTÍTULO EN VIVO</span>
+            <span id="pw3-plot-badge" class="pw3-card-val" style="color:#fb7185;">COLISIÓN DETECTADA</span>
+          </div>
+
+          <svg id="pw3-plot-svg" viewBox="0 0 640 174">
+            <!-- Banda segura 220..940 px -->
+            <rect x="46" y="30" width="580" height="84" rx="8" fill="rgba(16, 185, 129, 0.14)" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6 4" />
+            <!-- Banda peligrosa inferior 1020..1280 px -->
+            <rect x="46" y="124" width="580" height="38" rx="6" fill="rgba(244, 63, 94, 0.16)" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="6 4" />
+
+            <!-- Etiquetas de eje Y -->
+            <text x="6" y="46" fill="#6ee7b7" font-family="Space Mono, monospace" font-size="19" font-weight="700">220</text>
+            <text x="6" y="110" fill="#6ee7b7" font-family="Space Mono, monospace" font-size="19" font-weight="700">940</text>
+            <text x="0" y="152" fill="#fda4af" font-family="Space Mono, monospace" font-size="19" font-weight="700">1100</text>
+
+            <!-- Curva de trayectoria del subtitulo -->
+            <path id="pw3-plot-trail" d="M 46 144 L 46 144" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+            <circle id="pw3-plot-dot" cx="46" cy="144" r="8" fill="#f43f5e" stroke="#ffffff" stroke-width="2.5" />
+          </svg>
+
+          <div class="pw3-kpi-strip">
+            <div class="pw3-kpi">
+              <span>Y ACTUAL</span>
+              <span id="pw3-kpi-y" style="color:#fda4af;">1095 px</span>
+            </div>
+            <div class="pw3-kpi">
+              <span>OBSTRUCCIÓN</span>
+              <span id="pw3-kpi-obs" style="color:#fda4af;">68%</span>
+            </div>
+            <div class="pw3-kpi">
+              <span>ZONA</span>
+              <span id="pw3-kpi-zone" style="color:#fda4af;">BLOQUEADA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DURATION = 27.0;
+
+      // Resorte cerrado criticamente amortiguado (seek-safe determinista)
+      function stepR(t, t0, w) {
+        if (t <= t0) return 0;
+        const dt = t - t0;
+        return 1 - (1 + w * dt) * Math.exp(-w * dt);
+      }
+
+      function clamp(v, lo, hi) {
+        return v < lo ? lo : v > hi ? hi : v;
+      }
+
+      function evalCubic(p0, p1, p2, p3, u) {
+        const m = 1 - u;
+        return m * m * m * p0 + 3 * m * m * u * p1 + 3 * m * u * u * p2 + u * u * u * p3;
+      }
+
+      // Elementos cacheados via document.querySelector (compatible con Canvas Vivo)
+      const elMiniWorld = document.querySelector("#pw3-mini-world");
+      const elHookBanner = document.querySelector("#pw3-hook-banner");
+      const elHudHook = document.querySelector("#pw3-hud-hook");
+      const elHookFill = document.querySelector("#pw3-hook-fill");
+      const elHookStatus = document.querySelector("#pw3-hook-status");
+
+      const elPkt1 = document.querySelector("#pw3-pkt-1");
+      const elPkt2 = document.querySelector("#pw3-pkt-2");
+      const elRouteA = document.querySelector("#pw3-route-a");
+      const elRouteB = document.querySelector("#pw3-route-b");
+
+      const elZoneTop = document.querySelector("#pw3-zone-top");
+      const elZoneBot = document.querySelector("#pw3-zone-bottom");
+      const elZoneRight = document.querySelector("#pw3-zone-right");
+      const elSafeBand = document.querySelector("#pw3-safe-band");
+      const elRulerBandSafe = document.querySelector("#pw3-ruler-band-safe");
+
+      const elMTop = document.querySelector("#pw3-m-top");
+      const elMBot = document.querySelector("#pw3-m-bot");
+      const elMRight = document.querySelector("#pw3-m-right");
+      const elMarginState = document.querySelector("#pw3-margin-state");
+
+      const elSubtitle = document.querySelector("#pw3-subtitle");
+      const elSubStatus = document.querySelector("#pw3-sub-status");
+      const elRescueRing = document.querySelector("#pw3-rescue-ring");
+
+      const elRulerCursor = document.querySelector("#pw3-ruler-cursor");
+      const elRulerPill = document.querySelector("#pw3-ruler-cursor-pill");
+      const elRulerArrow = document.querySelector("#pw3-ruler-cursor-arrow");
+
+      const elPlotTrail = document.querySelector("#pw3-plot-trail");
+      const elPlotDot = document.querySelector("#pw3-plot-dot");
+      const elPlotBadge = document.querySelector("#pw3-plot-badge");
+      const elKpiY = document.querySelector("#pw3-kpi-y");
+      const elKpiObs = document.querySelector("#pw3-kpi-obs");
+      const elKpiZone = document.querySelector("#pw3-kpi-zone");
+
+      // Puntos de sincronizacion anclados al guion de scene_03
+      /* @SYNC: "gancho" */
+      const T_HOOK_DONE = 1.65;
+      /* @SYNC: "píxeles" */
+      const T_RULER_FOCUS = 8.4;
+      /* @SYNC: "treinta" */
+      const T_ZONE_TOP = 10.8;
+      /* @SYNC: "sesenta" */
+      const T_ZONE_BOT = 12.9;
+      /* @SYNC: "derecha" */
+      const T_ZONE_RIGHT = 15.2;
+      /* @SYNC: "subtítulo" */
+      const T_SUB_FOCUS = 17.6;
+      /* @SYNC: "choca" */
+      const T_COLLIDE = 18.8;
+      /* @SYNC: "segura" */
+      const T_RESCUE = 21.4;
+
+      function computeSubtitleY(time) {
+        const lift = stepR(time, T_RESCUE, 7.2);
+        return 1095 - 315 * lift; // 1095 px -> 780 px
+      }
+
+      function mapYToPlot(yPx) {
+        // 220px -> 36, 940px -> 108, 1095px -> 144
+        return 30 + clamp((yPx - 220) / 875, 0, 1.05) * 114;
+      }
+
+      function renderAt(t) {
+        const time = clamp(t, 0, DURATION);
+
+        // 1. Movimiento continuo del mapa 9:16 desde t=0 (Gancho visual <= 1.8s)
+        const hookS = stepR(time, 0.0, 4.6);
+        const driftX = Math.sin(time * 0.55) * 18;
+        const driftY = Math.cos(time * 0.42) * 14;
+        const worldScale = 0.72 + 0.36 * hookS;
+        if (elMiniWorld) {
+          elMiniWorld.style.transform =
+            "translate3d(" + (-24 + driftX).toFixed(2) + "px, " + (-40 + driftY).toFixed(2) + "px, 0) scale(" + worldScale.toFixed(4) + ")";
+        }
+
+        // Paquetes viajando continuamente por las rutas SVG
+        const u1 = (time * 0.42) % 1;
+        const u2 = ((time * 0.42) + 0.48) % 1;
+        if (elPkt1) {
+          elPkt1.setAttribute("cx", evalCubic(320, 480, 480, 620, u1).toFixed(1));
+          elPkt1.setAttribute("cy", evalCubic(520, 520, 690, 690, u1).toFixed(1));
+        }
+        if (elPkt2) {
+          elPkt2.setAttribute("cx", evalCubic(620, 620, 420, 420, u2).toFixed(1));
+          elPkt2.setAttribute("cy", evalCubic(690, 840, 840, 960, u2).toFixed(1));
+        }
+        if (elRouteA) elRouteA.setAttribute("stroke-dashoffset", (-time * 42).toFixed(1));
+        if (elRouteB) elRouteB.setAttribute("stroke-dashoffset", (-time * 42).toFixed(1));
+
+        // Banner de gancho visual entrando con resorte inmediato en t=0.25s
+        const bannerIn = stepR(time, 0.25, 6.2);
+        if (elHookBanner) {
+          elHookBanner.style.opacity = bannerIn.toFixed(3);
+          elHookBanner.style.transform =
+            "translate3d(0, " + ((1 - bannerIn) * 34).toFixed(1) + "px, 0) scale(" + (0.92 + 0.08 * bannerIn).toFixed(4) + ")";
+        }
+
+        // Medidor de gancho visual (0.00s -> 1.65s / 1.80s)
+        const hookTime = Math.min(time, T_HOOK_DONE);
+        const hookPct = (hookTime / 2.5) * 100; // 1.80s esta en 72%
+        if (elHookFill) elHookFill.style.width = hookPct.toFixed(1) + "%";
+        const hookOk = time >= T_HOOK_DONE;
+        if (elHudHook) {
+          elHudHook.textContent = hookOk
+            ? "✓ GANCHO EN 1.65s (≤ 1.8s)"
+            : "GANCHO: " + hookTime.toFixed(2) + "s / 1.80s";
+          elHudHook.style.background = hookOk ? "rgba(16, 185, 129, 0.2)" : "rgba(245, 158, 11, 0.16)";
+          elHudHook.style.borderColor = hookOk ? "rgba(52, 211, 153, 0.65)" : "rgba(251, 191, 36, 0.5)";
+          elHudHook.style.color = hookOk ? "#6ee7b7" : "#fcd34d";
+        }
+        if (elHookStatus) {
+          elHookStatus.textContent = hookOk ? "✓ 1.65s · CUMPLIDO" : hookTime.toFixed(2) + "s / 1.80s";
+          elHookStatus.style.color = hookOk ? "#6ee7b7" : "#38bdf8";
+        }
+
+        // 2. Zonas bloqueadas iluminandose sincronizadas con la narracion
+        const topOn = stepR(time, T_ZONE_TOP, 7.0);
+        const botOn = stepR(time, T_ZONE_BOT, 7.0);
+        const rightOn = stepR(time, T_ZONE_RIGHT, 7.0);
+        const safeOn = stepR(time, T_RULER_FOCUS, 5.5);
+
+        if (elZoneTop) elZoneTop.style.opacity = topOn.toFixed(3);
+        if (elZoneBot) elZoneBot.style.opacity = botOn.toFixed(3);
+        if (elZoneRight) elZoneRight.style.opacity = rightOn.toFixed(3);
+        if (elSafeBand) elSafeBand.style.opacity = (0.35 * safeOn + 0.65 * stepR(time, T_RESCUE, 6.0)).toFixed(3);
+        if (elRulerBandSafe) elRulerBandSafe.style.opacity = (0.25 + 0.75 * safeOn).toFixed(3);
+
+        // Resaltado en matriz de margenes derecha
+        function styleMarginBox(el, active) {
+          if (!el) return;
+          el.style.borderColor = active > 0.5 ? "#f43f5e" : "rgba(148, 163, 184, 0.24)";
+          el.style.background = active > 0.5 ? "rgba(244, 63, 94, 0.16)" : "rgba(15, 23, 42, 0.88)";
+          el.style.transform = "scale(" + (1 + 0.03 * Math.sin(active * Math.PI)).toFixed(4) + ")";
+        }
+        styleMarginBox(elMTop, topOn);
+        styleMarginBox(elMBot, botOn);
+        styleMarginBox(elMRight, rightOn);
+
+        if (elMarginState) {
+          if (time >= T_ZONE_RIGHT) {
+            elMarginState.textContent = "3 ZONAS MARCADAS";
+            elMarginState.style.color = "#fda4af";
+          } else if (time >= T_ZONE_TOP) {
+            elMarginState.textContent = "ESCANEANDO MÁRGENES...";
+            elMarginState.style.color = "#fcd34d";
+          } else {
+            elMarginState.textContent = "REGLA 0–1280 px ACTIVA";
+            elMarginState.style.color = "#7dd3fc";
+          }
+        }
+
+        // 3. Colision y rescate automatico del subtitulo
+        const subY = computeSubtitleY(time);
+        const isSafe = subY <= 940;
+        const collidePulse =
+          time >= T_COLLIDE && time < T_RESCUE
+            ? Math.sin((time - T_COLLIDE) * 26) * 8 * Math.exp(-(time - T_COLLIDE) * 1.4)
+            : 0;
+
+        if (elSubtitle) {
+          elSubtitle.style.top = subY.toFixed(1) + "px";
+          elSubtitle.style.transform = "translate3d(" + collidePulse.toFixed(1) + "px, 0, 0)";
+          elSubtitle.style.borderColor = isSafe ? "#10b981" : "#f43f5e";
+          elSubtitle.style.boxShadow = isSafe
+            ? "0 18px 44px rgba(16, 185, 129, 0.35)"
+            : "0 18px 44px rgba(244, 63, 94, 0.45)";
+        }
+
+        if (elSubStatus) {
+          elSubStatus.textContent = isSafe
+            ? "✓ ZONA SEGURA · y = " + Math.round(subY) + " px"
+            : "✕ TAPADO POR UI · y = " + Math.round(subY) + " px";
+          elSubStatus.style.background = isSafe ? "#059669" : "#e11d48";
+        }
+
+        // Onda expansiva verde al entrar en la zona segura
+        if (elRescueRing) {
+          if (time >= T_RESCUE + 0.18 && time <= T_RESCUE + 1.4) {
+            const p = (time - (T_RESCUE + 0.18)) / 1.22;
+            elRescueRing.style.opacity = ((1 - p) * 0.9).toFixed(3);
+            elRescueRing.style.transform = "scale(" + (0.6 + p * 3.4).toFixed(3) + ")";
+          } else {
+            elRescueRing.style.opacity = "0";
+          }
+        }
+
+        // Cursor vivo en la regla vertical de pixeles
+        const rulerY = (subY / 1280) * 602;
+        if (elRulerCursor) elRulerCursor.style.top = rulerY.toFixed(1) + "px";
+        if (elRulerPill) {
+          elRulerPill.textContent = Math.round(subY) + " px";
+          elRulerPill.style.background = isSafe ? "#059669" : "#f43f5e";
+          elRulerPill.style.boxShadow = isSafe
+            ? "0 0 18px rgba(16, 185, 129, 0.65)"
+            : "0 0 18px rgba(244, 63, 94, 0.65)";
+        }
+        if (elRulerArrow) elRulerArrow.style.background = isSafe ? "#10b981" : "#f43f5e";
+
+        // 4. Osciloscopio SVG de la trayectoria Y del subtitulo
+        const steps = 48;
+        const maxX = 46 + (time / DURATION) * 574;
+        let pathD = "";
+        for (let i = 0; i <= steps; i++) {
+          const sampleT = (i / steps) * time;
+          const sx = 46 + (sampleT / DURATION) * 574;
+          const sy = mapYToPlot(computeSubtitleY(sampleT));
+          pathD += (i === 0 ? "M " : " L ") + sx.toFixed(1) + " " + sy.toFixed(1);
+        }
+        if (elPlotTrail) {
+          elPlotTrail.setAttribute("d", pathD || "M 46 144");
+          elPlotTrail.setAttribute("stroke", isSafe ? "#10b981" : "#38bdf8");
+        }
+        const dotY = mapYToPlot(subY);
+        if (elPlotDot) {
+          elPlotDot.setAttribute("cx", maxX.toFixed(1));
+          elPlotDot.setAttribute("cy", dotY.toFixed(1));
+          elPlotDot.setAttribute("fill", isSafe ? "#10b981" : "#f43f5e");
+        }
+
+        const obsPct = Math.round(clamp((subY - 940) / 155, 0, 1) * 68);
+        if (elPlotBadge) {
+          if (isSafe) {
+            elPlotBadge.textContent = "✓ 100% LEGIBLE EN FRANJA SEGURA";
+            elPlotBadge.style.color = "#6ee7b7";
+          } else if (time >= T_SUB_FOCUS) {
+            elPlotBadge.textContent = "✕ CHOCA CON UI INFERIOR";
+            elPlotBadge.style.color = "#fb7185";
+          } else {
+            elPlotBadge.textContent = "SUBTÍTULO EN ZONA DE RIESGO";
+            elPlotBadge.style.color = "#fcd34d";
+          }
+        }
+        if (elKpiY) {
+          elKpiY.textContent = Math.round(subY) + " px";
+          elKpiY.style.color = isSafe ? "#6ee7b7" : "#fda4af";
+        }
+        if (elKpiObs) {
+          elKpiObs.textContent = obsPct + "%";
+          elKpiObs.style.color = obsPct === 0 ? "#6ee7b7" : "#fda4af";
+        }
+        if (elKpiZone) {
+          elKpiZone.textContent = isSafe ? "SEGURA" : "BLOQUEADA";
+          elKpiZone.style.color = isSafe ? "#6ee7b7" : "#fda4af";
+        }
+      }
+
+      const tl = gsap.timeline({ duration: DURATION });
+      const proxy = { t: 0 };
+      tl.to(proxy, {
+        t: DURATION,
+        duration: DURATION,
+        ease: "none",
+        onUpdate: function () {
+          renderAt(proxy.t);
+        }
+      }, 0);
+
+      renderAt(0);
+      window.__hfTimeline = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,2475 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_one_shape",
+      "startSec": 0.15,
+      "sceneDurationSec": 29.93,
+      "audioDurationSec": 29.48,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 2.5,
+          "text": "Una sola forma que nunca corta.",
+          "words": [
+            {
+              "word": "Una",
+              "start": 0.0,
+              "end": 0.46
+            },
+            {
+              "word": "sola",
+              "start": 0.46,
+              "end": 0.72
+            },
+            {
+              "word": "forma",
+              "start": 0.72,
+              "end": 1.14
+            },
+            {
+              "word": "que",
+              "start": 1.14,
+              "end": 1.46
+            },
+            {
+              "word": "nunca",
+              "start": 1.46,
+              "end": 1.84
+            },
+            {
+              "word": "corta.",
+              "start": 1.84,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "start": 2.92,
+          "end": 7.44,
+          "text": "Esta habilidad es ideal para demos de software y lanzamientos sin cortes duros.",
+          "words": [
+            {
+              "word": "Esta",
+              "start": 2.92,
+              "end": 3.16
+            },
+            {
+              "word": "habilidad",
+              "start": 3.16,
+              "end": 3.56
+            },
+            {
+              "word": "es",
+              "start": 3.56,
+              "end": 3.94
+            },
+            {
+              "word": "ideal",
+              "start": 3.94,
+              "end": 4.26
+            },
+            {
+              "word": "para",
+              "start": 4.26,
+              "end": 4.56
+            },
+            {
+              "word": "demos",
+              "start": 4.56,
+              "end": 4.88
+            },
+            {
+              "word": "de",
+              "start": 4.88,
+              "end": 5.1
+            },
+            {
+              "word": "software",
+              "start": 5.1,
+              "end": 5.46
+            },
+            {
+              "word": "y",
+              "start": 5.46,
+              "end": 5.68
+            },
+            {
+              "word": "lanzamientos",
+              "start": 5.68,
+              "end": 6.26
+            },
+            {
+              "word": "sin",
+              "start": 6.26,
+              "end": 6.58
+            },
+            {
+              "word": "cortes",
+              "start": 6.58,
+              "end": 7.06
+            },
+            {
+              "word": "duros.",
+              "start": 7.06,
+              "end": 7.44
+            }
+          ]
+        },
+        {
+          "start": 7.78,
+          "end": 11.56,
+          "text": "Cuando un video salta entre tarjetas sueltas, el lojo pierde el hilo.",
+          "words": [
+            {
+              "word": "Cuando",
+              "start": 7.78,
+              "end": 8.02
+            },
+            {
+              "word": "un",
+              "start": 8.02,
+              "end": 8.18
+            },
+            {
+              "word": "video",
+              "start": 8.18,
+              "end": 8.42
+            },
+            {
+              "word": "salta",
+              "start": 8.42,
+              "end": 8.86
+            },
+            {
+              "word": "entre",
+              "start": 8.86,
+              "end": 9.06
+            },
+            {
+              "word": "tarjetas",
+              "start": 9.06,
+              "end": 9.58
+            },
+            {
+              "word": "sueltas,",
+              "start": 9.58,
+              "end": 10.0
+            },
+            {
+              "word": "el",
+              "start": 10.32,
+              "end": 10.42
+            },
+            {
+              "word": "lojo",
+              "start": 10.42,
+              "end": 10.68
+            },
+            {
+              "word": "pierde",
+              "start": 10.68,
+              "end": 11.18
+            },
+            {
+              "word": "el",
+              "start": 11.18,
+              "end": 11.34
+            },
+            {
+              "word": "hilo.",
+              "start": 11.34,
+              "end": 11.56
+            }
+          ]
+        },
+        {
+          "start": 12.0,
+          "end": 15.24,
+          "text": "Por eso, mirá como este botón muta sin desaparecer.",
+          "words": [
+            {
+              "word": "Por",
+              "start": 12.0,
+              "end": 12.2
+            },
+            {
+              "word": "eso,",
+              "start": 12.2,
+              "end": 12.4
+            },
+            {
+              "word": "mirá",
+              "start": 12.58,
+              "end": 12.94
+            },
+            {
+              "word": "como",
+              "start": 12.94,
+              "end": 13.2
+            },
+            {
+              "word": "este",
+              "start": 13.2,
+              "end": 13.48
+            },
+            {
+              "word": "botón",
+              "start": 13.48,
+              "end": 13.84
+            },
+            {
+              "word": "muta",
+              "start": 13.84,
+              "end": 14.4
+            },
+            {
+              "word": "sin",
+              "start": 14.4,
+              "end": 14.62
+            },
+            {
+              "word": "desaparecer.",
+              "start": 14.62,
+              "end": 15.24
+            }
+          ]
+        },
+        {
+          "start": 15.74,
+          "end": 20.0,
+          "text": "Al pressionar el cursor, la misma caja crece hacia una barra de comandos,",
+          "words": [
+            {
+              "word": "Al",
+              "start": 15.74,
+              "end": 15.88
+            },
+            {
+              "word": "pressionar",
+              "start": 15.88,
+              "end": 16.22
+            },
+            {
+              "word": "el",
+              "start": 16.22,
+              "end": 16.42
+            },
+            {
+              "word": "cursor,",
+              "start": 16.42,
+              "end": 16.62
+            },
+            {
+              "word": "la",
+              "start": 17.06,
+              "end": 17.14
+            },
+            {
+              "word": "misma",
+              "start": 17.14,
+              "end": 17.52
+            },
+            {
+              "word": "caja",
+              "start": 17.52,
+              "end": 17.96
+            },
+            {
+              "word": "crece",
+              "start": 17.96,
+              "end": 18.5
+            },
+            {
+              "word": "hacia",
+              "start": 18.5,
+              "end": 18.78
+            },
+            {
+              "word": "una",
+              "start": 18.78,
+              "end": 19.08
+            },
+            {
+              "word": "barra",
+              "start": 19.08,
+              "end": 19.42
+            },
+            {
+              "word": "de",
+              "start": 19.42,
+              "end": 19.54
+            },
+            {
+              "word": "comandos,",
+              "start": 19.54,
+              "end": 20.0
+            }
+          ]
+        },
+        {
+          "start": 20.24,
+          "end": 22.78,
+          "text": "mientras el texto hace un intercambio con desenfoque.",
+          "words": [
+            {
+              "word": "mientras",
+              "start": 20.24,
+              "end": 20.48
+            },
+            {
+              "word": "el",
+              "start": 20.48,
+              "end": 20.68
+            },
+            {
+              "word": "texto",
+              "start": 20.68,
+              "end": 20.96
+            },
+            {
+              "word": "hace",
+              "start": 20.96,
+              "end": 21.22
+            },
+            {
+              "word": "un",
+              "start": 21.22,
+              "end": 21.4
+            },
+            {
+              "word": "intercambio",
+              "start": 21.4,
+              "end": 22.08
+            },
+            {
+              "word": "con",
+              "start": 22.08,
+              "end": 22.24
+            },
+            {
+              "word": "desenfoque.",
+              "start": 22.24,
+              "end": 22.78
+            }
+          ]
+        },
+        {
+          "start": 23.32,
+          "end": 29.06,
+          "text": "Luego, otro clic despliega el panel de métricas, igual que una hoja que se abre sin cortarse.",
+          "words": [
+            {
+              "word": "Luego,",
+              "start": 23.32,
+              "end": 23.58
+            },
+            {
+              "word": "otro",
+              "start": 23.92,
+              "end": 24.2
+            },
+            {
+              "word": "clic",
+              "start": 24.2,
+              "end": 24.52
+            },
+            {
+              "word": "despliega",
+              "start": 24.52,
+              "end": 25.28
+            },
+            {
+              "word": "el",
+              "start": 25.28,
+              "end": 25.46
+            },
+            {
+              "word": "panel",
+              "start": 25.46,
+              "end": 25.72
+            },
+            {
+              "word": "de",
+              "start": 25.72,
+              "end": 25.92
+            },
+            {
+              "word": "métricas,",
+              "start": 25.92,
+              "end": 26.42
+            },
+            {
+              "word": "igual",
+              "start": 26.7,
+              "end": 26.94
+            },
+            {
+              "word": "que",
+              "start": 26.94,
+              "end": 27.16
+            },
+            {
+              "word": "una",
+              "start": 27.16,
+              "end": 27.36
+            },
+            {
+              "word": "hoja",
+              "start": 27.36,
+              "end": 27.64
+            },
+            {
+              "word": "que",
+              "start": 27.64,
+              "end": 27.8
+            },
+            {
+              "word": "se",
+              "start": 27.8,
+              "end": 28.0
+            },
+            {
+              "word": "abre",
+              "start": 28.0,
+              "end": 28.3
+            },
+            {
+              "word": "sin",
+              "start": 28.3,
+              "end": 28.58
+            },
+            {
+              "word": "cortarse.",
+              "start": 28.58,
+              "end": 29.06
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Una",
+          "start": 0.0,
+          "end": 0.46
+        },
+        {
+          "word": "sola",
+          "start": 0.46,
+          "end": 0.72
+        },
+        {
+          "word": "forma",
+          "start": 0.72,
+          "end": 1.14
+        },
+        {
+          "word": "que",
+          "start": 1.14,
+          "end": 1.46
+        },
+        {
+          "word": "nunca",
+          "start": 1.46,
+          "end": 1.84
+        },
+        {
+          "word": "corta.",
+          "start": 1.84,
+          "end": 2.5
+        },
+        {
+          "word": "Esta",
+          "start": 2.92,
+          "end": 3.16
+        },
+        {
+          "word": "habilidad",
+          "start": 3.16,
+          "end": 3.56
+        },
+        {
+          "word": "es",
+          "start": 3.56,
+          "end": 3.94
+        },
+        {
+          "word": "ideal",
+          "start": 3.94,
+          "end": 4.26
+        },
+        {
+          "word": "para",
+          "start": 4.26,
+          "end": 4.56
+        },
+        {
+          "word": "demos",
+          "start": 4.56,
+          "end": 4.88
+        },
+        {
+          "word": "de",
+          "start": 4.88,
+          "end": 5.1
+        },
+        {
+          "word": "software",
+          "start": 5.1,
+          "end": 5.46
+        },
+        {
+          "word": "y",
+          "start": 5.46,
+          "end": 5.68
+        },
+        {
+          "word": "lanzamientos",
+          "start": 5.68,
+          "end": 6.26
+        },
+        {
+          "word": "sin",
+          "start": 6.26,
+          "end": 6.58
+        },
+        {
+          "word": "cortes",
+          "start": 6.58,
+          "end": 7.06
+        },
+        {
+          "word": "duros.",
+          "start": 7.06,
+          "end": 7.44
+        },
+        {
+          "word": "Cuando",
+          "start": 7.78,
+          "end": 8.02
+        },
+        {
+          "word": "un",
+          "start": 8.02,
+          "end": 8.18
+        },
+        {
+          "word": "video",
+          "start": 8.18,
+          "end": 8.42
+        },
+        {
+          "word": "salta",
+          "start": 8.42,
+          "end": 8.86
+        },
+        {
+          "word": "entre",
+          "start": 8.86,
+          "end": 9.06
+        },
+        {
+          "word": "tarjetas",
+          "start": 9.06,
+          "end": 9.58
+        },
+        {
+          "word": "sueltas,",
+          "start": 9.58,
+          "end": 10.0
+        },
+        {
+          "word": "el",
+          "start": 10.32,
+          "end": 10.42
+        },
+        {
+          "word": "lojo",
+          "start": 10.42,
+          "end": 10.68
+        },
+        {
+          "word": "pierde",
+          "start": 10.68,
+          "end": 11.18
+        },
+        {
+          "word": "el",
+          "start": 11.18,
+          "end": 11.34
+        },
+        {
+          "word": "hilo.",
+          "start": 11.34,
+          "end": 11.56
+        },
+        {
+          "word": "Por",
+          "start": 12.0,
+          "end": 12.2
+        },
+        {
+          "word": "eso,",
+          "start": 12.2,
+          "end": 12.4
+        },
+        {
+          "word": "mirá",
+          "start": 12.58,
+          "end": 12.94
+        },
+        {
+          "word": "como",
+          "start": 12.94,
+          "end": 13.2
+        },
+        {
+          "word": "este",
+          "start": 13.2,
+          "end": 13.48
+        },
+        {
+          "word": "botón",
+          "start": 13.48,
+          "end": 13.84
+        },
+        {
+          "word": "muta",
+          "start": 13.84,
+          "end": 14.4
+        },
+        {
+          "word": "sin",
+          "start": 14.4,
+          "end": 14.62
+        },
+        {
+          "word": "desaparecer.",
+          "start": 14.62,
+          "end": 15.24
+        },
+        {
+          "word": "Al",
+          "start": 15.74,
+          "end": 15.88
+        },
+        {
+          "word": "pressionar",
+          "start": 15.88,
+          "end": 16.22
+        },
+        {
+          "word": "el",
+          "start": 16.22,
+          "end": 16.42
+        },
+        {
+          "word": "cursor,",
+          "start": 16.42,
+          "end": 16.62
+        },
+        {
+          "word": "la",
+          "start": 17.06,
+          "end": 17.14
+        },
+        {
+          "word": "misma",
+          "start": 17.14,
+          "end": 17.52
+        },
+        {
+          "word": "caja",
+          "start": 17.52,
+          "end": 17.96
+        },
+        {
+          "word": "crece",
+          "start": 17.96,
+          "end": 18.5
+        },
+        {
+          "word": "hacia",
+          "start": 18.5,
+          "end": 18.78
+        },
+        {
+          "word": "una",
+          "start": 18.78,
+          "end": 19.08
+        },
+        {
+          "word": "barra",
+          "start": 19.08,
+          "end": 19.42
+        },
+        {
+          "word": "de",
+          "start": 19.42,
+          "end": 19.54
+        },
+        {
+          "word": "comandos,",
+          "start": 19.54,
+          "end": 20.0
+        },
+        {
+          "word": "mientras",
+          "start": 20.24,
+          "end": 20.48
+        },
+        {
+          "word": "el",
+          "start": 20.48,
+          "end": 20.68
+        },
+        {
+          "word": "texto",
+          "start": 20.68,
+          "end": 20.96
+        },
+        {
+          "word": "hace",
+          "start": 20.96,
+          "end": 21.22
+        },
+        {
+          "word": "un",
+          "start": 21.22,
+          "end": 21.4
+        },
+        {
+          "word": "intercambio",
+          "start": 21.4,
+          "end": 22.08
+        },
+        {
+          "word": "con",
+          "start": 22.08,
+          "end": 22.24
+        },
+        {
+          "word": "desenfoque.",
+          "start": 22.24,
+          "end": 22.78
+        },
+        {
+          "word": "Luego,",
+          "start": 23.32,
+          "end": 23.58
+        },
+        {
+          "word": "otro",
+          "start": 23.92,
+          "end": 24.2
+        },
+        {
+          "word": "clic",
+          "start": 24.2,
+          "end": 24.52
+        },
+        {
+          "word": "despliega",
+          "start": 24.52,
+          "end": 25.28
+        },
+        {
+          "word": "el",
+          "start": 25.28,
+          "end": 25.46
+        },
+        {
+          "word": "panel",
+          "start": 25.46,
+          "end": 25.72
+        },
+        {
+          "word": "de",
+          "start": 25.72,
+          "end": 25.92
+        },
+        {
+          "word": "métricas,",
+          "start": 25.92,
+          "end": 26.42
+        },
+        {
+          "word": "igual",
+          "start": 26.7,
+          "end": 26.94
+        },
+        {
+          "word": "que",
+          "start": 26.94,
+          "end": 27.16
+        },
+        {
+          "word": "una",
+          "start": 27.16,
+          "end": 27.36
+        },
+        {
+          "word": "hoja",
+          "start": 27.36,
+          "end": 27.64
+        },
+        {
+          "word": "que",
+          "start": 27.64,
+          "end": 27.8
+        },
+        {
+          "word": "se",
+          "start": 27.8,
+          "end": 28.0
+        },
+        {
+          "word": "abre",
+          "start": 28.0,
+          "end": 28.3
+        },
+        {
+          "word": "sin",
+          "start": 28.3,
+          "end": 28.58
+        },
+        {
+          "word": "cortarse.",
+          "start": 28.58,
+          "end": 29.06
+        }
+      ]
+    },
+    {
+      "id": "scene_02_springs_edge",
+      "startSec": 30.08,
+      "sceneDurationSec": 34.53,
+      "audioDurationSec": 34.08,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.0,
+          "text": "Resortes cerrados y estiramiento elástico.",
+          "words": [
+            {
+              "word": "Resortes",
+              "start": 0.0,
+              "end": 0.92
+            },
+            {
+              "word": "cerrados",
+              "start": 0.92,
+              "end": 1.4
+            },
+            {
+              "word": "y",
+              "start": 1.4,
+              "end": 1.78
+            },
+            {
+              "word": "estiramiento",
+              "start": 1.78,
+              "end": 2.4
+            },
+            {
+              "word": "elástico.",
+              "start": 2.4,
+              "end": 3.0
+            }
+          ]
+        },
+        {
+          "start": 3.66,
+          "end": 7.42,
+          "text": "Para mover cada pieza sin romper el retroceso cuadro por cuadro,",
+          "words": [
+            {
+              "word": "Para",
+              "start": 3.66,
+              "end": 3.92
+            },
+            {
+              "word": "mover",
+              "start": 3.92,
+              "end": 4.18
+            },
+            {
+              "word": "cada",
+              "start": 4.18,
+              "end": 4.54
+            },
+            {
+              "word": "pieza",
+              "start": 4.54,
+              "end": 4.98
+            },
+            {
+              "word": "sin",
+              "start": 4.98,
+              "end": 5.16
+            },
+            {
+              "word": "romper",
+              "start": 5.16,
+              "end": 5.58
+            },
+            {
+              "word": "el",
+              "start": 5.58,
+              "end": 5.78
+            },
+            {
+              "word": "retroceso",
+              "start": 5.78,
+              "end": 6.38
+            },
+            {
+              "word": "cuadro",
+              "start": 6.38,
+              "end": 6.84
+            },
+            {
+              "word": "por",
+              "start": 6.84,
+              "end": 7.0
+            },
+            {
+              "word": "cuadro,",
+              "start": 7.0,
+              "end": 7.42
+            }
+          ]
+        },
+        {
+          "start": 7.76,
+          "end": 10.02,
+          "text": "usamos resortes matemáticos cerrados,",
+          "words": [
+            {
+              "word": "usamos",
+              "start": 7.76,
+              "end": 8.04
+            },
+            {
+              "word": "resortes",
+              "start": 8.04,
+              "end": 8.8
+            },
+            {
+              "word": "matemáticos",
+              "start": 8.8,
+              "end": 9.5
+            },
+            {
+              "word": "cerrados,",
+              "start": 9.5,
+              "end": 10.02
+            }
+          ]
+        },
+        {
+          "start": 10.66,
+          "end": 12.28,
+          "text": "mirar las dos tarjetas arriba.",
+          "words": [
+            {
+              "word": "mirar",
+              "start": 10.66,
+              "end": 11.02
+            },
+            {
+              "word": "las",
+              "start": 11.02,
+              "end": 11.22
+            },
+            {
+              "word": "dos",
+              "start": 11.22,
+              "end": 11.4
+            },
+            {
+              "word": "tarjetas",
+              "start": 11.4,
+              "end": 11.9
+            },
+            {
+              "word": "arriba.",
+              "start": 11.9,
+              "end": 12.28
+            }
+          ]
+        },
+        {
+          "start": 12.88,
+          "end": 18.2,
+          "text": "La superior frena en seco, con amortiguamiento 1, ideal para paneles serios.",
+          "words": [
+            {
+              "word": "La",
+              "start": 12.88,
+              "end": 13.0
+            },
+            {
+              "word": "superior",
+              "start": 13.0,
+              "end": 13.42
+            },
+            {
+              "word": "frena",
+              "start": 13.42,
+              "end": 14.16
+            },
+            {
+              "word": "en",
+              "start": 14.16,
+              "end": 14.3
+            },
+            {
+              "word": "seco,",
+              "start": 14.3,
+              "end": 14.74
+            },
+            {
+              "word": "con",
+              "start": 14.98,
+              "end": 15.18
+            },
+            {
+              "word": "amortiguamiento",
+              "start": 15.18,
+              "end": 15.84
+            },
+            {
+              "word": "1,",
+              "start": 15.84,
+              "end": 16.18
+            },
+            {
+              "word": "ideal",
+              "start": 16.78,
+              "end": 17.06
+            },
+            {
+              "word": "para",
+              "start": 17.06,
+              "end": 17.32
+            },
+            {
+              "word": "paneles",
+              "start": 17.32,
+              "end": 17.88
+            },
+            {
+              "word": "serios.",
+              "start": 17.88,
+              "end": 18.2
+            }
+          ]
+        },
+        {
+          "start": 18.82,
+          "end": 23.74,
+          "text": "La inferior baja a 0.78 y suma un ribote elegante.",
+          "words": [
+            {
+              "word": "La",
+              "start": 18.82,
+              "end": 19.04
+            },
+            {
+              "word": "inferior",
+              "start": 19.04,
+              "end": 19.44
+            },
+            {
+              "word": "baja",
+              "start": 19.44,
+              "end": 20.04
+            },
+            {
+              "word": "a",
+              "start": 20.04,
+              "end": 20.34
+            },
+            {
+              "word": "0",
+              "start": 20.34,
+              "end": 20.58
+            },
+            {
+              "word": ".78",
+              "start": 20.58,
+              "end": 21.36
+            },
+            {
+              "word": "y",
+              "start": 21.36,
+              "end": 22.08
+            },
+            {
+              "word": "suma",
+              "start": 22.08,
+              "end": 22.48
+            },
+            {
+              "word": "un",
+              "start": 22.48,
+              "end": 22.66
+            },
+            {
+              "word": "ribote",
+              "start": 22.66,
+              "end": 23.14
+            },
+            {
+              "word": "elegante.",
+              "start": 23.14,
+              "end": 23.74
+            }
+          ]
+        },
+        {
+          "start": 24.42,
+          "end": 27.82,
+          "text": "Abajo, cuando el cursor toca las pistañas y el interruptor,",
+          "words": [
+            {
+              "word": "Abajo,",
+              "start": 24.42,
+              "end": 24.96
+            },
+            {
+              "word": "cuando",
+              "start": 25.22,
+              "end": 25.4
+            },
+            {
+              "word": "el",
+              "start": 25.4,
+              "end": 25.56
+            },
+            {
+              "word": "cursor",
+              "start": 25.56,
+              "end": 25.78
+            },
+            {
+              "word": "toca",
+              "start": 25.78,
+              "end": 26.16
+            },
+            {
+              "word": "las",
+              "start": 26.16,
+              "end": 26.4
+            },
+            {
+              "word": "pistañas",
+              "start": 26.4,
+              "end": 26.98
+            },
+            {
+              "word": "y",
+              "start": 26.98,
+              "end": 27.12
+            },
+            {
+              "word": "el",
+              "start": 27.12,
+              "end": 27.22
+            },
+            {
+              "word": "interruptor,",
+              "start": 27.22,
+              "end": 27.82
+            }
+          ]
+        },
+        {
+          "start": 27.82,
+          "end": 33.78,
+          "text": "el borde del antero corre más rápido que el trasero y estira la cápsula en pleno vuelo.",
+          "words": [
+            {
+              "word": "el",
+              "start": 27.82,
+              "end": 28.32
+            },
+            {
+              "word": "borde",
+              "start": 28.32,
+              "end": 28.64
+            },
+            {
+              "word": "del",
+              "start": 28.64,
+              "end": 28.88
+            },
+            {
+              "word": "antero",
+              "start": 28.88,
+              "end": 29.32
+            },
+            {
+              "word": "corre",
+              "start": 29.32,
+              "end": 29.6
+            },
+            {
+              "word": "más",
+              "start": 29.6,
+              "end": 30.02
+            },
+            {
+              "word": "rápido",
+              "start": 30.02,
+              "end": 30.52
+            },
+            {
+              "word": "que",
+              "start": 30.52,
+              "end": 30.74
+            },
+            {
+              "word": "el",
+              "start": 30.74,
+              "end": 30.86
+            },
+            {
+              "word": "trasero",
+              "start": 30.86,
+              "end": 31.22
+            },
+            {
+              "word": "y",
+              "start": 31.22,
+              "end": 31.66
+            },
+            {
+              "word": "estira",
+              "start": 31.66,
+              "end": 32.16
+            },
+            {
+              "word": "la",
+              "start": 32.16,
+              "end": 32.34
+            },
+            {
+              "word": "cápsula",
+              "start": 32.34,
+              "end": 32.88
+            },
+            {
+              "word": "en",
+              "start": 32.88,
+              "end": 33.04
+            },
+            {
+              "word": "pleno",
+              "start": 33.04,
+              "end": 33.34
+            },
+            {
+              "word": "vuelo.",
+              "start": 33.34,
+              "end": 33.78
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Resortes",
+          "start": 0.0,
+          "end": 0.92
+        },
+        {
+          "word": "cerrados",
+          "start": 0.92,
+          "end": 1.4
+        },
+        {
+          "word": "y",
+          "start": 1.4,
+          "end": 1.78
+        },
+        {
+          "word": "estiramiento",
+          "start": 1.78,
+          "end": 2.4
+        },
+        {
+          "word": "elástico.",
+          "start": 2.4,
+          "end": 3.0
+        },
+        {
+          "word": "Para",
+          "start": 3.66,
+          "end": 3.92
+        },
+        {
+          "word": "mover",
+          "start": 3.92,
+          "end": 4.18
+        },
+        {
+          "word": "cada",
+          "start": 4.18,
+          "end": 4.54
+        },
+        {
+          "word": "pieza",
+          "start": 4.54,
+          "end": 4.98
+        },
+        {
+          "word": "sin",
+          "start": 4.98,
+          "end": 5.16
+        },
+        {
+          "word": "romper",
+          "start": 5.16,
+          "end": 5.58
+        },
+        {
+          "word": "el",
+          "start": 5.58,
+          "end": 5.78
+        },
+        {
+          "word": "retroceso",
+          "start": 5.78,
+          "end": 6.38
+        },
+        {
+          "word": "cuadro",
+          "start": 6.38,
+          "end": 6.84
+        },
+        {
+          "word": "por",
+          "start": 6.84,
+          "end": 7.0
+        },
+        {
+          "word": "cuadro,",
+          "start": 7.0,
+          "end": 7.42
+        },
+        {
+          "word": "usamos",
+          "start": 7.76,
+          "end": 8.04
+        },
+        {
+          "word": "resortes",
+          "start": 8.04,
+          "end": 8.8
+        },
+        {
+          "word": "matemáticos",
+          "start": 8.8,
+          "end": 9.5
+        },
+        {
+          "word": "cerrados,",
+          "start": 9.5,
+          "end": 10.02
+        },
+        {
+          "word": "mirar",
+          "start": 10.66,
+          "end": 11.02
+        },
+        {
+          "word": "las",
+          "start": 11.02,
+          "end": 11.22
+        },
+        {
+          "word": "dos",
+          "start": 11.22,
+          "end": 11.4
+        },
+        {
+          "word": "tarjetas",
+          "start": 11.4,
+          "end": 11.9
+        },
+        {
+          "word": "arriba.",
+          "start": 11.9,
+          "end": 12.28
+        },
+        {
+          "word": "La",
+          "start": 12.88,
+          "end": 13.0
+        },
+        {
+          "word": "superior",
+          "start": 13.0,
+          "end": 13.42
+        },
+        {
+          "word": "frena",
+          "start": 13.42,
+          "end": 14.16
+        },
+        {
+          "word": "en",
+          "start": 14.16,
+          "end": 14.3
+        },
+        {
+          "word": "seco,",
+          "start": 14.3,
+          "end": 14.74
+        },
+        {
+          "word": "con",
+          "start": 14.98,
+          "end": 15.18
+        },
+        {
+          "word": "amortiguamiento",
+          "start": 15.18,
+          "end": 15.84
+        },
+        {
+          "word": "1,",
+          "start": 15.84,
+          "end": 16.18
+        },
+        {
+          "word": "ideal",
+          "start": 16.78,
+          "end": 17.06
+        },
+        {
+          "word": "para",
+          "start": 17.06,
+          "end": 17.32
+        },
+        {
+          "word": "paneles",
+          "start": 17.32,
+          "end": 17.88
+        },
+        {
+          "word": "serios.",
+          "start": 17.88,
+          "end": 18.2
+        },
+        {
+          "word": "La",
+          "start": 18.82,
+          "end": 19.04
+        },
+        {
+          "word": "inferior",
+          "start": 19.04,
+          "end": 19.44
+        },
+        {
+          "word": "baja",
+          "start": 19.44,
+          "end": 20.04
+        },
+        {
+          "word": "a",
+          "start": 20.04,
+          "end": 20.34
+        },
+        {
+          "word": "0",
+          "start": 20.34,
+          "end": 20.58
+        },
+        {
+          "word": ".78",
+          "start": 20.58,
+          "end": 21.36
+        },
+        {
+          "word": "y",
+          "start": 21.36,
+          "end": 22.08
+        },
+        {
+          "word": "suma",
+          "start": 22.08,
+          "end": 22.48
+        },
+        {
+          "word": "un",
+          "start": 22.48,
+          "end": 22.66
+        },
+        {
+          "word": "ribote",
+          "start": 22.66,
+          "end": 23.14
+        },
+        {
+          "word": "elegante.",
+          "start": 23.14,
+          "end": 23.74
+        },
+        {
+          "word": "Abajo,",
+          "start": 24.42,
+          "end": 24.96
+        },
+        {
+          "word": "cuando",
+          "start": 25.22,
+          "end": 25.4
+        },
+        {
+          "word": "el",
+          "start": 25.4,
+          "end": 25.56
+        },
+        {
+          "word": "cursor",
+          "start": 25.56,
+          "end": 25.78
+        },
+        {
+          "word": "toca",
+          "start": 25.78,
+          "end": 26.16
+        },
+        {
+          "word": "las",
+          "start": 26.16,
+          "end": 26.4
+        },
+        {
+          "word": "pistañas",
+          "start": 26.4,
+          "end": 26.98
+        },
+        {
+          "word": "y",
+          "start": 26.98,
+          "end": 27.12
+        },
+        {
+          "word": "el",
+          "start": 27.12,
+          "end": 27.22
+        },
+        {
+          "word": "interruptor,",
+          "start": 27.22,
+          "end": 27.82
+        },
+        {
+          "word": "el",
+          "start": 27.82,
+          "end": 28.32
+        },
+        {
+          "word": "borde",
+          "start": 28.32,
+          "end": 28.64
+        },
+        {
+          "word": "del",
+          "start": 28.64,
+          "end": 28.88
+        },
+        {
+          "word": "antero",
+          "start": 28.88,
+          "end": 29.32
+        },
+        {
+          "word": "corre",
+          "start": 29.32,
+          "end": 29.6
+        },
+        {
+          "word": "más",
+          "start": 29.6,
+          "end": 30.02
+        },
+        {
+          "word": "rápido",
+          "start": 30.02,
+          "end": 30.52
+        },
+        {
+          "word": "que",
+          "start": 30.52,
+          "end": 30.74
+        },
+        {
+          "word": "el",
+          "start": 30.74,
+          "end": 30.86
+        },
+        {
+          "word": "trasero",
+          "start": 30.86,
+          "end": 31.22
+        },
+        {
+          "word": "y",
+          "start": 31.22,
+          "end": 31.66
+        },
+        {
+          "word": "estira",
+          "start": 31.66,
+          "end": 32.16
+        },
+        {
+          "word": "la",
+          "start": 32.16,
+          "end": 32.34
+        },
+        {
+          "word": "cápsula",
+          "start": 32.34,
+          "end": 32.88
+        },
+        {
+          "word": "en",
+          "start": 32.88,
+          "end": 33.04
+        },
+        {
+          "word": "pleno",
+          "start": 33.04,
+          "end": 33.34
+        },
+        {
+          "word": "vuelo.",
+          "start": 33.34,
+          "end": 33.78
+        }
+      ]
+    },
+    {
+      "id": "scene_03_cursor_odometer",
+      "startSec": 64.61,
+      "sceneDurationSec": 29.09,
+      "audioDurationSec": 28.64,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.4,
+          "text": "Cursor físico, estela y odómetro sin saltos.",
+          "words": [
+            {
+              "word": "Cursor",
+              "start": 0.0,
+              "end": 0.58
+            },
+            {
+              "word": "físico,",
+              "start": 0.58,
+              "end": 1.18
+            },
+            {
+              "word": "estela",
+              "start": 1.42,
+              "end": 1.86
+            },
+            {
+              "word": "y",
+              "start": 1.86,
+              "end": 2.18
+            },
+            {
+              "word": "odómetro",
+              "start": 2.18,
+              "end": 2.62
+            },
+            {
+              "word": "sin",
+              "start": 2.62,
+              "end": 2.88
+            },
+            {
+              "word": "saltos.",
+              "start": 2.88,
+              "end": 3.4
+            }
+          ]
+        },
+        {
+          "start": 3.94,
+          "end": 7.22,
+          "text": "Finalmente, aquí el cursor provoca cada acción en la consola.",
+          "words": [
+            {
+              "word": "Finalmente,",
+              "start": 3.94,
+              "end": 4.54
+            },
+            {
+              "word": "aquí",
+              "start": 4.68,
+              "end": 4.98
+            },
+            {
+              "word": "el",
+              "start": 4.98,
+              "end": 5.14
+            },
+            {
+              "word": "cursor",
+              "start": 5.14,
+              "end": 5.4
+            },
+            {
+              "word": "provoca",
+              "start": 5.4,
+              "end": 5.84
+            },
+            {
+              "word": "cada",
+              "start": 5.84,
+              "end": 6.24
+            },
+            {
+              "word": "acción",
+              "start": 6.24,
+              "end": 6.56
+            },
+            {
+              "word": "en",
+              "start": 6.56,
+              "end": 6.74
+            },
+            {
+              "word": "la",
+              "start": 6.74,
+              "end": 6.82
+            },
+            {
+              "word": "consola.",
+              "start": 6.82,
+              "end": 7.22
+            }
+          ]
+        },
+        {
+          "start": 7.82,
+          "end": 13.1,
+          "text": "A la acelerar hacia el control deslizante, se inclina con la velocidad y deja una estela exacta en pantalla.",
+          "words": [
+            {
+              "word": "A",
+              "start": 7.82,
+              "end": 7.9
+            },
+            {
+              "word": "la",
+              "start": 7.9,
+              "end": 7.98
+            },
+            {
+              "word": "acelerar",
+              "start": 7.98,
+              "end": 8.38
+            },
+            {
+              "word": "hacia",
+              "start": 8.38,
+              "end": 8.58
+            },
+            {
+              "word": "el",
+              "start": 8.58,
+              "end": 8.7
+            },
+            {
+              "word": "control",
+              "start": 8.7,
+              "end": 8.96
+            },
+            {
+              "word": "deslizante,",
+              "start": 8.96,
+              "end": 9.56
+            },
+            {
+              "word": "se",
+              "start": 9.8,
+              "end": 9.84
+            },
+            {
+              "word": "inclina",
+              "start": 9.84,
+              "end": 10.3
+            },
+            {
+              "word": "con",
+              "start": 10.3,
+              "end": 10.46
+            },
+            {
+              "word": "la",
+              "start": 10.46,
+              "end": 10.58
+            },
+            {
+              "word": "velocidad",
+              "start": 10.58,
+              "end": 10.8
+            },
+            {
+              "word": "y",
+              "start": 10.8,
+              "end": 11.28
+            },
+            {
+              "word": "deja",
+              "start": 11.28,
+              "end": 11.52
+            },
+            {
+              "word": "una",
+              "start": 11.52,
+              "end": 11.76
+            },
+            {
+              "word": "estela",
+              "start": 11.76,
+              "end": 12.06
+            },
+            {
+              "word": "exacta",
+              "start": 12.06,
+              "end": 12.64
+            },
+            {
+              "word": "en",
+              "start": 12.64,
+              "end": 12.72
+            },
+            {
+              "word": "pantalla.",
+              "start": 12.72,
+              "end": 13.1
+            }
+          ]
+        },
+        {
+          "start": 13.68,
+          "end": 22.3,
+          "text": "Cuando presiona y arrastra hacia la derecha, los dígitos de odómetro giran columna por columna con recorte vertical de CSS sin temblores horizontales.",
+          "words": [
+            {
+              "word": "Cuando",
+              "start": 13.68,
+              "end": 13.94
+            },
+            {
+              "word": "presiona",
+              "start": 13.94,
+              "end": 14.36
+            },
+            {
+              "word": "y",
+              "start": 14.36,
+              "end": 14.6
+            },
+            {
+              "word": "arrastra",
+              "start": 14.6,
+              "end": 14.98
+            },
+            {
+              "word": "hacia",
+              "start": 14.98,
+              "end": 15.18
+            },
+            {
+              "word": "la",
+              "start": 15.18,
+              "end": 15.3
+            },
+            {
+              "word": "derecha,",
+              "start": 15.3,
+              "end": 15.64
+            },
+            {
+              "word": "los",
+              "start": 15.92,
+              "end": 16.06
+            },
+            {
+              "word": "dígitos",
+              "start": 16.06,
+              "end": 16.4
+            },
+            {
+              "word": "de",
+              "start": 16.4,
+              "end": 16.56
+            },
+            {
+              "word": "odómetro",
+              "start": 16.56,
+              "end": 16.96
+            },
+            {
+              "word": "giran",
+              "start": 16.96,
+              "end": 17.36
+            },
+            {
+              "word": "columna",
+              "start": 17.36,
+              "end": 18.02
+            },
+            {
+              "word": "por",
+              "start": 18.02,
+              "end": 18.22
+            },
+            {
+              "word": "columna",
+              "start": 18.22,
+              "end": 18.7
+            },
+            {
+              "word": "con",
+              "start": 18.7,
+              "end": 18.9
+            },
+            {
+              "word": "recorte",
+              "start": 18.9,
+              "end": 19.32
+            },
+            {
+              "word": "vertical",
+              "start": 19.32,
+              "end": 19.86
+            },
+            {
+              "word": "de",
+              "start": 19.86,
+              "end": 20.08
+            },
+            {
+              "word": "CSS",
+              "start": 20.08,
+              "end": 20.38
+            },
+            {
+              "word": "sin",
+              "start": 20.38,
+              "end": 21.16
+            },
+            {
+              "word": "temblores",
+              "start": 21.16,
+              "end": 21.66
+            },
+            {
+              "word": "horizontales.",
+              "start": 21.66,
+              "end": 22.3
+            }
+          ]
+        },
+        {
+          "start": 22.8,
+          "end": 28.2,
+          "text": "A la ser clica en publicar, el botón muta a confirmación activa y la escena descansa en calma.",
+          "words": [
+            {
+              "word": "A",
+              "start": 22.8,
+              "end": 22.98
+            },
+            {
+              "word": "la",
+              "start": 22.98,
+              "end": 23.08
+            },
+            {
+              "word": "ser",
+              "start": 23.08,
+              "end": 23.22
+            },
+            {
+              "word": "clica",
+              "start": 23.22,
+              "end": 23.5
+            },
+            {
+              "word": "en",
+              "start": 23.5,
+              "end": 23.64
+            },
+            {
+              "word": "publicar,",
+              "start": 23.64,
+              "end": 24.08
+            },
+            {
+              "word": "el",
+              "start": 24.34,
+              "end": 24.42
+            },
+            {
+              "word": "botón",
+              "start": 24.42,
+              "end": 24.74
+            },
+            {
+              "word": "muta",
+              "start": 24.74,
+              "end": 25.22
+            },
+            {
+              "word": "a",
+              "start": 25.22,
+              "end": 25.36
+            },
+            {
+              "word": "confirmación",
+              "start": 25.36,
+              "end": 25.88
+            },
+            {
+              "word": "activa",
+              "start": 25.88,
+              "end": 26.42
+            },
+            {
+              "word": "y",
+              "start": 26.42,
+              "end": 26.64
+            },
+            {
+              "word": "la",
+              "start": 26.64,
+              "end": 26.76
+            },
+            {
+              "word": "escena",
+              "start": 26.76,
+              "end": 27.1
+            },
+            {
+              "word": "descansa",
+              "start": 27.1,
+              "end": 27.72
+            },
+            {
+              "word": "en",
+              "start": 27.72,
+              "end": 27.9
+            },
+            {
+              "word": "calma.",
+              "start": 27.9,
+              "end": 28.2
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Cursor",
+          "start": 0.0,
+          "end": 0.58
+        },
+        {
+          "word": "físico,",
+          "start": 0.58,
+          "end": 1.18
+        },
+        {
+          "word": "estela",
+          "start": 1.42,
+          "end": 1.86
+        },
+        {
+          "word": "y",
+          "start": 1.86,
+          "end": 2.18
+        },
+        {
+          "word": "odómetro",
+          "start": 2.18,
+          "end": 2.62
+        },
+        {
+          "word": "sin",
+          "start": 2.62,
+          "end": 2.88
+        },
+        {
+          "word": "saltos.",
+          "start": 2.88,
+          "end": 3.4
+        },
+        {
+          "word": "Finalmente,",
+          "start": 3.94,
+          "end": 4.54
+        },
+        {
+          "word": "aquí",
+          "start": 4.68,
+          "end": 4.98
+        },
+        {
+          "word": "el",
+          "start": 4.98,
+          "end": 5.14
+        },
+        {
+          "word": "cursor",
+          "start": 5.14,
+          "end": 5.4
+        },
+        {
+          "word": "provoca",
+          "start": 5.4,
+          "end": 5.84
+        },
+        {
+          "word": "cada",
+          "start": 5.84,
+          "end": 6.24
+        },
+        {
+          "word": "acción",
+          "start": 6.24,
+          "end": 6.56
+        },
+        {
+          "word": "en",
+          "start": 6.56,
+          "end": 6.74
+        },
+        {
+          "word": "la",
+          "start": 6.74,
+          "end": 6.82
+        },
+        {
+          "word": "consola.",
+          "start": 6.82,
+          "end": 7.22
+        },
+        {
+          "word": "A",
+          "start": 7.82,
+          "end": 7.9
+        },
+        {
+          "word": "la",
+          "start": 7.9,
+          "end": 7.98
+        },
+        {
+          "word": "acelerar",
+          "start": 7.98,
+          "end": 8.38
+        },
+        {
+          "word": "hacia",
+          "start": 8.38,
+          "end": 8.58
+        },
+        {
+          "word": "el",
+          "start": 8.58,
+          "end": 8.7
+        },
+        {
+          "word": "control",
+          "start": 8.7,
+          "end": 8.96
+        },
+        {
+          "word": "deslizante,",
+          "start": 8.96,
+          "end": 9.56
+        },
+        {
+          "word": "se",
+          "start": 9.8,
+          "end": 9.84
+        },
+        {
+          "word": "inclina",
+          "start": 9.84,
+          "end": 10.3
+        },
+        {
+          "word": "con",
+          "start": 10.3,
+          "end": 10.46
+        },
+        {
+          "word": "la",
+          "start": 10.46,
+          "end": 10.58
+        },
+        {
+          "word": "velocidad",
+          "start": 10.58,
+          "end": 10.8
+        },
+        {
+          "word": "y",
+          "start": 10.8,
+          "end": 11.28
+        },
+        {
+          "word": "deja",
+          "start": 11.28,
+          "end": 11.52
+        },
+        {
+          "word": "una",
+          "start": 11.52,
+          "end": 11.76
+        },
+        {
+          "word": "estela",
+          "start": 11.76,
+          "end": 12.06
+        },
+        {
+          "word": "exacta",
+          "start": 12.06,
+          "end": 12.64
+        },
+        {
+          "word": "en",
+          "start": 12.64,
+          "end": 12.72
+        },
+        {
+          "word": "pantalla.",
+          "start": 12.72,
+          "end": 13.1
+        },
+        {
+          "word": "Cuando",
+          "start": 13.68,
+          "end": 13.94
+        },
+        {
+          "word": "presiona",
+          "start": 13.94,
+          "end": 14.36
+        },
+        {
+          "word": "y",
+          "start": 14.36,
+          "end": 14.6
+        },
+        {
+          "word": "arrastra",
+          "start": 14.6,
+          "end": 14.98
+        },
+        {
+          "word": "hacia",
+          "start": 14.98,
+          "end": 15.18
+        },
+        {
+          "word": "la",
+          "start": 15.18,
+          "end": 15.3
+        },
+        {
+          "word": "derecha,",
+          "start": 15.3,
+          "end": 15.64
+        },
+        {
+          "word": "los",
+          "start": 15.92,
+          "end": 16.06
+        },
+        {
+          "word": "dígitos",
+          "start": 16.06,
+          "end": 16.4
+        },
+        {
+          "word": "de",
+          "start": 16.4,
+          "end": 16.56
+        },
+        {
+          "word": "odómetro",
+          "start": 16.56,
+          "end": 16.96
+        },
+        {
+          "word": "giran",
+          "start": 16.96,
+          "end": 17.36
+        },
+        {
+          "word": "columna",
+          "start": 17.36,
+          "end": 18.02
+        },
+        {
+          "word": "por",
+          "start": 18.02,
+          "end": 18.22
+        },
+        {
+          "word": "columna",
+          "start": 18.22,
+          "end": 18.7
+        },
+        {
+          "word": "con",
+          "start": 18.7,
+          "end": 18.9
+        },
+        {
+          "word": "recorte",
+          "start": 18.9,
+          "end": 19.32
+        },
+        {
+          "word": "vertical",
+          "start": 19.32,
+          "end": 19.86
+        },
+        {
+          "word": "de",
+          "start": 19.86,
+          "end": 20.08
+        },
+        {
+          "word": "CSS",
+          "start": 20.08,
+          "end": 20.38
+        },
+        {
+          "word": "sin",
+          "start": 20.38,
+          "end": 21.16
+        },
+        {
+          "word": "temblores",
+          "start": 21.16,
+          "end": 21.66
+        },
+        {
+          "word": "horizontales.",
+          "start": 21.66,
+          "end": 22.3
+        },
+        {
+          "word": "A",
+          "start": 22.8,
+          "end": 22.98
+        },
+        {
+          "word": "la",
+          "start": 22.98,
+          "end": 23.08
+        },
+        {
+          "word": "ser",
+          "start": 23.08,
+          "end": 23.22
+        },
+        {
+          "word": "clica",
+          "start": 23.22,
+          "end": 23.5
+        },
+        {
+          "word": "en",
+          "start": 23.5,
+          "end": 23.64
+        },
+        {
+          "word": "publicar,",
+          "start": 23.64,
+          "end": 24.08
+        },
+        {
+          "word": "el",
+          "start": 24.34,
+          "end": 24.42
+        },
+        {
+          "word": "botón",
+          "start": 24.42,
+          "end": 24.74
+        },
+        {
+          "word": "muta",
+          "start": 24.74,
+          "end": 25.22
+        },
+        {
+          "word": "a",
+          "start": 25.22,
+          "end": 25.36
+        },
+        {
+          "word": "confirmación",
+          "start": 25.36,
+          "end": 25.88
+        },
+        {
+          "word": "activa",
+          "start": 25.88,
+          "end": 26.42
+        },
+        {
+          "word": "y",
+          "start": 26.42,
+          "end": 26.64
+        },
+        {
+          "word": "la",
+          "start": 26.64,
+          "end": 26.76
+        },
+        {
+          "word": "escena",
+          "start": 26.76,
+          "end": 27.1
+        },
+        {
+          "word": "descansa",
+          "start": 27.1,
+          "end": 27.72
+        },
+        {
+          "word": "en",
+          "start": 27.72,
+          "end": 27.9
+        },
+        {
+          "word": "calma.",
+          "start": 27.9,
+          "end": 28.2
+        }
+      ]
+    }
+  ]
+}

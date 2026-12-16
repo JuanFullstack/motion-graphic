@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s2-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(167,139,250,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px; z-index:20;
+    }
+    #root #s2-stage {
+      position:absolute; top:96px; left:84px; right:84px; bottom:36px; border-radius:26px;
+      overflow:hidden; border:3px solid #334155; background:#020617;
+    }
+    #root #s2-card {
+      position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+    }
+    #root .s2-t { font-family:"Archivo Black",sans-serif; font-size:58px; color:#ffffff; }
+    #root .s2-s { font-family:"Space Mono",monospace; font-size:22px; color:#ffffff; }
+  </style>
+  <div id="root" data-composition-id="scene_02_transitions_shaders" data-width="1280" data-height="720" data-duration="20.17">
+    <div class="s2-top">
+      <span style="color:#c4b5fd;font-weight:700;">TRANSICIONES DEL REGISTRO EN VIVO</span>
+      <span id="s2-nm" style="color:#fbbf24;">transición: BARRIDO DEGRADADO</span>
+    </div>
+    <div id="s2-stage">
+      <div id="s2-card" style="background:linear-gradient(135deg,#1e3a8a,#1d4ed8);">
+        <div id="s2-title" class="s2-t">BARRIDO DEGRADADO</div>
+        <div id="s2-sub" class="s2-s">@registry/wipe-gradient</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 20.17;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tWipe = /* @SYNC: "barrido degradado" */ 13.14;
+    const tIris = /* @SYNC: "apertura circular" */ 14.94;
+    const tCurt = /* @SYNC: "cortina dividida" */ 16.74;
+
+    const card = q("#s2-card"), titleEl = q("#s2-title"), subEl = q("#s2-sub"), nm = q("#s2-nm");
+    const st = { b: 0, c: 0 };
+    function render() {
+      if (st.c > 0.05) {
+        card.style.background = "linear-gradient(135deg,#064e3b,#047857)";
+        card.style.clipPath = `inset(0 ${((1 - st.c) * 50).toFixed(1)}% 0 ${((1 - st.c) * 50).toFixed(1)}%)`;
+        titleEl.textContent = "CORTINA DIVIDIDA";
+        subEl.textContent = "@registry/split-curtain";
+      } else if (st.b > 0.05) {
+        card.style.background = "linear-gradient(135deg,#581c87,#9d174d)";
+        card.style.clipPath = `circle(${(st.b * 85).toFixed(1)}% at 50% 50%)`;
+        titleEl.textContent = "APERTURA CIRCULAR";
+        subEl.textContent = "@registry/iris-reveal";
+      } else {
+        card.style.background = "linear-gradient(135deg,#1e3a8a,#1d4ed8)";
+        card.style.clipPath = "none";
+        titleEl.textContent = "BARRIDO DEGRADADO";
+        subEl.textContent = "@registry/wipe-gradient";
+      }
+    }
+    render();
+    tl.to(st, { b: 1, duration: 1.4, ease: "power3.inOut", onUpdate: render, onStart: () => { nm.textContent = "transición: APERTURA CIRCULAR"; } }, tIris);
+    tl.to(st, { c: 1, duration: 1.4, ease: "power3.inOut", onUpdate: render, onStart: () => { nm.textContent = "transición: CORTINA DIVIDIDA"; } }, tCurt);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_02_transitions_shaders"] = tl;
+  </script>
+</template>

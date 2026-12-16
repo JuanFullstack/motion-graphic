@@ -1,0 +1,19 @@
+=== scene_01_split_monotony (dur=29.6s) ===
+  [  0.00s ->   9.86s] Comparativa en vivo contra la monotonía visual, esta habilidad es ideal para evitar que un video largo se vuelva aburrido repitiendo siempre la misma animación.
+  [ 10.42s ->  20.30s] Mirar la pantalla partida en vivo. A la izquierda, cada bloque entra con el mismo fundido idéntico una y otra vez, disparando alertas rojas de repetición.
+  [ 20.90s ->  29.08s] A la derecha, la versión ahoritada alterna barridos laterales, acercamientos limpios y aperturas por máscara para mantener la atención.
+
+=== scene_02_tone_matrix (dur=23.52s) ===
+  [  0.00s ->   2.82s] Matriz de tono para elegir energía y curvas.
+  [  3.42s ->   5.26s] Para no elegir transiciones al azar,
+  [  5.56s ->   9.96s] el sistema usa una matriz de tono que cruza energía visual con formalidad.
+  [ 10.38s ->  14.22s] Observa cómo la mira se desplaza por los cuatro cuadrantes en tiempo real.
+  [ 14.84s ->  18.08s] En proyectos académicos usa curvas serenas y limpias,
+  [ 18.54s ->  23.02s] mientras en lanzamientos de producto sube la energía con golpes rápidos y elásticos.
+
+=== scene_03_breakdown_rhythm (dur=23.08s) ===
+  [  0.00s ->   3.06s] Rhythmo variable medido desde videos de referencia.
+  [  3.72s ->   9.56s] Finalmente, un video profesional nunca corta cada tres segundos exactos como un reloj mecánico.
+  [ 10.12s ->  13.94s] Mira el analizador de ritmo midiendo planos reales de referencia.
+  [ 14.62s ->  19.00s] Combina tomas rápidas de impacto con pausa samples para explicar ideas clave,
+  [ 19.40s ->  22.70s] creando una cadencia viva y atrapante de principio a fin.

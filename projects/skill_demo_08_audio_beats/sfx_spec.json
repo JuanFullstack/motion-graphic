@@ -1,0 +1,14 @@
+{
+  "sounds": [
+    {
+      "name": "beat_kick",
+      "want": "a soft low thump",
+      "lufs": -15
+    },
+    {
+      "name": "beat_cut",
+      "want": "a crisp mechanical key tap",
+      "lufs": -16
+    }
+  ]
+}

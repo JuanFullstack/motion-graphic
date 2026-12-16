@@ -1,0 +1,1928 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_remotion_port",
+      "startSec": 0.15,
+      "sceneDurationSec": 27.73,
+      "audioDurationSec": 27.28,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.34,
+          "text": "Migración directa de código externo a línea de tiempo.",
+          "words": [
+            {
+              "word": "Migración",
+              "start": 0.0,
+              "end": 0.76
+            },
+            {
+              "word": "directa",
+              "start": 0.76,
+              "end": 1.28
+            },
+            {
+              "word": "de",
+              "start": 1.28,
+              "end": 1.42
+            },
+            {
+              "word": "código",
+              "start": 1.42,
+              "end": 1.66
+            },
+            {
+              "word": "externo",
+              "start": 1.66,
+              "end": 2.3
+            },
+            {
+              "word": "a",
+              "start": 2.3,
+              "end": 2.52
+            },
+            {
+              "word": "línea",
+              "start": 2.52,
+              "end": 2.78
+            },
+            {
+              "word": "de",
+              "start": 2.78,
+              "end": 3.0
+            },
+            {
+              "word": "tiempo.",
+              "start": 3.0,
+              "end": 3.34
+            }
+          ]
+        },
+        {
+          "start": 3.7,
+          "end": 7.6,
+          "text": "Esta habilidad es ideal para atraer animaciones creadas en otras herramientas",
+          "words": [
+            {
+              "word": "Esta",
+              "start": 3.7,
+              "end": 4.04
+            },
+            {
+              "word": "habilidad",
+              "start": 4.04,
+              "end": 4.46
+            },
+            {
+              "word": "es",
+              "start": 4.46,
+              "end": 4.66
+            },
+            {
+              "word": "ideal",
+              "start": 4.66,
+              "end": 5.0
+            },
+            {
+              "word": "para",
+              "start": 5.0,
+              "end": 5.28
+            },
+            {
+              "word": "atraer",
+              "start": 5.28,
+              "end": 5.58
+            },
+            {
+              "word": "animaciones",
+              "start": 5.58,
+              "end": 6.02
+            },
+            {
+              "word": "creadas",
+              "start": 6.02,
+              "end": 6.54
+            },
+            {
+              "word": "en",
+              "start": 6.54,
+              "end": 6.76
+            },
+            {
+              "word": "otras",
+              "start": 6.76,
+              "end": 6.98
+            },
+            {
+              "word": "herramientas",
+              "start": 6.98,
+              "end": 7.6
+            }
+          ]
+        },
+        {
+          "start": 7.6,
+          "end": 10.84,
+          "text": "y unificarlas dentro del estudio sin perder precisión.",
+          "words": [
+            {
+              "word": "y",
+              "start": 7.6,
+              "end": 7.96
+            },
+            {
+              "word": "unificarlas",
+              "start": 7.96,
+              "end": 8.66
+            },
+            {
+              "word": "dentro",
+              "start": 8.66,
+              "end": 9.04
+            },
+            {
+              "word": "del",
+              "start": 9.04,
+              "end": 9.28
+            },
+            {
+              "word": "estudio",
+              "start": 9.28,
+              "end": 9.6
+            },
+            {
+              "word": "sin",
+              "start": 9.6,
+              "end": 9.84
+            },
+            {
+              "word": "perder",
+              "start": 9.84,
+              "end": 10.18
+            },
+            {
+              "word": "precisión.",
+              "start": 10.18,
+              "end": 10.84
+            }
+          ]
+        },
+        {
+          "start": 11.42,
+          "end": 12.9,
+          "text": "Mirar las dos columnas en pantalla.",
+          "words": [
+            {
+              "word": "Mirar",
+              "start": 11.42,
+              "end": 11.68
+            },
+            {
+              "word": "las",
+              "start": 11.68,
+              "end": 11.84
+            },
+            {
+              "word": "dos",
+              "start": 11.84,
+              "end": 12.0
+            },
+            {
+              "word": "columnas",
+              "start": 12.0,
+              "end": 12.4
+            },
+            {
+              "word": "en",
+              "start": 12.4,
+              "end": 12.56
+            },
+            {
+              "word": "pantalla.",
+              "start": 12.56,
+              "end": 12.9
+            }
+          ]
+        },
+        {
+          "start": 13.46,
+          "end": 17.0,
+          "text": "A la izquierda tenemos código de remotion calculando cuadros a mano.",
+          "words": [
+            {
+              "word": "A",
+              "start": 13.46,
+              "end": 13.56
+            },
+            {
+              "word": "la",
+              "start": 13.56,
+              "end": 13.64
+            },
+            {
+              "word": "izquierda",
+              "start": 13.64,
+              "end": 14.1
+            },
+            {
+              "word": "tenemos",
+              "start": 14.1,
+              "end": 14.48
+            },
+            {
+              "word": "código",
+              "start": 14.48,
+              "end": 14.88
+            },
+            {
+              "word": "de",
+              "start": 14.88,
+              "end": 15.1
+            },
+            {
+              "word": "remotion",
+              "start": 15.1,
+              "end": 15.52
+            },
+            {
+              "word": "calculando",
+              "start": 15.52,
+              "end": 16.18
+            },
+            {
+              "word": "cuadros",
+              "start": 16.18,
+              "end": 16.62
+            },
+            {
+              "word": "a",
+              "start": 16.62,
+              "end": 16.76
+            },
+            {
+              "word": "mano.",
+              "start": 16.76,
+              "end": 17.0
+            }
+          ]
+        },
+        {
+          "start": 17.54,
+          "end": 22.48,
+          "text": "Al cruzar a la derecha se traduce limpiamente a una línea de tiempo determinista nativa.",
+          "words": [
+            {
+              "word": "Al",
+              "start": 17.54,
+              "end": 17.7
+            },
+            {
+              "word": "cruzar",
+              "start": 17.7,
+              "end": 18.08
+            },
+            {
+              "word": "a",
+              "start": 18.08,
+              "end": 18.22
+            },
+            {
+              "word": "la",
+              "start": 18.22,
+              "end": 18.32
+            },
+            {
+              "word": "derecha",
+              "start": 18.32,
+              "end": 18.68
+            },
+            {
+              "word": "se",
+              "start": 18.68,
+              "end": 19.0
+            },
+            {
+              "word": "traduce",
+              "start": 19.0,
+              "end": 19.42
+            },
+            {
+              "word": "limpiamente",
+              "start": 19.42,
+              "end": 20.1
+            },
+            {
+              "word": "a",
+              "start": 20.1,
+              "end": 20.34
+            },
+            {
+              "word": "una",
+              "start": 20.34,
+              "end": 20.52
+            },
+            {
+              "word": "línea",
+              "start": 20.52,
+              "end": 20.8
+            },
+            {
+              "word": "de",
+              "start": 20.8,
+              "end": 20.98
+            },
+            {
+              "word": "tiempo",
+              "start": 20.98,
+              "end": 21.32
+            },
+            {
+              "word": "determinista",
+              "start": 21.32,
+              "end": 22.04
+            },
+            {
+              "word": "nativa.",
+              "start": 22.04,
+              "end": 22.48
+            }
+          ]
+        },
+        {
+          "start": 22.98,
+          "end": 26.96,
+          "text": "Mientras la vista inferior comprueba movimiento identico cuadro por cuadro.",
+          "words": [
+            {
+              "word": "Mientras",
+              "start": 22.98,
+              "end": 23.24
+            },
+            {
+              "word": "la",
+              "start": 23.24,
+              "end": 23.42
+            },
+            {
+              "word": "vista",
+              "start": 23.42,
+              "end": 23.64
+            },
+            {
+              "word": "inferior",
+              "start": 23.64,
+              "end": 24.04
+            },
+            {
+              "word": "comprueba",
+              "start": 24.04,
+              "end": 24.74
+            },
+            {
+              "word": "movimiento",
+              "start": 24.74,
+              "end": 25.2
+            },
+            {
+              "word": "identico",
+              "start": 25.2,
+              "end": 25.94
+            },
+            {
+              "word": "cuadro",
+              "start": 25.94,
+              "end": 26.44
+            },
+            {
+              "word": "por",
+              "start": 26.44,
+              "end": 26.6
+            },
+            {
+              "word": "cuadro.",
+              "start": 26.6,
+              "end": 26.96
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Migración",
+          "start": 0.0,
+          "end": 0.76
+        },
+        {
+          "word": "directa",
+          "start": 0.76,
+          "end": 1.28
+        },
+        {
+          "word": "de",
+          "start": 1.28,
+          "end": 1.42
+        },
+        {
+          "word": "código",
+          "start": 1.42,
+          "end": 1.66
+        },
+        {
+          "word": "externo",
+          "start": 1.66,
+          "end": 2.3
+        },
+        {
+          "word": "a",
+          "start": 2.3,
+          "end": 2.52
+        },
+        {
+          "word": "línea",
+          "start": 2.52,
+          "end": 2.78
+        },
+        {
+          "word": "de",
+          "start": 2.78,
+          "end": 3.0
+        },
+        {
+          "word": "tiempo.",
+          "start": 3.0,
+          "end": 3.34
+        },
+        {
+          "word": "Esta",
+          "start": 3.7,
+          "end": 4.04
+        },
+        {
+          "word": "habilidad",
+          "start": 4.04,
+          "end": 4.46
+        },
+        {
+          "word": "es",
+          "start": 4.46,
+          "end": 4.66
+        },
+        {
+          "word": "ideal",
+          "start": 4.66,
+          "end": 5.0
+        },
+        {
+          "word": "para",
+          "start": 5.0,
+          "end": 5.28
+        },
+        {
+          "word": "atraer",
+          "start": 5.28,
+          "end": 5.58
+        },
+        {
+          "word": "animaciones",
+          "start": 5.58,
+          "end": 6.02
+        },
+        {
+          "word": "creadas",
+          "start": 6.02,
+          "end": 6.54
+        },
+        {
+          "word": "en",
+          "start": 6.54,
+          "end": 6.76
+        },
+        {
+          "word": "otras",
+          "start": 6.76,
+          "end": 6.98
+        },
+        {
+          "word": "herramientas",
+          "start": 6.98,
+          "end": 7.6
+        },
+        {
+          "word": "y",
+          "start": 7.6,
+          "end": 7.96
+        },
+        {
+          "word": "unificarlas",
+          "start": 7.96,
+          "end": 8.66
+        },
+        {
+          "word": "dentro",
+          "start": 8.66,
+          "end": 9.04
+        },
+        {
+          "word": "del",
+          "start": 9.04,
+          "end": 9.28
+        },
+        {
+          "word": "estudio",
+          "start": 9.28,
+          "end": 9.6
+        },
+        {
+          "word": "sin",
+          "start": 9.6,
+          "end": 9.84
+        },
+        {
+          "word": "perder",
+          "start": 9.84,
+          "end": 10.18
+        },
+        {
+          "word": "precisión.",
+          "start": 10.18,
+          "end": 10.84
+        },
+        {
+          "word": "Mirar",
+          "start": 11.42,
+          "end": 11.68
+        },
+        {
+          "word": "las",
+          "start": 11.68,
+          "end": 11.84
+        },
+        {
+          "word": "dos",
+          "start": 11.84,
+          "end": 12.0
+        },
+        {
+          "word": "columnas",
+          "start": 12.0,
+          "end": 12.4
+        },
+        {
+          "word": "en",
+          "start": 12.4,
+          "end": 12.56
+        },
+        {
+          "word": "pantalla.",
+          "start": 12.56,
+          "end": 12.9
+        },
+        {
+          "word": "A",
+          "start": 13.46,
+          "end": 13.56
+        },
+        {
+          "word": "la",
+          "start": 13.56,
+          "end": 13.64
+        },
+        {
+          "word": "izquierda",
+          "start": 13.64,
+          "end": 14.1
+        },
+        {
+          "word": "tenemos",
+          "start": 14.1,
+          "end": 14.48
+        },
+        {
+          "word": "código",
+          "start": 14.48,
+          "end": 14.88
+        },
+        {
+          "word": "de",
+          "start": 14.88,
+          "end": 15.1
+        },
+        {
+          "word": "remotion",
+          "start": 15.1,
+          "end": 15.52
+        },
+        {
+          "word": "calculando",
+          "start": 15.52,
+          "end": 16.18
+        },
+        {
+          "word": "cuadros",
+          "start": 16.18,
+          "end": 16.62
+        },
+        {
+          "word": "a",
+          "start": 16.62,
+          "end": 16.76
+        },
+        {
+          "word": "mano.",
+          "start": 16.76,
+          "end": 17.0
+        },
+        {
+          "word": "Al",
+          "start": 17.54,
+          "end": 17.7
+        },
+        {
+          "word": "cruzar",
+          "start": 17.7,
+          "end": 18.08
+        },
+        {
+          "word": "a",
+          "start": 18.08,
+          "end": 18.22
+        },
+        {
+          "word": "la",
+          "start": 18.22,
+          "end": 18.32
+        },
+        {
+          "word": "derecha",
+          "start": 18.32,
+          "end": 18.68
+        },
+        {
+          "word": "se",
+          "start": 18.68,
+          "end": 19.0
+        },
+        {
+          "word": "traduce",
+          "start": 19.0,
+          "end": 19.42
+        },
+        {
+          "word": "limpiamente",
+          "start": 19.42,
+          "end": 20.1
+        },
+        {
+          "word": "a",
+          "start": 20.1,
+          "end": 20.34
+        },
+        {
+          "word": "una",
+          "start": 20.34,
+          "end": 20.52
+        },
+        {
+          "word": "línea",
+          "start": 20.52,
+          "end": 20.8
+        },
+        {
+          "word": "de",
+          "start": 20.8,
+          "end": 20.98
+        },
+        {
+          "word": "tiempo",
+          "start": 20.98,
+          "end": 21.32
+        },
+        {
+          "word": "determinista",
+          "start": 21.32,
+          "end": 22.04
+        },
+        {
+          "word": "nativa.",
+          "start": 22.04,
+          "end": 22.48
+        },
+        {
+          "word": "Mientras",
+          "start": 22.98,
+          "end": 23.24
+        },
+        {
+          "word": "la",
+          "start": 23.24,
+          "end": 23.42
+        },
+        {
+          "word": "vista",
+          "start": 23.42,
+          "end": 23.64
+        },
+        {
+          "word": "inferior",
+          "start": 23.64,
+          "end": 24.04
+        },
+        {
+          "word": "comprueba",
+          "start": 24.04,
+          "end": 24.74
+        },
+        {
+          "word": "movimiento",
+          "start": 24.74,
+          "end": 25.2
+        },
+        {
+          "word": "identico",
+          "start": 25.2,
+          "end": 25.94
+        },
+        {
+          "word": "cuadro",
+          "start": 25.94,
+          "end": 26.44
+        },
+        {
+          "word": "por",
+          "start": 26.44,
+          "end": 26.6
+        },
+        {
+          "word": "cuadro.",
+          "start": 26.6,
+          "end": 26.96
+        }
+      ]
+    },
+    {
+      "id": "scene_02_figma_keyframes",
+      "startSec": 27.88,
+      "sceneDurationSec": 24.69,
+      "audioDurationSec": 24.24,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.38,
+          "text": "Marcos de Figma convertidos en estados continuos.",
+          "words": [
+            {
+              "word": "Marcos",
+              "start": 0.0,
+              "end": 0.66
+            },
+            {
+              "word": "de",
+              "start": 0.66,
+              "end": 0.82
+            },
+            {
+              "word": "Figma",
+              "start": 0.82,
+              "end": 1.16
+            },
+            {
+              "word": "convertidos",
+              "start": 1.16,
+              "end": 1.9
+            },
+            {
+              "word": "en",
+              "start": 1.9,
+              "end": 2.2
+            },
+            {
+              "word": "estados",
+              "start": 2.2,
+              "end": 2.68
+            },
+            {
+              "word": "continuos.",
+              "start": 2.68,
+              "end": 3.38
+            }
+          ]
+        },
+        {
+          "start": 3.84,
+          "end": 5.86,
+          "text": "Al importar un guión gráfico desde Figma,",
+          "words": [
+            {
+              "word": "Al",
+              "start": 3.84,
+              "end": 4.12
+            },
+            {
+              "word": "importar",
+              "start": 4.12,
+              "end": 4.48
+            },
+            {
+              "word": "un",
+              "start": 4.48,
+              "end": 4.64
+            },
+            {
+              "word": "guión",
+              "start": 4.64,
+              "end": 4.84
+            },
+            {
+              "word": "gráfico",
+              "start": 4.84,
+              "end": 5.32
+            },
+            {
+              "word": "desde",
+              "start": 5.32,
+              "end": 5.46
+            },
+            {
+              "word": "Figma,",
+              "start": 5.46,
+              "end": 5.86
+            }
+          ]
+        },
+        {
+          "start": 6.22,
+          "end": 9.9,
+          "text": "el error común es tratar cada marco como una diapositiva quieta.",
+          "words": [
+            {
+              "word": "el",
+              "start": 6.22,
+              "end": 6.34
+            },
+            {
+              "word": "error",
+              "start": 6.34,
+              "end": 6.56
+            },
+            {
+              "word": "común",
+              "start": 6.56,
+              "end": 6.92
+            },
+            {
+              "word": "es",
+              "start": 6.92,
+              "end": 7.3
+            },
+            {
+              "word": "tratar",
+              "start": 7.3,
+              "end": 7.5
+            },
+            {
+              "word": "cada",
+              "start": 7.5,
+              "end": 7.84
+            },
+            {
+              "word": "marco",
+              "start": 7.84,
+              "end": 8.22
+            },
+            {
+              "word": "como",
+              "start": 8.22,
+              "end": 8.44
+            },
+            {
+              "word": "una",
+              "start": 8.44,
+              "end": 8.68
+            },
+            {
+              "word": "diapositiva",
+              "start": 8.68,
+              "end": 9.38
+            },
+            {
+              "word": "quieta.",
+              "start": 9.38,
+              "end": 9.9
+            }
+          ]
+        },
+        {
+          "start": 10.42,
+          "end": 13.86,
+          "text": "Por el contrario, esta habilidad lee tres marcos consecutivos",
+          "words": [
+            {
+              "word": "Por",
+              "start": 10.42,
+              "end": 10.52
+            },
+            {
+              "word": "el",
+              "start": 10.52,
+              "end": 10.64
+            },
+            {
+              "word": "contrario,",
+              "start": 10.64,
+              "end": 11.08
+            },
+            {
+              "word": "esta",
+              "start": 11.42,
+              "end": 11.66
+            },
+            {
+              "word": "habilidad",
+              "start": 11.66,
+              "end": 12.08
+            },
+            {
+              "word": "lee",
+              "start": 12.08,
+              "end": 12.38
+            },
+            {
+              "word": "tres",
+              "start": 12.38,
+              "end": 12.76
+            },
+            {
+              "word": "marcos",
+              "start": 12.76,
+              "end": 13.16
+            },
+            {
+              "word": "consecutivos",
+              "start": 13.16,
+              "end": 13.86
+            }
+          ]
+        },
+        {
+          "start": 13.86,
+          "end": 16.62,
+          "text": "como estados clave de una sola animación.",
+          "words": [
+            {
+              "word": "como",
+              "start": 13.86,
+              "end": 14.14
+            },
+            {
+              "word": "estados",
+              "start": 14.14,
+              "end": 14.64
+            },
+            {
+              "word": "clave",
+              "start": 14.64,
+              "end": 15.04
+            },
+            {
+              "word": "de",
+              "start": 15.04,
+              "end": 15.28
+            },
+            {
+              "word": "una",
+              "start": 15.28,
+              "end": 15.64
+            },
+            {
+              "word": "sola",
+              "start": 15.64,
+              "end": 16.0
+            },
+            {
+              "word": "animación.",
+              "start": 16.0,
+              "end": 16.62
+            }
+          ]
+        },
+        {
+          "start": 17.18,
+          "end": 19.66,
+          "text": "Observa como el diseño A, el diseño B",
+          "words": [
+            {
+              "word": "Observa",
+              "start": 17.18,
+              "end": 17.7
+            },
+            {
+              "word": "como",
+              "start": 17.7,
+              "end": 17.9
+            },
+            {
+              "word": "el",
+              "start": 17.9,
+              "end": 18.02
+            },
+            {
+              "word": "diseño",
+              "start": 18.02,
+              "end": 18.34
+            },
+            {
+              "word": "A,",
+              "start": 18.34,
+              "end": 18.58
+            },
+            {
+              "word": "el",
+              "start": 19.0,
+              "end": 19.1
+            },
+            {
+              "word": "diseño",
+              "start": 19.1,
+              "end": 19.44
+            },
+            {
+              "word": "B",
+              "start": 19.44,
+              "end": 19.66
+            }
+          ]
+        },
+        {
+          "start": 19.66,
+          "end": 23.96,
+          "text": "y el diseño C se fusionan en un único movimiento continuo.",
+          "words": [
+            {
+              "word": "y",
+              "start": 19.66,
+              "end": 20.08
+            },
+            {
+              "word": "el",
+              "start": 20.08,
+              "end": 20.2
+            },
+            {
+              "word": "diseño",
+              "start": 20.2,
+              "end": 20.54
+            },
+            {
+              "word": "C",
+              "start": 20.54,
+              "end": 20.78
+            },
+            {
+              "word": "se",
+              "start": 20.78,
+              "end": 21.18
+            },
+            {
+              "word": "fusionan",
+              "start": 21.18,
+              "end": 21.84
+            },
+            {
+              "word": "en",
+              "start": 21.84,
+              "end": 22.04
+            },
+            {
+              "word": "un",
+              "start": 22.04,
+              "end": 22.22
+            },
+            {
+              "word": "único",
+              "start": 22.22,
+              "end": 22.74
+            },
+            {
+              "word": "movimiento",
+              "start": 22.74,
+              "end": 23.26
+            },
+            {
+              "word": "continuo.",
+              "start": 23.26,
+              "end": 23.96
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Marcos",
+          "start": 0.0,
+          "end": 0.66
+        },
+        {
+          "word": "de",
+          "start": 0.66,
+          "end": 0.82
+        },
+        {
+          "word": "Figma",
+          "start": 0.82,
+          "end": 1.16
+        },
+        {
+          "word": "convertidos",
+          "start": 1.16,
+          "end": 1.9
+        },
+        {
+          "word": "en",
+          "start": 1.9,
+          "end": 2.2
+        },
+        {
+          "word": "estados",
+          "start": 2.2,
+          "end": 2.68
+        },
+        {
+          "word": "continuos.",
+          "start": 2.68,
+          "end": 3.38
+        },
+        {
+          "word": "Al",
+          "start": 3.84,
+          "end": 4.12
+        },
+        {
+          "word": "importar",
+          "start": 4.12,
+          "end": 4.48
+        },
+        {
+          "word": "un",
+          "start": 4.48,
+          "end": 4.64
+        },
+        {
+          "word": "guión",
+          "start": 4.64,
+          "end": 4.84
+        },
+        {
+          "word": "gráfico",
+          "start": 4.84,
+          "end": 5.32
+        },
+        {
+          "word": "desde",
+          "start": 5.32,
+          "end": 5.46
+        },
+        {
+          "word": "Figma,",
+          "start": 5.46,
+          "end": 5.86
+        },
+        {
+          "word": "el",
+          "start": 6.22,
+          "end": 6.34
+        },
+        {
+          "word": "error",
+          "start": 6.34,
+          "end": 6.56
+        },
+        {
+          "word": "común",
+          "start": 6.56,
+          "end": 6.92
+        },
+        {
+          "word": "es",
+          "start": 6.92,
+          "end": 7.3
+        },
+        {
+          "word": "tratar",
+          "start": 7.3,
+          "end": 7.5
+        },
+        {
+          "word": "cada",
+          "start": 7.5,
+          "end": 7.84
+        },
+        {
+          "word": "marco",
+          "start": 7.84,
+          "end": 8.22
+        },
+        {
+          "word": "como",
+          "start": 8.22,
+          "end": 8.44
+        },
+        {
+          "word": "una",
+          "start": 8.44,
+          "end": 8.68
+        },
+        {
+          "word": "diapositiva",
+          "start": 8.68,
+          "end": 9.38
+        },
+        {
+          "word": "quieta.",
+          "start": 9.38,
+          "end": 9.9
+        },
+        {
+          "word": "Por",
+          "start": 10.42,
+          "end": 10.52
+        },
+        {
+          "word": "el",
+          "start": 10.52,
+          "end": 10.64
+        },
+        {
+          "word": "contrario,",
+          "start": 10.64,
+          "end": 11.08
+        },
+        {
+          "word": "esta",
+          "start": 11.42,
+          "end": 11.66
+        },
+        {
+          "word": "habilidad",
+          "start": 11.66,
+          "end": 12.08
+        },
+        {
+          "word": "lee",
+          "start": 12.08,
+          "end": 12.38
+        },
+        {
+          "word": "tres",
+          "start": 12.38,
+          "end": 12.76
+        },
+        {
+          "word": "marcos",
+          "start": 12.76,
+          "end": 13.16
+        },
+        {
+          "word": "consecutivos",
+          "start": 13.16,
+          "end": 13.86
+        },
+        {
+          "word": "como",
+          "start": 13.86,
+          "end": 14.14
+        },
+        {
+          "word": "estados",
+          "start": 14.14,
+          "end": 14.64
+        },
+        {
+          "word": "clave",
+          "start": 14.64,
+          "end": 15.04
+        },
+        {
+          "word": "de",
+          "start": 15.04,
+          "end": 15.28
+        },
+        {
+          "word": "una",
+          "start": 15.28,
+          "end": 15.64
+        },
+        {
+          "word": "sola",
+          "start": 15.64,
+          "end": 16.0
+        },
+        {
+          "word": "animación.",
+          "start": 16.0,
+          "end": 16.62
+        },
+        {
+          "word": "Observa",
+          "start": 17.18,
+          "end": 17.7
+        },
+        {
+          "word": "como",
+          "start": 17.7,
+          "end": 17.9
+        },
+        {
+          "word": "el",
+          "start": 17.9,
+          "end": 18.02
+        },
+        {
+          "word": "diseño",
+          "start": 18.02,
+          "end": 18.34
+        },
+        {
+          "word": "A,",
+          "start": 18.34,
+          "end": 18.58
+        },
+        {
+          "word": "el",
+          "start": 19.0,
+          "end": 19.1
+        },
+        {
+          "word": "diseño",
+          "start": 19.1,
+          "end": 19.44
+        },
+        {
+          "word": "B",
+          "start": 19.44,
+          "end": 19.66
+        },
+        {
+          "word": "y",
+          "start": 19.66,
+          "end": 20.08
+        },
+        {
+          "word": "el",
+          "start": 20.08,
+          "end": 20.2
+        },
+        {
+          "word": "diseño",
+          "start": 20.2,
+          "end": 20.54
+        },
+        {
+          "word": "C",
+          "start": 20.54,
+          "end": 20.78
+        },
+        {
+          "word": "se",
+          "start": 20.78,
+          "end": 21.18
+        },
+        {
+          "word": "fusionan",
+          "start": 21.18,
+          "end": 21.84
+        },
+        {
+          "word": "en",
+          "start": 21.84,
+          "end": 22.04
+        },
+        {
+          "word": "un",
+          "start": 22.04,
+          "end": 22.22
+        },
+        {
+          "word": "único",
+          "start": 22.22,
+          "end": 22.74
+        },
+        {
+          "word": "movimiento",
+          "start": 22.74,
+          "end": 23.26
+        },
+        {
+          "word": "continuo.",
+          "start": 23.26,
+          "end": 23.96
+        }
+      ]
+    },
+    {
+      "id": "scene_03_tokens_sync",
+      "startSec": 52.57,
+      "sceneDurationSec": 17.65,
+      "audioDurationSec": 17.2,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 2.64,
+          "text": "Fichas de marcas sincronizadas desde diseño.",
+          "words": [
+            {
+              "word": "Fichas",
+              "start": 0.0,
+              "end": 0.56
+            },
+            {
+              "word": "de",
+              "start": 0.56,
+              "end": 0.66
+            },
+            {
+              "word": "marcas",
+              "start": 0.66,
+              "end": 0.96
+            },
+            {
+              "word": "sincronizadas",
+              "start": 0.96,
+              "end": 1.68
+            },
+            {
+              "word": "desde",
+              "start": 1.68,
+              "end": 2.04
+            },
+            {
+              "word": "diseño.",
+              "start": 2.04,
+              "end": 2.64
+            }
+          ]
+        },
+        {
+          "start": 3.02,
+          "end": 9.42,
+          "text": "Finalmente los colores, radios y tipografías definidos por el equipo de diseño viajan directo al código final,",
+          "words": [
+            {
+              "word": "Finalmente",
+              "start": 3.02,
+              "end": 3.58
+            },
+            {
+              "word": "los",
+              "start": 3.58,
+              "end": 3.88
+            },
+            {
+              "word": "colores,",
+              "start": 3.88,
+              "end": 4.38
+            },
+            {
+              "word": "radios",
+              "start": 4.68,
+              "end": 5.0
+            },
+            {
+              "word": "y",
+              "start": 5.0,
+              "end": 5.16
+            },
+            {
+              "word": "tipografías",
+              "start": 5.16,
+              "end": 5.72
+            },
+            {
+              "word": "definidos",
+              "start": 5.72,
+              "end": 6.28
+            },
+            {
+              "word": "por",
+              "start": 6.28,
+              "end": 6.48
+            },
+            {
+              "word": "el",
+              "start": 6.48,
+              "end": 6.64
+            },
+            {
+              "word": "equipo",
+              "start": 6.64,
+              "end": 6.82
+            },
+            {
+              "word": "de",
+              "start": 6.82,
+              "end": 7.02
+            },
+            {
+              "word": "diseño",
+              "start": 7.02,
+              "end": 7.48
+            },
+            {
+              "word": "viajan",
+              "start": 7.48,
+              "end": 8.04
+            },
+            {
+              "word": "directo",
+              "start": 8.04,
+              "end": 8.56
+            },
+            {
+              "word": "al",
+              "start": 8.56,
+              "end": 8.68
+            },
+            {
+              "word": "código",
+              "start": 8.68,
+              "end": 8.9
+            },
+            {
+              "word": "final,",
+              "start": 8.9,
+              "end": 9.42
+            }
+          ]
+        },
+        {
+          "start": 9.58,
+          "end": 12.0,
+          "text": "mirar cómo al aplicar las fichas de marca de figma,",
+          "words": [
+            {
+              "word": "mirar",
+              "start": 9.58,
+              "end": 9.92
+            },
+            {
+              "word": "cómo",
+              "start": 9.92,
+              "end": 10.2
+            },
+            {
+              "word": "al",
+              "start": 10.2,
+              "end": 10.36
+            },
+            {
+              "word": "aplicar",
+              "start": 10.36,
+              "end": 10.74
+            },
+            {
+              "word": "las",
+              "start": 10.74,
+              "end": 10.9
+            },
+            {
+              "word": "fichas",
+              "start": 10.9,
+              "end": 11.2
+            },
+            {
+              "word": "de",
+              "start": 11.2,
+              "end": 11.32
+            },
+            {
+              "word": "marca",
+              "start": 11.32,
+              "end": 11.54
+            },
+            {
+              "word": "de",
+              "start": 11.54,
+              "end": 11.7
+            },
+            {
+              "word": "figma,",
+              "start": 11.7,
+              "end": 12.0
+            }
+          ]
+        },
+        {
+          "start": 12.28,
+          "end": 15.3,
+          "text": "la composición adopta la identidad oficial al instante.",
+          "words": [
+            {
+              "word": "la",
+              "start": 12.28,
+              "end": 12.36
+            },
+            {
+              "word": "composición",
+              "start": 12.36,
+              "end": 12.96
+            },
+            {
+              "word": "adopta",
+              "start": 12.96,
+              "end": 13.42
+            },
+            {
+              "word": "la",
+              "start": 13.42,
+              "end": 13.54
+            },
+            {
+              "word": "identidad",
+              "start": 13.54,
+              "end": 14.04
+            },
+            {
+              "word": "oficial",
+              "start": 14.04,
+              "end": 14.46
+            },
+            {
+              "word": "al",
+              "start": 14.46,
+              "end": 14.68
+            },
+            {
+              "word": "instante.",
+              "start": 14.68,
+              "end": 15.3
+            }
+          ]
+        },
+        {
+          "start": 15.72,
+          "end": 16.86,
+          "text": "Cinco piar valores a mano.",
+          "words": [
+            {
+              "word": "Cinco",
+              "start": 15.72,
+              "end": 16.0
+            },
+            {
+              "word": "piar",
+              "start": 16.0,
+              "end": 16.26
+            },
+            {
+              "word": "valores",
+              "start": 16.26,
+              "end": 16.48
+            },
+            {
+              "word": "a",
+              "start": 16.48,
+              "end": 16.66
+            },
+            {
+              "word": "mano.",
+              "start": 16.66,
+              "end": 16.86
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Fichas",
+          "start": 0.0,
+          "end": 0.56
+        },
+        {
+          "word": "de",
+          "start": 0.56,
+          "end": 0.66
+        },
+        {
+          "word": "marcas",
+          "start": 0.66,
+          "end": 0.96
+        },
+        {
+          "word": "sincronizadas",
+          "start": 0.96,
+          "end": 1.68
+        },
+        {
+          "word": "desde",
+          "start": 1.68,
+          "end": 2.04
+        },
+        {
+          "word": "diseño.",
+          "start": 2.04,
+          "end": 2.64
+        },
+        {
+          "word": "Finalmente",
+          "start": 3.02,
+          "end": 3.58
+        },
+        {
+          "word": "los",
+          "start": 3.58,
+          "end": 3.88
+        },
+        {
+          "word": "colores,",
+          "start": 3.88,
+          "end": 4.38
+        },
+        {
+          "word": "radios",
+          "start": 4.68,
+          "end": 5.0
+        },
+        {
+          "word": "y",
+          "start": 5.0,
+          "end": 5.16
+        },
+        {
+          "word": "tipografías",
+          "start": 5.16,
+          "end": 5.72
+        },
+        {
+          "word": "definidos",
+          "start": 5.72,
+          "end": 6.28
+        },
+        {
+          "word": "por",
+          "start": 6.28,
+          "end": 6.48
+        },
+        {
+          "word": "el",
+          "start": 6.48,
+          "end": 6.64
+        },
+        {
+          "word": "equipo",
+          "start": 6.64,
+          "end": 6.82
+        },
+        {
+          "word": "de",
+          "start": 6.82,
+          "end": 7.02
+        },
+        {
+          "word": "diseño",
+          "start": 7.02,
+          "end": 7.48
+        },
+        {
+          "word": "viajan",
+          "start": 7.48,
+          "end": 8.04
+        },
+        {
+          "word": "directo",
+          "start": 8.04,
+          "end": 8.56
+        },
+        {
+          "word": "al",
+          "start": 8.56,
+          "end": 8.68
+        },
+        {
+          "word": "código",
+          "start": 8.68,
+          "end": 8.9
+        },
+        {
+          "word": "final,",
+          "start": 8.9,
+          "end": 9.42
+        },
+        {
+          "word": "mirar",
+          "start": 9.58,
+          "end": 9.92
+        },
+        {
+          "word": "cómo",
+          "start": 9.92,
+          "end": 10.2
+        },
+        {
+          "word": "al",
+          "start": 10.2,
+          "end": 10.36
+        },
+        {
+          "word": "aplicar",
+          "start": 10.36,
+          "end": 10.74
+        },
+        {
+          "word": "las",
+          "start": 10.74,
+          "end": 10.9
+        },
+        {
+          "word": "fichas",
+          "start": 10.9,
+          "end": 11.2
+        },
+        {
+          "word": "de",
+          "start": 11.2,
+          "end": 11.32
+        },
+        {
+          "word": "marca",
+          "start": 11.32,
+          "end": 11.54
+        },
+        {
+          "word": "de",
+          "start": 11.54,
+          "end": 11.7
+        },
+        {
+          "word": "figma,",
+          "start": 11.7,
+          "end": 12.0
+        },
+        {
+          "word": "la",
+          "start": 12.28,
+          "end": 12.36
+        },
+        {
+          "word": "composición",
+          "start": 12.36,
+          "end": 12.96
+        },
+        {
+          "word": "adopta",
+          "start": 12.96,
+          "end": 13.42
+        },
+        {
+          "word": "la",
+          "start": 13.42,
+          "end": 13.54
+        },
+        {
+          "word": "identidad",
+          "start": 13.54,
+          "end": 14.04
+        },
+        {
+          "word": "oficial",
+          "start": 14.04,
+          "end": 14.46
+        },
+        {
+          "word": "al",
+          "start": 14.46,
+          "end": 14.68
+        },
+        {
+          "word": "instante.",
+          "start": 14.68,
+          "end": 15.3
+        },
+        {
+          "word": "Cinco",
+          "start": 15.72,
+          "end": 16.0
+        },
+        {
+          "word": "piar",
+          "start": 16.0,
+          "end": 16.26
+        },
+        {
+          "word": "valores",
+          "start": 16.26,
+          "end": 16.48
+        },
+        {
+          "word": "a",
+          "start": 16.48,
+          "end": 16.66
+        },
+        {
+          "word": "mano.",
+          "start": 16.66,
+          "end": 16.86
+        }
+      ]
+    }
+  ]
+}

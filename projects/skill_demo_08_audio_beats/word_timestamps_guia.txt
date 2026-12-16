@@ -1,0 +1,22 @@
+=== scene_01_fft_bands (dur=28.08s) ===
+  [  0.00s ->   3.12s] Espectro de 16 bandas cuadro por cuadro.
+  [  3.52s ->   7.58s] Esta habilidad es ideal para que gráficos, luces y tipografía
+  [  7.58s ->  10.42s] latan al compás real de una pista musical.
+  [ 11.10s ->  15.24s] El extractor analiza el audio y calcula 16 bandas de FFT
+  [ 15.24s ->  18.46s] más la energía global en cada cuadro exacto.
+  [ 19.02s ->  21.04s] Mirá en vivo como las columnas izquierdas
+  [ 21.04s ->  22.78s] responden a los graves del bombo,
+  [ 23.08s ->  25.52s] mientras las derechas vibran con los platillos agudos.
+  [ 25.92s ->  27.70s] Todo determinista al exportar.
+
+=== scene_02_beatgrid_cuts (dur=23.24s) ===
+  [  0.14s ->   5.24s] Cortes exactos sobre la grilla musical, cuando un video corta fuera del golpe musical,
+  [  5.54s ->  11.92s] pierde impacto al instante, por eso, la grilla de pulsos por minuto calcula la marca exacta de cada compás.
+  [ 12.44s ->  17.02s] Observa el cabezal amarillo, cruzando la línea de tiempo a 128 golpes por minuto.
+  [ 17.52s ->  22.84s] Cada vez que toca un pulso fuerte, el bloque visual cambia de estado con precisión matemática.
+
+=== scene_03_sync_climax (dur=23.04s) ===
+  [  0.00s ->   3.06s] Visualizador completo sincronizado al pulso.
+  [  3.60s ->   9.98s] Finalmente, al unir frecuencias con la grilla de cortes, obtenimos una pieza viva, que respira con la música.
+  [ 10.68s ->  16.12s] Mira cómo el anillo central se expande con cada grave, el suelo de barras reacciona al instante
+  [ 16.12s ->  22.52s] y el contador de compases avanza sin perder un solo cuadro, listo para lanzamientos dinámicos.

@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_24_narracion",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 124,
+  "title": "24 · Conectores Narrativos + Narración TTS y Whisper",
+  "subtitle": "Habilidades: creacion-conectores + narracion_tts · Guion conectado, fonética española y sync palabra a palabra",
+  "category": "Bloque H · Ecosistema y Portabilidad",
+  "description": "Esta habilidad es ideal para redactar guiones claros con contexto y conectores causales, fonética española limpia y sincronización exacta por palabra.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano como locutor de tecnología moderno: ritmo ágil, vibrante, entusiasta y muy claro, marcando pausas breves entre cada demostración visual",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/skill_demo_24_narracion/index.html",
+  "ttsPath": "projects/skill_demo_24_narracion/script.tts",
+  "renderPath": "renders/skill_demo_24_narracion.mp4"
+}

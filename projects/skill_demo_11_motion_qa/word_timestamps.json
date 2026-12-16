@@ -1,0 +1,2061 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_fix_amateur",
+      "startSec": 0.15,
+      "sceneDurationSec": 28.17,
+      "audioDurationSec": 27.72,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 2.66,
+          "text": "Corrección en vivo de fallos visuales a mater.",
+          "words": [
+            {
+              "word": "Corrección",
+              "start": 0.0,
+              "end": 0.72
+            },
+            {
+              "word": "en",
+              "start": 0.72,
+              "end": 0.96
+            },
+            {
+              "word": "vivo",
+              "start": 0.96,
+              "end": 1.16
+            },
+            {
+              "word": "de",
+              "start": 1.16,
+              "end": 1.38
+            },
+            {
+              "word": "fallos",
+              "start": 1.38,
+              "end": 1.84
+            },
+            {
+              "word": "visuales",
+              "start": 1.84,
+              "end": 2.36
+            },
+            {
+              "word": "a",
+              "start": 2.36,
+              "end": 2.44
+            },
+            {
+              "word": "mater.",
+              "start": 2.44,
+              "end": 2.66
+            }
+          ]
+        },
+        {
+          "start": 3.26,
+          "end": 8.62,
+          "text": "Esta habilidad es ideal para revisar cada escena antes de exportar y eliminar errores",
+          "words": [
+            {
+              "word": "Esta",
+              "start": 3.26,
+              "end": 3.9
+            },
+            {
+              "word": "habilidad",
+              "start": 3.9,
+              "end": 4.32
+            },
+            {
+              "word": "es",
+              "start": 4.32,
+              "end": 4.6
+            },
+            {
+              "word": "ideal",
+              "start": 4.6,
+              "end": 4.98
+            },
+            {
+              "word": "para",
+              "start": 4.98,
+              "end": 5.3
+            },
+            {
+              "word": "revisar",
+              "start": 5.3,
+              "end": 5.74
+            },
+            {
+              "word": "cada",
+              "start": 5.74,
+              "end": 6.1
+            },
+            {
+              "word": "escena",
+              "start": 6.1,
+              "end": 6.48
+            },
+            {
+              "word": "antes",
+              "start": 6.48,
+              "end": 6.74
+            },
+            {
+              "word": "de",
+              "start": 6.74,
+              "end": 6.86
+            },
+            {
+              "word": "exportar",
+              "start": 6.86,
+              "end": 7.3
+            },
+            {
+              "word": "y",
+              "start": 7.3,
+              "end": 7.64
+            },
+            {
+              "word": "eliminar",
+              "start": 7.64,
+              "end": 8.14
+            },
+            {
+              "word": "errores",
+              "start": 8.14,
+              "end": 8.62
+            }
+          ]
+        },
+        {
+          "start": 8.62,
+          "end": 9.98,
+          "text": "que delata en un video a mater.",
+          "words": [
+            {
+              "word": "que",
+              "start": 8.62,
+              "end": 8.74
+            },
+            {
+              "word": "delata",
+              "start": 8.74,
+              "end": 9.08
+            },
+            {
+              "word": "en",
+              "start": 9.08,
+              "end": 9.22
+            },
+            {
+              "word": "un",
+              "start": 9.22,
+              "end": 9.3
+            },
+            {
+              "word": "video",
+              "start": 9.3,
+              "end": 9.56
+            },
+            {
+              "word": "a",
+              "start": 9.56,
+              "end": 9.78
+            },
+            {
+              "word": "mater.",
+              "start": 9.78,
+              "end": 9.98
+            }
+          ]
+        },
+        {
+          "start": 10.72,
+          "end": 15.32,
+          "text": "Mira esta tarjeta flotando de ininuta en medio de un mar vacío con letra elegible.",
+          "words": [
+            {
+              "word": "Mira",
+              "start": 10.72,
+              "end": 10.98
+            },
+            {
+              "word": "esta",
+              "start": 10.98,
+              "end": 11.24
+            },
+            {
+              "word": "tarjeta",
+              "start": 11.24,
+              "end": 11.66
+            },
+            {
+              "word": "flotando",
+              "start": 11.66,
+              "end": 12.26
+            },
+            {
+              "word": "de",
+              "start": 12.26,
+              "end": 12.42
+            },
+            {
+              "word": "ininuta",
+              "start": 12.42,
+              "end": 12.94
+            },
+            {
+              "word": "en",
+              "start": 12.94,
+              "end": 13.06
+            },
+            {
+              "word": "medio",
+              "start": 13.06,
+              "end": 13.28
+            },
+            {
+              "word": "de",
+              "start": 13.28,
+              "end": 13.44
+            },
+            {
+              "word": "un",
+              "start": 13.44,
+              "end": 13.56
+            },
+            {
+              "word": "mar",
+              "start": 13.56,
+              "end": 13.74
+            },
+            {
+              "word": "vacío",
+              "start": 13.74,
+              "end": 14.2
+            },
+            {
+              "word": "con",
+              "start": 14.2,
+              "end": 14.46
+            },
+            {
+              "word": "letra",
+              "start": 14.46,
+              "end": 14.76
+            },
+            {
+              "word": "elegible.",
+              "start": 14.76,
+              "end": 15.32
+            }
+          ]
+        },
+        {
+          "start": 16.08,
+          "end": 21.4,
+          "text": "Al activar el control de calidad, el bloque se expande hasta llenar 82% del lienzo.",
+          "words": [
+            {
+              "word": "Al",
+              "start": 16.08,
+              "end": 16.28
+            },
+            {
+              "word": "activar",
+              "start": 16.28,
+              "end": 16.62
+            },
+            {
+              "word": "el",
+              "start": 16.62,
+              "end": 16.76
+            },
+            {
+              "word": "control",
+              "start": 16.76,
+              "end": 17.0
+            },
+            {
+              "word": "de",
+              "start": 17.0,
+              "end": 17.16
+            },
+            {
+              "word": "calidad,",
+              "start": 17.16,
+              "end": 17.48
+            },
+            {
+              "word": "el",
+              "start": 17.84,
+              "end": 17.96
+            },
+            {
+              "word": "bloque",
+              "start": 17.96,
+              "end": 18.18
+            },
+            {
+              "word": "se",
+              "start": 18.18,
+              "end": 18.42
+            },
+            {
+              "word": "expande",
+              "start": 18.42,
+              "end": 18.96
+            },
+            {
+              "word": "hasta",
+              "start": 18.96,
+              "end": 19.14
+            },
+            {
+              "word": "llenar",
+              "start": 19.14,
+              "end": 19.48
+            },
+            {
+              "word": "82",
+              "start": 19.48,
+              "end": 20.04
+            },
+            {
+              "word": "%",
+              "start": 20.04,
+              "end": 20.72
+            },
+            {
+              "word": "del",
+              "start": 20.72,
+              "end": 21.06
+            },
+            {
+              "word": "lienzo.",
+              "start": 21.06,
+              "end": 21.4
+            }
+          ]
+        },
+        {
+          "start": 21.78,
+          "end": 26.46,
+          "text": "La tipografía sube a un tamaño cómodo y el contraste supera el estándar profesional",
+          "words": [
+            {
+              "word": "La",
+              "start": 21.78,
+              "end": 21.96
+            },
+            {
+              "word": "tipografía",
+              "start": 21.96,
+              "end": 22.5
+            },
+            {
+              "word": "sube",
+              "start": 22.5,
+              "end": 22.96
+            },
+            {
+              "word": "a",
+              "start": 22.96,
+              "end": 23.06
+            },
+            {
+              "word": "un",
+              "start": 23.06,
+              "end": 23.16
+            },
+            {
+              "word": "tamaño",
+              "start": 23.16,
+              "end": 23.48
+            },
+            {
+              "word": "cómodo",
+              "start": 23.48,
+              "end": 24.1
+            },
+            {
+              "word": "y",
+              "start": 24.1,
+              "end": 24.26
+            },
+            {
+              "word": "el",
+              "start": 24.26,
+              "end": 24.36
+            },
+            {
+              "word": "contraste",
+              "start": 24.36,
+              "end": 24.96
+            },
+            {
+              "word": "supera",
+              "start": 24.96,
+              "end": 25.38
+            },
+            {
+              "word": "el",
+              "start": 25.38,
+              "end": 25.48
+            },
+            {
+              "word": "estándar",
+              "start": 25.48,
+              "end": 25.98
+            },
+            {
+              "word": "profesional",
+              "start": 25.98,
+              "end": 26.46
+            }
+          ]
+        },
+        {
+          "start": 26.46,
+          "end": 27.28,
+          "text": "al instante.",
+          "words": [
+            {
+              "word": "al",
+              "start": 26.46,
+              "end": 26.66
+            },
+            {
+              "word": "instante.",
+              "start": 26.66,
+              "end": 27.28
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Corrección",
+          "start": 0.0,
+          "end": 0.72
+        },
+        {
+          "word": "en",
+          "start": 0.72,
+          "end": 0.96
+        },
+        {
+          "word": "vivo",
+          "start": 0.96,
+          "end": 1.16
+        },
+        {
+          "word": "de",
+          "start": 1.16,
+          "end": 1.38
+        },
+        {
+          "word": "fallos",
+          "start": 1.38,
+          "end": 1.84
+        },
+        {
+          "word": "visuales",
+          "start": 1.84,
+          "end": 2.36
+        },
+        {
+          "word": "a",
+          "start": 2.36,
+          "end": 2.44
+        },
+        {
+          "word": "mater.",
+          "start": 2.44,
+          "end": 2.66
+        },
+        {
+          "word": "Esta",
+          "start": 3.26,
+          "end": 3.9
+        },
+        {
+          "word": "habilidad",
+          "start": 3.9,
+          "end": 4.32
+        },
+        {
+          "word": "es",
+          "start": 4.32,
+          "end": 4.6
+        },
+        {
+          "word": "ideal",
+          "start": 4.6,
+          "end": 4.98
+        },
+        {
+          "word": "para",
+          "start": 4.98,
+          "end": 5.3
+        },
+        {
+          "word": "revisar",
+          "start": 5.3,
+          "end": 5.74
+        },
+        {
+          "word": "cada",
+          "start": 5.74,
+          "end": 6.1
+        },
+        {
+          "word": "escena",
+          "start": 6.1,
+          "end": 6.48
+        },
+        {
+          "word": "antes",
+          "start": 6.48,
+          "end": 6.74
+        },
+        {
+          "word": "de",
+          "start": 6.74,
+          "end": 6.86
+        },
+        {
+          "word": "exportar",
+          "start": 6.86,
+          "end": 7.3
+        },
+        {
+          "word": "y",
+          "start": 7.3,
+          "end": 7.64
+        },
+        {
+          "word": "eliminar",
+          "start": 7.64,
+          "end": 8.14
+        },
+        {
+          "word": "errores",
+          "start": 8.14,
+          "end": 8.62
+        },
+        {
+          "word": "que",
+          "start": 8.62,
+          "end": 8.74
+        },
+        {
+          "word": "delata",
+          "start": 8.74,
+          "end": 9.08
+        },
+        {
+          "word": "en",
+          "start": 9.08,
+          "end": 9.22
+        },
+        {
+          "word": "un",
+          "start": 9.22,
+          "end": 9.3
+        },
+        {
+          "word": "video",
+          "start": 9.3,
+          "end": 9.56
+        },
+        {
+          "word": "a",
+          "start": 9.56,
+          "end": 9.78
+        },
+        {
+          "word": "mater.",
+          "start": 9.78,
+          "end": 9.98
+        },
+        {
+          "word": "Mira",
+          "start": 10.72,
+          "end": 10.98
+        },
+        {
+          "word": "esta",
+          "start": 10.98,
+          "end": 11.24
+        },
+        {
+          "word": "tarjeta",
+          "start": 11.24,
+          "end": 11.66
+        },
+        {
+          "word": "flotando",
+          "start": 11.66,
+          "end": 12.26
+        },
+        {
+          "word": "de",
+          "start": 12.26,
+          "end": 12.42
+        },
+        {
+          "word": "ininuta",
+          "start": 12.42,
+          "end": 12.94
+        },
+        {
+          "word": "en",
+          "start": 12.94,
+          "end": 13.06
+        },
+        {
+          "word": "medio",
+          "start": 13.06,
+          "end": 13.28
+        },
+        {
+          "word": "de",
+          "start": 13.28,
+          "end": 13.44
+        },
+        {
+          "word": "un",
+          "start": 13.44,
+          "end": 13.56
+        },
+        {
+          "word": "mar",
+          "start": 13.56,
+          "end": 13.74
+        },
+        {
+          "word": "vacío",
+          "start": 13.74,
+          "end": 14.2
+        },
+        {
+          "word": "con",
+          "start": 14.2,
+          "end": 14.46
+        },
+        {
+          "word": "letra",
+          "start": 14.46,
+          "end": 14.76
+        },
+        {
+          "word": "elegible.",
+          "start": 14.76,
+          "end": 15.32
+        },
+        {
+          "word": "Al",
+          "start": 16.08,
+          "end": 16.28
+        },
+        {
+          "word": "activar",
+          "start": 16.28,
+          "end": 16.62
+        },
+        {
+          "word": "el",
+          "start": 16.62,
+          "end": 16.76
+        },
+        {
+          "word": "control",
+          "start": 16.76,
+          "end": 17.0
+        },
+        {
+          "word": "de",
+          "start": 17.0,
+          "end": 17.16
+        },
+        {
+          "word": "calidad,",
+          "start": 17.16,
+          "end": 17.48
+        },
+        {
+          "word": "el",
+          "start": 17.84,
+          "end": 17.96
+        },
+        {
+          "word": "bloque",
+          "start": 17.96,
+          "end": 18.18
+        },
+        {
+          "word": "se",
+          "start": 18.18,
+          "end": 18.42
+        },
+        {
+          "word": "expande",
+          "start": 18.42,
+          "end": 18.96
+        },
+        {
+          "word": "hasta",
+          "start": 18.96,
+          "end": 19.14
+        },
+        {
+          "word": "llenar",
+          "start": 19.14,
+          "end": 19.48
+        },
+        {
+          "word": "82",
+          "start": 19.48,
+          "end": 20.04
+        },
+        {
+          "word": "%",
+          "start": 20.04,
+          "end": 20.72
+        },
+        {
+          "word": "del",
+          "start": 20.72,
+          "end": 21.06
+        },
+        {
+          "word": "lienzo.",
+          "start": 21.06,
+          "end": 21.4
+        },
+        {
+          "word": "La",
+          "start": 21.78,
+          "end": 21.96
+        },
+        {
+          "word": "tipografía",
+          "start": 21.96,
+          "end": 22.5
+        },
+        {
+          "word": "sube",
+          "start": 22.5,
+          "end": 22.96
+        },
+        {
+          "word": "a",
+          "start": 22.96,
+          "end": 23.06
+        },
+        {
+          "word": "un",
+          "start": 23.06,
+          "end": 23.16
+        },
+        {
+          "word": "tamaño",
+          "start": 23.16,
+          "end": 23.48
+        },
+        {
+          "word": "cómodo",
+          "start": 23.48,
+          "end": 24.1
+        },
+        {
+          "word": "y",
+          "start": 24.1,
+          "end": 24.26
+        },
+        {
+          "word": "el",
+          "start": 24.26,
+          "end": 24.36
+        },
+        {
+          "word": "contraste",
+          "start": 24.36,
+          "end": 24.96
+        },
+        {
+          "word": "supera",
+          "start": 24.96,
+          "end": 25.38
+        },
+        {
+          "word": "el",
+          "start": 25.38,
+          "end": 25.48
+        },
+        {
+          "word": "estándar",
+          "start": 25.48,
+          "end": 25.98
+        },
+        {
+          "word": "profesional",
+          "start": 25.98,
+          "end": 26.46
+        },
+        {
+          "word": "al",
+          "start": 26.46,
+          "end": 26.66
+        },
+        {
+          "word": "instante.",
+          "start": 26.66,
+          "end": 27.28
+        }
+      ]
+    },
+    {
+      "id": "scene_02_loop_check",
+      "startSec": 28.32,
+      "sceneDurationSec": 25.49,
+      "audioDurationSec": 25.04,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 2.94,
+          "text": "Verificación exacta de bucles sin saltos.",
+          "words": [
+            {
+              "word": "Verificación",
+              "start": 0.0,
+              "end": 0.74
+            },
+            {
+              "word": "exacta",
+              "start": 0.74,
+              "end": 1.48
+            },
+            {
+              "word": "de",
+              "start": 1.48,
+              "end": 1.58
+            },
+            {
+              "word": "bucles",
+              "start": 1.58,
+              "end": 1.9
+            },
+            {
+              "word": "sin",
+              "start": 1.9,
+              "end": 2.36
+            },
+            {
+              "word": "saltos.",
+              "start": 2.36,
+              "end": 2.94
+            }
+          ]
+        },
+        {
+          "start": 3.3,
+          "end": 6.6,
+          "text": "Cuando diseñamos fondos animados o tarjetas en ciclo continuo,",
+          "words": [
+            {
+              "word": "Cuando",
+              "start": 3.3,
+              "end": 3.54
+            },
+            {
+              "word": "diseñamos",
+              "start": 3.54,
+              "end": 4.04
+            },
+            {
+              "word": "fondos",
+              "start": 4.04,
+              "end": 4.4
+            },
+            {
+              "word": "animados",
+              "start": 4.4,
+              "end": 4.94
+            },
+            {
+              "word": "o",
+              "start": 4.94,
+              "end": 5.14
+            },
+            {
+              "word": "tarjetas",
+              "start": 5.14,
+              "end": 5.62
+            },
+            {
+              "word": "en",
+              "start": 5.62,
+              "end": 5.78
+            },
+            {
+              "word": "ciclo",
+              "start": 5.78,
+              "end": 6.06
+            },
+            {
+              "word": "continuo,",
+              "start": 6.06,
+              "end": 6.6
+            }
+          ]
+        },
+        {
+          "start": 6.94,
+          "end": 11.26,
+          "text": "un desfase mínimo entre el último cuadro y el primero produce un tirón molesto.",
+          "words": [
+            {
+              "word": "un",
+              "start": 6.94,
+              "end": 7.04
+            },
+            {
+              "word": "desfase",
+              "start": 7.04,
+              "end": 7.48
+            },
+            {
+              "word": "mínimo",
+              "start": 7.48,
+              "end": 7.98
+            },
+            {
+              "word": "entre",
+              "start": 7.98,
+              "end": 8.34
+            },
+            {
+              "word": "el",
+              "start": 8.34,
+              "end": 8.48
+            },
+            {
+              "word": "último",
+              "start": 8.48,
+              "end": 8.74
+            },
+            {
+              "word": "cuadro",
+              "start": 8.74,
+              "end": 9.2
+            },
+            {
+              "word": "y",
+              "start": 9.2,
+              "end": 9.32
+            },
+            {
+              "word": "el",
+              "start": 9.32,
+              "end": 9.42
+            },
+            {
+              "word": "primero",
+              "start": 9.42,
+              "end": 9.72
+            },
+            {
+              "word": "produce",
+              "start": 9.72,
+              "end": 10.22
+            },
+            {
+              "word": "un",
+              "start": 10.22,
+              "end": 10.46
+            },
+            {
+              "word": "tirón",
+              "start": 10.46,
+              "end": 10.72
+            },
+            {
+              "word": "molesto.",
+              "start": 10.72,
+              "end": 11.26
+            }
+          ]
+        },
+        {
+          "start": 11.8,
+          "end": 16.54,
+          "text": "Por eso, la herramienta de verificación de bucles compara el cuadro inicial contra el cuadro final",
+          "words": [
+            {
+              "word": "Por",
+              "start": 11.8,
+              "end": 12.0
+            },
+            {
+              "word": "eso,",
+              "start": 12.0,
+              "end": 12.24
+            },
+            {
+              "word": "la",
+              "start": 12.38,
+              "end": 12.56
+            },
+            {
+              "word": "herramienta",
+              "start": 12.56,
+              "end": 12.98
+            },
+            {
+              "word": "de",
+              "start": 12.98,
+              "end": 13.08
+            },
+            {
+              "word": "verificación",
+              "start": 13.08,
+              "end": 13.56
+            },
+            {
+              "word": "de",
+              "start": 13.56,
+              "end": 13.84
+            },
+            {
+              "word": "bucles",
+              "start": 13.84,
+              "end": 14.2
+            },
+            {
+              "word": "compara",
+              "start": 14.2,
+              "end": 14.72
+            },
+            {
+              "word": "el",
+              "start": 14.72,
+              "end": 14.86
+            },
+            {
+              "word": "cuadro",
+              "start": 14.86,
+              "end": 15.14
+            },
+            {
+              "word": "inicial",
+              "start": 15.14,
+              "end": 15.44
+            },
+            {
+              "word": "contra",
+              "start": 15.44,
+              "end": 15.82
+            },
+            {
+              "word": "el",
+              "start": 15.82,
+              "end": 15.96
+            },
+            {
+              "word": "cuadro",
+              "start": 15.96,
+              "end": 16.24
+            },
+            {
+              "word": "final",
+              "start": 16.24,
+              "end": 16.54
+            }
+          ]
+        },
+        {
+          "start": 16.54,
+          "end": 17.8,
+          "text": "pixel por pixel.",
+          "words": [
+            {
+              "word": "pixel",
+              "start": 16.54,
+              "end": 17.14
+            },
+            {
+              "word": "por",
+              "start": 17.14,
+              "end": 17.46
+            },
+            {
+              "word": "pixel.",
+              "start": 17.46,
+              "end": 17.8
+            }
+          ]
+        },
+        {
+          "start": 18.22,
+          "end": 21.76,
+          "text": "Observa cómo el medidor de diferencia baja a cero absoluto,",
+          "words": [
+            {
+              "word": "Observa",
+              "start": 18.22,
+              "end": 18.82
+            },
+            {
+              "word": "cómo",
+              "start": 18.82,
+              "end": 19.06
+            },
+            {
+              "word": "el",
+              "start": 19.06,
+              "end": 19.18
+            },
+            {
+              "word": "medidor",
+              "start": 19.18,
+              "end": 19.52
+            },
+            {
+              "word": "de",
+              "start": 19.52,
+              "end": 19.68
+            },
+            {
+              "word": "diferencia",
+              "start": 19.68,
+              "end": 20.12
+            },
+            {
+              "word": "baja",
+              "start": 20.12,
+              "end": 20.6
+            },
+            {
+              "word": "a",
+              "start": 20.6,
+              "end": 20.82
+            },
+            {
+              "word": "cero",
+              "start": 20.82,
+              "end": 21.16
+            },
+            {
+              "word": "absoluto,",
+              "start": 21.16,
+              "end": 21.76
+            }
+          ]
+        },
+        {
+          "start": 22.1,
+          "end": 24.62,
+          "text": "confirmando un ciclo infinito e imperceptible.",
+          "words": [
+            {
+              "word": "confirmando",
+              "start": 22.1,
+              "end": 22.54
+            },
+            {
+              "word": "un",
+              "start": 22.54,
+              "end": 22.7
+            },
+            {
+              "word": "ciclo",
+              "start": 22.7,
+              "end": 22.96
+            },
+            {
+              "word": "infinito",
+              "start": 22.96,
+              "end": 23.44
+            },
+            {
+              "word": "e",
+              "start": 23.44,
+              "end": 23.7
+            },
+            {
+              "word": "imperceptible.",
+              "start": 23.7,
+              "end": 24.62
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Verificación",
+          "start": 0.0,
+          "end": 0.74
+        },
+        {
+          "word": "exacta",
+          "start": 0.74,
+          "end": 1.48
+        },
+        {
+          "word": "de",
+          "start": 1.48,
+          "end": 1.58
+        },
+        {
+          "word": "bucles",
+          "start": 1.58,
+          "end": 1.9
+        },
+        {
+          "word": "sin",
+          "start": 1.9,
+          "end": 2.36
+        },
+        {
+          "word": "saltos.",
+          "start": 2.36,
+          "end": 2.94
+        },
+        {
+          "word": "Cuando",
+          "start": 3.3,
+          "end": 3.54
+        },
+        {
+          "word": "diseñamos",
+          "start": 3.54,
+          "end": 4.04
+        },
+        {
+          "word": "fondos",
+          "start": 4.04,
+          "end": 4.4
+        },
+        {
+          "word": "animados",
+          "start": 4.4,
+          "end": 4.94
+        },
+        {
+          "word": "o",
+          "start": 4.94,
+          "end": 5.14
+        },
+        {
+          "word": "tarjetas",
+          "start": 5.14,
+          "end": 5.62
+        },
+        {
+          "word": "en",
+          "start": 5.62,
+          "end": 5.78
+        },
+        {
+          "word": "ciclo",
+          "start": 5.78,
+          "end": 6.06
+        },
+        {
+          "word": "continuo,",
+          "start": 6.06,
+          "end": 6.6
+        },
+        {
+          "word": "un",
+          "start": 6.94,
+          "end": 7.04
+        },
+        {
+          "word": "desfase",
+          "start": 7.04,
+          "end": 7.48
+        },
+        {
+          "word": "mínimo",
+          "start": 7.48,
+          "end": 7.98
+        },
+        {
+          "word": "entre",
+          "start": 7.98,
+          "end": 8.34
+        },
+        {
+          "word": "el",
+          "start": 8.34,
+          "end": 8.48
+        },
+        {
+          "word": "último",
+          "start": 8.48,
+          "end": 8.74
+        },
+        {
+          "word": "cuadro",
+          "start": 8.74,
+          "end": 9.2
+        },
+        {
+          "word": "y",
+          "start": 9.2,
+          "end": 9.32
+        },
+        {
+          "word": "el",
+          "start": 9.32,
+          "end": 9.42
+        },
+        {
+          "word": "primero",
+          "start": 9.42,
+          "end": 9.72
+        },
+        {
+          "word": "produce",
+          "start": 9.72,
+          "end": 10.22
+        },
+        {
+          "word": "un",
+          "start": 10.22,
+          "end": 10.46
+        },
+        {
+          "word": "tirón",
+          "start": 10.46,
+          "end": 10.72
+        },
+        {
+          "word": "molesto.",
+          "start": 10.72,
+          "end": 11.26
+        },
+        {
+          "word": "Por",
+          "start": 11.8,
+          "end": 12.0
+        },
+        {
+          "word": "eso,",
+          "start": 12.0,
+          "end": 12.24
+        },
+        {
+          "word": "la",
+          "start": 12.38,
+          "end": 12.56
+        },
+        {
+          "word": "herramienta",
+          "start": 12.56,
+          "end": 12.98
+        },
+        {
+          "word": "de",
+          "start": 12.98,
+          "end": 13.08
+        },
+        {
+          "word": "verificación",
+          "start": 13.08,
+          "end": 13.56
+        },
+        {
+          "word": "de",
+          "start": 13.56,
+          "end": 13.84
+        },
+        {
+          "word": "bucles",
+          "start": 13.84,
+          "end": 14.2
+        },
+        {
+          "word": "compara",
+          "start": 14.2,
+          "end": 14.72
+        },
+        {
+          "word": "el",
+          "start": 14.72,
+          "end": 14.86
+        },
+        {
+          "word": "cuadro",
+          "start": 14.86,
+          "end": 15.14
+        },
+        {
+          "word": "inicial",
+          "start": 15.14,
+          "end": 15.44
+        },
+        {
+          "word": "contra",
+          "start": 15.44,
+          "end": 15.82
+        },
+        {
+          "word": "el",
+          "start": 15.82,
+          "end": 15.96
+        },
+        {
+          "word": "cuadro",
+          "start": 15.96,
+          "end": 16.24
+        },
+        {
+          "word": "final",
+          "start": 16.24,
+          "end": 16.54
+        },
+        {
+          "word": "pixel",
+          "start": 16.54,
+          "end": 17.14
+        },
+        {
+          "word": "por",
+          "start": 17.14,
+          "end": 17.46
+        },
+        {
+          "word": "pixel.",
+          "start": 17.46,
+          "end": 17.8
+        },
+        {
+          "word": "Observa",
+          "start": 18.22,
+          "end": 18.82
+        },
+        {
+          "word": "cómo",
+          "start": 18.82,
+          "end": 19.06
+        },
+        {
+          "word": "el",
+          "start": 19.06,
+          "end": 19.18
+        },
+        {
+          "word": "medidor",
+          "start": 19.18,
+          "end": 19.52
+        },
+        {
+          "word": "de",
+          "start": 19.52,
+          "end": 19.68
+        },
+        {
+          "word": "diferencia",
+          "start": 19.68,
+          "end": 20.12
+        },
+        {
+          "word": "baja",
+          "start": 20.12,
+          "end": 20.6
+        },
+        {
+          "word": "a",
+          "start": 20.6,
+          "end": 20.82
+        },
+        {
+          "word": "cero",
+          "start": 20.82,
+          "end": 21.16
+        },
+        {
+          "word": "absoluto,",
+          "start": 21.16,
+          "end": 21.76
+        },
+        {
+          "word": "confirmando",
+          "start": 22.1,
+          "end": 22.54
+        },
+        {
+          "word": "un",
+          "start": 22.54,
+          "end": 22.7
+        },
+        {
+          "word": "ciclo",
+          "start": 22.7,
+          "end": 22.96
+        },
+        {
+          "word": "infinito",
+          "start": 22.96,
+          "end": 23.44
+        },
+        {
+          "word": "e",
+          "start": 23.44,
+          "end": 23.7
+        },
+        {
+          "word": "imperceptible.",
+          "start": 23.7,
+          "end": 24.62
+        }
+      ]
+    },
+    {
+      "id": "scene_03_alpha_export",
+      "startSec": 53.81,
+      "sceneDurationSec": 24.01,
+      "audioDurationSec": 23.56,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.18,
+          "text": "Exportación limpia con canal alfa transparente.",
+          "words": [
+            {
+              "word": "Exportación",
+              "start": 0.0,
+              "end": 1.04
+            },
+            {
+              "word": "limpia",
+              "start": 1.04,
+              "end": 1.5
+            },
+            {
+              "word": "con",
+              "start": 1.5,
+              "end": 1.72
+            },
+            {
+              "word": "canal",
+              "start": 1.72,
+              "end": 2.06
+            },
+            {
+              "word": "alfa",
+              "start": 2.06,
+              "end": 2.44
+            },
+            {
+              "word": "transparente.",
+              "start": 2.44,
+              "end": 3.18
+            }
+          ]
+        },
+        {
+          "start": 3.68,
+          "end": 9.0,
+          "text": "Finalmente, muchas veces necesitamos superponer un título o alerta sobre otro vídeo editado.",
+          "words": [
+            {
+              "word": "Finalmente,",
+              "start": 3.68,
+              "end": 4.24
+            },
+            {
+              "word": "muchas",
+              "start": 4.5,
+              "end": 4.78
+            },
+            {
+              "word": "veces",
+              "start": 4.78,
+              "end": 5.06
+            },
+            {
+              "word": "necesitamos",
+              "start": 5.06,
+              "end": 5.74
+            },
+            {
+              "word": "superponer",
+              "start": 5.74,
+              "end": 6.3
+            },
+            {
+              "word": "un",
+              "start": 6.3,
+              "end": 6.5
+            },
+            {
+              "word": "título",
+              "start": 6.5,
+              "end": 6.9
+            },
+            {
+              "word": "o",
+              "start": 6.9,
+              "end": 7.18
+            },
+            {
+              "word": "alerta",
+              "start": 7.18,
+              "end": 7.6
+            },
+            {
+              "word": "sobre",
+              "start": 7.6,
+              "end": 7.84
+            },
+            {
+              "word": "otro",
+              "start": 7.84,
+              "end": 8.16
+            },
+            {
+              "word": "vídeo",
+              "start": 8.16,
+              "end": 8.42
+            },
+            {
+              "word": "editado.",
+              "start": 8.42,
+              "end": 9.0
+            }
+          ]
+        },
+        {
+          "start": 9.46,
+          "end": 16.26,
+          "text": "Al activar el modo transparente, el fondo oscuro desaparece revelando la cuadrícula agedresada real del canal alfa.",
+          "words": [
+            {
+              "word": "Al",
+              "start": 9.46,
+              "end": 9.64
+            },
+            {
+              "word": "activar",
+              "start": 9.64,
+              "end": 10.02
+            },
+            {
+              "word": "el",
+              "start": 10.02,
+              "end": 10.18
+            },
+            {
+              "word": "modo",
+              "start": 10.18,
+              "end": 10.3
+            },
+            {
+              "word": "transparente,",
+              "start": 10.3,
+              "end": 11.06
+            },
+            {
+              "word": "el",
+              "start": 11.42,
+              "end": 11.5
+            },
+            {
+              "word": "fondo",
+              "start": 11.5,
+              "end": 11.68
+            },
+            {
+              "word": "oscuro",
+              "start": 11.68,
+              "end": 12.16
+            },
+            {
+              "word": "desaparece",
+              "start": 12.16,
+              "end": 12.92
+            },
+            {
+              "word": "revelando",
+              "start": 12.92,
+              "end": 13.64
+            },
+            {
+              "word": "la",
+              "start": 13.64,
+              "end": 13.8
+            },
+            {
+              "word": "cuadrícula",
+              "start": 13.8,
+              "end": 14.42
+            },
+            {
+              "word": "agedresada",
+              "start": 14.42,
+              "end": 15.02
+            },
+            {
+              "word": "real",
+              "start": 15.02,
+              "end": 15.38
+            },
+            {
+              "word": "del",
+              "start": 15.38,
+              "end": 15.64
+            },
+            {
+              "word": "canal",
+              "start": 15.64,
+              "end": 15.88
+            },
+            {
+              "word": "alfa.",
+              "start": 15.88,
+              "end": 16.26
+            }
+          ]
+        },
+        {
+          "start": 16.78,
+          "end": 23.06,
+          "text": "Así exportamos capas nitidas sin borde sucios listas para colocar encima de cualquier grabación.",
+          "words": [
+            {
+              "word": "Así",
+              "start": 16.78,
+              "end": 17.1
+            },
+            {
+              "word": "exportamos",
+              "start": 17.1,
+              "end": 17.88
+            },
+            {
+              "word": "capas",
+              "start": 17.88,
+              "end": 18.3
+            },
+            {
+              "word": "nitidas",
+              "start": 18.3,
+              "end": 18.82
+            },
+            {
+              "word": "sin",
+              "start": 18.82,
+              "end": 19.28
+            },
+            {
+              "word": "borde",
+              "start": 19.28,
+              "end": 19.6
+            },
+            {
+              "word": "sucios",
+              "start": 19.6,
+              "end": 20.04
+            },
+            {
+              "word": "listas",
+              "start": 20.04,
+              "end": 20.86
+            },
+            {
+              "word": "para",
+              "start": 20.86,
+              "end": 21.04
+            },
+            {
+              "word": "colocar",
+              "start": 21.04,
+              "end": 21.42
+            },
+            {
+              "word": "encima",
+              "start": 21.42,
+              "end": 21.82
+            },
+            {
+              "word": "de",
+              "start": 21.82,
+              "end": 22.06
+            },
+            {
+              "word": "cualquier",
+              "start": 22.06,
+              "end": 22.52
+            },
+            {
+              "word": "grabación.",
+              "start": 22.52,
+              "end": 23.06
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Exportación",
+          "start": 0.0,
+          "end": 1.04
+        },
+        {
+          "word": "limpia",
+          "start": 1.04,
+          "end": 1.5
+        },
+        {
+          "word": "con",
+          "start": 1.5,
+          "end": 1.72
+        },
+        {
+          "word": "canal",
+          "start": 1.72,
+          "end": 2.06
+        },
+        {
+          "word": "alfa",
+          "start": 2.06,
+          "end": 2.44
+        },
+        {
+          "word": "transparente.",
+          "start": 2.44,
+          "end": 3.18
+        },
+        {
+          "word": "Finalmente,",
+          "start": 3.68,
+          "end": 4.24
+        },
+        {
+          "word": "muchas",
+          "start": 4.5,
+          "end": 4.78
+        },
+        {
+          "word": "veces",
+          "start": 4.78,
+          "end": 5.06
+        },
+        {
+          "word": "necesitamos",
+          "start": 5.06,
+          "end": 5.74
+        },
+        {
+          "word": "superponer",
+          "start": 5.74,
+          "end": 6.3
+        },
+        {
+          "word": "un",
+          "start": 6.3,
+          "end": 6.5
+        },
+        {
+          "word": "título",
+          "start": 6.5,
+          "end": 6.9
+        },
+        {
+          "word": "o",
+          "start": 6.9,
+          "end": 7.18
+        },
+        {
+          "word": "alerta",
+          "start": 7.18,
+          "end": 7.6
+        },
+        {
+          "word": "sobre",
+          "start": 7.6,
+          "end": 7.84
+        },
+        {
+          "word": "otro",
+          "start": 7.84,
+          "end": 8.16
+        },
+        {
+          "word": "vídeo",
+          "start": 8.16,
+          "end": 8.42
+        },
+        {
+          "word": "editado.",
+          "start": 8.42,
+          "end": 9.0
+        },
+        {
+          "word": "Al",
+          "start": 9.46,
+          "end": 9.64
+        },
+        {
+          "word": "activar",
+          "start": 9.64,
+          "end": 10.02
+        },
+        {
+          "word": "el",
+          "start": 10.02,
+          "end": 10.18
+        },
+        {
+          "word": "modo",
+          "start": 10.18,
+          "end": 10.3
+        },
+        {
+          "word": "transparente,",
+          "start": 10.3,
+          "end": 11.06
+        },
+        {
+          "word": "el",
+          "start": 11.42,
+          "end": 11.5
+        },
+        {
+          "word": "fondo",
+          "start": 11.5,
+          "end": 11.68
+        },
+        {
+          "word": "oscuro",
+          "start": 11.68,
+          "end": 12.16
+        },
+        {
+          "word": "desaparece",
+          "start": 12.16,
+          "end": 12.92
+        },
+        {
+          "word": "revelando",
+          "start": 12.92,
+          "end": 13.64
+        },
+        {
+          "word": "la",
+          "start": 13.64,
+          "end": 13.8
+        },
+        {
+          "word": "cuadrícula",
+          "start": 13.8,
+          "end": 14.42
+        },
+        {
+          "word": "agedresada",
+          "start": 14.42,
+          "end": 15.02
+        },
+        {
+          "word": "real",
+          "start": 15.02,
+          "end": 15.38
+        },
+        {
+          "word": "del",
+          "start": 15.38,
+          "end": 15.64
+        },
+        {
+          "word": "canal",
+          "start": 15.64,
+          "end": 15.88
+        },
+        {
+          "word": "alfa.",
+          "start": 15.88,
+          "end": 16.26
+        },
+        {
+          "word": "Así",
+          "start": 16.78,
+          "end": 17.1
+        },
+        {
+          "word": "exportamos",
+          "start": 17.1,
+          "end": 17.88
+        },
+        {
+          "word": "capas",
+          "start": 17.88,
+          "end": 18.3
+        },
+        {
+          "word": "nitidas",
+          "start": 18.3,
+          "end": 18.82
+        },
+        {
+          "word": "sin",
+          "start": 18.82,
+          "end": 19.28
+        },
+        {
+          "word": "borde",
+          "start": 19.28,
+          "end": 19.6
+        },
+        {
+          "word": "sucios",
+          "start": 19.6,
+          "end": 20.04
+        },
+        {
+          "word": "listas",
+          "start": 20.04,
+          "end": 20.86
+        },
+        {
+          "word": "para",
+          "start": 20.86,
+          "end": 21.04
+        },
+        {
+          "word": "colocar",
+          "start": 21.04,
+          "end": 21.42
+        },
+        {
+          "word": "encima",
+          "start": 21.42,
+          "end": 21.82
+        },
+        {
+          "word": "de",
+          "start": 21.82,
+          "end": 22.06
+        },
+        {
+          "word": "cualquier",
+          "start": 22.06,
+          "end": 22.52
+        },
+        {
+          "word": "grabación.",
+          "start": 22.52,
+          "end": 23.06
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s3-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(52,211,153,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s3-panel {
+      position:absolute; top:104px; left:74px; right:74px; bottom:36px; border-radius:26px;
+      background:rgba(15,23,42,0.94); border:2px solid #34d399; padding:38px 46px;
+      display:flex; flex-direction:column; justify-content:space-between; align-items:center;
+    }
+    #root .s3-big { font-family:"Archivo Black",sans-serif; font-size:88px; color:#34d399; line-height:1; }
+    #root .s3-row { width:100%; display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    #root .s3-box { padding:20px; border-radius:16px; background:#020617; border:1px solid rgba(148,163,184,0.3); text-align:center; font-family:"Space Mono",monospace; font-size:20px; }
+  </style>
+  <div id="root" data-composition-id="scene_03_lufs_master" data-width="1280" data-height="720" data-duration="25.17">
+    <div class="s3-top">
+      <span style="color:#6ee7b7;font-weight:700;">MASTERIZACIÓN ESTÁNDAR · SONORIDAD UNIFICADA</span>
+      <span style="color:#fbbf24;">TRUE PEAK -1.0 dBTP ✓</span>
+    </div>
+    <div id="s3-panel">
+      <div style="font-family:'Space Mono',monospace;font-size:21px;color:#cbd5e1;">OBJETIVO INTEGRADO DE SONORIDAD</div>
+      <div id="s3-lufs" class="s3-big">-14.0 LUFS</div>
+      <div class="s3-row">
+        <div class="s3-box" style="color:#34d399;">VOZ: 100% CLARA</div>
+        <div class="s3-box" style="color:#38bdf8;">SFX: PICO EXACTO</div>
+        <div class="s3-box" style="color:#c4b5fd;">CERO SATURACIÓN ✓</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 25.17;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tMed = /* @SYNC: "medidor unificado" */ 6.20;
+    const tBar = /* @SYNC: "tres barras" */ 11.76;
+    const tSat = /* @SYNC: "sin saturar" */ 14.86;
+
+    const lufs = q("#s3-lufs");
+    const st = { v: -19.5 };
+    tl.to(st, { v: -14.0, duration: 2.2, ease: "power3.out", onUpdate: () => { lufs.textContent = `${st.v.toFixed(1)} LUFS`; } }, tMed);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_03_lufs_master"] = tl;
+  </script>
+</template>

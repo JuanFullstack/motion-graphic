@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#f8fafc; color:#0f172a; font-family:"Inter",sans-serif; }
+    #root #s1-world {
+      position:absolute; width:1600px; height:940px; transform-origin:0 0;
+      background:linear-gradient(135deg,#f8fafc,#eef2ff 50%,#ecfdf5);
+      padding:80px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:34px;
+    }
+    #root .s1-zone {
+      border-radius:26px; background:#ffffff; border:3px solid #cbd5e1; padding:30px;
+      display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 16px 40px rgba(15,23,42,0.08);
+    }
+    #root .s1-zt { font-family:"Archivo Black",sans-serif; font-size:34px; color:#1e293b; }
+    #root .s1-zd { font-size:22px; color:#475569; line-height:1.35; }
+    #root .s1-tag { font-family:"Space Mono",monospace; font-size:20px; font-weight:700; color:#2563eb; }
+    #root #s1-spot { position:absolute; inset:0; pointer-events:none; z-index:6; }
+    #root #s1-sketch { position:absolute; inset:0; width:1280px; height:720px; pointer-events:none; z-index:8; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:#0f172a; color:#f8fafc; display:flex; justify-content:space-between;
+      font-family:"Space Mono",monospace; font-size:19px; z-index:12;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_01_infografia_cam" data-width="1280" data-height="720" data-duration="27.36">
+    <div id="s1-world">
+      <div class="s1-zone" style="border-color:#60a5fa;"><div class="s1-tag">ZONA 01 · CAPTURA</div><div class="s1-zt">Infografía Editorial Pastel</div><div class="s1-zd">Grilla modular en español generada en Google Flow.</div></div>
+      <div class="s1-zone" style="border-color:#a78bfa;"><div class="s1-tag" style="color:#7c3aed;">ZONA 02 · FOCO</div><div class="s1-zt">Máscara Spotlight</div><div class="s1-zd">Atenúa el resto y dirige la vista sin cortes.</div></div>
+      <div class="s1-zone" style="border-color:#34d399;"><div class="s1-tag" style="color:#059669;">ZONA 03 · MARCAS</div><div class="s1-zt">Trazos RoughJS</div><div class="s1-zd">Círculos y flechas dibujados en vivo al hablar.</div></div>
+      <div class="s1-zone" style="border-color:#f59e0b;"><div class="s1-tag" style="color:#d97706;">ZONA 04 · SINCRONÍA</div><div class="s1-zt">Beats con Whisper</div><div class="s1-zd">Cada zoom coincide con la palabra exacta.</div></div>
+    </div>
+    <div id="s1-spot"></div>
+    <svg id="s1-sketch" viewBox="0 0 1280 720">
+      <ellipse id="s1-ring" cx="640" cy="360" rx="280" ry="150" fill="none" stroke="#dc2626" stroke-width="6" stroke-dasharray="1500" stroke-dashoffset="1500" />
+    </svg>
+    <div class="s1-top">
+      <span style="color:#7dd3fc;font-weight:700;">15 · GOOGLE-FLOW-HYBRID · INFOGRAFÍA INTERACTIVA</span>
+      <span id="s1-z" style="color:#34d399;">plano general · 0.72×</span>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 27.36;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tBoard = /* @SYNC: "tablero pastel" */ 19.05;
+    const tSpot  = /* @SYNC: "foco selectivo" */ 22.35;
+    const tCirc  = /* @SYNC: "círculos a mano" */ 24.56;
+
+    const world = q("#s1-world"), spot = q("#s1-spot"), ring = q("#s1-ring"), zEl = q("#s1-z");
+    const st = { cx: 800, cy: 470, zoom: 0.72, dark: 0.0 };
+    function render() {
+      world.style.transform = `translate(${640 - st.cx * st.zoom}px, ${360 - st.cy * st.zoom}px) scale(${st.zoom})`;
+      spot.style.background = `radial-gradient(circle 280px at 640px 360px, rgba(15,23,42,0) 45%, rgba(15,23,42,${st.dark.toFixed(2)}) 90%)`;
+      zEl.textContent = `zoom: ${st.zoom.toFixed(2)}× · foco ${Math.round(st.dark * 100)}%`;
+    }
+    render();
+
+    tl.to(st, { cx: 430, cy: 260, zoom: 1.05, duration: 2.2, ease: "power3.inOut", onUpdate: render }, tBoard);
+    tl.to(st, { cx: 1170, cy: 260, zoom: 1.08, dark: 0.76, duration: 2.0, ease: "power3.inOut", onUpdate: render }, tSpot);
+    tl.to(ring, { strokeDashoffset: 0, duration: 1.3, ease: "power2.inOut" }, tCirc);
+    tl.to(st, { cx: 800, cy: 470, zoom: 0.72, dark: 0.0, duration: 1.6, ease: "power3.inOut", onUpdate: render }, Math.min(dur - 2.0, tCirc + 3.2));
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_01_infografia_cam"] = tl;
+  </script>
+</template>

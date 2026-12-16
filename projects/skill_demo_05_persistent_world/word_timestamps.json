@@ -1,0 +1,2504 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01",
+      "startSec": 0.15,
+      "sceneDurationSec": 31.81,
+      "audioDurationSec": 31.36,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.12,
+          "text": "Un solo mapa continuo y tres altitudes de cámara.",
+          "words": [
+            {
+              "word": "Un",
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "word": "solo",
+              "start": 0.4,
+              "end": 0.68
+            },
+            {
+              "word": "mapa",
+              "start": 0.68,
+              "end": 0.98
+            },
+            {
+              "word": "continuo",
+              "start": 0.98,
+              "end": 1.7
+            },
+            {
+              "word": "y",
+              "start": 1.7,
+              "end": 1.84
+            },
+            {
+              "word": "tres",
+              "start": 1.84,
+              "end": 2.2
+            },
+            {
+              "word": "altitudes",
+              "start": 2.2,
+              "end": 2.66
+            },
+            {
+              "word": "de",
+              "start": 2.66,
+              "end": 2.86
+            },
+            {
+              "word": "cámara.",
+              "start": 2.86,
+              "end": 3.12
+            }
+          ]
+        },
+        {
+          "start": 3.56,
+          "end": 6.44,
+          "text": "Esta habilidad es ideal para explicar sistemas largos,",
+          "words": [
+            {
+              "word": "Esta",
+              "start": 3.56,
+              "end": 3.9
+            },
+            {
+              "word": "habilidad",
+              "start": 3.9,
+              "end": 4.28
+            },
+            {
+              "word": "es",
+              "start": 4.28,
+              "end": 4.52
+            },
+            {
+              "word": "ideal",
+              "start": 4.52,
+              "end": 5.06
+            },
+            {
+              "word": "para",
+              "start": 5.06,
+              "end": 5.3
+            },
+            {
+              "word": "explicar",
+              "start": 5.3,
+              "end": 5.64
+            },
+            {
+              "word": "sistemas",
+              "start": 5.64,
+              "end": 5.96
+            },
+            {
+              "word": "largos,",
+              "start": 5.96,
+              "end": 6.44
+            }
+          ]
+        },
+        {
+          "start": 6.74,
+          "end": 10.5,
+          "text": "sino obligar al espectador a reorientarse con cortes cada cuatro segundos.",
+          "words": [
+            {
+              "word": "sino",
+              "start": 6.74,
+              "end": 6.86
+            },
+            {
+              "word": "obligar",
+              "start": 6.86,
+              "end": 7.26
+            },
+            {
+              "word": "al",
+              "start": 7.26,
+              "end": 7.42
+            },
+            {
+              "word": "espectador",
+              "start": 7.42,
+              "end": 7.88
+            },
+            {
+              "word": "a",
+              "start": 7.88,
+              "end": 8.02
+            },
+            {
+              "word": "reorientarse",
+              "start": 8.02,
+              "end": 8.74
+            },
+            {
+              "word": "con",
+              "start": 8.74,
+              "end": 8.98
+            },
+            {
+              "word": "cortes",
+              "start": 8.98,
+              "end": 9.4
+            },
+            {
+              "word": "cada",
+              "start": 9.4,
+              "end": 9.66
+            },
+            {
+              "word": "cuatro",
+              "start": 9.66,
+              "end": 10.1
+            },
+            {
+              "word": "segundos.",
+              "start": 10.1,
+              "end": 10.5
+            }
+          ]
+        },
+        {
+          "start": 11.04,
+          "end": 15.58,
+          "text": "En lugar de borrar la pantalla, todo vive en un único mapa con gramática fija.",
+          "words": [
+            {
+              "word": "En",
+              "start": 11.04,
+              "end": 11.28
+            },
+            {
+              "word": "lugar",
+              "start": 11.28,
+              "end": 11.52
+            },
+            {
+              "word": "de",
+              "start": 11.52,
+              "end": 11.74
+            },
+            {
+              "word": "borrar",
+              "start": 11.74,
+              "end": 12.04
+            },
+            {
+              "word": "la",
+              "start": 12.04,
+              "end": 12.2
+            },
+            {
+              "word": "pantalla,",
+              "start": 12.2,
+              "end": 12.54
+            },
+            {
+              "word": "todo",
+              "start": 13.0,
+              "end": 13.12
+            },
+            {
+              "word": "vive",
+              "start": 13.12,
+              "end": 13.42
+            },
+            {
+              "word": "en",
+              "start": 13.42,
+              "end": 13.68
+            },
+            {
+              "word": "un",
+              "start": 13.68,
+              "end": 13.78
+            },
+            {
+              "word": "único",
+              "start": 13.78,
+              "end": 13.98
+            },
+            {
+              "word": "mapa",
+              "start": 13.98,
+              "end": 14.42
+            },
+            {
+              "word": "con",
+              "start": 14.42,
+              "end": 14.68
+            },
+            {
+              "word": "gramática",
+              "start": 14.68,
+              "end": 15.18
+            },
+            {
+              "word": "fija.",
+              "start": 15.18,
+              "end": 15.58
+            }
+          ]
+        },
+        {
+          "start": 16.1,
+          "end": 21.96,
+          "text": "Arriba la capa de usuario, abajo la infraestructura y el flujo siempre de izquierda a derecha.",
+          "words": [
+            {
+              "word": "Arriba",
+              "start": 16.1,
+              "end": 16.6
+            },
+            {
+              "word": "la",
+              "start": 16.6,
+              "end": 16.86
+            },
+            {
+              "word": "capa",
+              "start": 16.86,
+              "end": 17.18
+            },
+            {
+              "word": "de",
+              "start": 17.18,
+              "end": 17.24
+            },
+            {
+              "word": "usuario,",
+              "start": 17.24,
+              "end": 17.6
+            },
+            {
+              "word": "abajo",
+              "start": 18.02,
+              "end": 18.42
+            },
+            {
+              "word": "la",
+              "start": 18.42,
+              "end": 18.64
+            },
+            {
+              "word": "infraestructura",
+              "start": 18.64,
+              "end": 19.3
+            },
+            {
+              "word": "y",
+              "start": 19.3,
+              "end": 19.76
+            },
+            {
+              "word": "el",
+              "start": 19.76,
+              "end": 19.9
+            },
+            {
+              "word": "flujo",
+              "start": 19.9,
+              "end": 20.28
+            },
+            {
+              "word": "siempre",
+              "start": 20.28,
+              "end": 20.7
+            },
+            {
+              "word": "de",
+              "start": 20.7,
+              "end": 20.84
+            },
+            {
+              "word": "izquierda",
+              "start": 20.84,
+              "end": 21.36
+            },
+            {
+              "word": "a",
+              "start": 21.36,
+              "end": 21.58
+            },
+            {
+              "word": "derecha.",
+              "start": 21.58,
+              "end": 21.96
+            }
+          ]
+        },
+        {
+          "start": 22.56,
+          "end": 25.62,
+          "text": "Mirá en el radar cómo la cámara parte desde altitud de mundo,",
+          "words": [
+            {
+              "word": "Mirá",
+              "start": 22.56,
+              "end": 22.94
+            },
+            {
+              "word": "en",
+              "start": 22.94,
+              "end": 23.04
+            },
+            {
+              "word": "el",
+              "start": 23.04,
+              "end": 23.14
+            },
+            {
+              "word": "radar",
+              "start": 23.14,
+              "end": 23.38
+            },
+            {
+              "word": "cómo",
+              "start": 23.38,
+              "end": 23.76
+            },
+            {
+              "word": "la",
+              "start": 23.76,
+              "end": 23.9
+            },
+            {
+              "word": "cámara",
+              "start": 23.9,
+              "end": 24.12
+            },
+            {
+              "word": "parte",
+              "start": 24.12,
+              "end": 24.5
+            },
+            {
+              "word": "desde",
+              "start": 24.5,
+              "end": 24.7
+            },
+            {
+              "word": "altitud",
+              "start": 24.7,
+              "end": 25.22
+            },
+            {
+              "word": "de",
+              "start": 25.22,
+              "end": 25.36
+            },
+            {
+              "word": "mundo,",
+              "start": 25.36,
+              "end": 25.62
+            }
+          ]
+        },
+        {
+          "start": 25.62,
+          "end": 30.92,
+          "text": "desciende a una región cercana y entra al detalle exacto sin perder nunca el contexto.",
+          "words": [
+            {
+              "word": "desciende",
+              "start": 25.62,
+              "end": 26.52
+            },
+            {
+              "word": "a",
+              "start": 26.52,
+              "end": 26.64
+            },
+            {
+              "word": "una",
+              "start": 26.64,
+              "end": 26.78
+            },
+            {
+              "word": "región",
+              "start": 26.78,
+              "end": 27.04
+            },
+            {
+              "word": "cercana",
+              "start": 27.04,
+              "end": 27.52
+            },
+            {
+              "word": "y",
+              "start": 27.52,
+              "end": 27.94
+            },
+            {
+              "word": "entra",
+              "start": 27.94,
+              "end": 28.26
+            },
+            {
+              "word": "al",
+              "start": 28.26,
+              "end": 28.42
+            },
+            {
+              "word": "detalle",
+              "start": 28.42,
+              "end": 28.82
+            },
+            {
+              "word": "exacto",
+              "start": 28.82,
+              "end": 29.4
+            },
+            {
+              "word": "sin",
+              "start": 29.4,
+              "end": 29.56
+            },
+            {
+              "word": "perder",
+              "start": 29.56,
+              "end": 29.92
+            },
+            {
+              "word": "nunca",
+              "start": 29.92,
+              "end": 30.38
+            },
+            {
+              "word": "el",
+              "start": 30.38,
+              "end": 30.54
+            },
+            {
+              "word": "contexto.",
+              "start": 30.54,
+              "end": 30.92
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Un",
+          "start": 0.0,
+          "end": 0.4
+        },
+        {
+          "word": "solo",
+          "start": 0.4,
+          "end": 0.68
+        },
+        {
+          "word": "mapa",
+          "start": 0.68,
+          "end": 0.98
+        },
+        {
+          "word": "continuo",
+          "start": 0.98,
+          "end": 1.7
+        },
+        {
+          "word": "y",
+          "start": 1.7,
+          "end": 1.84
+        },
+        {
+          "word": "tres",
+          "start": 1.84,
+          "end": 2.2
+        },
+        {
+          "word": "altitudes",
+          "start": 2.2,
+          "end": 2.66
+        },
+        {
+          "word": "de",
+          "start": 2.66,
+          "end": 2.86
+        },
+        {
+          "word": "cámara.",
+          "start": 2.86,
+          "end": 3.12
+        },
+        {
+          "word": "Esta",
+          "start": 3.56,
+          "end": 3.9
+        },
+        {
+          "word": "habilidad",
+          "start": 3.9,
+          "end": 4.28
+        },
+        {
+          "word": "es",
+          "start": 4.28,
+          "end": 4.52
+        },
+        {
+          "word": "ideal",
+          "start": 4.52,
+          "end": 5.06
+        },
+        {
+          "word": "para",
+          "start": 5.06,
+          "end": 5.3
+        },
+        {
+          "word": "explicar",
+          "start": 5.3,
+          "end": 5.64
+        },
+        {
+          "word": "sistemas",
+          "start": 5.64,
+          "end": 5.96
+        },
+        {
+          "word": "largos,",
+          "start": 5.96,
+          "end": 6.44
+        },
+        {
+          "word": "sino",
+          "start": 6.74,
+          "end": 6.86
+        },
+        {
+          "word": "obligar",
+          "start": 6.86,
+          "end": 7.26
+        },
+        {
+          "word": "al",
+          "start": 7.26,
+          "end": 7.42
+        },
+        {
+          "word": "espectador",
+          "start": 7.42,
+          "end": 7.88
+        },
+        {
+          "word": "a",
+          "start": 7.88,
+          "end": 8.02
+        },
+        {
+          "word": "reorientarse",
+          "start": 8.02,
+          "end": 8.74
+        },
+        {
+          "word": "con",
+          "start": 8.74,
+          "end": 8.98
+        },
+        {
+          "word": "cortes",
+          "start": 8.98,
+          "end": 9.4
+        },
+        {
+          "word": "cada",
+          "start": 9.4,
+          "end": 9.66
+        },
+        {
+          "word": "cuatro",
+          "start": 9.66,
+          "end": 10.1
+        },
+        {
+          "word": "segundos.",
+          "start": 10.1,
+          "end": 10.5
+        },
+        {
+          "word": "En",
+          "start": 11.04,
+          "end": 11.28
+        },
+        {
+          "word": "lugar",
+          "start": 11.28,
+          "end": 11.52
+        },
+        {
+          "word": "de",
+          "start": 11.52,
+          "end": 11.74
+        },
+        {
+          "word": "borrar",
+          "start": 11.74,
+          "end": 12.04
+        },
+        {
+          "word": "la",
+          "start": 12.04,
+          "end": 12.2
+        },
+        {
+          "word": "pantalla,",
+          "start": 12.2,
+          "end": 12.54
+        },
+        {
+          "word": "todo",
+          "start": 13.0,
+          "end": 13.12
+        },
+        {
+          "word": "vive",
+          "start": 13.12,
+          "end": 13.42
+        },
+        {
+          "word": "en",
+          "start": 13.42,
+          "end": 13.68
+        },
+        {
+          "word": "un",
+          "start": 13.68,
+          "end": 13.78
+        },
+        {
+          "word": "único",
+          "start": 13.78,
+          "end": 13.98
+        },
+        {
+          "word": "mapa",
+          "start": 13.98,
+          "end": 14.42
+        },
+        {
+          "word": "con",
+          "start": 14.42,
+          "end": 14.68
+        },
+        {
+          "word": "gramática",
+          "start": 14.68,
+          "end": 15.18
+        },
+        {
+          "word": "fija.",
+          "start": 15.18,
+          "end": 15.58
+        },
+        {
+          "word": "Arriba",
+          "start": 16.1,
+          "end": 16.6
+        },
+        {
+          "word": "la",
+          "start": 16.6,
+          "end": 16.86
+        },
+        {
+          "word": "capa",
+          "start": 16.86,
+          "end": 17.18
+        },
+        {
+          "word": "de",
+          "start": 17.18,
+          "end": 17.24
+        },
+        {
+          "word": "usuario,",
+          "start": 17.24,
+          "end": 17.6
+        },
+        {
+          "word": "abajo",
+          "start": 18.02,
+          "end": 18.42
+        },
+        {
+          "word": "la",
+          "start": 18.42,
+          "end": 18.64
+        },
+        {
+          "word": "infraestructura",
+          "start": 18.64,
+          "end": 19.3
+        },
+        {
+          "word": "y",
+          "start": 19.3,
+          "end": 19.76
+        },
+        {
+          "word": "el",
+          "start": 19.76,
+          "end": 19.9
+        },
+        {
+          "word": "flujo",
+          "start": 19.9,
+          "end": 20.28
+        },
+        {
+          "word": "siempre",
+          "start": 20.28,
+          "end": 20.7
+        },
+        {
+          "word": "de",
+          "start": 20.7,
+          "end": 20.84
+        },
+        {
+          "word": "izquierda",
+          "start": 20.84,
+          "end": 21.36
+        },
+        {
+          "word": "a",
+          "start": 21.36,
+          "end": 21.58
+        },
+        {
+          "word": "derecha.",
+          "start": 21.58,
+          "end": 21.96
+        },
+        {
+          "word": "Mirá",
+          "start": 22.56,
+          "end": 22.94
+        },
+        {
+          "word": "en",
+          "start": 22.94,
+          "end": 23.04
+        },
+        {
+          "word": "el",
+          "start": 23.04,
+          "end": 23.14
+        },
+        {
+          "word": "radar",
+          "start": 23.14,
+          "end": 23.38
+        },
+        {
+          "word": "cómo",
+          "start": 23.38,
+          "end": 23.76
+        },
+        {
+          "word": "la",
+          "start": 23.76,
+          "end": 23.9
+        },
+        {
+          "word": "cámara",
+          "start": 23.9,
+          "end": 24.12
+        },
+        {
+          "word": "parte",
+          "start": 24.12,
+          "end": 24.5
+        },
+        {
+          "word": "desde",
+          "start": 24.5,
+          "end": 24.7
+        },
+        {
+          "word": "altitud",
+          "start": 24.7,
+          "end": 25.22
+        },
+        {
+          "word": "de",
+          "start": 25.22,
+          "end": 25.36
+        },
+        {
+          "word": "mundo,",
+          "start": 25.36,
+          "end": 25.62
+        },
+        {
+          "word": "desciende",
+          "start": 25.62,
+          "end": 26.52
+        },
+        {
+          "word": "a",
+          "start": 26.52,
+          "end": 26.64
+        },
+        {
+          "word": "una",
+          "start": 26.64,
+          "end": 26.78
+        },
+        {
+          "word": "región",
+          "start": 26.78,
+          "end": 27.04
+        },
+        {
+          "word": "cercana",
+          "start": 27.04,
+          "end": 27.52
+        },
+        {
+          "word": "y",
+          "start": 27.52,
+          "end": 27.94
+        },
+        {
+          "word": "entra",
+          "start": 27.94,
+          "end": 28.26
+        },
+        {
+          "word": "al",
+          "start": 28.26,
+          "end": 28.42
+        },
+        {
+          "word": "detalle",
+          "start": 28.42,
+          "end": 28.82
+        },
+        {
+          "word": "exacto",
+          "start": 28.82,
+          "end": 29.4
+        },
+        {
+          "word": "sin",
+          "start": 29.4,
+          "end": 29.56
+        },
+        {
+          "word": "perder",
+          "start": 29.56,
+          "end": 29.92
+        },
+        {
+          "word": "nunca",
+          "start": 29.92,
+          "end": 30.38
+        },
+        {
+          "word": "el",
+          "start": 30.38,
+          "end": 30.54
+        },
+        {
+          "word": "contexto.",
+          "start": 30.54,
+          "end": 30.92
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "startSec": 31.96,
+      "sceneDurationSec": 28.37,
+      "audioDurationSec": 27.92,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.36,
+          "text": "Foco con contraste atenuado y lazo abierto espacial.",
+          "words": [
+            {
+              "word": "Foco",
+              "start": 0.0,
+              "end": 0.58
+            },
+            {
+              "word": "con",
+              "start": 0.58,
+              "end": 0.8
+            },
+            {
+              "word": "contraste",
+              "start": 0.8,
+              "end": 1.36
+            },
+            {
+              "word": "atenuado",
+              "start": 1.36,
+              "end": 1.82
+            },
+            {
+              "word": "y",
+              "start": 1.82,
+              "end": 2.14
+            },
+            {
+              "word": "lazo",
+              "start": 2.14,
+              "end": 2.46
+            },
+            {
+              "word": "abierto",
+              "start": 2.46,
+              "end": 2.8
+            },
+            {
+              "word": "espacial.",
+              "start": 2.8,
+              "end": 3.36
+            }
+          ]
+        },
+        {
+          "start": 3.94,
+          "end": 7.8,
+          "text": "Cuando acercamos el lente a un subsistema, no borramos los bloques vecinos.",
+          "words": [
+            {
+              "word": "Cuando",
+              "start": 3.94,
+              "end": 4.18
+            },
+            {
+              "word": "acercamos",
+              "start": 4.18,
+              "end": 4.66
+            },
+            {
+              "word": "el",
+              "start": 4.66,
+              "end": 4.88
+            },
+            {
+              "word": "lente",
+              "start": 4.88,
+              "end": 5.12
+            },
+            {
+              "word": "a",
+              "start": 5.12,
+              "end": 5.28
+            },
+            {
+              "word": "un",
+              "start": 5.28,
+              "end": 5.42
+            },
+            {
+              "word": "subsistema,",
+              "start": 5.42,
+              "end": 6.02
+            },
+            {
+              "word": "no",
+              "start": 6.36,
+              "end": 6.48
+            },
+            {
+              "word": "borramos",
+              "start": 6.48,
+              "end": 6.84
+            },
+            {
+              "word": "los",
+              "start": 6.84,
+              "end": 7.14
+            },
+            {
+              "word": "bloques",
+              "start": 7.14,
+              "end": 7.4
+            },
+            {
+              "word": "vecinos.",
+              "start": 7.4,
+              "end": 7.8
+            }
+          ]
+        },
+        {
+          "start": 8.26,
+          "end": 13.02,
+          "text": "Simplemente bajamos su opacidad a un cuarto para que el cerebro siga ubicado en el mapa.",
+          "words": [
+            {
+              "word": "Simplemente",
+              "start": 8.26,
+              "end": 8.78
+            },
+            {
+              "word": "bajamos",
+              "start": 8.78,
+              "end": 9.26
+            },
+            {
+              "word": "su",
+              "start": 9.26,
+              "end": 9.46
+            },
+            {
+              "word": "opacidad",
+              "start": 9.46,
+              "end": 9.88
+            },
+            {
+              "word": "a",
+              "start": 9.88,
+              "end": 10.16
+            },
+            {
+              "word": "un",
+              "start": 10.16,
+              "end": 10.36
+            },
+            {
+              "word": "cuarto",
+              "start": 10.36,
+              "end": 10.62
+            },
+            {
+              "word": "para",
+              "start": 10.62,
+              "end": 11.12
+            },
+            {
+              "word": "que",
+              "start": 11.12,
+              "end": 11.26
+            },
+            {
+              "word": "el",
+              "start": 11.26,
+              "end": 11.4
+            },
+            {
+              "word": "cerebro",
+              "start": 11.4,
+              "end": 11.72
+            },
+            {
+              "word": "siga",
+              "start": 11.72,
+              "end": 12.18
+            },
+            {
+              "word": "ubicado",
+              "start": 12.18,
+              "end": 12.58
+            },
+            {
+              "word": "en",
+              "start": 12.58,
+              "end": 12.72
+            },
+            {
+              "word": "el",
+              "start": 12.72,
+              "end": 12.84
+            },
+            {
+              "word": "mapa.",
+              "start": 12.84,
+              "end": 13.02
+            }
+          ]
+        },
+        {
+          "start": 13.68,
+          "end": 20.3,
+          "text": "Al mismo tiempo observa a la derecha ese nodo bloqueado y vacío que dejamos visible desde el inicio como lazo abierto.",
+          "words": [
+            {
+              "word": "Al",
+              "start": 13.68,
+              "end": 13.84
+            },
+            {
+              "word": "mismo",
+              "start": 13.84,
+              "end": 14.06
+            },
+            {
+              "word": "tiempo",
+              "start": 14.06,
+              "end": 14.52
+            },
+            {
+              "word": "observa",
+              "start": 14.52,
+              "end": 15.16
+            },
+            {
+              "word": "a",
+              "start": 15.16,
+              "end": 15.28
+            },
+            {
+              "word": "la",
+              "start": 15.28,
+              "end": 15.36
+            },
+            {
+              "word": "derecha",
+              "start": 15.36,
+              "end": 15.78
+            },
+            {
+              "word": "ese",
+              "start": 15.78,
+              "end": 16.14
+            },
+            {
+              "word": "nodo",
+              "start": 16.14,
+              "end": 16.5
+            },
+            {
+              "word": "bloqueado",
+              "start": 16.5,
+              "end": 16.96
+            },
+            {
+              "word": "y",
+              "start": 16.96,
+              "end": 17.06
+            },
+            {
+              "word": "vacío",
+              "start": 17.06,
+              "end": 17.4
+            },
+            {
+              "word": "que",
+              "start": 17.4,
+              "end": 17.58
+            },
+            {
+              "word": "dejamos",
+              "start": 17.58,
+              "end": 18.0
+            },
+            {
+              "word": "visible",
+              "start": 18.0,
+              "end": 18.4
+            },
+            {
+              "word": "desde",
+              "start": 18.4,
+              "end": 18.7
+            },
+            {
+              "word": "el",
+              "start": 18.7,
+              "end": 18.86
+            },
+            {
+              "word": "inicio",
+              "start": 18.86,
+              "end": 19.18
+            },
+            {
+              "word": "como",
+              "start": 19.18,
+              "end": 19.48
+            },
+            {
+              "word": "lazo",
+              "start": 19.48,
+              "end": 19.82
+            },
+            {
+              "word": "abierto.",
+              "start": 19.82,
+              "end": 20.3
+            }
+          ]
+        },
+        {
+          "start": 20.78,
+          "end": 27.4,
+          "text": "Tras recorrer las etapas previas, la cámara regresa al finay para desbloquearlo y cerrar la historia con claridad total.",
+          "words": [
+            {
+              "word": "Tras",
+              "start": 20.78,
+              "end": 21.04
+            },
+            {
+              "word": "recorrer",
+              "start": 21.04,
+              "end": 21.46
+            },
+            {
+              "word": "las",
+              "start": 21.46,
+              "end": 21.68
+            },
+            {
+              "word": "etapas",
+              "start": 21.68,
+              "end": 22.04
+            },
+            {
+              "word": "previas,",
+              "start": 22.04,
+              "end": 22.42
+            },
+            {
+              "word": "la",
+              "start": 22.78,
+              "end": 22.84
+            },
+            {
+              "word": "cámara",
+              "start": 22.84,
+              "end": 23.08
+            },
+            {
+              "word": "regresa",
+              "start": 23.08,
+              "end": 23.76
+            },
+            {
+              "word": "al",
+              "start": 23.76,
+              "end": 23.86
+            },
+            {
+              "word": "finay",
+              "start": 23.86,
+              "end": 24.16
+            },
+            {
+              "word": "para",
+              "start": 24.16,
+              "end": 24.38
+            },
+            {
+              "word": "desbloquearlo",
+              "start": 24.38,
+              "end": 25.02
+            },
+            {
+              "word": "y",
+              "start": 25.02,
+              "end": 25.32
+            },
+            {
+              "word": "cerrar",
+              "start": 25.32,
+              "end": 25.68
+            },
+            {
+              "word": "la",
+              "start": 25.68,
+              "end": 25.9
+            },
+            {
+              "word": "historia",
+              "start": 25.9,
+              "end": 26.24
+            },
+            {
+              "word": "con",
+              "start": 26.24,
+              "end": 26.54
+            },
+            {
+              "word": "claridad",
+              "start": 26.54,
+              "end": 27.0
+            },
+            {
+              "word": "total.",
+              "start": 27.0,
+              "end": 27.4
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Foco",
+          "start": 0.0,
+          "end": 0.58
+        },
+        {
+          "word": "con",
+          "start": 0.58,
+          "end": 0.8
+        },
+        {
+          "word": "contraste",
+          "start": 0.8,
+          "end": 1.36
+        },
+        {
+          "word": "atenuado",
+          "start": 1.36,
+          "end": 1.82
+        },
+        {
+          "word": "y",
+          "start": 1.82,
+          "end": 2.14
+        },
+        {
+          "word": "lazo",
+          "start": 2.14,
+          "end": 2.46
+        },
+        {
+          "word": "abierto",
+          "start": 2.46,
+          "end": 2.8
+        },
+        {
+          "word": "espacial.",
+          "start": 2.8,
+          "end": 3.36
+        },
+        {
+          "word": "Cuando",
+          "start": 3.94,
+          "end": 4.18
+        },
+        {
+          "word": "acercamos",
+          "start": 4.18,
+          "end": 4.66
+        },
+        {
+          "word": "el",
+          "start": 4.66,
+          "end": 4.88
+        },
+        {
+          "word": "lente",
+          "start": 4.88,
+          "end": 5.12
+        },
+        {
+          "word": "a",
+          "start": 5.12,
+          "end": 5.28
+        },
+        {
+          "word": "un",
+          "start": 5.28,
+          "end": 5.42
+        },
+        {
+          "word": "subsistema,",
+          "start": 5.42,
+          "end": 6.02
+        },
+        {
+          "word": "no",
+          "start": 6.36,
+          "end": 6.48
+        },
+        {
+          "word": "borramos",
+          "start": 6.48,
+          "end": 6.84
+        },
+        {
+          "word": "los",
+          "start": 6.84,
+          "end": 7.14
+        },
+        {
+          "word": "bloques",
+          "start": 7.14,
+          "end": 7.4
+        },
+        {
+          "word": "vecinos.",
+          "start": 7.4,
+          "end": 7.8
+        },
+        {
+          "word": "Simplemente",
+          "start": 8.26,
+          "end": 8.78
+        },
+        {
+          "word": "bajamos",
+          "start": 8.78,
+          "end": 9.26
+        },
+        {
+          "word": "su",
+          "start": 9.26,
+          "end": 9.46
+        },
+        {
+          "word": "opacidad",
+          "start": 9.46,
+          "end": 9.88
+        },
+        {
+          "word": "a",
+          "start": 9.88,
+          "end": 10.16
+        },
+        {
+          "word": "un",
+          "start": 10.16,
+          "end": 10.36
+        },
+        {
+          "word": "cuarto",
+          "start": 10.36,
+          "end": 10.62
+        },
+        {
+          "word": "para",
+          "start": 10.62,
+          "end": 11.12
+        },
+        {
+          "word": "que",
+          "start": 11.12,
+          "end": 11.26
+        },
+        {
+          "word": "el",
+          "start": 11.26,
+          "end": 11.4
+        },
+        {
+          "word": "cerebro",
+          "start": 11.4,
+          "end": 11.72
+        },
+        {
+          "word": "siga",
+          "start": 11.72,
+          "end": 12.18
+        },
+        {
+          "word": "ubicado",
+          "start": 12.18,
+          "end": 12.58
+        },
+        {
+          "word": "en",
+          "start": 12.58,
+          "end": 12.72
+        },
+        {
+          "word": "el",
+          "start": 12.72,
+          "end": 12.84
+        },
+        {
+          "word": "mapa.",
+          "start": 12.84,
+          "end": 13.02
+        },
+        {
+          "word": "Al",
+          "start": 13.68,
+          "end": 13.84
+        },
+        {
+          "word": "mismo",
+          "start": 13.84,
+          "end": 14.06
+        },
+        {
+          "word": "tiempo",
+          "start": 14.06,
+          "end": 14.52
+        },
+        {
+          "word": "observa",
+          "start": 14.52,
+          "end": 15.16
+        },
+        {
+          "word": "a",
+          "start": 15.16,
+          "end": 15.28
+        },
+        {
+          "word": "la",
+          "start": 15.28,
+          "end": 15.36
+        },
+        {
+          "word": "derecha",
+          "start": 15.36,
+          "end": 15.78
+        },
+        {
+          "word": "ese",
+          "start": 15.78,
+          "end": 16.14
+        },
+        {
+          "word": "nodo",
+          "start": 16.14,
+          "end": 16.5
+        },
+        {
+          "word": "bloqueado",
+          "start": 16.5,
+          "end": 16.96
+        },
+        {
+          "word": "y",
+          "start": 16.96,
+          "end": 17.06
+        },
+        {
+          "word": "vacío",
+          "start": 17.06,
+          "end": 17.4
+        },
+        {
+          "word": "que",
+          "start": 17.4,
+          "end": 17.58
+        },
+        {
+          "word": "dejamos",
+          "start": 17.58,
+          "end": 18.0
+        },
+        {
+          "word": "visible",
+          "start": 18.0,
+          "end": 18.4
+        },
+        {
+          "word": "desde",
+          "start": 18.4,
+          "end": 18.7
+        },
+        {
+          "word": "el",
+          "start": 18.7,
+          "end": 18.86
+        },
+        {
+          "word": "inicio",
+          "start": 18.86,
+          "end": 19.18
+        },
+        {
+          "word": "como",
+          "start": 19.18,
+          "end": 19.48
+        },
+        {
+          "word": "lazo",
+          "start": 19.48,
+          "end": 19.82
+        },
+        {
+          "word": "abierto.",
+          "start": 19.82,
+          "end": 20.3
+        },
+        {
+          "word": "Tras",
+          "start": 20.78,
+          "end": 21.04
+        },
+        {
+          "word": "recorrer",
+          "start": 21.04,
+          "end": 21.46
+        },
+        {
+          "word": "las",
+          "start": 21.46,
+          "end": 21.68
+        },
+        {
+          "word": "etapas",
+          "start": 21.68,
+          "end": 22.04
+        },
+        {
+          "word": "previas,",
+          "start": 22.04,
+          "end": 22.42
+        },
+        {
+          "word": "la",
+          "start": 22.78,
+          "end": 22.84
+        },
+        {
+          "word": "cámara",
+          "start": 22.84,
+          "end": 23.08
+        },
+        {
+          "word": "regresa",
+          "start": 23.08,
+          "end": 23.76
+        },
+        {
+          "word": "al",
+          "start": 23.76,
+          "end": 23.86
+        },
+        {
+          "word": "finay",
+          "start": 23.86,
+          "end": 24.16
+        },
+        {
+          "word": "para",
+          "start": 24.16,
+          "end": 24.38
+        },
+        {
+          "word": "desbloquearlo",
+          "start": 24.38,
+          "end": 25.02
+        },
+        {
+          "word": "y",
+          "start": 25.02,
+          "end": 25.32
+        },
+        {
+          "word": "cerrar",
+          "start": 25.32,
+          "end": 25.68
+        },
+        {
+          "word": "la",
+          "start": 25.68,
+          "end": 25.9
+        },
+        {
+          "word": "historia",
+          "start": 25.9,
+          "end": 26.24
+        },
+        {
+          "word": "con",
+          "start": 26.24,
+          "end": 26.54
+        },
+        {
+          "word": "claridad",
+          "start": 26.54,
+          "end": 27.0
+        },
+        {
+          "word": "total.",
+          "start": 27.0,
+          "end": 27.4
+        }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "startSec": 60.33,
+      "sceneDurationSec": 29.69,
+      "audioDurationSec": 29.24,
+      "phrases": [
+        {
+          "start": 0.05,
+          "end": 7.53,
+          "text": "Zonas seguras en formato vertical 916. Si publicas en formato vertical 916, el gancho visual debe",
+          "words": [
+            {
+              "word": "Zonas",
+              "start": 0.05,
+              "end": 0.65
+            },
+            {
+              "word": "seguras",
+              "start": 0.65,
+              "end": 1.05
+            },
+            {
+              "word": "en",
+              "start": 1.05,
+              "end": 1.27
+            },
+            {
+              "word": "formato",
+              "start": 1.27,
+              "end": 1.67
+            },
+            {
+              "word": "vertical",
+              "start": 1.67,
+              "end": 2.11
+            },
+            {
+              "word": "916.",
+              "start": 2.11,
+              "end": 3.07
+            },
+            {
+              "word": "Si",
+              "start": 3.63,
+              "end": 3.83
+            },
+            {
+              "word": "publicas",
+              "start": 3.83,
+              "end": 4.27
+            },
+            {
+              "word": "en",
+              "start": 4.27,
+              "end": 4.41
+            },
+            {
+              "word": "formato",
+              "start": 4.41,
+              "end": 4.77
+            },
+            {
+              "word": "vertical",
+              "start": 4.77,
+              "end": 5.19
+            },
+            {
+              "word": "916,",
+              "start": 5.19,
+              "end": 6.07
+            },
+            {
+              "word": "el",
+              "start": 6.51,
+              "end": 6.65
+            },
+            {
+              "word": "gancho",
+              "start": 6.65,
+              "end": 6.95
+            },
+            {
+              "word": "visual",
+              "start": 6.95,
+              "end": 7.25
+            },
+            {
+              "word": "debe",
+              "start": 7.25,
+              "end": 7.53
+            }
+          ]
+        },
+        {
+          "start": 7.53,
+          "end": 12.35,
+          "text": "ocurrir antes de dos segundos y ningún botón de la aplicación puede tapar tu mensaje.",
+          "words": [
+            {
+              "word": "ocurrir",
+              "start": 7.53,
+              "end": 7.95
+            },
+            {
+              "word": "antes",
+              "start": 7.95,
+              "end": 8.41
+            },
+            {
+              "word": "de",
+              "start": 8.41,
+              "end": 8.63
+            },
+            {
+              "word": "dos",
+              "start": 8.63,
+              "end": 8.83
+            },
+            {
+              "word": "segundos",
+              "start": 8.83,
+              "end": 9.25
+            },
+            {
+              "word": "y",
+              "start": 9.25,
+              "end": 9.69
+            },
+            {
+              "word": "ningún",
+              "start": 9.69,
+              "end": 9.97
+            },
+            {
+              "word": "botón",
+              "start": 9.97,
+              "end": 10.33
+            },
+            {
+              "word": "de",
+              "start": 10.33,
+              "end": 10.49
+            },
+            {
+              "word": "la",
+              "start": 10.49,
+              "end": 10.59
+            },
+            {
+              "word": "aplicación",
+              "start": 10.59,
+              "end": 11.07
+            },
+            {
+              "word": "puede",
+              "start": 11.07,
+              "end": 11.39
+            },
+            {
+              "word": "tapar",
+              "start": 11.39,
+              "end": 11.77
+            },
+            {
+              "word": "tu",
+              "start": 11.77,
+              "end": 11.91
+            },
+            {
+              "word": "mensaje.",
+              "start": 11.91,
+              "end": 12.35
+            }
+          ]
+        },
+        {
+          "start": 12.89,
+          "end": 17.95,
+          "text": "Observa en vivo sobre esta regla en pixeles los márgenes bloqueados 130 arriba,",
+          "words": [
+            {
+              "word": "Observa",
+              "start": 12.89,
+              "end": 13.39
+            },
+            {
+              "word": "en",
+              "start": 13.39,
+              "end": 13.51
+            },
+            {
+              "word": "vivo",
+              "start": 13.51,
+              "end": 13.69
+            },
+            {
+              "word": "sobre",
+              "start": 13.69,
+              "end": 14.03
+            },
+            {
+              "word": "esta",
+              "start": 14.03,
+              "end": 14.33
+            },
+            {
+              "word": "regla",
+              "start": 14.33,
+              "end": 14.61
+            },
+            {
+              "word": "en",
+              "start": 14.61,
+              "end": 14.77
+            },
+            {
+              "word": "pixeles",
+              "start": 14.77,
+              "end": 15.17
+            },
+            {
+              "word": "los",
+              "start": 15.17,
+              "end": 15.63
+            },
+            {
+              "word": "márgenes",
+              "start": 15.63,
+              "end": 16.03
+            },
+            {
+              "word": "bloqueados",
+              "start": 16.03,
+              "end": 16.65
+            },
+            {
+              "word": "130",
+              "start": 16.65,
+              "end": 17.37
+            },
+            {
+              "word": "arriba,",
+              "start": 17.37,
+              "end": 17.95
+            }
+          ]
+        },
+        {
+          "start": 18.29,
+          "end": 25.85,
+          "text": "260 abajo y 110 a la derecha. Mira como el subtítulo choca abajo y sube automáticamente a la franja central",
+          "words": [
+            {
+              "word": "260",
+              "start": 18.29,
+              "end": 18.83
+            },
+            {
+              "word": "abajo",
+              "start": 18.83,
+              "end": 19.39
+            },
+            {
+              "word": "y",
+              "start": 19.39,
+              "end": 19.85
+            },
+            {
+              "word": "110",
+              "start": 19.85,
+              "end": 20.19
+            },
+            {
+              "word": "a",
+              "start": 20.19,
+              "end": 20.65
+            },
+            {
+              "word": "la",
+              "start": 20.65,
+              "end": 20.73
+            },
+            {
+              "word": "derecha.",
+              "start": 20.73,
+              "end": 21.09
+            },
+            {
+              "word": "Mira",
+              "start": 21.59,
+              "end": 21.87
+            },
+            {
+              "word": "como",
+              "start": 21.87,
+              "end": 22.15
+            },
+            {
+              "word": "el",
+              "start": 22.15,
+              "end": 22.31
+            },
+            {
+              "word": "subtítulo",
+              "start": 22.31,
+              "end": 22.79
+            },
+            {
+              "word": "choca",
+              "start": 22.79,
+              "end": 23.19
+            },
+            {
+              "word": "abajo",
+              "start": 23.19,
+              "end": 23.55
+            },
+            {
+              "word": "y",
+              "start": 23.55,
+              "end": 23.81
+            },
+            {
+              "word": "sube",
+              "start": 23.81,
+              "end": 24.07
+            },
+            {
+              "word": "automáticamente",
+              "start": 24.07,
+              "end": 24.77
+            },
+            {
+              "word": "a",
+              "start": 24.77,
+              "end": 25.11
+            },
+            {
+              "word": "la",
+              "start": 25.11,
+              "end": 25.21
+            },
+            {
+              "word": "franja",
+              "start": 25.21,
+              "end": 25.51
+            },
+            {
+              "word": "central",
+              "start": 25.51,
+              "end": 25.85
+            }
+          ]
+        },
+        {
+          "start": 25.85,
+          "end": 28.89,
+          "text": "segura, donde se lee el limpio en cualquier teléfono.",
+          "words": [
+            {
+              "word": "segura,",
+              "start": 25.85,
+              "end": 26.31
+            },
+            {
+              "word": "donde",
+              "start": 26.63,
+              "end": 26.79
+            },
+            {
+              "word": "se",
+              "start": 26.79,
+              "end": 26.99
+            },
+            {
+              "word": "lee",
+              "start": 26.99,
+              "end": 27.13
+            },
+            {
+              "word": "el",
+              "start": 27.13,
+              "end": 27.31
+            },
+            {
+              "word": "limpio",
+              "start": 27.31,
+              "end": 27.65
+            },
+            {
+              "word": "en",
+              "start": 27.65,
+              "end": 27.89
+            },
+            {
+              "word": "cualquier",
+              "start": 27.89,
+              "end": 28.29
+            },
+            {
+              "word": "teléfono.",
+              "start": 28.29,
+              "end": 28.89
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Zonas",
+          "start": 0.05,
+          "end": 0.65
+        },
+        {
+          "word": "seguras",
+          "start": 0.65,
+          "end": 1.05
+        },
+        {
+          "word": "en",
+          "start": 1.05,
+          "end": 1.27
+        },
+        {
+          "word": "formato",
+          "start": 1.27,
+          "end": 1.67
+        },
+        {
+          "word": "vertical",
+          "start": 1.67,
+          "end": 2.11
+        },
+        {
+          "word": "916.",
+          "start": 2.11,
+          "end": 3.07
+        },
+        {
+          "word": "Si",
+          "start": 3.63,
+          "end": 3.83
+        },
+        {
+          "word": "publicas",
+          "start": 3.83,
+          "end": 4.27
+        },
+        {
+          "word": "en",
+          "start": 4.27,
+          "end": 4.41
+        },
+        {
+          "word": "formato",
+          "start": 4.41,
+          "end": 4.77
+        },
+        {
+          "word": "vertical",
+          "start": 4.77,
+          "end": 5.19
+        },
+        {
+          "word": "916,",
+          "start": 5.19,
+          "end": 6.07
+        },
+        {
+          "word": "el",
+          "start": 6.51,
+          "end": 6.65
+        },
+        {
+          "word": "gancho",
+          "start": 6.65,
+          "end": 6.95
+        },
+        {
+          "word": "visual",
+          "start": 6.95,
+          "end": 7.25
+        },
+        {
+          "word": "debe",
+          "start": 7.25,
+          "end": 7.53
+        },
+        {
+          "word": "ocurrir",
+          "start": 7.53,
+          "end": 7.95
+        },
+        {
+          "word": "antes",
+          "start": 7.95,
+          "end": 8.41
+        },
+        {
+          "word": "de",
+          "start": 8.41,
+          "end": 8.63
+        },
+        {
+          "word": "dos",
+          "start": 8.63,
+          "end": 8.83
+        },
+        {
+          "word": "segundos",
+          "start": 8.83,
+          "end": 9.25
+        },
+        {
+          "word": "y",
+          "start": 9.25,
+          "end": 9.69
+        },
+        {
+          "word": "ningún",
+          "start": 9.69,
+          "end": 9.97
+        },
+        {
+          "word": "botón",
+          "start": 9.97,
+          "end": 10.33
+        },
+        {
+          "word": "de",
+          "start": 10.33,
+          "end": 10.49
+        },
+        {
+          "word": "la",
+          "start": 10.49,
+          "end": 10.59
+        },
+        {
+          "word": "aplicación",
+          "start": 10.59,
+          "end": 11.07
+        },
+        {
+          "word": "puede",
+          "start": 11.07,
+          "end": 11.39
+        },
+        {
+          "word": "tapar",
+          "start": 11.39,
+          "end": 11.77
+        },
+        {
+          "word": "tu",
+          "start": 11.77,
+          "end": 11.91
+        },
+        {
+          "word": "mensaje.",
+          "start": 11.91,
+          "end": 12.35
+        },
+        {
+          "word": "Observa",
+          "start": 12.89,
+          "end": 13.39
+        },
+        {
+          "word": "en",
+          "start": 13.39,
+          "end": 13.51
+        },
+        {
+          "word": "vivo",
+          "start": 13.51,
+          "end": 13.69
+        },
+        {
+          "word": "sobre",
+          "start": 13.69,
+          "end": 14.03
+        },
+        {
+          "word": "esta",
+          "start": 14.03,
+          "end": 14.33
+        },
+        {
+          "word": "regla",
+          "start": 14.33,
+          "end": 14.61
+        },
+        {
+          "word": "en",
+          "start": 14.61,
+          "end": 14.77
+        },
+        {
+          "word": "pixeles",
+          "start": 14.77,
+          "end": 15.17
+        },
+        {
+          "word": "los",
+          "start": 15.17,
+          "end": 15.63
+        },
+        {
+          "word": "márgenes",
+          "start": 15.63,
+          "end": 16.03
+        },
+        {
+          "word": "bloqueados",
+          "start": 16.03,
+          "end": 16.65
+        },
+        {
+          "word": "130",
+          "start": 16.65,
+          "end": 17.37
+        },
+        {
+          "word": "arriba,",
+          "start": 17.37,
+          "end": 17.95
+        },
+        {
+          "word": "260",
+          "start": 18.29,
+          "end": 18.83
+        },
+        {
+          "word": "abajo",
+          "start": 18.83,
+          "end": 19.39
+        },
+        {
+          "word": "y",
+          "start": 19.39,
+          "end": 19.85
+        },
+        {
+          "word": "110",
+          "start": 19.85,
+          "end": 20.19
+        },
+        {
+          "word": "a",
+          "start": 20.19,
+          "end": 20.65
+        },
+        {
+          "word": "la",
+          "start": 20.65,
+          "end": 20.73
+        },
+        {
+          "word": "derecha.",
+          "start": 20.73,
+          "end": 21.09
+        },
+        {
+          "word": "Mira",
+          "start": 21.59,
+          "end": 21.87
+        },
+        {
+          "word": "como",
+          "start": 21.87,
+          "end": 22.15
+        },
+        {
+          "word": "el",
+          "start": 22.15,
+          "end": 22.31
+        },
+        {
+          "word": "subtítulo",
+          "start": 22.31,
+          "end": 22.79
+        },
+        {
+          "word": "choca",
+          "start": 22.79,
+          "end": 23.19
+        },
+        {
+          "word": "abajo",
+          "start": 23.19,
+          "end": 23.55
+        },
+        {
+          "word": "y",
+          "start": 23.55,
+          "end": 23.81
+        },
+        {
+          "word": "sube",
+          "start": 23.81,
+          "end": 24.07
+        },
+        {
+          "word": "automáticamente",
+          "start": 24.07,
+          "end": 24.77
+        },
+        {
+          "word": "a",
+          "start": 24.77,
+          "end": 25.11
+        },
+        {
+          "word": "la",
+          "start": 25.11,
+          "end": 25.21
+        },
+        {
+          "word": "franja",
+          "start": 25.21,
+          "end": 25.51
+        },
+        {
+          "word": "central",
+          "start": 25.51,
+          "end": 25.85
+        },
+        {
+          "word": "segura,",
+          "start": 25.85,
+          "end": 26.31
+        },
+        {
+          "word": "donde",
+          "start": 26.63,
+          "end": 26.79
+        },
+        {
+          "word": "se",
+          "start": 26.79,
+          "end": 26.99
+        },
+        {
+          "word": "lee",
+          "start": 26.99,
+          "end": 27.13
+        },
+        {
+          "word": "el",
+          "start": 27.13,
+          "end": 27.31
+        },
+        {
+          "word": "limpio",
+          "start": 27.31,
+          "end": 27.65
+        },
+        {
+          "word": "en",
+          "start": 27.65,
+          "end": 27.89
+        },
+        {
+          "word": "cualquier",
+          "start": 27.89,
+          "end": 28.29
+        },
+        {
+          "word": "teléfono.",
+          "start": 28.29,
+          "end": 28.89
+        }
+      ]
+    }
+  ]
+}

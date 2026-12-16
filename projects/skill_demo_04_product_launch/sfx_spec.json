@@ -1,0 +1,24 @@
+{
+  "sounds": [
+    {
+      "name": "click_soft",
+      "want": "a crisp mechanical key tap when a button is clicked",
+      "lufs": -16
+    },
+    {
+      "name": "morph_whoosh",
+      "want": "a soft short swoosh when a panel expands",
+      "lufs": -17
+    },
+    {
+      "name": "toggle_on",
+      "want": "a tactile switch toggle on click",
+      "lufs": -16
+    },
+    {
+      "name": "launch_success",
+      "want": "a soft success shutter sound when a product launch completes",
+      "lufs": -15
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+=== scene_01_size_pitch (dur=32.16s) ===
+  [  0.00s ->   3.28s] El tamaño del objeto define su tono acústico.
+  [  3.70s ->   9.92s] Esta habilidad es ideal para que cada movimiento suene creíble sin buscar efectos sueltos asiegas.
+  [ 10.72s ->  16.64s] En el mundo físico, un botón diminuto vibra agudo y un pan el pesado retumba grave.
+  [ 17.32s ->  20.36s] Mirar las tres piezas cayendo en vivo sobre el escenario.
+  [ 21.12s ->  24.88s] A la terrizar, la cápsula pequeña dispara una onda aguda.
+  [ 25.58s ->  27.74s] La tarjeta mediana suena equilibrada
+  [ 27.74s ->  31.76s] y el bloque grande genera una onda grave y profunda.
+
+=== scene_02_stereo_pan (dur=25.76s) ===
+  [  0.00s ->   6.86s] Posición horizontal, convertida en paneo o estéreo, pero el tamaño es solo la mitad de la física acústica.
+  [  7.30s ->  11.62s] También leemos la coordenada horizontal de cada elemento en cada cuadro.
+  [ 12.02s ->  16.96s] Observa cómo este discoluminoso viaja desde el borde izquierdo, hasta el derecho.
+  [ 17.50s ->  25.36s] Mientras cruza la pantalla, los medidores estéreo de izquierda y derecha siguen su recorrido al instante para ubicar la acción en el oído.
+
+=== scene_03_sound_family (dur=27.44s) ===
+  [  0.11s ->   3.21s] Una familia coherente de seis sonidos de interfaz.
+  [  3.73s ->   8.11s] Cuando un producto necesita sonidos de botones, alertas y cierres,
+  [  8.49s ->  11.17s] mezclar archivos distintos rompe la identidad.
+  [ 11.61s ->  17.27s] Por eso la hoja de familia genera seis roles completos compartiendo el mismo timbre base.
+  [ 17.87s ->  23.47s] Mirá como el disparador recorre toque, interruptor, apertura y éxito en vivo,
+  [ 23.91s ->  27.09s] dibujando cada envolvente acústica con volumen parejo.

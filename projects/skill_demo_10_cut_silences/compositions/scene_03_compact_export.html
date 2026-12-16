@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s3-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(52,211,153,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s3-wrap {
+      position:absolute; top:100px; left:64px; right:64px; bottom:36px; border-radius:26px;
+      background:rgba(15,23,42,0.94); border:2px solid rgba(56,189,248,0.4); padding:34px 42px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s3-bar-row { display:flex; flex-direction:column; gap:10px; }
+    #root .s3-bar-lbl { display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:21px; }
+    #root .s3-track { height:70px; border-radius:16px; background:#020617; padding:8px; overflow:hidden; }
+    #root .s3-fill { height:100%; border-radius:10px; display:flex; align-items:center; padding-left:20px; font-family:"Archivo Black",sans-serif; font-size:24px; color:#ffffff; }
+    #root #s3-f-orig { width:100%; background:linear-gradient(90deg,#be123c,#fb7185); }
+    #root #s3-f-edit { width:100%; background:linear-gradient(90deg,#047857,#0369a1); transform-origin:left center; }
+    #root .s3-kpi-row { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    #root .s3-kpi { padding:18px 22px; border-radius:16px; background:#020617; border:1px solid rgba(148,163,184,0.3); text-align:center; }
+    #root .s3-kv { font-family:"Archivo Black",sans-serif; font-size:38px; color:#34d399; }
+    #root .s3-kl { font-family:"Space Mono",monospace; font-size:19px; color:#cbd5e1; margin-top:4px; }
+  </style>
+  <div id="root" data-composition-id="scene_03_compact_export" data-width="1280" data-height="720" data-duration="22.89">
+    <div class="s3-top">
+      <span style="color:#6ee7b7;font-weight:700;">apply-cuts.mjs · LISTA EDL + EXPORTACIÓN FFMPEG</span>
+      <span style="color:#38bdf8;">-30% TIEMPO MUERTO</span>
+    </div>
+    <div id="s3-wrap">
+      <div class="s3-bar-row">
+        <div class="s3-bar-lbl"><span style="color:#fda4af;">GRABACIÓN CRUDA ORIGINAL</span><span style="color:#fda4af;">40.0 segundos</span></div>
+        <div class="s3-track"><div id="s3-f-orig" class="s3-fill">40.0s (con pausas y errores)</div></div>
+      </div>
+      <div class="s3-bar-row">
+        <div class="s3-bar-lbl"><span style="color:#6ee7b7;">VIDEO FINAL EDITADO (SIN CORTES BRUSCOS)</span><span id="s3-dur-val" style="color:#6ee7b7;">28.0 segundos</span></div>
+        <div class="s3-track"><div id="s3-f-edit" class="s3-fill">28.0s · Fluido ✓</div></div>
+      </div>
+      <div class="s3-kpi-row">
+        <div class="s3-kpi"><div class="s3-kv">-12s</div><div class="s3-kl">Aire muerto fuera</div></div>
+        <div class="s3-kpi"><div class="s3-kv">100%</div><div class="s3-kl">Subtítulos re-sync</div></div>
+        <div class="s3-kpi"><div class="s3-kv">0</div><div class="s3-kl">Daño al original</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 22.89;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tEdl  = /* @SYNC: "lista de edición" */ 6.85;
+    const tComp = /* @SYNC: "cuarenta segundos" */ 14.63;
+    const tFin  = /* @SYNC: "veintiocho segundos" */ 17.93;
+
+    const fEdit = q("#s3-f-edit");
+    const durVal = q("#s3-dur-val");
+    const st = { scale: 1.0 };
+    function render() {
+      fEdit.style.transform = `scaleX(${st.scale.toFixed(3)})`;
+      durVal.textContent = `${(40 * st.scale).toFixed(1)} segundos`;
+    }
+    render();
+    tl.to(st, { scale: 0.70, duration: 1.6, ease: "power3.inOut", onUpdate: render }, tComp);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_03_compact_export"] = tl;
+  </script>
+</template>

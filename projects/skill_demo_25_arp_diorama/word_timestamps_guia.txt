@@ -1,0 +1,38 @@
+=== scene_01_edificio (dur=32.4s) ===
+  [  0.00s ->   3.02s] Un edificio y dos redes separadas.
+  [  3.72s ->   7.10s] Imagina una empresa entera dentro de este edificio,
+  [  7.80s ->  10.52s] aunque ambos equipos trabajan bajo el mismo techo,
+  [ 11.10s ->  13.72s] viven en pisos y subredes distintas.
+  [ 14.44s ->  18.26s] En el primer piso, trabaja BIT en el sector ventas.
+  [ 19.02s ->  22.32s] En el segundo piso, trabaja BIT en ingeniería.
+  [ 23.42s ->  27.66s] Al abrir la fachada, vemos que entre los dos pisos hay un router,
+  [ 27.66s ->  32.08s] el equipo que separa y conecta estas dos redes internas.
+
+=== scene_02_grito_gateway (dur=38.88s) ===
+  [  0.00s ->   3.88s] ¿Por qué el grito no cruza y aparece el portero?
+  [  4.84s ->   8.86s] Bit quiere mandarle un archivo a byte usando su dirección IP.
+  [  9.70s ->  17.50s] Primero busca su dirección Mac, que es como el documento físico de la tarjeta de red usando el protocolo ARP.
+  [ 18.22s ->  26.72s] Pero al gritar su pregunta por la red, el router bloquea ese mensaje, porque el ARP nunca cruza de una subred a otra.
+  [ 27.58s ->  34.82s] Como Bitbec byte está fuera de su piso, le pregunta la dirección Mac al router, que actúa como el portero de salida.
+  [ 35.34s ->  38.38s] Y el router le responde su Mac de puerta de enlace.
+
+=== scene_03_sobre_router (dur=36.6s) ===
+  [  0.00s ->   3.20s] El sobre viaja y cambia solo la etiqueta física.
+  [  3.82s ->   5.94s] Ahora, beat arma su paquete.
+  [  6.66s ->  10.96s] A dentro, escríbe la dirección y pede destino final, que es la de byte.
+  [ 11.66s ->  15.78s] Pero afuera, en la etiqueta Mac, anota la dirección física del router
+  [ 15.78s ->  19.32s] para que el paquete pueda llegar hasta la puerta del piso 1.
+  [ 20.08s ->  23.26s] Cuando el sobre entra al router, ocurre la magia.
+  [ 23.80s ->  27.68s] El router lee la IP final, despega la etiqueta Mac vieja
+  [ 27.68s ->  32.64s] y pega una nueva etiqueta con su puerto de salida y el destino en el piso 2.
+  [ 33.30s ->  36.28s] La IP de punta a punta queda intacta.
+
+=== scene_04_entrega_final (dur=39.08s) ===
+  [  0.00s ->   3.36s] ARP en el Piso 2 y regla de oro.
+  [  5.38s ->   9.80s] Ya en el segundo piso, el router no conoce la Mac Física de Bight,
+  [ 10.32s ->  14.82s] así que lanza una nueva pregunta ARP dentro de esa subred.
+  [ 16.81s ->  20.59s] Bight levanta la mano, responde con su dirección Mac
+  [ 20.59s ->  24.03s] y el paquete finalmente llega a su escritorio.
+  [ 26.01s ->  28.35s] Recordas siempre esta regla de oro.
+  [ 28.93s ->  32.75s] Las direcciones IP viajan de punta a punta sin cambiar,
+  [ 32.75s ->  38.67s] mientras que las direcciones Mac cambian en cada salto gracias al protocolo ARP.

@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s2-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(251,191,36,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s2-sub-box {
+      position:absolute; top:104px; left:64px; right:64px; bottom:44px; border-radius:26px;
+      background:rgba(15,23,42,0.94); border:2px solid rgba(129,140,248,0.4); padding:38px 44px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s2-line { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+    #root .s2-w {
+      padding:12px 20px; border-radius:14px; background:rgba(30,41,59,0.92);
+      border:2px solid rgba(148,163,184,0.3); font-size:28px; font-weight:700; color:#f8fafc;
+    }
+    #root .s2-w.bad { background:rgba(244,63,94,0.22); border-color:#fb7185; color:#fda4af; text-decoration:line-through; }
+    #root .s2-w.ok { background:rgba(16,185,129,0.22); border-color:#34d399; color:#ffffff; }
+    #root #s2-out {
+      padding:22px 28px; border-radius:18px; background:#020617; border:2px solid #34d399;
+      font-family:"Archivo Black",sans-serif; font-size:30px; color:#6ee7b7; text-align:center;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_02_stutter_detect" data-width="1280" data-height="720" data-duration="27.09">
+    <div class="s2-top">
+      <span style="color:#fbbf24;font-weight:700;">find-cut-candidates.mjs · DETECCIÓN DE ERRORES</span>
+      <span id="s2-cnt" style="color:#fda4af;">candidatos: 0</span>
+    </div>
+    <div id="s2-sub-box">
+      <div style="font-family:'Space Mono',monospace;font-size:20px;color:#94a3b8;">TRANSCRIPCIÓN PALABRA POR PALABRA (WHISPER)</div>
+      <div class="s2-line">
+        <span id="s2-w0" class="s2-w">Hoy</span>
+        <span id="s2-w1" class="s2-w">vamos</span>
+        <span id="s2-w2" class="s2-w">ehhh...</span>
+        <span id="s2-w3" class="s2-w">vamos a</span>
+        <span id="s2-w4" class="s2-w">lanzar</span>
+        <span id="s2-w5" class="s2-w">no, perdón,</span>
+        <span id="s2-w6" class="s2-w">publicar</span>
+        <span id="s2-w7" class="s2-w">la nueva</span>
+        <span id="s2-w8" class="s2-w">versión.</span>
+      </div>
+      <div id="s2-out">Resultado limpio: "Hoy vamos a publicar la nueva versión."</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 27.09;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tDet = /* @SYNC: "detector analiza" */ 10.18;
+    const tRep = /* @SYNC: "repetición" */ 18.32;
+    const tOk  = /* @SYNC: "toma buena" */ 22.38;
+
+    const bads = [q("#s2-w1"), q("#s2-w2"), q("#s2-w4"), q("#s2-w5")];
+    const goods = [q("#s2-w0"), q("#s2-w3"), q("#s2-w6"), q("#s2-w7"), q("#s2-w8")];
+    const out = q("#s2-out"), cnt = q("#s2-cnt");
+    gsap.set(out, { opacity: 0.15, y: 18 });
+
+    tl.to(bads, { duration: 0.4, stagger: 0.25, onStart: () => { bads.forEach((b) => b.classList.add("bad")); cnt.textContent = "candidatos: 4 errores detectados"; } }, tRep);
+    tl.to(bads, { opacity: 0.28, scale: 0.9, duration: 0.6, stagger: 0.12 }, tRep + 1.2);
+    tl.to(goods, { duration: 0.4, onStart: () => { goods.forEach((g) => g.classList.add("ok")); } }, tOk);
+    tl.to(out, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, tOk + 0.5);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_02_stutter_detect"] = tl;
+  </script>
+</template>

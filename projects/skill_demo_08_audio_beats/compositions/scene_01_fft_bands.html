@@ -1,0 +1,99 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#060913; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s1-spec-box {
+      position:absolute; top:92px; left:44px; right:44px; height:430px; border-radius:24px;
+      background:rgba(15,23,42,0.92); border:2px solid rgba(129,140,248,0.4);
+      padding:28px 34px; display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root #s1-bars { display:grid; grid-template-columns:repeat(16,1fr); gap:12px; height:310px; align-items:end; }
+    #root .s1-bar { height:100%; border-radius:10px 10px 4px 4px; transform-origin:bottom center; background:linear-gradient(180deg,#38bdf8,#4f46e5); }
+    #root .s1-bar.bass { background:linear-gradient(180deg,#f43f5e,#ec4899); }
+    #root .s1-bar.high { background:linear-gradient(180deg,#34d399,#0ea5e9); }
+    #root .s1-zones { display:grid; grid-template-columns:5fr 6fr 5fr; gap:14px; font-family:"Space Mono",monospace; font-size:19px; text-align:center; }
+    #root #s1-rms-bar {
+      position:absolute; bottom:24px; left:44px; right:44px; height:146px; border-radius:20px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(244,63,94,0.4); padding:18px 28px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s1-rms-track { height:32px; border-radius:999px; background:#020617; overflow:hidden; }
+    #root #s1-rms-fill { height:100%; width:100%; transform-origin:left center; background:linear-gradient(90deg,#f43f5e,#fbbf24,#34d399); }
+  </style>
+  <div id="root" data-composition-id="scene_01_fft_bands" data-width="1280" data-height="720" data-duration="28.68">
+    <div class="s1-top">
+      <span style="color:#7dd3fc;font-weight:700;">08 · AUDIO-REACTIVE-BEATS · 16 BANDAS FFT</span>
+      <span id="s1-rms-txt" style="color:#fbbf24;">RMS: 0.72 · 128 BPM</span>
+    </div>
+    <div id="s1-spec-box">
+      <div id="s1-bars"></div>
+      <div class="s1-zones">
+        <div style="color:#fb7185;">GRAVES (Bombo)</div>
+        <div style="color:#a5b4fc;">MEDIOS (Voz / Synth)</div>
+        <div style="color:#34d399;">AGUDOS (Platillos)</div>
+      </div>
+    </div>
+    <div id="s1-rms-bar">
+      <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:19px;">
+        <span style="color:#e2e8f0;">ENERGÍA RMS GLOBAL (extract-audio-data.py)</span>
+        <span id="s1-frame" style="color:#34d399;">cuadro 0</span>
+      </div>
+      <div class="s1-rms-track"><div id="s1-rms-fill"></div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 28.68;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tBands = /* @SYNC: "dieciséis bandas" */ 7.17;
+    const tBass  = /* @SYNC: "columnas izquierdas" */ 20.29;
+    const tHigh  = /* @SYNC: "platillos agudos" */ 24.85;
+
+    const barsWrap = q("#s1-bars");
+    const bars = [];
+    for (let i = 0; i < 16; i++) {
+      const d = document.createElement("div");
+      d.className = i < 5 ? "s1-bar bass" : i >= 11 ? "s1-bar high" : "s1-bar";
+      barsWrap.appendChild(d);
+      bars.push(d);
+    }
+    const rmsFill = q("#s1-rms-fill");
+    const rmsTxt = q("#s1-rms-txt");
+    const frameEl = q("#s1-frame");
+
+    const BPM = 128;
+    const beatSec = 60 / BPM;
+    const drv = { t: 0 };
+    function render(t) {
+      const beatPhase = (t % beatSec) / beatSec;
+      const kick = Math.exp(-beatPhase * 6.5);
+      const hatPhase = ((t + beatSec * 0.5) % (beatSec * 0.5)) / (beatSec * 0.5);
+      const hat = Math.exp(-hatPhase * 9.0);
+      let sum = 0;
+      for (let i = 0; i < 16; i++) {
+        let v = 0.14;
+        if (i < 5) v += kick * (0.82 - i * 0.08);
+        else if (i < 11) v += (0.35 + 0.35 * Math.abs(Math.sin(t * 4.2 + i * 0.7))) * (0.6 + 0.4 * kick);
+        else v += hat * (0.72 - (i - 11) * 0.07);
+        if (t >= tBass && t < tHigh && i < 5) v = Math.min(1, v * 1.18);
+        if (t >= tHigh && i >= 11) v = Math.min(1, v * 1.2);
+        v = Math.max(0.08, Math.min(1, v));
+        bars[i].style.transform = `scaleY(${v.toFixed(3)})`;
+        sum += v;
+      }
+      const rms = sum / 16;
+      rmsFill.style.transform = `scaleX(${rms.toFixed(3)})`;
+      rmsTxt.textContent = `RMS: ${rms.toFixed(2)} · 128 BPM`;
+      frameEl.textContent = `cuadro ${Math.round(t * 24)} · 100% seek-safe`;
+    }
+    render(0);
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => render(drv.t) }, 0);
+    window.__timelines["scene_01_fft_bands"] = tl;
+  </script>
+</template>

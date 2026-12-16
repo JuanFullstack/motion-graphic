@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_21_reverse_style",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 121,
+  "title": "21 · Reverse Any Video + Style Sampling",
+  "subtitle": "Habilidades: reverse-any-video + style-sampling · Reconstrucción cuadro a cuadro y estilos probados",
+  "category": "Bloque H · Ecosistema y Portabilidad",
+  "description": "Esta habilidad es ideal para reconstruir cualquier video de referencia como capas editables cuadro a cuadro y reutilizar estilos probados en nuevos temas.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano como locutor de tecnología moderno: ritmo ágil, vibrante, entusiasta y muy claro, marcando pausas breves entre cada demostración visual",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/skill_demo_21_reverse_style/index.html",
+  "ttsPath": "projects/skill_demo_21_reverse_style/script.tts",
+  "renderPath": "renders/skill_demo_21_reverse_style.mp4"
+}

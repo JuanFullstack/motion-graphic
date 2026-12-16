@@ -1,0 +1,19 @@
+{
+  "slug": "arp_routers_doodle_2d",
+  "order": 1,
+  "title": "Protocolo ARP en Routers: Dos Subredes en la Misma Empresa",
+  "subtitle": "Notebook Doodle 2D · Charon + Whisper + Earshot · 1280x720 @ 24fps",
+  "category": "Facultad · Redes",
+  "description": "Explicación visual 2D en cuaderno cuadriculado de cómo opera ARP cuando PC-A y PC-B pertenecen a subredes distintas dentro de la misma empresa.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Charon",
+  "style": "Lee en español neutro latinoamericano como docente de redes claro, cercano y didáctico, haciendo pausas naturales en cada paso del paquete y enfatizando los conceptos clave",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.50,
+  "compositionPath": "projects/arp_routers_doodle_2d/index.html",
+  "ttsPath": "projects/arp_routers_doodle_2d/script.tts",
+  "renderPath": "renders/arp_routers_doodle_2d.mp4"
+}

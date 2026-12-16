@@ -1,0 +1,25 @@
+=== scene_01_one_shape (dur=29.48s) ===
+  [  0.00s ->   2.50s] Una sola forma que nunca corta.
+  [  2.92s ->   7.44s] Esta habilidad es ideal para demos de software y lanzamientos sin cortes duros.
+  [  7.78s ->  11.56s] Cuando un video salta entre tarjetas sueltas, el lojo pierde el hilo.
+  [ 12.00s ->  15.24s] Por eso, mirá como este botón muta sin desaparecer.
+  [ 15.74s ->  20.00s] Al pressionar el cursor, la misma caja crece hacia una barra de comandos,
+  [ 20.24s ->  22.78s] mientras el texto hace un intercambio con desenfoque.
+  [ 23.32s ->  29.06s] Luego, otro clic despliega el panel de métricas, igual que una hoja que se abre sin cortarse.
+
+=== scene_02_springs_edge (dur=34.08s) ===
+  [  0.00s ->   3.00s] Resortes cerrados y estiramiento elástico.
+  [  3.66s ->   7.42s] Para mover cada pieza sin romper el retroceso cuadro por cuadro,
+  [  7.76s ->  10.02s] usamos resortes matemáticos cerrados,
+  [ 10.66s ->  12.28s] mirar las dos tarjetas arriba.
+  [ 12.88s ->  18.20s] La superior frena en seco, con amortiguamiento 1, ideal para paneles serios.
+  [ 18.82s ->  23.74s] La inferior baja a 0.78 y suma un ribote elegante.
+  [ 24.42s ->  27.82s] Abajo, cuando el cursor toca las pistañas y el interruptor,
+  [ 27.82s ->  33.78s] el borde del antero corre más rápido que el trasero y estira la cápsula en pleno vuelo.
+
+=== scene_03_cursor_odometer (dur=28.64s) ===
+  [  0.00s ->   3.40s] Cursor físico, estela y odómetro sin saltos.
+  [  3.94s ->   7.22s] Finalmente, aquí el cursor provoca cada acción en la consola.
+  [  7.82s ->  13.10s] A la acelerar hacia el control deslizante, se inclina con la velocidad y deja una estela exacta en pantalla.
+  [ 13.68s ->  22.30s] Cuando presiona y arrastra hacia la derecha, los dígitos de odómetro giran columna por columna con recorte vertical de CSS sin temblores horizontales.
+  [ 22.80s ->  28.20s] A la ser clica en publicar, el botón muta a confirmación activa y la escena descansa en calma.

@@ -1,0 +1,24 @@
+{
+  "sounds": [
+    {
+      "name": "hi_ping",
+      "want": "a crisp high soft tap",
+      "lufs": -16
+    },
+    {
+      "name": "mid_pop",
+      "want": "a medium wooden knock",
+      "lufs": -16
+    },
+    {
+      "name": "low_thump",
+      "want": "a soft low thump when a heavy card settles",
+      "lufs": -15
+    },
+    {
+      "name": "fam_ok",
+      "want": "a soft success shutter sound",
+      "lufs": -15
+    }
+  ]
+}

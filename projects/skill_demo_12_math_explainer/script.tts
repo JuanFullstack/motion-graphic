@@ -1,0 +1,14 @@
+<!-- SCENE:scene_01_color_equation -->
+### Despeje paso a paso con trazabilidad cromática
+
+Esta habilidad es ideal para enseñar matemáticas sin abrumar al estudiante con una pared estática de fórmulas. En lugar de mostrar todo resuelto desde el primer segundo, cada variable lleva un color fijo que el ojo sigue sin esfuerzo. Mirá la ecuación cuadrática arriba: el dato conocido aparece en azul, el término que muta se enciende en rojo al pasar restando, y el resultado final se estabiliza en verde al cerrar el despeje.
+
+<!-- SCENE:scene_02_live_plot -->
+### Gráfica sincronizada con la pendiente en vivo
+
+Una fórmula sola cobra sentido real cuando vemos su geometría moverse en el plano. Observá la parábola trazándose sobre los ejes cartesianos mientras un punto rojo recorre la curva. A medida que avanza hacia la derecha, la recta tangente celeste gira mostrando exactamente cómo cambia la pendiente en cada instante, uniendo álgebra y geometría en la misma vista.
+
+<!-- SCENE:scene_03_rough_annotations -->
+### Anotaciones a mano alzada sobre el resultado
+
+Para rematar el concepto clave igual que en un pizarrón real, el sistema dibuja marcas a mano alzada en tiempo real. Mirá cómo un círculo trazado en vivo encierra el vértice mínimo y una flecha orgánica señala su coordenada exacta, fijando el aprendizaje visual sin perder nitidez tipográfica.

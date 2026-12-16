@@ -1,0 +1,120 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070b14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s3-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(52,211,153,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px; z-index:20;
+    }
+    #root #s3-cmp {
+      position:absolute; top:94px; left:80px; right:80px; bottom:86px; border-radius:26px;
+      overflow:hidden; border:3px solid #334155; box-shadow:0 28px 70px rgba(0,0,0,0.65); background:#0f172a;
+    }
+    #root .s3-layer {
+      position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:40px; pointer-events:none;
+    }
+    #root #s3-raw { background:radial-gradient(circle at 75% 50%, rgba(34,197,94,0.18), transparent 65%); }
+    #root #s3-clean { background:transparent; clip-path:inset(0 50% 0 0); z-index:4; }
+    #root .s3-mock-bad {
+      width:760px; height:390px; border-radius:24px; background:#1e1b4b;
+      border:10px solid #22c55e; box-shadow:0 0 42px rgba(34,197,94,0.85), inset 0 0 28px rgba(34,197,94,0.65);
+    }
+    #root .s3-mock-good {
+      width:760px; height:390px; border-radius:24px; background:linear-gradient(135deg,#0f172a,#1e1b4b);
+      border:10px solid #475569; box-shadow:0 24px 60px rgba(0,0,0,0.65); position:relative; overflow:hidden;
+    }
+    #root #s3-overlay-copy {
+      position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+      width:680px; height:320px; z-index:10; display:flex; flex-direction:column; justify-content:space-between; pointer-events:none;
+    }
+    #root #s3-sheen {
+      position:absolute; top:-40px; bottom:-40px; width:160px; left:-200px;
+      background:linear-gradient(110deg, transparent, rgba(255,255,255,0.22), transparent);
+      transform:skewX(-18deg); pointer-events:none;
+    }
+    #root #s3-divider {
+      position:absolute; top:0; bottom:0; width:4px; left:50%; background:#fbbf24;
+      box-shadow:0 0 18px #fbbf24; z-index:12;
+    }
+    #root .s3-tag { font-family:"Space Mono",monospace; font-size:21px; font-weight:700; }
+    #root .s3-big { font-family:"Archivo Black",sans-serif; font-size:40px; }
+    #root .s3-bot {
+      position:absolute; bottom:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(148,163,184,0.35);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_03_edge_despill" data-width="1280" data-height="720" data-duration="25.57">
+    <div class="s3-top">
+      <span style="color:#6ee7b7;font-weight:700;">DESPILL DE BORDES + REFLEJO EN VIDRIO</span>
+      <span id="s3-pct" style="color:#fbbf24;">limpieza: 50%</span>
+    </div>
+    <div id="s3-cmp">
+      <div id="s3-raw" class="s3-layer">
+        <div class="s3-mock-bad"></div>
+      </div>
+      <div id="s3-clean" class="s3-layer">
+        <div class="s3-mock-good">
+          <div id="s3-sheen"></div>
+        </div>
+      </div>
+      <div id="s3-overlay-copy">
+        <div id="s3-copy-tag" class="s3-tag" style="color:#4ade80;">✕ SIN DESPILL (HALO VERDE)</div>
+        <div id="s3-copy-big" class="s3-big">Rebote #00FF00 en bordes</div>
+        <div id="s3-copy-sub" style="font-size:22px;color:#cbd5e1;">El borde verde delata el montaje artificial.</div>
+      </div>
+      <div id="s3-divider"></div>
+    </div>
+    <div class="s3-bot">
+      <span style="color:#fda4af;">← Crudo con halo verde</span>
+      <span style="color:#34d399;">Limpio con despill y reflejo →</span>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 25.57;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tSweep  = /* @SYNC: "línea divisoria" */ 8.60;
+    const tHalo   = /* @SYNC: "halo verdoso" */ 14.00;
+    const tSheen  = /* @SYNC: "brillo diagonal" */ 20.44;
+
+    const raw = q("#s3-raw");
+    const clean = q("#s3-clean");
+    const divider = q("#s3-divider");
+    const sheen = q("#s3-sheen");
+    const pct = q("#s3-pct");
+    const copyTag = q("#s3-copy-tag");
+    const copyBig = q("#s3-copy-big");
+    const copySub = q("#s3-copy-sub");
+
+    const st = { p: 18 };
+    function applyWipe() {
+      clean.style.clipPath = `inset(0 ${(100 - st.p).toFixed(1)}% 0 0)`;
+      raw.style.clipPath = `inset(0 0 0 ${st.p.toFixed(1)}%)`;
+      divider.style.left = `${st.p.toFixed(1)}%`;
+      pct.textContent = `limpieza: ${Math.round(st.p)}%`;
+      if (st.p >= 55) {
+        copyTag.textContent = "✓ CON DESPILL + BRILLO CRISTAL";
+        copyTag.style.color = "#38bdf8";
+        copyBig.textContent = "Integración Cinematográfica";
+        copySub.textContent = "Marco limpio sin halo y reflejo diagonal realista.";
+      } else {
+        copyTag.textContent = "✕ SIN DESPILL (HALO VERDE)";
+        copyTag.style.color = "#4ade80";
+        copyBig.textContent = "Rebote #00FF00 en bordes";
+        copySub.textContent = "El borde verde delata el montaje artificial.";
+      }
+    }
+    applyWipe();
+
+    tl.to(st, { p: 36, duration: 2.0, ease: "power2.inOut", onUpdate: applyWipe }, tSweep);
+    tl.to(st, { p: 24, duration: 1.6, ease: "power2.inOut", onUpdate: applyWipe }, tHalo);
+    tl.to(st, { p: 100, duration: 2.2, ease: "power3.inOut", onUpdate: applyWipe }, tSheen - 1.2);
+    tl.fromTo(sheen, { x: 0 }, { x: 1120, duration: 1.8, ease: "power2.inOut", immediateRender: false }, tSheen);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_03_edge_despill"] = tl;
+  </script>
+</template>

@@ -1,0 +1,72 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#050814; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.9); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px; z-index:10;
+    }
+    #root #s1-cv { position:absolute; inset:0; width:1280px; height:720px; }
+  </style>
+  <div id="root" data-composition-id="scene_01_energy_particles" data-width="1280" data-height="720" data-duration="27.52">
+    <div class="s1-top">
+      <span style="color:#7dd3fc;font-weight:700;">19 · PIXELFX · PARTÍCULAS Y ENERGÍA DETERMINISTA</span>
+      <span id="s1-cnt" style="color:#34d399;">60 partículas · f(t) pura</span>
+    </div>
+    <canvas id="s1-cv" width="1280" height="720"></canvas>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 27.52;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tCore = /* @SYNC: "núcleo luminoso" */ 12.41;
+    const tOrb  = /* @SYNC: "sesenta partículas" */ 15.51;
+    const tArc  = /* @SYNC: "arcos eléctricos" */ 18.67;
+
+    const ctx = q("#s1-cv").getContext("2d");
+    const drv = { t: 0 };
+    function render(t) {
+      ctx.clearRect(0, 0, 1280, 720);
+      const cx = 640, cy = 375;
+      const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, 160 + 25 * Math.sin(t * 4));
+      g.addColorStop(0, "rgba(125,211,252,0.95)");
+      g.addColorStop(0.4, "rgba(99,102,241,0.45)");
+      g.addColorStop(1, "rgba(5,8,20,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(cx, cy, 200, 0, Math.PI * 2); ctx.fill();
+
+      for (let i = 0; i < 60; i++) {
+        const seed = i * 1.618;
+        const r = 90 + (i % 15) * 16 + 18 * Math.sin(t * 2 + seed);
+        const ang = seed * 3.1 + t * (0.55 + (i % 5) * 0.22);
+        const x = cx + Math.cos(ang) * r * 1.45;
+        const y = cy + Math.sin(ang) * r * 0.72;
+        const sz = 3 + (i % 4) * 1.8;
+        ctx.fillStyle = i % 3 === 0 ? "#38bdf8" : i % 3 === 1 ? "#a78bfa" : "#34d399";
+        ctx.beginPath(); ctx.arc(x, y, sz, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Arcos eléctricos deterministas
+      ctx.strokeStyle = "rgba(56,189,248,0.85)";
+      ctx.lineWidth = 3;
+      for (let a = 0; a < 3; a++) {
+        const baseA = t * 1.4 + a * 2.1;
+        ctx.beginPath();
+        for (let s = 0; s <= 12; s++) {
+          const ang = baseA + s * 0.14;
+          const jitter = Math.sin(s * 7.3 + t * 18 + a) * 14;
+          const rr = 210 + jitter;
+          const px = cx + Math.cos(ang) * rr * 1.25;
+          const py = cy + Math.sin(ang) * rr * 0.75;
+          if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+    }
+    render(0);
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => render(drv.t) }, 0);
+    window.__timelines["scene_01_energy_particles"] = tl;
+  </script>
+</template>

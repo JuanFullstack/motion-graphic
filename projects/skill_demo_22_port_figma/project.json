@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_22_port_figma",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 122,
+  "title": "22 · Remotion → HyperFrames + Figma Keyframes",
+  "subtitle": "Habilidades: remotion-to-hyperframes + figma · Portado de código a GSAP y frames de Figma como keyframes",
+  "category": "Bloque H · Ecosistema y Portabilidad",
+  "description": "Esta habilidad es ideal para migrar animaciones externas de Remotion a líneas de tiempo nativas y convertir diseños de Figma en movimiento continuo.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano como locutor de tecnología moderno: ritmo ágil, vibrante, entusiasta y muy claro, marcando pausas breves entre cada demostración visual",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/skill_demo_22_port_figma/index.html",
+  "ttsPath": "projects/skill_demo_22_port_figma/script.tts",
+  "renderPath": "renders/skill_demo_22_port_figma.mp4"
+}

@@ -1,0 +1,14 @@
+{
+  "sounds": [
+    {
+      "name": "frag_pop",
+      "want": "a crisp mechanical key tap",
+      "lufs": -16
+    },
+    {
+      "name": "spot_open",
+      "want": "a wooden drawer opening",
+      "lufs": -17
+    }
+  ]
+}

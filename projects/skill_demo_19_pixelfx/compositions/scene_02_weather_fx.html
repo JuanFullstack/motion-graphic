@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070d1a; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s2-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.9); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px; z-index:10;
+    }
+    #root #s2-cv { position:absolute; inset:0; width:1280px; height:720px; }
+    #root #s2-lbl {
+      position:absolute; left:50%; bottom:42px; transform:translateX(-50%);
+      padding:14px 32px; border-radius:999px; background:rgba(15,23,42,0.92); border:2px solid #38bdf8;
+      font-family:"Archivo Black",sans-serif; font-size:28px; z-index:10;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_02_weather_fx" data-width="1280" data-height="720" data-duration="21.49">
+    <div class="s2-top">
+      <span style="color:#7dd3fc;font-weight:700;">CLIMA ESTILIZADO EN VIVO · LLUVIA → NIEVE</span>
+      <span id="s2-mode" style="color:#fbbf24;">modo: LLUVIA + RELÁMPAGO</span>
+    </div>
+    <canvas id="s2-cv" width="1280" height="720"></canvas>
+    <div id="s2-lbl">LLUVIA ESTILIZADA</div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 21.49;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tRain  = /* @SYNC: "lluvia diagonal" */ 11.90;
+    const tFlash = /* @SYNC: "destello eléctrico" */ 14.40;
+    const tSnow  = /* @SYNC: "copos de nieve" */ 17.88;
+
+    const ctx = q("#s2-cv").getContext("2d");
+    const modeEl = q("#s2-mode"), lbl = q("#s2-lbl");
+    const drv = { t: 0 };
+    function render(t) {
+      ctx.clearRect(0, 0, 1280, 720);
+      const isSnow = t >= tSnow;
+      modeEl.textContent = isSnow ? "modo: NIEVE 3 PLANOS" : "modo: LLUVIA + RELÁMPAGO";
+      lbl.textContent = isSnow ? "NIEVE EN PROFUNDIDAD" : "LLUVIA ESTILIZADA";
+
+      if (!isSnow) {
+        const flash = Math.exp(-Math.pow((t - tFlash) / 0.14, 2));
+        if (flash > 0.05) {
+          ctx.fillStyle = `rgba(224,242,254,${(flash * 0.45).toFixed(2)})`;
+          ctx.fillRect(0, 0, 1280, 720);
+        }
+        ctx.strokeStyle = "rgba(125,211,252,0.65)";
+        ctx.lineWidth = 2.5;
+        for (let i = 0; i < 95; i++) {
+          const x = ((i * 73.1 + t * 240) % 1360) - 40;
+          const y = ((i * 41.7 + t * 920) % 780) - 30;
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 14, y + 34); ctx.stroke();
+        }
+      } else {
+        for (let i = 0; i < 85; i++) {
+          const layer = (i % 3) + 1;
+          const x = ((i * 89.3 + Math.sin(t * 1.4 + i) * 35 + t * 28 * layer) % 1320) - 20;
+          const y = ((i * 53.1 + t * 70 * layer) % 750) - 15;
+          ctx.fillStyle = `rgba(248,250,252,${(0.28 * layer).toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(x, y, 2.5 * layer, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+    render(0);
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => render(drv.t) }, 0);
+    window.__timelines["scene_02_weather_fx"] = tl;
+  </script>
+</template>

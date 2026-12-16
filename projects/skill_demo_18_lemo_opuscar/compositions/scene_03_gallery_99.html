@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s3-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(52,211,153,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s3-rail-wrap { position:absolute; top:140px; left:0; right:0; height:420px; overflow:hidden; }
+    #root #s3-rail { position:absolute; top:20px; left:60px; display:flex; gap:26px; }
+    #root .s3-card {
+      width:360px; height:360px; border-radius:26px; padding:30px; flex-shrink:0;
+      display:flex; flex-direction:column; justify-content:space-between; border:3px solid rgba(255,255,255,0.25);
+    }
+    #root .s3-ct { font-family:"Archivo Black",sans-serif; font-size:32px; }
+    #root .s3-ck { font-family:"Space Mono",monospace; font-size:20px; }
+  </style>
+  <div id="root" data-composition-id="scene_03_gallery_99" data-width="1280" data-height="720" data-duration="23.05">
+    <div class="s3-top">
+      <span style="color:#6ee7b7;font-weight:700;">CATÁLOGO COMPLETO · 99 DIRECCIONES DE ARTE</span>
+      <span style="color:#fbbf24;">IDENTIDAD UNIFICADA ✓</span>
+    </div>
+    <div id="s3-rail-wrap">
+      <div id="s3-rail">
+        <div class="s3-card" style="background:linear-gradient(135deg,#1e3a8a,#1d4ed8);"><div class="s3-ck">#12 · DOCU TECH</div><div class="s3-ct">Documental Serio</div><div class="s3-ck">Azul + Slate</div></div>
+        <div class="s3-card" style="background:linear-gradient(135deg,#064e3b,#047857);"><div class="s3-ck">#31 · LAB CIENCIA</div><div class="s3-ct">Clase Exactas</div><div class="s3-ck">Esmeralda + Blanco</div></div>
+        <div class="s3-card" style="background:linear-gradient(135deg,#7c2d12,#9a3412);"><div class="s3-ck">#54 · BAUHAUS</div><div class="s3-ct">Editorial Retro</div><div class="s3-ck">Ámbar + Negro</div></div>
+        <div class="s3-card" style="background:linear-gradient(135deg,#581c87,#9d174d);"><div class="s3-ck">#79 · CYBER POP</div><div class="s3-ct">Lanzamiento Viral</div><div class="s3-ck">Magenta + Neón</div></div>
+        <div class="s3-card" style="background:linear-gradient(135deg,#18181b,#52525b);"><div class="s3-ck">#99 · MONO NOIR</div><div class="s3-ct">Cine Minimalista</div><div class="s3-ck">Alto Contraste</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 23.05;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tDoc  = /* @SYNC: "documental serio" */ 3.84;
+    const tGal  = /* @SYNC: "galería deslizable" */ 9.16;
+    const tUnif = /* @SYNC: "identidad visual" */ 15.94;
+
+    tl.to(q("#s3-rail"), { x: -740, duration: dur - 2.0, ease: "power1.inOut" }, 0.8);
+    window.__timelines["scene_03_gallery_99"] = tl;
+  </script>
+</template>

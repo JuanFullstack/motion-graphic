@@ -1,0 +1,2031 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_chroma_capture",
+      "startSec": 0.15,
+      "sceneDurationSec": 27.61,
+      "audioDurationSec": 27.16,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 2.66,
+          "text": "Rastreo de esquinas sobre pantalla verde.",
+          "words": [
+            {
+              "word": "Rastreo",
+              "start": 0.0,
+              "end": 0.78
+            },
+            {
+              "word": "de",
+              "start": 0.78,
+              "end": 0.9
+            },
+            {
+              "word": "esquinas",
+              "start": 0.9,
+              "end": 1.34
+            },
+            {
+              "word": "sobre",
+              "start": 1.34,
+              "end": 1.8
+            },
+            {
+              "word": "pantalla",
+              "start": 1.8,
+              "end": 2.18
+            },
+            {
+              "word": "verde.",
+              "start": 2.18,
+              "end": 2.66
+            }
+          ]
+        },
+        {
+          "start": 3.24,
+          "end": 8.78,
+          "text": "Esta habilidad es ideal para insertar interfaces web reales dentro de teléfonos o monitores",
+          "words": [
+            {
+              "word": "Esta",
+              "start": 3.24,
+              "end": 3.64
+            },
+            {
+              "word": "habilidad",
+              "start": 3.64,
+              "end": 4.1
+            },
+            {
+              "word": "es",
+              "start": 4.1,
+              "end": 4.42
+            },
+            {
+              "word": "ideal",
+              "start": 4.42,
+              "end": 4.82
+            },
+            {
+              "word": "para",
+              "start": 4.82,
+              "end": 5.14
+            },
+            {
+              "word": "insertar",
+              "start": 5.14,
+              "end": 5.56
+            },
+            {
+              "word": "interfaces",
+              "start": 5.56,
+              "end": 6.08
+            },
+            {
+              "word": "web",
+              "start": 6.08,
+              "end": 6.34
+            },
+            {
+              "word": "reales",
+              "start": 6.34,
+              "end": 6.96
+            },
+            {
+              "word": "dentro",
+              "start": 6.96,
+              "end": 7.28
+            },
+            {
+              "word": "de",
+              "start": 7.28,
+              "end": 7.5
+            },
+            {
+              "word": "teléfonos",
+              "start": 7.5,
+              "end": 8.18
+            },
+            {
+              "word": "o",
+              "start": 8.18,
+              "end": 8.32
+            },
+            {
+              "word": "monitores",
+              "start": 8.32,
+              "end": 8.78
+            }
+          ]
+        },
+        {
+          "start": 8.78,
+          "end": 10.06,
+          "text": "que se mueven en un video.",
+          "words": [
+            {
+              "word": "que",
+              "start": 8.78,
+              "end": 9.1
+            },
+            {
+              "word": "se",
+              "start": 9.1,
+              "end": 9.22
+            },
+            {
+              "word": "mueven",
+              "start": 9.22,
+              "end": 9.52
+            },
+            {
+              "word": "en",
+              "start": 9.52,
+              "end": 9.68
+            },
+            {
+              "word": "un",
+              "start": 9.68,
+              "end": 9.82
+            },
+            {
+              "word": "video.",
+              "start": 9.82,
+              "end": 10.06
+            }
+          ]
+        },
+        {
+          "start": 10.88,
+          "end": 14.64,
+          "text": "Primero filmamos el dispositivo mostrando verde puro en su pantalla.",
+          "words": [
+            {
+              "word": "Primero",
+              "start": 10.88,
+              "end": 11.34
+            },
+            {
+              "word": "filmamos",
+              "start": 11.34,
+              "end": 11.9
+            },
+            {
+              "word": "el",
+              "start": 11.9,
+              "end": 12.08
+            },
+            {
+              "word": "dispositivo",
+              "start": 12.08,
+              "end": 12.66
+            },
+            {
+              "word": "mostrando",
+              "start": 12.66,
+              "end": 13.08
+            },
+            {
+              "word": "verde",
+              "start": 13.08,
+              "end": 13.52
+            },
+            {
+              "word": "puro",
+              "start": 13.52,
+              "end": 14.04
+            },
+            {
+              "word": "en",
+              "start": 14.04,
+              "end": 14.12
+            },
+            {
+              "word": "su",
+              "start": 14.12,
+              "end": 14.26
+            },
+            {
+              "word": "pantalla.",
+              "start": 14.26,
+              "end": 14.64
+            }
+          ]
+        },
+        {
+          "start": 15.36,
+          "end": 20.96,
+          "text": "Mirá como el teléfono gira e inclina su cuerpo mientras cuatro miras amarillas atrapan cada",
+          "words": [
+            {
+              "word": "Mirá",
+              "start": 15.36,
+              "end": 15.78
+            },
+            {
+              "word": "como",
+              "start": 15.78,
+              "end": 15.98
+            },
+            {
+              "word": "el",
+              "start": 15.98,
+              "end": 16.08
+            },
+            {
+              "word": "teléfono",
+              "start": 16.08,
+              "end": 16.5
+            },
+            {
+              "word": "gira",
+              "start": 16.5,
+              "end": 16.94
+            },
+            {
+              "word": "e",
+              "start": 16.94,
+              "end": 17.12
+            },
+            {
+              "word": "inclina",
+              "start": 17.12,
+              "end": 17.54
+            },
+            {
+              "word": "su",
+              "start": 17.54,
+              "end": 17.74
+            },
+            {
+              "word": "cuerpo",
+              "start": 17.74,
+              "end": 18.1
+            },
+            {
+              "word": "mientras",
+              "start": 18.1,
+              "end": 18.62
+            },
+            {
+              "word": "cuatro",
+              "start": 18.62,
+              "end": 19.12
+            },
+            {
+              "word": "miras",
+              "start": 19.12,
+              "end": 19.48
+            },
+            {
+              "word": "amarillas",
+              "start": 19.48,
+              "end": 19.98
+            },
+            {
+              "word": "atrapan",
+              "start": 19.98,
+              "end": 20.54
+            },
+            {
+              "word": "cada",
+              "start": 20.54,
+              "end": 20.96
+            }
+          ]
+        },
+        {
+          "start": 20.96,
+          "end": 26.66,
+          "text": "esquina cuadro por cuadro, guardando las coordenadas exactas de perspectiva en todo momento.",
+          "words": [
+            {
+              "word": "esquina",
+              "start": 20.96,
+              "end": 21.44
+            },
+            {
+              "word": "cuadro",
+              "start": 21.44,
+              "end": 21.94
+            },
+            {
+              "word": "por",
+              "start": 21.94,
+              "end": 22.1
+            },
+            {
+              "word": "cuadro,",
+              "start": 22.1,
+              "end": 22.5
+            },
+            {
+              "word": "guardando",
+              "start": 22.96,
+              "end": 23.48
+            },
+            {
+              "word": "las",
+              "start": 23.48,
+              "end": 23.7
+            },
+            {
+              "word": "coordenadas",
+              "start": 23.7,
+              "end": 24.2
+            },
+            {
+              "word": "exactas",
+              "start": 24.2,
+              "end": 24.88
+            },
+            {
+              "word": "de",
+              "start": 24.88,
+              "end": 24.98
+            },
+            {
+              "word": "perspectiva",
+              "start": 24.98,
+              "end": 25.62
+            },
+            {
+              "word": "en",
+              "start": 25.62,
+              "end": 25.96
+            },
+            {
+              "word": "todo",
+              "start": 25.96,
+              "end": 26.2
+            },
+            {
+              "word": "momento.",
+              "start": 26.2,
+              "end": 26.66
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Rastreo",
+          "start": 0.0,
+          "end": 0.78
+        },
+        {
+          "word": "de",
+          "start": 0.78,
+          "end": 0.9
+        },
+        {
+          "word": "esquinas",
+          "start": 0.9,
+          "end": 1.34
+        },
+        {
+          "word": "sobre",
+          "start": 1.34,
+          "end": 1.8
+        },
+        {
+          "word": "pantalla",
+          "start": 1.8,
+          "end": 2.18
+        },
+        {
+          "word": "verde.",
+          "start": 2.18,
+          "end": 2.66
+        },
+        {
+          "word": "Esta",
+          "start": 3.24,
+          "end": 3.64
+        },
+        {
+          "word": "habilidad",
+          "start": 3.64,
+          "end": 4.1
+        },
+        {
+          "word": "es",
+          "start": 4.1,
+          "end": 4.42
+        },
+        {
+          "word": "ideal",
+          "start": 4.42,
+          "end": 4.82
+        },
+        {
+          "word": "para",
+          "start": 4.82,
+          "end": 5.14
+        },
+        {
+          "word": "insertar",
+          "start": 5.14,
+          "end": 5.56
+        },
+        {
+          "word": "interfaces",
+          "start": 5.56,
+          "end": 6.08
+        },
+        {
+          "word": "web",
+          "start": 6.08,
+          "end": 6.34
+        },
+        {
+          "word": "reales",
+          "start": 6.34,
+          "end": 6.96
+        },
+        {
+          "word": "dentro",
+          "start": 6.96,
+          "end": 7.28
+        },
+        {
+          "word": "de",
+          "start": 7.28,
+          "end": 7.5
+        },
+        {
+          "word": "teléfonos",
+          "start": 7.5,
+          "end": 8.18
+        },
+        {
+          "word": "o",
+          "start": 8.18,
+          "end": 8.32
+        },
+        {
+          "word": "monitores",
+          "start": 8.32,
+          "end": 8.78
+        },
+        {
+          "word": "que",
+          "start": 8.78,
+          "end": 9.1
+        },
+        {
+          "word": "se",
+          "start": 9.1,
+          "end": 9.22
+        },
+        {
+          "word": "mueven",
+          "start": 9.22,
+          "end": 9.52
+        },
+        {
+          "word": "en",
+          "start": 9.52,
+          "end": 9.68
+        },
+        {
+          "word": "un",
+          "start": 9.68,
+          "end": 9.82
+        },
+        {
+          "word": "video.",
+          "start": 9.82,
+          "end": 10.06
+        },
+        {
+          "word": "Primero",
+          "start": 10.88,
+          "end": 11.34
+        },
+        {
+          "word": "filmamos",
+          "start": 11.34,
+          "end": 11.9
+        },
+        {
+          "word": "el",
+          "start": 11.9,
+          "end": 12.08
+        },
+        {
+          "word": "dispositivo",
+          "start": 12.08,
+          "end": 12.66
+        },
+        {
+          "word": "mostrando",
+          "start": 12.66,
+          "end": 13.08
+        },
+        {
+          "word": "verde",
+          "start": 13.08,
+          "end": 13.52
+        },
+        {
+          "word": "puro",
+          "start": 13.52,
+          "end": 14.04
+        },
+        {
+          "word": "en",
+          "start": 14.04,
+          "end": 14.12
+        },
+        {
+          "word": "su",
+          "start": 14.12,
+          "end": 14.26
+        },
+        {
+          "word": "pantalla.",
+          "start": 14.26,
+          "end": 14.64
+        },
+        {
+          "word": "Mirá",
+          "start": 15.36,
+          "end": 15.78
+        },
+        {
+          "word": "como",
+          "start": 15.78,
+          "end": 15.98
+        },
+        {
+          "word": "el",
+          "start": 15.98,
+          "end": 16.08
+        },
+        {
+          "word": "teléfono",
+          "start": 16.08,
+          "end": 16.5
+        },
+        {
+          "word": "gira",
+          "start": 16.5,
+          "end": 16.94
+        },
+        {
+          "word": "e",
+          "start": 16.94,
+          "end": 17.12
+        },
+        {
+          "word": "inclina",
+          "start": 17.12,
+          "end": 17.54
+        },
+        {
+          "word": "su",
+          "start": 17.54,
+          "end": 17.74
+        },
+        {
+          "word": "cuerpo",
+          "start": 17.74,
+          "end": 18.1
+        },
+        {
+          "word": "mientras",
+          "start": 18.1,
+          "end": 18.62
+        },
+        {
+          "word": "cuatro",
+          "start": 18.62,
+          "end": 19.12
+        },
+        {
+          "word": "miras",
+          "start": 19.12,
+          "end": 19.48
+        },
+        {
+          "word": "amarillas",
+          "start": 19.48,
+          "end": 19.98
+        },
+        {
+          "word": "atrapan",
+          "start": 19.98,
+          "end": 20.54
+        },
+        {
+          "word": "cada",
+          "start": 20.54,
+          "end": 20.96
+        },
+        {
+          "word": "esquina",
+          "start": 20.96,
+          "end": 21.44
+        },
+        {
+          "word": "cuadro",
+          "start": 21.44,
+          "end": 21.94
+        },
+        {
+          "word": "por",
+          "start": 21.94,
+          "end": 22.1
+        },
+        {
+          "word": "cuadro,",
+          "start": 22.1,
+          "end": 22.5
+        },
+        {
+          "word": "guardando",
+          "start": 22.96,
+          "end": 23.48
+        },
+        {
+          "word": "las",
+          "start": 23.48,
+          "end": 23.7
+        },
+        {
+          "word": "coordenadas",
+          "start": 23.7,
+          "end": 24.2
+        },
+        {
+          "word": "exactas",
+          "start": 24.2,
+          "end": 24.88
+        },
+        {
+          "word": "de",
+          "start": 24.88,
+          "end": 24.98
+        },
+        {
+          "word": "perspectiva",
+          "start": 24.98,
+          "end": 25.62
+        },
+        {
+          "word": "en",
+          "start": 25.62,
+          "end": 25.96
+        },
+        {
+          "word": "todo",
+          "start": 25.96,
+          "end": 26.2
+        },
+        {
+          "word": "momento.",
+          "start": 26.2,
+          "end": 26.66
+        }
+      ]
+    },
+    {
+      "id": "scene_02_matrix3d_lock",
+      "startSec": 27.76,
+      "sceneDurationSec": 25.85,
+      "audioDurationSec": 25.4,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 6.48,
+          "text": "Proyección exacta con matriz tridimensional, con las cuatro esquinas medidas en cada cuadro entra en",
+          "words": [
+            {
+              "word": "Proyección",
+              "start": 0.0,
+              "end": 0.78
+            },
+            {
+              "word": "exacta",
+              "start": 0.78,
+              "end": 1.44
+            },
+            {
+              "word": "con",
+              "start": 1.44,
+              "end": 1.62
+            },
+            {
+              "word": "matriz",
+              "start": 1.62,
+              "end": 1.92
+            },
+            {
+              "word": "tridimensional,",
+              "start": 1.92,
+              "end": 2.68
+            },
+            {
+              "word": "con",
+              "start": 3.06,
+              "end": 3.4
+            },
+            {
+              "word": "las",
+              "start": 3.4,
+              "end": 3.54
+            },
+            {
+              "word": "cuatro",
+              "start": 3.54,
+              "end": 3.9
+            },
+            {
+              "word": "esquinas",
+              "start": 3.9,
+              "end": 4.3
+            },
+            {
+              "word": "medidas",
+              "start": 4.3,
+              "end": 4.62
+            },
+            {
+              "word": "en",
+              "start": 4.62,
+              "end": 4.96
+            },
+            {
+              "word": "cada",
+              "start": 4.96,
+              "end": 5.28
+            },
+            {
+              "word": "cuadro",
+              "start": 5.28,
+              "end": 5.76
+            },
+            {
+              "word": "entra",
+              "start": 5.76,
+              "end": 6.28
+            },
+            {
+              "word": "en",
+              "start": 6.28,
+              "end": 6.48
+            }
+          ]
+        },
+        {
+          "start": 6.48,
+          "end": 12.74,
+          "text": "acción la transformación de matriz tridimensional de CES. Observa cómo el fondo verde desaparece",
+          "words": [
+            {
+              "word": "acción",
+              "start": 6.48,
+              "end": 6.76
+            },
+            {
+              "word": "la",
+              "start": 6.76,
+              "end": 6.92
+            },
+            {
+              "word": "transformación",
+              "start": 6.92,
+              "end": 7.68
+            },
+            {
+              "word": "de",
+              "start": 7.68,
+              "end": 7.84
+            },
+            {
+              "word": "matriz",
+              "start": 7.84,
+              "end": 8.14
+            },
+            {
+              "word": "tridimensional",
+              "start": 8.14,
+              "end": 8.84
+            },
+            {
+              "word": "de",
+              "start": 8.84,
+              "end": 9.12
+            },
+            {
+              "word": "CES.",
+              "start": 9.12,
+              "end": 9.6
+            },
+            {
+              "word": "Observa",
+              "start": 10.26,
+              "end": 10.98
+            },
+            {
+              "word": "cómo",
+              "start": 10.98,
+              "end": 11.34
+            },
+            {
+              "word": "el",
+              "start": 11.34,
+              "end": 11.48
+            },
+            {
+              "word": "fondo",
+              "start": 11.48,
+              "end": 11.66
+            },
+            {
+              "word": "verde",
+              "start": 11.66,
+              "end": 12.02
+            },
+            {
+              "word": "desaparece",
+              "start": 12.02,
+              "end": 12.74
+            }
+          ]
+        },
+        {
+          "start": 12.74,
+          "end": 18.12,
+          "text": "y nuestra interfaz animada se clava sobre el cristal inclinado mientras el dispositivo osila.",
+          "words": [
+            {
+              "word": "y",
+              "start": 12.74,
+              "end": 13.14
+            },
+            {
+              "word": "nuestra",
+              "start": 13.14,
+              "end": 13.4
+            },
+            {
+              "word": "interfaz",
+              "start": 13.4,
+              "end": 13.86
+            },
+            {
+              "word": "animada",
+              "start": 13.86,
+              "end": 14.32
+            },
+            {
+              "word": "se",
+              "start": 14.32,
+              "end": 14.54
+            },
+            {
+              "word": "clava",
+              "start": 14.54,
+              "end": 15.0
+            },
+            {
+              "word": "sobre",
+              "start": 15.0,
+              "end": 15.3
+            },
+            {
+              "word": "el",
+              "start": 15.3,
+              "end": 15.44
+            },
+            {
+              "word": "cristal",
+              "start": 15.44,
+              "end": 15.82
+            },
+            {
+              "word": "inclinado",
+              "start": 15.82,
+              "end": 16.36
+            },
+            {
+              "word": "mientras",
+              "start": 16.36,
+              "end": 16.84
+            },
+            {
+              "word": "el",
+              "start": 16.84,
+              "end": 17.04
+            },
+            {
+              "word": "dispositivo",
+              "start": 17.04,
+              "end": 17.66
+            },
+            {
+              "word": "osila.",
+              "start": 17.66,
+              "end": 18.12
+            }
+          ]
+        },
+        {
+          "start": 18.66,
+          "end": 25.0,
+          "text": "Los gráficos se deforman en perspectiva exacta, igual que una calcumanía pegada al vidrio que nunca patina.",
+          "words": [
+            {
+              "word": "Los",
+              "start": 18.66,
+              "end": 18.86
+            },
+            {
+              "word": "gráficos",
+              "start": 18.86,
+              "end": 19.34
+            },
+            {
+              "word": "se",
+              "start": 19.34,
+              "end": 19.5
+            },
+            {
+              "word": "deforman",
+              "start": 19.5,
+              "end": 20.04
+            },
+            {
+              "word": "en",
+              "start": 20.04,
+              "end": 20.14
+            },
+            {
+              "word": "perspectiva",
+              "start": 20.14,
+              "end": 20.72
+            },
+            {
+              "word": "exacta,",
+              "start": 20.72,
+              "end": 21.38
+            },
+            {
+              "word": "igual",
+              "start": 21.7,
+              "end": 21.9
+            },
+            {
+              "word": "que",
+              "start": 21.9,
+              "end": 22.14
+            },
+            {
+              "word": "una",
+              "start": 22.14,
+              "end": 22.32
+            },
+            {
+              "word": "calcumanía",
+              "start": 22.32,
+              "end": 23.02
+            },
+            {
+              "word": "pegada",
+              "start": 23.02,
+              "end": 23.5
+            },
+            {
+              "word": "al",
+              "start": 23.5,
+              "end": 23.66
+            },
+            {
+              "word": "vidrio",
+              "start": 23.66,
+              "end": 23.96
+            },
+            {
+              "word": "que",
+              "start": 23.96,
+              "end": 24.18
+            },
+            {
+              "word": "nunca",
+              "start": 24.18,
+              "end": 24.48
+            },
+            {
+              "word": "patina.",
+              "start": 24.48,
+              "end": 25.0
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Proyección",
+          "start": 0.0,
+          "end": 0.78
+        },
+        {
+          "word": "exacta",
+          "start": 0.78,
+          "end": 1.44
+        },
+        {
+          "word": "con",
+          "start": 1.44,
+          "end": 1.62
+        },
+        {
+          "word": "matriz",
+          "start": 1.62,
+          "end": 1.92
+        },
+        {
+          "word": "tridimensional,",
+          "start": 1.92,
+          "end": 2.68
+        },
+        {
+          "word": "con",
+          "start": 3.06,
+          "end": 3.4
+        },
+        {
+          "word": "las",
+          "start": 3.4,
+          "end": 3.54
+        },
+        {
+          "word": "cuatro",
+          "start": 3.54,
+          "end": 3.9
+        },
+        {
+          "word": "esquinas",
+          "start": 3.9,
+          "end": 4.3
+        },
+        {
+          "word": "medidas",
+          "start": 4.3,
+          "end": 4.62
+        },
+        {
+          "word": "en",
+          "start": 4.62,
+          "end": 4.96
+        },
+        {
+          "word": "cada",
+          "start": 4.96,
+          "end": 5.28
+        },
+        {
+          "word": "cuadro",
+          "start": 5.28,
+          "end": 5.76
+        },
+        {
+          "word": "entra",
+          "start": 5.76,
+          "end": 6.28
+        },
+        {
+          "word": "en",
+          "start": 6.28,
+          "end": 6.48
+        },
+        {
+          "word": "acción",
+          "start": 6.48,
+          "end": 6.76
+        },
+        {
+          "word": "la",
+          "start": 6.76,
+          "end": 6.92
+        },
+        {
+          "word": "transformación",
+          "start": 6.92,
+          "end": 7.68
+        },
+        {
+          "word": "de",
+          "start": 7.68,
+          "end": 7.84
+        },
+        {
+          "word": "matriz",
+          "start": 7.84,
+          "end": 8.14
+        },
+        {
+          "word": "tridimensional",
+          "start": 8.14,
+          "end": 8.84
+        },
+        {
+          "word": "de",
+          "start": 8.84,
+          "end": 9.12
+        },
+        {
+          "word": "CES.",
+          "start": 9.12,
+          "end": 9.6
+        },
+        {
+          "word": "Observa",
+          "start": 10.26,
+          "end": 10.98
+        },
+        {
+          "word": "cómo",
+          "start": 10.98,
+          "end": 11.34
+        },
+        {
+          "word": "el",
+          "start": 11.34,
+          "end": 11.48
+        },
+        {
+          "word": "fondo",
+          "start": 11.48,
+          "end": 11.66
+        },
+        {
+          "word": "verde",
+          "start": 11.66,
+          "end": 12.02
+        },
+        {
+          "word": "desaparece",
+          "start": 12.02,
+          "end": 12.74
+        },
+        {
+          "word": "y",
+          "start": 12.74,
+          "end": 13.14
+        },
+        {
+          "word": "nuestra",
+          "start": 13.14,
+          "end": 13.4
+        },
+        {
+          "word": "interfaz",
+          "start": 13.4,
+          "end": 13.86
+        },
+        {
+          "word": "animada",
+          "start": 13.86,
+          "end": 14.32
+        },
+        {
+          "word": "se",
+          "start": 14.32,
+          "end": 14.54
+        },
+        {
+          "word": "clava",
+          "start": 14.54,
+          "end": 15.0
+        },
+        {
+          "word": "sobre",
+          "start": 15.0,
+          "end": 15.3
+        },
+        {
+          "word": "el",
+          "start": 15.3,
+          "end": 15.44
+        },
+        {
+          "word": "cristal",
+          "start": 15.44,
+          "end": 15.82
+        },
+        {
+          "word": "inclinado",
+          "start": 15.82,
+          "end": 16.36
+        },
+        {
+          "word": "mientras",
+          "start": 16.36,
+          "end": 16.84
+        },
+        {
+          "word": "el",
+          "start": 16.84,
+          "end": 17.04
+        },
+        {
+          "word": "dispositivo",
+          "start": 17.04,
+          "end": 17.66
+        },
+        {
+          "word": "osila.",
+          "start": 17.66,
+          "end": 18.12
+        },
+        {
+          "word": "Los",
+          "start": 18.66,
+          "end": 18.86
+        },
+        {
+          "word": "gráficos",
+          "start": 18.86,
+          "end": 19.34
+        },
+        {
+          "word": "se",
+          "start": 19.34,
+          "end": 19.5
+        },
+        {
+          "word": "deforman",
+          "start": 19.5,
+          "end": 20.04
+        },
+        {
+          "word": "en",
+          "start": 20.04,
+          "end": 20.14
+        },
+        {
+          "word": "perspectiva",
+          "start": 20.14,
+          "end": 20.72
+        },
+        {
+          "word": "exacta,",
+          "start": 20.72,
+          "end": 21.38
+        },
+        {
+          "word": "igual",
+          "start": 21.7,
+          "end": 21.9
+        },
+        {
+          "word": "que",
+          "start": 21.9,
+          "end": 22.14
+        },
+        {
+          "word": "una",
+          "start": 22.14,
+          "end": 22.32
+        },
+        {
+          "word": "calcumanía",
+          "start": 22.32,
+          "end": 23.02
+        },
+        {
+          "word": "pegada",
+          "start": 23.02,
+          "end": 23.5
+        },
+        {
+          "word": "al",
+          "start": 23.5,
+          "end": 23.66
+        },
+        {
+          "word": "vidrio",
+          "start": 23.66,
+          "end": 23.96
+        },
+        {
+          "word": "que",
+          "start": 23.96,
+          "end": 24.18
+        },
+        {
+          "word": "nunca",
+          "start": 24.18,
+          "end": 24.48
+        },
+        {
+          "word": "patina.",
+          "start": 24.48,
+          "end": 25.0
+        }
+      ]
+    },
+    {
+      "id": "scene_03_edge_despill",
+      "startSec": 53.61,
+      "sceneDurationSec": 25.57,
+      "audioDurationSec": 25.12,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 2.78,
+          "text": "limpieza de bordes y reflejo realista",
+          "words": [
+            {
+              "word": "limpieza",
+              "start": 0.0,
+              "end": 0.88
+            },
+            {
+              "word": "de",
+              "start": 0.88,
+              "end": 1.0
+            },
+            {
+              "word": "bordes",
+              "start": 1.0,
+              "end": 1.44
+            },
+            {
+              "word": "y",
+              "start": 1.44,
+              "end": 1.68
+            },
+            {
+              "word": "reflejo",
+              "start": 1.68,
+              "end": 2.24
+            },
+            {
+              "word": "realista",
+              "start": 2.24,
+              "end": 2.78
+            }
+          ]
+        },
+        {
+          "start": 2.78,
+          "end": 5.66,
+          "text": "para que el montaje se vea cinematográfico",
+          "words": [
+            {
+              "word": "para",
+              "start": 2.78,
+              "end": 3.56
+            },
+            {
+              "word": "que",
+              "start": 3.56,
+              "end": 3.72
+            },
+            {
+              "word": "el",
+              "start": 3.72,
+              "end": 3.82
+            },
+            {
+              "word": "montaje",
+              "start": 3.82,
+              "end": 4.2
+            },
+            {
+              "word": "se",
+              "start": 4.2,
+              "end": 4.38
+            },
+            {
+              "word": "vea",
+              "start": 4.38,
+              "end": 4.64
+            },
+            {
+              "word": "cinematográfico",
+              "start": 4.64,
+              "end": 5.66
+            }
+          ]
+        },
+        {
+          "start": 5.66,
+          "end": 7.64,
+          "text": "falta pulir el borde del marco",
+          "words": [
+            {
+              "word": "falta",
+              "start": 5.66,
+              "end": 6.2
+            },
+            {
+              "word": "pulir",
+              "start": 6.2,
+              "end": 6.64
+            },
+            {
+              "word": "el",
+              "start": 6.64,
+              "end": 6.8
+            },
+            {
+              "word": "borde",
+              "start": 6.8,
+              "end": 7.04
+            },
+            {
+              "word": "del",
+              "start": 7.04,
+              "end": 7.26
+            },
+            {
+              "word": "marco",
+              "start": 7.26,
+              "end": 7.64
+            }
+          ]
+        },
+        {
+          "start": 7.64,
+          "end": 11.88,
+          "text": "mirar la línea divisoria barriendo la pantalla de izquierda a derecha",
+          "words": [
+            {
+              "word": "mirar",
+              "start": 7.64,
+              "end": 8.44
+            },
+            {
+              "word": "la",
+              "start": 8.44,
+              "end": 8.6
+            },
+            {
+              "word": "línea",
+              "start": 8.6,
+              "end": 8.82
+            },
+            {
+              "word": "divisoria",
+              "start": 8.82,
+              "end": 9.32
+            },
+            {
+              "word": "barriendo",
+              "start": 9.32,
+              "end": 9.98
+            },
+            {
+              "word": "la",
+              "start": 9.98,
+              "end": 10.16
+            },
+            {
+              "word": "pantalla",
+              "start": 10.16,
+              "end": 10.46
+            },
+            {
+              "word": "de",
+              "start": 10.46,
+              "end": 10.76
+            },
+            {
+              "word": "izquierda",
+              "start": 10.76,
+              "end": 11.32
+            },
+            {
+              "word": "a",
+              "start": 11.32,
+              "end": 11.44
+            },
+            {
+              "word": "derecha",
+              "start": 11.44,
+              "end": 11.88
+            }
+          ]
+        },
+        {
+          "start": 11.88,
+          "end": 15.74,
+          "text": "del lado crudo queda un alo verdoso que delata el recorte",
+          "words": [
+            {
+              "word": "del",
+              "start": 11.88,
+              "end": 12.6
+            },
+            {
+              "word": "lado",
+              "start": 12.6,
+              "end": 12.84
+            },
+            {
+              "word": "crudo",
+              "start": 12.84,
+              "end": 13.2
+            },
+            {
+              "word": "queda",
+              "start": 13.2,
+              "end": 13.48
+            },
+            {
+              "word": "un",
+              "start": 13.48,
+              "end": 13.8
+            },
+            {
+              "word": "alo",
+              "start": 13.8,
+              "end": 14.0
+            },
+            {
+              "word": "verdoso",
+              "start": 14.0,
+              "end": 14.46
+            },
+            {
+              "word": "que",
+              "start": 14.46,
+              "end": 14.74
+            },
+            {
+              "word": "delata",
+              "start": 14.74,
+              "end": 15.2
+            },
+            {
+              "word": "el",
+              "start": 15.2,
+              "end": 15.34
+            },
+            {
+              "word": "recorte",
+              "start": 15.34,
+              "end": 15.74
+            }
+          ]
+        },
+        {
+          "start": 15.74,
+          "end": 19.54,
+          "text": "del lado procesado el filtro elimina el rebote verde",
+          "words": [
+            {
+              "word": "del",
+              "start": 15.74,
+              "end": 16.54
+            },
+            {
+              "word": "lado",
+              "start": 16.54,
+              "end": 16.8
+            },
+            {
+              "word": "procesado",
+              "start": 16.8,
+              "end": 17.38
+            },
+            {
+              "word": "el",
+              "start": 17.38,
+              "end": 17.84
+            },
+            {
+              "word": "filtro",
+              "start": 17.84,
+              "end": 18.24
+            },
+            {
+              "word": "elimina",
+              "start": 18.24,
+              "end": 18.78
+            },
+            {
+              "word": "el",
+              "start": 18.78,
+              "end": 18.9
+            },
+            {
+              "word": "rebote",
+              "start": 18.9,
+              "end": 19.22
+            },
+            {
+              "word": "verde",
+              "start": 19.22,
+              "end": 19.54
+            }
+          ]
+        },
+        {
+          "start": 19.54,
+          "end": 22.44,
+          "text": "y agrega un brillo diagonal suave sobre el vidrio",
+          "words": [
+            {
+              "word": "y",
+              "start": 19.54,
+              "end": 19.94
+            },
+            {
+              "word": "agrega",
+              "start": 19.94,
+              "end": 20.26
+            },
+            {
+              "word": "un",
+              "start": 20.26,
+              "end": 20.44
+            },
+            {
+              "word": "brillo",
+              "start": 20.44,
+              "end": 20.8
+            },
+            {
+              "word": "diagonal",
+              "start": 20.8,
+              "end": 21.02
+            },
+            {
+              "word": "suave",
+              "start": 21.02,
+              "end": 21.72
+            },
+            {
+              "word": "sobre",
+              "start": 21.72,
+              "end": 21.98
+            },
+            {
+              "word": "el",
+              "start": 21.98,
+              "end": 22.12
+            },
+            {
+              "word": "vidrio",
+              "start": 22.12,
+              "end": 22.44
+            }
+          ]
+        },
+        {
+          "start": 22.7,
+          "end": 24.74,
+          "text": "logrando una integración limpia",
+          "words": [
+            {
+              "word": "logrando",
+              "start": 22.7,
+              "end": 23.06
+            },
+            {
+              "word": "una",
+              "start": 23.06,
+              "end": 23.42
+            },
+            {
+              "word": "integración",
+              "start": 23.42,
+              "end": 24.02
+            },
+            {
+              "word": "limpia",
+              "start": 24.02,
+              "end": 24.74
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "limpieza",
+          "start": 0.0,
+          "end": 0.88
+        },
+        {
+          "word": "de",
+          "start": 0.88,
+          "end": 1.0
+        },
+        {
+          "word": "bordes",
+          "start": 1.0,
+          "end": 1.44
+        },
+        {
+          "word": "y",
+          "start": 1.44,
+          "end": 1.68
+        },
+        {
+          "word": "reflejo",
+          "start": 1.68,
+          "end": 2.24
+        },
+        {
+          "word": "realista",
+          "start": 2.24,
+          "end": 2.78
+        },
+        {
+          "word": "para",
+          "start": 2.78,
+          "end": 3.56
+        },
+        {
+          "word": "que",
+          "start": 3.56,
+          "end": 3.72
+        },
+        {
+          "word": "el",
+          "start": 3.72,
+          "end": 3.82
+        },
+        {
+          "word": "montaje",
+          "start": 3.82,
+          "end": 4.2
+        },
+        {
+          "word": "se",
+          "start": 4.2,
+          "end": 4.38
+        },
+        {
+          "word": "vea",
+          "start": 4.38,
+          "end": 4.64
+        },
+        {
+          "word": "cinematográfico",
+          "start": 4.64,
+          "end": 5.66
+        },
+        {
+          "word": "falta",
+          "start": 5.66,
+          "end": 6.2
+        },
+        {
+          "word": "pulir",
+          "start": 6.2,
+          "end": 6.64
+        },
+        {
+          "word": "el",
+          "start": 6.64,
+          "end": 6.8
+        },
+        {
+          "word": "borde",
+          "start": 6.8,
+          "end": 7.04
+        },
+        {
+          "word": "del",
+          "start": 7.04,
+          "end": 7.26
+        },
+        {
+          "word": "marco",
+          "start": 7.26,
+          "end": 7.64
+        },
+        {
+          "word": "mirar",
+          "start": 7.64,
+          "end": 8.44
+        },
+        {
+          "word": "la",
+          "start": 8.44,
+          "end": 8.6
+        },
+        {
+          "word": "línea",
+          "start": 8.6,
+          "end": 8.82
+        },
+        {
+          "word": "divisoria",
+          "start": 8.82,
+          "end": 9.32
+        },
+        {
+          "word": "barriendo",
+          "start": 9.32,
+          "end": 9.98
+        },
+        {
+          "word": "la",
+          "start": 9.98,
+          "end": 10.16
+        },
+        {
+          "word": "pantalla",
+          "start": 10.16,
+          "end": 10.46
+        },
+        {
+          "word": "de",
+          "start": 10.46,
+          "end": 10.76
+        },
+        {
+          "word": "izquierda",
+          "start": 10.76,
+          "end": 11.32
+        },
+        {
+          "word": "a",
+          "start": 11.32,
+          "end": 11.44
+        },
+        {
+          "word": "derecha",
+          "start": 11.44,
+          "end": 11.88
+        },
+        {
+          "word": "del",
+          "start": 11.88,
+          "end": 12.6
+        },
+        {
+          "word": "lado",
+          "start": 12.6,
+          "end": 12.84
+        },
+        {
+          "word": "crudo",
+          "start": 12.84,
+          "end": 13.2
+        },
+        {
+          "word": "queda",
+          "start": 13.2,
+          "end": 13.48
+        },
+        {
+          "word": "un",
+          "start": 13.48,
+          "end": 13.8
+        },
+        {
+          "word": "alo",
+          "start": 13.8,
+          "end": 14.0
+        },
+        {
+          "word": "verdoso",
+          "start": 14.0,
+          "end": 14.46
+        },
+        {
+          "word": "que",
+          "start": 14.46,
+          "end": 14.74
+        },
+        {
+          "word": "delata",
+          "start": 14.74,
+          "end": 15.2
+        },
+        {
+          "word": "el",
+          "start": 15.2,
+          "end": 15.34
+        },
+        {
+          "word": "recorte",
+          "start": 15.34,
+          "end": 15.74
+        },
+        {
+          "word": "del",
+          "start": 15.74,
+          "end": 16.54
+        },
+        {
+          "word": "lado",
+          "start": 16.54,
+          "end": 16.8
+        },
+        {
+          "word": "procesado",
+          "start": 16.8,
+          "end": 17.38
+        },
+        {
+          "word": "el",
+          "start": 17.38,
+          "end": 17.84
+        },
+        {
+          "word": "filtro",
+          "start": 17.84,
+          "end": 18.24
+        },
+        {
+          "word": "elimina",
+          "start": 18.24,
+          "end": 18.78
+        },
+        {
+          "word": "el",
+          "start": 18.78,
+          "end": 18.9
+        },
+        {
+          "word": "rebote",
+          "start": 18.9,
+          "end": 19.22
+        },
+        {
+          "word": "verde",
+          "start": 19.22,
+          "end": 19.54
+        },
+        {
+          "word": "y",
+          "start": 19.54,
+          "end": 19.94
+        },
+        {
+          "word": "agrega",
+          "start": 19.94,
+          "end": 20.26
+        },
+        {
+          "word": "un",
+          "start": 20.26,
+          "end": 20.44
+        },
+        {
+          "word": "brillo",
+          "start": 20.44,
+          "end": 20.8
+        },
+        {
+          "word": "diagonal",
+          "start": 20.8,
+          "end": 21.02
+        },
+        {
+          "word": "suave",
+          "start": 21.02,
+          "end": 21.72
+        },
+        {
+          "word": "sobre",
+          "start": 21.72,
+          "end": 21.98
+        },
+        {
+          "word": "el",
+          "start": 21.98,
+          "end": 22.12
+        },
+        {
+          "word": "vidrio",
+          "start": 22.12,
+          "end": 22.44
+        },
+        {
+          "word": "logrando",
+          "start": 22.7,
+          "end": 23.06
+        },
+        {
+          "word": "una",
+          "start": 23.06,
+          "end": 23.42
+        },
+        {
+          "word": "integración",
+          "start": 23.42,
+          "end": 24.02
+        },
+        {
+          "word": "limpia",
+          "start": 24.02,
+          "end": 24.74
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "sounds": [
+    {
+      "name": "slide_next",
+      "want": "a next page turn sound",
+      "lufs": -16
+    },
+    {
+      "name": "deck_ok",
+      "want": "a soft success shutter sound",
+      "lufs": -15
+    }
+  ]
+}

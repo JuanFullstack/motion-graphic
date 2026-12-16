@@ -1,0 +1,21 @@
+=== scene_01_color_equation (dur=31.2s) ===
+  [  0.00s ->   3.44s] Despeje paso a paso con trazabilidad cromática.
+  [  3.84s ->  10.36s] Esta habilidad es ideal para enseñar matemáticas sin abrumar al estudiante con una parede estática de fórmulas.
+  [ 10.82s ->  18.14s] En lugar de mostrar todo resuelto desde el primer segundo, cada variable lleva un color fijo que el ojo sigue sin esfuerzo.
+  [ 18.70s ->  22.86s] Mira la ecuación cuadrática arriba. El dato conocido aparece en azul.
+  [ 22.86s ->  30.84s] El término que muta se enciende en rojo al pasar restando y el resultado final se estabiliza en verde al cerrar el despeje.
+
+=== scene_02_live_plot (dur=25.36s) ===
+  [  0.00s ->   6.26s] gráfica sincronizada con la pendiente en vivo. Una fórmula sola cobra sentido real cuando vemos su
+  [  6.26s ->  11.90s] geometría moverse en el plano. Observar la parábola trazándose sobre los ejes cartesianos mientras
+  [ 11.90s ->  17.88s] un punto rojo recorre la curva. A medida que avanza hacia la derecha, la recta tangente celeste
+  [ 17.88s ->  24.26s] gira mostrando exactamente cómo cambia la pendiente en cada instante, uniendo algebra y geometría en la
+  [ 24.26s ->  24.92s] misma vista.
+
+=== scene_03_rough_annotations (dur=21.88s) ===
+  [  0.00s ->   2.90s] Anotaciones a mano alzada sobre el resultado.
+  [  3.54s ->   6.84s] Para rematar el concepto clave, igual que en un pizarrón real,
+  [  7.20s ->  10.24s] el sistema dibujan marcas a mano alzada en tiempo real.
+  [ 10.78s ->  14.22s] Mirá como un círculo trazado en vivo encierra el vertice mínimo
+  [ 14.22s ->  17.58s] y una flecha orgánica señala su coordenada exacta,
+  [ 17.98s ->  21.44s] fijando el aprendizaje visual sin perder nitidez tipográfica.

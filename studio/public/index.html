@@ -855,6 +855,11 @@
         <button id="btnStylePopover" class="btn">🎭 <span id="voiceChip">Charon</span></button>
         <div id="stylePopover" class="popover popover-style">
           <div>
+            <label class="field-label">Bolsa de Cuota (Viejas vs Nuevas 3.8)</label>
+            <select id="bucketSelect"></select>
+            <div id="bucketHealthHint" style="font-size: 11px; color: #94a3b8; margin-top: 4px; line-height: 1.35;"></div>
+          </div>
+          <div>
             <label class="field-label">Voz Google Natural</label>
             <select id="voiceSelect"></select>
           </div>
@@ -1107,6 +1112,8 @@
         sections: [],
         currentIdx: 0,
         voice: 'Charon',
+        ttsBucket: Shared.DEFAULT_GOOGLE_TTS_BUCKET || '3.1-flash',
+        extendedVoicesEs: null,
         actingStyle: Shared.DEFAULT_GOOGLE_ACTING_STYLE,
         speed: 1.0,
         cachedIndices: [],
@@ -1119,6 +1126,10 @@
         currentTimeSec: 0,
         audioEl: null,
         audioCache: new Map(),
+        activeSfx: [],
+        sfxFiredKeys: new Set(),
+        sfxPreloadCache: new Map(),
+        lastPlaybackSec: 0,
         playToken: 0,
         rafId: null,
         scrubResumeTimer: null
@@ -1138,6 +1149,8 @@
         btnStylePopover: document.getElementById('btnStylePopover'),
         stylePopover: document.getElementById('stylePopover'),
         voiceChip: document.getElementById('voiceChip'),
+        bucketSelect: document.getElementById('bucketSelect'),
+        bucketHealthHint: document.getElementById('bucketHealthHint'),
         voiceSelect: document.getElementById('voiceSelect'),
         presetSelect: document.getElementById('presetSelect'),
         actingStyleInput: document.getElementById('actingStyleInput'),
@@ -1276,10 +1289,119 @@
         return 0;
       }
 
+      function getIframeAudioCues() {
+        try {
+          const doc = el.compFrame.contentWindow?.document;
+          if (!doc) return [];
+          const nodes = Array.from(doc.querySelectorAll('audio.clip, audio[src]'));
+          const cues = [];
+          nodes.forEach((node, idx) => {
+            const rawSrc = node.getAttribute('src') || '';
+            const id = node.getAttribute('id') || '';
+            if (!rawSrc || /^voice-/i.test(id) || /(^|\/)voice[_-]/i.test(rawSrc)) return;
+            let url = rawSrc;
+            try { url = new URL(rawSrc, doc.baseURI).href; } catch {}
+            const start = Math.max(0, Number(node.getAttribute('data-start') || 0));
+            const rawDur = Number(node.getAttribute('data-duration') || 0);
+            const dur = rawDur > 0 ? rawDur : 10;
+            const volAttr = node.getAttribute('data-volume');
+            const volume = Math.min(1, Math.max(0, volAttr === null ? 0.5 : Number(volAttr)));
+            cues.push({ key: `${idx}|${id}|${rawSrc}|${start}`, url, start, dur, volume });
+          });
+          return cues;
+        } catch {
+          return [];
+        }
+      }
+
+      function preloadIframeSfx() {
+        getIframeAudioCues().forEach(cue => {
+          if (!state.sfxPreloadCache.has(cue.url)) {
+            const pre = new Audio(cue.url);
+            pre.preload = 'auto';
+            state.sfxPreloadCache.set(cue.url, pre);
+          }
+        });
+      }
+
+      function stopAndClearSfx(clearFired = true) {
+        for (const item of state.activeSfx) {
+          try { item.audio.pause(); item.audio.src = ''; } catch {}
+        }
+        state.activeSfx = [];
+        if (clearFired) state.sfxFiredKeys.clear();
+      }
+
+      function pauseActiveSfx() {
+        for (const item of state.activeSfx) {
+          try { item.audio.pause(); } catch {}
+        }
+      }
+
+      function resumeActiveSfx() {
+        for (const item of state.activeSfx) {
+          try {
+            item.audio.playbackRate = state.speed;
+            if (!item.audio.ended) item.audio.play().catch(() => {});
+          } catch {}
+        }
+      }
+
+      function skipSfxBefore(sec) {
+        state.sfxFiredKeys.clear();
+        getIframeAudioCues().forEach(cue => {
+          const isLongBedAtPos = cue.dur > 2.5 && sec >= cue.start && sec < cue.start + cue.dur - 0.15;
+          if (cue.start < sec - 0.08 && !isLongBedAtPos) {
+            state.sfxFiredKeys.add(cue.key);
+          }
+        });
+      }
+
+      function syncSfxAtTime(prevSec, sec) {
+        // Cortar SFX activos cuya data-duration ya venció (ej. whoosh recortado a 0.35s)
+        const remaining = [];
+        for (const item of state.activeSfx) {
+          if (sec >= item.endSec || item.audio.ended) {
+            try { item.audio.pause(); item.audio.src = ''; } catch {}
+          } else {
+            remaining.push(item);
+          }
+        }
+        state.activeSfx = remaining;
+
+        const cues = getIframeAudioCues();
+        for (const cue of cues) {
+          if (state.sfxFiredKeys.has(cue.key)) continue;
+          const endSec = cue.start + cue.dur;
+          const isLongBedAtPos = cue.dur > 2.5 && sec >= cue.start && sec < endSec - 0.15;
+          const crossed = sec >= cue.start && sec < endSec && prevSec <= cue.start + 0.12;
+          if (crossed || isLongBedAtPos) {
+            state.sfxFiredKeys.add(cue.key);
+            const sfx = new Audio(cue.url);
+            sfx.volume = cue.volume;
+            sfx.playbackRate = state.speed;
+            const offset = Math.max(0, sec - cue.start);
+            if (offset > 0.1) {
+              const seekOffset = () => {
+                if (Number.isFinite(sfx.duration) && offset < sfx.duration - 0.05) {
+                  sfx.currentTime = offset;
+                }
+              };
+              if (sfx.readyState >= 1) seekOffset();
+              else sfx.addEventListener('loadedmetadata', seekOffset, { once: true });
+            }
+            state.activeSfx.push({ audio: sfx, endSec });
+            sfx.play().catch(() => {});
+          }
+        }
+      }
+
       function seekVisualOnly(sec) {
         const total = getTotalDurationSec();
+        const prevSec = state.lastPlaybackSec;
         const t = Math.max(0, Math.min(Number(sec) || 0, total));
         state.currentTimeSec = t;
+        state.lastPlaybackSec = t;
         el.scrubber.max = String(total.toFixed(2));
         el.scrubber.value = String(t);
         el.timeLabel.textContent = `${t.toFixed(2)}s / ${total.toFixed(2)}s`;
@@ -1292,6 +1414,9 @@
             vid.currentTime = Math.min(t, vid.duration || t);
           }
         } catch {}
+        if (state.isPlaying && !state.isPaused) {
+          syncSfxAtTime(prevSec, t);
+        }
       }
 
       function setViewMode(mode) {
@@ -1322,15 +1447,125 @@
         setViewMode('mp4');
       };
 
-      function initVoiceControls() {
-        el.voiceSelect.innerHTML = Shared.GOOGLE_NATURAL_VOICES.map(v =>
-          `<option value="${v.id}">${v.name}</option>`
-        ).join('');
+      function isBucketNueva(bucketId) {
+        const list = Shared.GOOGLE_TTS_BUCKETS || [];
+        const found = list.find(b => b.id === bucketId);
+        return Boolean(found && found.category === 'nuevas');
+      }
+
+      function isClassicVoiceId(voiceId) {
+        const all30 = Shared.GOOGLE_CLASSIC_30_VOICES || ['Charon', 'Aoede', 'Kore', 'Zephyr', 'Puck', 'Fenrir'];
+        return all30.some(v => v.toLowerCase() === String(voiceId || '').toLowerCase());
+      }
+
+      function updateVoiceChipLabel() {
+        const found = (Shared.GOOGLE_TTS_BUCKETS || []).find(b => b.id === state.ttsBucket);
+        const tag = found ? found.shortLabel : state.ttsBucket;
+        el.voiceChip.textContent = `${state.voice} · ${tag}`;
+      }
+
+      async function ensureExtendedVoicesEsLoaded() {
+        if (Array.isArray(state.extendedVoicesEs)) return state.extendedVoicesEs;
+        try {
+          const res = await fetch('/api/tts/natural/voices/38?lang=es');
+          if (res.ok) {
+            const data = await res.json();
+            state.extendedVoicesEs = Array.isArray(data.voices) ? data.voices : [];
+            return state.extendedVoicesEs;
+          }
+        } catch {}
+        state.extendedVoicesEs = [];
+        return state.extendedVoicesEs;
+      }
+
+      async function refreshBucketHealthHint() {
+        if (!el.bucketHealthHint) return;
+        try {
+          const res = await fetch('/api/tts/natural/buckets');
+          if (!res.ok) return;
+          const data = await res.json();
+          const b = (data.buckets || []).find(x => x.id === state.ttsBucket);
+          if (!b) return;
+          const catTag = b.category === 'nuevas' ? 'NUEVAS 3.8' : 'VIEJAS';
+          const parts = (b.models || []).map(m => {
+            const shortM = m.model.replace(/^gemini-/, '').replace(/-preview$/, '');
+            const cdTxt = m.cooldownRpdKeys ? ` · ${m.cooldownRpdKeys} RPD` : (m.cooldownRpmKeys ? ` · ${m.cooldownRpmKeys} RPM` : '');
+            return `${shortM}: ${m.readyKeys}/${m.totalKeys} keys${cdTxt}`;
+          });
+          el.bucketHealthHint.textContent = `[${catTag}] ${parts.join(' | ')} (sesión: ${b.sessionOkCount || 0} ok)`;
+        } catch {}
+      }
+
+      async function renderVoiceSelectOptions() {
+        const nueva = isBucketNueva(state.ttsBucket);
+        const featuredIds = new Set(Shared.GOOGLE_NATURAL_VOICES.map(v => v.id));
+        const otherClassics = (Shared.GOOGLE_CLASSIC_30_VOICES || []).filter(v => !featuredIds.has(v));
+        const groups = [];
+
+        groups.push(
+          `<optgroup label="Voces Clásicas Destacadas (6)">` +
+          Shared.GOOGLE_NATURAL_VOICES.map(v => `<option value="${v.id}">${v.name}</option>`).join('') +
+          `</optgroup>`
+        );
+
+        if (nueva) {
+          const esList = await ensureExtendedVoicesEsLoaded();
+          if (esList.length > 0) {
+            const ar = esList.filter(v => /argentin/i.test(v.accent || ''));
+            const mx = esList.filter(v => /mexic/i.test(v.accent || ''));
+            const sp = esList.filter(v => /castilian|spain/i.test(v.accent || '') || /^es-es$/i.test(v.languageCode || ''));
+            const otherEs = esList.filter(v => !ar.includes(v) && !mx.includes(v) && !sp.includes(v));
+            const fmtOpt = v => {
+              const g = v.gender === 'female' ? 'F' : (v.gender === 'male' ? 'M' : 'N');
+              return `<option value="${v.id}">${v.id} · ${v.name} [${g}] (${v.accent || v.languageCode})</option>`;
+            };
+            if (ar.length) groups.push(`<optgroup label="3.8 Español Argentina (${ar.length})">${ar.map(fmtOpt).join('')}</optgroup>`);
+            if (mx.length) groups.push(`<optgroup label="3.8 Español México (${mx.length})">${mx.map(fmtOpt).join('')}</optgroup>`);
+            if (sp.length) groups.push(`<optgroup label="3.8 Español España (${sp.length})">${sp.map(fmtOpt).join('')}</optgroup>`);
+            if (otherEs.length) groups.push(`<optgroup label="3.8 Español Latam / Otros (${otherEs.length})">${otherEs.map(fmtOpt).join('')}</optgroup>`);
+          }
+        } else if (!isClassicVoiceId(state.voice)) {
+          state.voice = 'Charon';
+        }
+
+        if (otherClassics.length) {
+          groups.push(
+            `<optgroup label="Otras Voces Clásicas (${otherClassics.length})">` +
+            otherClassics.map(v => `<option value="${v}">${v} (Clásica)</option>`).join('') +
+            `</optgroup>`
+          );
+        }
+
+        el.voiceSelect.innerHTML = groups.join('');
+        if (!Array.from(el.voiceSelect.options).some(o => o.value === state.voice)) {
+          const opt = document.createElement('option');
+          opt.value = state.voice;
+          opt.textContent = `${state.voice} (Personalizada 3.8)`;
+          el.voiceSelect.appendChild(opt);
+        }
         el.voiceSelect.value = state.voice;
+        updateVoiceChipLabel();
+      }
+
+      function initVoiceControls() {
+        const categories = Shared.GOOGLE_TTS_BUCKET_CATEGORIES || [];
+        const buckets = Shared.GOOGLE_TTS_BUCKETS || [];
+        if (el.bucketSelect) {
+          el.bucketSelect.innerHTML = categories.map(cat => {
+            const opts = buckets
+              .filter(b => b.category === cat.id)
+              .map(b => `<option value="${b.id}">${b.label}</option>`)
+              .join('');
+            return `<optgroup label="${cat.label}">${opts}</optgroup>`;
+          }).join('');
+          el.bucketSelect.value = state.ttsBucket;
+        }
+        renderVoiceSelectOptions();
         el.presetSelect.innerHTML = Shared.GOOGLE_ACTING_STYLE_PRESETS.map(p =>
           `<option value="${p.id}">${p.label}</option>`
         ).join('') + '<option value="custom">Personalizado...</option>';
         el.actingStyleInput.value = state.actingStyle;
+        refreshBucketHealthHint();
       }
 
       function formatDurationShort(sec) {
@@ -1511,6 +1746,8 @@
         const sc = state.timeline?.scenes?.[idx];
         if (!sc) return null;
         if (state.timeline?.voice && state.voice !== state.timeline.voice) return null;
+        const tlBucket = state.timeline?.ttsBucket || '3.1-flash';
+        if (state.ttsBucket !== tlBucket) return null;
         return sc.resolvedAudioUrl || null;
       }
 
@@ -1521,12 +1758,14 @@
           renderTimelineStrip();
           return;
         }
-        // Si timeline.json tiene todos los audios verificados en disco y coincide voz, mostrar 100% cacheado al instante
+        // Si timeline.json tiene todos los audios verificados en disco y coincide voz + bolsa, mostrar 100% cacheado al instante
         const tlScenes = state.timeline?.scenes || [];
+        const tlBucket = state.timeline?.ttsBucket || '3.1-flash';
         if (
           state.timeline?.allResolvedLocal &&
           tlScenes.length === state.sections.length &&
-          (!state.timeline?.voice || state.timeline.voice === state.voice)
+          (!state.timeline?.voice || state.timeline.voice === state.voice) &&
+          state.ttsBucket === tlBucket
         ) {
           state.cachedIndices = tlScenes.map((_, i) => i);
           state.durationsMs = {};
@@ -1546,6 +1785,7 @@
               docSlug: state.docSlug,
               voice: state.voice,
               style: state.actingStyle,
+              bucket: state.ttsBucket,
               texts
             })
           });
@@ -1668,6 +1908,7 @@
         state.playToken += 1;
         if (state.rafId) cancelAnimationFrame(state.rafId);
         state.rafId = null;
+        stopAndClearSfx(true);
         if (state.audioEl) {
           state.audioEl.pause();
           state.audioEl.src = '';
@@ -1702,7 +1943,7 @@
           return lockedUrl;
         }
         const cleanText = Shared.sanitizeAndPhoneticizeTts(sec.text) || sec.text.trim();
-        const key = `${state.docSlug}__${state.voice}__${state.actingStyle}__${idx}__${cleanText.length}`;
+        const key = `${state.docSlug}__${state.ttsBucket}__${state.voice}__${state.actingStyle}__${idx}__${cleanText.length}`;
         if (state.audioCache.has(key)) return state.audioCache.get(key);
 
         const res = await fetch('/api/tts/natural', {
@@ -1712,6 +1953,7 @@
             text: cleanText,
             voice: state.voice,
             style: state.actingStyle,
+            bucket: state.ttsBucket,
             docSlug: state.docSlug,
             sectionIndex: idx
           })
@@ -1721,14 +1963,16 @@
           throw new Error(errJson.details || errJson.error || 'Error TTS');
         }
         const model = res.headers.get('X-TTS-Model') || state.voice;
+        const usedBucket = res.headers.get('X-TTS-Bucket') || state.ttsBucket;
         const hit = res.headers.get('X-TTS-Cache') || 'MISS';
         const durMs = Number(res.headers.get('X-TTS-Duration-Ms') || '0');
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
         state.audioCache.set(key, url);
         if (durMs > 0) state.durationsMs[idx] = durMs;
-        setStatus(`Escena ${idx + 1}: ${hit} (${model}, ${(durMs / 1000).toFixed(2)}s)`);
+        setStatus(`Escena ${idx + 1}: ${hit} [${usedBucket} · ${model}] (${(durMs / 1000).toFixed(2)}s)`);
         refreshCacheStatus();
+        refreshBucketHealthHint();
         return url;
       }
 
@@ -1786,6 +2030,7 @@
 
         const token = ++state.playToken;
         if (state.rafId) cancelAnimationFrame(state.rafId);
+        stopAndClearSfx(true);
         if (state.audioEl) {
           state.audioEl.pause();
           state.audioEl.src = '';
@@ -1799,6 +2044,8 @@
         state.currentIdx = idx;
         state.isSynthesizing = true;
         state.isPaused = false;
+        skipSfxBefore(sc.startSec + clampedOffset);
+        state.lastPlaybackSec = sc.startSec + clampedOffset;
         renderSectionsUI();
         renderTimelineStrip();
         seekVisualOnly(sc.startSec + clampedOffset);
@@ -1892,6 +2139,7 @@
 
         if (state.isPlaying && !state.isPaused && state.audioEl) {
           state.audioEl.pause();
+          pauseActiveSfx();
           state.isPaused = true;
           if (state.rafId) cancelAnimationFrame(state.rafId);
           updatePlayButtonLabel();
@@ -1902,6 +2150,7 @@
           state.isPaused = false;
           state.audioEl.playbackRate = state.speed;
           state.audioEl.play();
+          resumeActiveSfx();
           updatePlayButtonLabel();
           const sc = getSceneTimingList()[state.currentIdx] || { startSec: 0, endSec: 10, audioDurationSec: 10 };
           const token = state.playToken;
@@ -1953,6 +2202,9 @@
         e.stopPropagation();
         el.sectionsPopover.classList.remove('open');
         el.stylePopover.classList.toggle('open');
+        if (el.stylePopover.classList.contains('open')) {
+          refreshBucketHealthHint();
+        }
       };
 
       document.addEventListener('click', (e) => {
@@ -1964,11 +2216,26 @@
         }
       });
 
+      if (el.bucketSelect) {
+        el.bucketSelect.onchange = async () => {
+          state.ttsBucket = el.bucketSelect.value;
+          await renderVoiceSelectOptions();
+          state.audioCache.clear();
+          refreshCacheStatus();
+          refreshBucketHealthHint();
+        };
+      }
+
       el.voiceSelect.onchange = () => {
         state.voice = el.voiceSelect.value;
-        el.voiceChip.textContent = state.voice;
+        if (!isClassicVoiceId(state.voice) && !isBucketNueva(state.ttsBucket)) {
+          state.ttsBucket = 'nuevas-auto';
+          if (el.bucketSelect) el.bucketSelect.value = state.ttsBucket;
+        }
+        updateVoiceChipLabel();
         state.audioCache.clear();
         refreshCacheStatus();
+        refreshBucketHealthHint();
       };
 
       el.presetSelect.onchange = () => {
@@ -1993,6 +2260,7 @@
           btn.classList.add('active');
           state.speed = Number(btn.dataset.speed) || 1.0;
           if (state.audioEl) state.audioEl.playbackRate = state.speed;
+          state.activeSfx.forEach(item => { try { item.audio.playbackRate = state.speed; } catch {} });
         };
       });
 
@@ -2010,6 +2278,7 @@
               rawText: state.rawText,
               voice: state.voice,
               style: state.actingStyle,
+              bucket: state.ttsBucket,
               generateMissing: true,
               syncComposition: true
             })
@@ -2019,7 +2288,8 @@
           state.timeline = data;
           el.compFrame.contentWindow.location.reload();
           await refreshCacheStatus();
-          setStatus(`Caché completo: ${data.scenes.length} escenas (${data.totalDurationSec}s).`);
+          refreshBucketHealthHint();
+          setStatus(`Caché completo [${data.ttsBucket || state.ttsBucket}]: ${data.scenes.length} escenas (${data.totalDurationSec}s).`);
         } catch (err) {
           setStatus(`Error en pre-carga: ${err.message}`);
         } finally {
@@ -2030,11 +2300,11 @@
       el.btnPurge.onclick = async () => {
         stopPlayback(true);
         state.audioCache.clear();
-        await fetch(`/api/tts/natural/cache?docSlug=${encodeURIComponent(state.docSlug)}&voice=${encodeURIComponent(state.voice)}`, {
+        await fetch(`/api/tts/natural/cache?docSlug=${encodeURIComponent(state.docSlug)}&voice=${encodeURIComponent(state.voice)}&bucket=${encodeURIComponent(state.ttsBucket)}`, {
           method: 'DELETE'
         });
         await refreshCacheStatus();
-        setStatus('Caché de este guion eliminado.');
+        setStatus(`Caché de este guion (${state.ttsBucket}) eliminado.`);
       };
 
       el.btnSync.onclick = async () => {
@@ -2055,6 +2325,7 @@
               rawText: state.rawText,
               voice: state.voice,
               style: state.actingStyle,
+              bucket: state.ttsBucket,
               generateMissing: true,
               syncComposition: true
             })
@@ -2064,7 +2335,8 @@
           state.timeline = data;
           el.compFrame.contentWindow.location.reload();
           await refreshCacheStatus();
-          setStatus(`Timeline sincronizado: ${data.totalDurationSec}s (${data.totalFrames} frames @ ${data.fps}fps).`);
+          refreshBucketHealthHint();
+          setStatus(`Timeline sincronizado [${data.ttsBucket || state.ttsBucket}]: ${data.totalDurationSec}s (${data.totalFrames} frames @ ${data.fps}fps).`);
         } catch (err) {
           setStatus(`Error al sincronizar: ${err.message}`);
         } finally {
@@ -2086,6 +2358,7 @@
               rawText: isOverlayMode() ? undefined : state.rawText,
               voice: state.voice,
               style: state.actingStyle,
+              bucket: state.ttsBucket,
               fps: state.activeProject?.fps || 30,
               quality: 'looks'
             })
@@ -2120,12 +2393,14 @@
 
         if (wasPlaying) {
           if (state.rafId) cancelAnimationFrame(state.rafId);
+          stopAndClearSfx(true);
           if (state.audioEl) state.audioEl.pause();
           clearTimeout(state.scrubResumeTimer);
           state.scrubResumeTimer = setTimeout(() => {
             playSection(idx, offset);
           }, 90);
         } else {
+          stopAndClearSfx(true);
           if (state.audioEl) {
             state.audioEl.pause();
             state.audioEl.src = '';
@@ -2181,10 +2456,12 @@
         state.activeProject = p;
         state.docSlug = p.slug;
         state.voice = p.voice || 'Charon';
+        state.ttsBucket = p.ttsBucket || (!isClassicVoiceId(state.voice) ? 'nuevas-auto' : (Shared.DEFAULT_GOOGLE_TTS_BUCKET || '3.1-flash'));
         state.actingStyle = p.style || Shared.DEFAULT_GOOGLE_ACTING_STYLE;
-        el.voiceSelect.value = state.voice;
+        if (el.bucketSelect) el.bucketSelect.value = state.ttsBucket;
+        await renderVoiceSelectOptions();
         el.actingStyleInput.value = state.actingStyle;
-        el.voiceChip.textContent = state.voice;
+        refreshBucketHealthHint();
 
         state.timeline = data.timeline || null;
         state.rawText = data.rawText || '';
@@ -2215,9 +2492,11 @@
           el.renderLink.style.display = 'none';
         }
 
+        state.sfxPreloadCache.clear();
         const compUrl = p.compositionPath === 'index.html'
           ? '/composition'
           : `/${p.compositionPath}`;
+        el.compFrame.onload = preloadIframeSfx;
         el.compFrame.src = `${compUrl}?t=${Date.now()}`;
         setViewMode('canvas');
 

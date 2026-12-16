@@ -1,0 +1,2105 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_btree_split",
+      "startSec": 0.15,
+      "sceneDurationSec": 26.37,
+      "audioDurationSec": 25.92,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.02,
+          "text": "División en vivo de un árbol B más al insertar.",
+          "words": [
+            {
+              "word": "División",
+              "start": 0.0,
+              "end": 0.8
+            },
+            {
+              "word": "en",
+              "start": 0.8,
+              "end": 1.0
+            },
+            {
+              "word": "vivo",
+              "start": 1.0,
+              "end": 1.22
+            },
+            {
+              "word": "de",
+              "start": 1.22,
+              "end": 1.44
+            },
+            {
+              "word": "un",
+              "start": 1.44,
+              "end": 1.64
+            },
+            {
+              "word": "árbol",
+              "start": 1.64,
+              "end": 1.88
+            },
+            {
+              "word": "B",
+              "start": 1.88,
+              "end": 2.1
+            },
+            {
+              "word": "más",
+              "start": 2.1,
+              "end": 2.36
+            },
+            {
+              "word": "al",
+              "start": 2.36,
+              "end": 2.52
+            },
+            {
+              "word": "insertar.",
+              "start": 2.52,
+              "end": 3.02
+            }
+          ]
+        },
+        {
+          "start": 3.42,
+          "end": 6.76,
+          "text": "Esta habilidad es ideal para explicar bases de datos avanzadas,",
+          "words": [
+            {
+              "word": "Esta",
+              "start": 3.42,
+              "end": 3.84
+            },
+            {
+              "word": "habilidad",
+              "start": 3.84,
+              "end": 4.28
+            },
+            {
+              "word": "es",
+              "start": 4.28,
+              "end": 4.46
+            },
+            {
+              "word": "ideal",
+              "start": 4.46,
+              "end": 4.78
+            },
+            {
+              "word": "para",
+              "start": 4.78,
+              "end": 4.98
+            },
+            {
+              "word": "explicar",
+              "start": 4.98,
+              "end": 5.36
+            },
+            {
+              "word": "bases",
+              "start": 5.36,
+              "end": 5.72
+            },
+            {
+              "word": "de",
+              "start": 5.72,
+              "end": 5.92
+            },
+            {
+              "word": "datos",
+              "start": 5.92,
+              "end": 6.14
+            },
+            {
+              "word": "avanzadas,",
+              "start": 6.14,
+              "end": 6.76
+            }
+          ]
+        },
+        {
+          "start": 6.96,
+          "end": 9.82,
+          "text": "donde las estructuras internas cambian con cada consulta.",
+          "words": [
+            {
+              "word": "donde",
+              "start": 6.96,
+              "end": 7.08
+            },
+            {
+              "word": "las",
+              "start": 7.08,
+              "end": 7.32
+            },
+            {
+              "word": "estructuras",
+              "start": 7.32,
+              "end": 7.78
+            },
+            {
+              "word": "internas",
+              "start": 7.78,
+              "end": 8.3
+            },
+            {
+              "word": "cambian",
+              "start": 8.3,
+              "end": 8.74
+            },
+            {
+              "word": "con",
+              "start": 8.74,
+              "end": 8.9
+            },
+            {
+              "word": "cada",
+              "start": 8.9,
+              "end": 9.22
+            },
+            {
+              "word": "consulta.",
+              "start": 9.22,
+              "end": 9.82
+            }
+          ]
+        },
+        {
+          "start": 10.32,
+          "end": 13.06,
+          "text": "Mirá esta hoja de un árbol B más con espacio lleno.",
+          "words": [
+            {
+              "word": "Mirá",
+              "start": 10.32,
+              "end": 10.64
+            },
+            {
+              "word": "esta",
+              "start": 10.64,
+              "end": 10.94
+            },
+            {
+              "word": "hoja",
+              "start": 10.94,
+              "end": 11.2
+            },
+            {
+              "word": "de",
+              "start": 11.2,
+              "end": 11.32
+            },
+            {
+              "word": "un",
+              "start": 11.32,
+              "end": 11.48
+            },
+            {
+              "word": "árbol",
+              "start": 11.48,
+              "end": 11.74
+            },
+            {
+              "word": "B",
+              "start": 11.74,
+              "end": 11.92
+            },
+            {
+              "word": "más",
+              "start": 11.92,
+              "end": 12.14
+            },
+            {
+              "word": "con",
+              "start": 12.14,
+              "end": 12.36
+            },
+            {
+              "word": "espacio",
+              "start": 12.36,
+              "end": 12.72
+            },
+            {
+              "word": "lleno.",
+              "start": 12.72,
+              "end": 13.06
+            }
+          ]
+        },
+        {
+          "start": 13.58,
+          "end": 17.16,
+          "text": "Cuando insertamos la clave 45, el nodo se desborda en rojo.",
+          "words": [
+            {
+              "word": "Cuando",
+              "start": 13.58,
+              "end": 13.82
+            },
+            {
+              "word": "insertamos",
+              "start": 13.82,
+              "end": 14.3
+            },
+            {
+              "word": "la",
+              "start": 14.3,
+              "end": 14.48
+            },
+            {
+              "word": "clave",
+              "start": 14.48,
+              "end": 14.68
+            },
+            {
+              "word": "45,",
+              "start": 14.68,
+              "end": 15.22
+            },
+            {
+              "word": "el",
+              "start": 15.7,
+              "end": 15.8
+            },
+            {
+              "word": "nodo",
+              "start": 15.8,
+              "end": 16.06
+            },
+            {
+              "word": "se",
+              "start": 16.06,
+              "end": 16.24
+            },
+            {
+              "word": "desborda",
+              "start": 16.24,
+              "end": 16.7
+            },
+            {
+              "word": "en",
+              "start": 16.7,
+              "end": 16.82
+            },
+            {
+              "word": "rojo.",
+              "start": 16.82,
+              "end": 17.16
+            }
+          ]
+        },
+        {
+          "start": 17.74,
+          "end": 21.34,
+          "text": "Al instante, la hoja se divide limpiamente en dos metades ordenadas",
+          "words": [
+            {
+              "word": "Al",
+              "start": 17.74,
+              "end": 17.88
+            },
+            {
+              "word": "instante,",
+              "start": 17.88,
+              "end": 18.34
+            },
+            {
+              "word": "la",
+              "start": 18.58,
+              "end": 18.66
+            },
+            {
+              "word": "hoja",
+              "start": 18.66,
+              "end": 18.88
+            },
+            {
+              "word": "se",
+              "start": 18.88,
+              "end": 19.04
+            },
+            {
+              "word": "divide",
+              "start": 19.04,
+              "end": 19.22
+            },
+            {
+              "word": "limpiamente",
+              "start": 19.22,
+              "end": 19.88
+            },
+            {
+              "word": "en",
+              "start": 19.88,
+              "end": 20.22
+            },
+            {
+              "word": "dos",
+              "start": 20.22,
+              "end": 20.42
+            },
+            {
+              "word": "metades",
+              "start": 20.42,
+              "end": 20.8
+            },
+            {
+              "word": "ordenadas",
+              "start": 20.8,
+              "end": 21.34
+            }
+          ]
+        },
+        {
+          "start": 21.34,
+          "end": 25.56,
+          "text": "y la clave central sube a la raíz, manteniendo el árbol balanceado y veloz.",
+          "words": [
+            {
+              "word": "y",
+              "start": 21.34,
+              "end": 21.66
+            },
+            {
+              "word": "la",
+              "start": 21.66,
+              "end": 21.78
+            },
+            {
+              "word": "clave",
+              "start": 21.78,
+              "end": 22.02
+            },
+            {
+              "word": "central",
+              "start": 22.02,
+              "end": 22.36
+            },
+            {
+              "word": "sube",
+              "start": 22.36,
+              "end": 22.82
+            },
+            {
+              "word": "a",
+              "start": 22.82,
+              "end": 22.92
+            },
+            {
+              "word": "la",
+              "start": 22.92,
+              "end": 23.02
+            },
+            {
+              "word": "raíz,",
+              "start": 23.02,
+              "end": 23.3
+            },
+            {
+              "word": "manteniendo",
+              "start": 23.62,
+              "end": 24.1
+            },
+            {
+              "word": "el",
+              "start": 24.1,
+              "end": 24.22
+            },
+            {
+              "word": "árbol",
+              "start": 24.22,
+              "end": 24.48
+            },
+            {
+              "word": "balanceado",
+              "start": 24.48,
+              "end": 25.02
+            },
+            {
+              "word": "y",
+              "start": 25.02,
+              "end": 25.16
+            },
+            {
+              "word": "veloz.",
+              "start": 25.16,
+              "end": 25.56
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "División",
+          "start": 0.0,
+          "end": 0.8
+        },
+        {
+          "word": "en",
+          "start": 0.8,
+          "end": 1.0
+        },
+        {
+          "word": "vivo",
+          "start": 1.0,
+          "end": 1.22
+        },
+        {
+          "word": "de",
+          "start": 1.22,
+          "end": 1.44
+        },
+        {
+          "word": "un",
+          "start": 1.44,
+          "end": 1.64
+        },
+        {
+          "word": "árbol",
+          "start": 1.64,
+          "end": 1.88
+        },
+        {
+          "word": "B",
+          "start": 1.88,
+          "end": 2.1
+        },
+        {
+          "word": "más",
+          "start": 2.1,
+          "end": 2.36
+        },
+        {
+          "word": "al",
+          "start": 2.36,
+          "end": 2.52
+        },
+        {
+          "word": "insertar.",
+          "start": 2.52,
+          "end": 3.02
+        },
+        {
+          "word": "Esta",
+          "start": 3.42,
+          "end": 3.84
+        },
+        {
+          "word": "habilidad",
+          "start": 3.84,
+          "end": 4.28
+        },
+        {
+          "word": "es",
+          "start": 4.28,
+          "end": 4.46
+        },
+        {
+          "word": "ideal",
+          "start": 4.46,
+          "end": 4.78
+        },
+        {
+          "word": "para",
+          "start": 4.78,
+          "end": 4.98
+        },
+        {
+          "word": "explicar",
+          "start": 4.98,
+          "end": 5.36
+        },
+        {
+          "word": "bases",
+          "start": 5.36,
+          "end": 5.72
+        },
+        {
+          "word": "de",
+          "start": 5.72,
+          "end": 5.92
+        },
+        {
+          "word": "datos",
+          "start": 5.92,
+          "end": 6.14
+        },
+        {
+          "word": "avanzadas,",
+          "start": 6.14,
+          "end": 6.76
+        },
+        {
+          "word": "donde",
+          "start": 6.96,
+          "end": 7.08
+        },
+        {
+          "word": "las",
+          "start": 7.08,
+          "end": 7.32
+        },
+        {
+          "word": "estructuras",
+          "start": 7.32,
+          "end": 7.78
+        },
+        {
+          "word": "internas",
+          "start": 7.78,
+          "end": 8.3
+        },
+        {
+          "word": "cambian",
+          "start": 8.3,
+          "end": 8.74
+        },
+        {
+          "word": "con",
+          "start": 8.74,
+          "end": 8.9
+        },
+        {
+          "word": "cada",
+          "start": 8.9,
+          "end": 9.22
+        },
+        {
+          "word": "consulta.",
+          "start": 9.22,
+          "end": 9.82
+        },
+        {
+          "word": "Mirá",
+          "start": 10.32,
+          "end": 10.64
+        },
+        {
+          "word": "esta",
+          "start": 10.64,
+          "end": 10.94
+        },
+        {
+          "word": "hoja",
+          "start": 10.94,
+          "end": 11.2
+        },
+        {
+          "word": "de",
+          "start": 11.2,
+          "end": 11.32
+        },
+        {
+          "word": "un",
+          "start": 11.32,
+          "end": 11.48
+        },
+        {
+          "word": "árbol",
+          "start": 11.48,
+          "end": 11.74
+        },
+        {
+          "word": "B",
+          "start": 11.74,
+          "end": 11.92
+        },
+        {
+          "word": "más",
+          "start": 11.92,
+          "end": 12.14
+        },
+        {
+          "word": "con",
+          "start": 12.14,
+          "end": 12.36
+        },
+        {
+          "word": "espacio",
+          "start": 12.36,
+          "end": 12.72
+        },
+        {
+          "word": "lleno.",
+          "start": 12.72,
+          "end": 13.06
+        },
+        {
+          "word": "Cuando",
+          "start": 13.58,
+          "end": 13.82
+        },
+        {
+          "word": "insertamos",
+          "start": 13.82,
+          "end": 14.3
+        },
+        {
+          "word": "la",
+          "start": 14.3,
+          "end": 14.48
+        },
+        {
+          "word": "clave",
+          "start": 14.48,
+          "end": 14.68
+        },
+        {
+          "word": "45,",
+          "start": 14.68,
+          "end": 15.22
+        },
+        {
+          "word": "el",
+          "start": 15.7,
+          "end": 15.8
+        },
+        {
+          "word": "nodo",
+          "start": 15.8,
+          "end": 16.06
+        },
+        {
+          "word": "se",
+          "start": 16.06,
+          "end": 16.24
+        },
+        {
+          "word": "desborda",
+          "start": 16.24,
+          "end": 16.7
+        },
+        {
+          "word": "en",
+          "start": 16.7,
+          "end": 16.82
+        },
+        {
+          "word": "rojo.",
+          "start": 16.82,
+          "end": 17.16
+        },
+        {
+          "word": "Al",
+          "start": 17.74,
+          "end": 17.88
+        },
+        {
+          "word": "instante,",
+          "start": 17.88,
+          "end": 18.34
+        },
+        {
+          "word": "la",
+          "start": 18.58,
+          "end": 18.66
+        },
+        {
+          "word": "hoja",
+          "start": 18.66,
+          "end": 18.88
+        },
+        {
+          "word": "se",
+          "start": 18.88,
+          "end": 19.04
+        },
+        {
+          "word": "divide",
+          "start": 19.04,
+          "end": 19.22
+        },
+        {
+          "word": "limpiamente",
+          "start": 19.22,
+          "end": 19.88
+        },
+        {
+          "word": "en",
+          "start": 19.88,
+          "end": 20.22
+        },
+        {
+          "word": "dos",
+          "start": 20.22,
+          "end": 20.42
+        },
+        {
+          "word": "metades",
+          "start": 20.42,
+          "end": 20.8
+        },
+        {
+          "word": "ordenadas",
+          "start": 20.8,
+          "end": 21.34
+        },
+        {
+          "word": "y",
+          "start": 21.34,
+          "end": 21.66
+        },
+        {
+          "word": "la",
+          "start": 21.66,
+          "end": 21.78
+        },
+        {
+          "word": "clave",
+          "start": 21.78,
+          "end": 22.02
+        },
+        {
+          "word": "central",
+          "start": 22.02,
+          "end": 22.36
+        },
+        {
+          "word": "sube",
+          "start": 22.36,
+          "end": 22.82
+        },
+        {
+          "word": "a",
+          "start": 22.82,
+          "end": 22.92
+        },
+        {
+          "word": "la",
+          "start": 22.92,
+          "end": 23.02
+        },
+        {
+          "word": "raíz,",
+          "start": 23.02,
+          "end": 23.3
+        },
+        {
+          "word": "manteniendo",
+          "start": 23.62,
+          "end": 24.1
+        },
+        {
+          "word": "el",
+          "start": 24.1,
+          "end": 24.22
+        },
+        {
+          "word": "árbol",
+          "start": 24.22,
+          "end": 24.48
+        },
+        {
+          "word": "balanceado",
+          "start": 24.48,
+          "end": 25.02
+        },
+        {
+          "word": "y",
+          "start": 25.02,
+          "end": 25.16
+        },
+        {
+          "word": "veloz.",
+          "start": 25.16,
+          "end": 25.56
+        }
+      ]
+    },
+    {
+      "id": "scene_02_explain_plan",
+      "startSec": 26.52,
+      "sceneDurationSec": 34.45,
+      "audioDurationSec": 34,
+      "phrases": [
+        {
+          "start": 0.14,
+          "end": 3.5,
+          "text": "comparativa de planes de ejecución en tiempo real.",
+          "words": [
+            {
+              "word": "comparativa",
+              "start": 0.14,
+              "end": 1.1
+            },
+            {
+              "word": "de",
+              "start": 1.1,
+              "end": 1.28
+            },
+            {
+              "word": "planes",
+              "start": 1.28,
+              "end": 1.58
+            },
+            {
+              "word": "de",
+              "start": 1.58,
+              "end": 1.86
+            },
+            {
+              "word": "ejecución",
+              "start": 1.86,
+              "end": 2.34
+            },
+            {
+              "word": "en",
+              "start": 2.34,
+              "end": 2.74
+            },
+            {
+              "word": "tiempo",
+              "start": 2.74,
+              "end": 3.14
+            },
+            {
+              "word": "real.",
+              "start": 3.14,
+              "end": 3.5
+            }
+          ]
+        },
+        {
+          "start": 5.82,
+          "end": 10.78,
+          "text": "Cuando una consulta tarda demasiado, el plan de ejecución revela el verdadero cuello",
+          "words": [
+            {
+              "word": "Cuando",
+              "start": 5.82,
+              "end": 6.12
+            },
+            {
+              "word": "una",
+              "start": 6.12,
+              "end": 6.4
+            },
+            {
+              "word": "consulta",
+              "start": 6.4,
+              "end": 6.88
+            },
+            {
+              "word": "tarda",
+              "start": 6.88,
+              "end": 7.18
+            },
+            {
+              "word": "demasiado,",
+              "start": 7.18,
+              "end": 7.64
+            },
+            {
+              "word": "el",
+              "start": 8.1,
+              "end": 8.22
+            },
+            {
+              "word": "plan",
+              "start": 8.22,
+              "end": 8.4
+            },
+            {
+              "word": "de",
+              "start": 8.4,
+              "end": 8.58
+            },
+            {
+              "word": "ejecución",
+              "start": 8.58,
+              "end": 9.2
+            },
+            {
+              "word": "revela",
+              "start": 9.2,
+              "end": 9.64
+            },
+            {
+              "word": "el",
+              "start": 9.64,
+              "end": 9.8
+            },
+            {
+              "word": "verdadero",
+              "start": 9.8,
+              "end": 10.38
+            },
+            {
+              "word": "cuello",
+              "start": 10.38,
+              "end": 10.78
+            }
+          ]
+        },
+        {
+          "start": 10.78,
+          "end": 16.11,
+          "text": "de botella. Observa las dos barras competiendo en pantalla.",
+          "words": [
+            {
+              "word": "de",
+              "start": 10.78,
+              "end": 10.92
+            },
+            {
+              "word": "botella.",
+              "start": 10.92,
+              "end": 11.32
+            },
+            {
+              "word": "Observa",
+              "start": 13.73,
+              "end": 14.21
+            },
+            {
+              "word": "las",
+              "start": 14.21,
+              "end": 14.37
+            },
+            {
+              "word": "dos",
+              "start": 14.37,
+              "end": 14.63
+            },
+            {
+              "word": "barras",
+              "start": 14.63,
+              "end": 15.01
+            },
+            {
+              "word": "competiendo",
+              "start": 15.01,
+              "end": 15.57
+            },
+            {
+              "word": "en",
+              "start": 15.57,
+              "end": 15.75
+            },
+            {
+              "word": "pantalla.",
+              "start": 15.75,
+              "end": 16.11
+            }
+          ]
+        },
+        {
+          "start": 18.47,
+          "end": 23.59,
+          "text": "Arriba, el barrido secuencial le es 100.000 filas completas disparando el costo.",
+          "words": [
+            {
+              "word": "Arriba,",
+              "start": 18.47,
+              "end": 18.89
+            },
+            {
+              "word": "el",
+              "start": 19.13,
+              "end": 19.33
+            },
+            {
+              "word": "barrido",
+              "start": 19.33,
+              "end": 19.65
+            },
+            {
+              "word": "secuencial",
+              "start": 19.65,
+              "end": 20.19
+            },
+            {
+              "word": "le",
+              "start": 20.19,
+              "end": 20.63
+            },
+            {
+              "word": "es",
+              "start": 20.63,
+              "end": 20.81
+            },
+            {
+              "word": "100",
+              "start": 20.81,
+              "end": 20.99
+            },
+            {
+              "word": ".000",
+              "start": 20.99,
+              "end": 21.35
+            },
+            {
+              "word": "filas",
+              "start": 21.35,
+              "end": 21.79
+            },
+            {
+              "word": "completas",
+              "start": 21.79,
+              "end": 22.39
+            },
+            {
+              "word": "disparando",
+              "start": 22.39,
+              "end": 23.07
+            },
+            {
+              "word": "el",
+              "start": 23.07,
+              "end": 23.23
+            },
+            {
+              "word": "costo.",
+              "start": 23.23,
+              "end": 23.59
+            }
+          ]
+        },
+        {
+          "start": 25.72,
+          "end": 31.46,
+          "text": "Abajo, el recorrido por índice salta directo a las filas buscadas en apenas 2.000.000 segundos,",
+          "words": [
+            {
+              "word": "Abajo,",
+              "start": 25.72,
+              "end": 26.2
+            },
+            {
+              "word": "el",
+              "start": 26.48,
+              "end": 26.6
+            },
+            {
+              "word": "recorrido",
+              "start": 26.6,
+              "end": 27.1
+            },
+            {
+              "word": "por",
+              "start": 27.1,
+              "end": 27.3
+            },
+            {
+              "word": "índice",
+              "start": 27.3,
+              "end": 27.66
+            },
+            {
+              "word": "salta",
+              "start": 27.66,
+              "end": 28.16
+            },
+            {
+              "word": "directo",
+              "start": 28.16,
+              "end": 28.74
+            },
+            {
+              "word": "a",
+              "start": 28.74,
+              "end": 28.82
+            },
+            {
+              "word": "las",
+              "start": 28.82,
+              "end": 28.98
+            },
+            {
+              "word": "filas",
+              "start": 28.98,
+              "end": 29.26
+            },
+            {
+              "word": "buscadas",
+              "start": 29.26,
+              "end": 29.66
+            },
+            {
+              "word": "en",
+              "start": 29.66,
+              "end": 29.98
+            },
+            {
+              "word": "apenas",
+              "start": 29.98,
+              "end": 30.32
+            },
+            {
+              "word": "2",
+              "start": 30.32,
+              "end": 30.8
+            },
+            {
+              "word": ".000",
+              "start": 30.8,
+              "end": 30.92
+            },
+            {
+              "word": ".000",
+              "start": 30.92,
+              "end": 31.06
+            },
+            {
+              "word": "segundos,",
+              "start": 31.06,
+              "end": 31.46
+            }
+          ]
+        },
+        {
+          "start": 31.82,
+          "end": 33.64,
+          "text": "reduciendo el trabajo casi a cero.",
+          "words": [
+            {
+              "word": "reduciendo",
+              "start": 31.82,
+              "end": 32.2
+            },
+            {
+              "word": "el",
+              "start": 32.2,
+              "end": 32.38
+            },
+            {
+              "word": "trabajo",
+              "start": 32.38,
+              "end": 32.76
+            },
+            {
+              "word": "casi",
+              "start": 32.76,
+              "end": 33.24
+            },
+            {
+              "word": "a",
+              "start": 33.24,
+              "end": 33.4
+            },
+            {
+              "word": "cero.",
+              "start": 33.4,
+              "end": 33.64
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "comparativa",
+          "start": 0.14,
+          "end": 1.1
+        },
+        {
+          "word": "de",
+          "start": 1.1,
+          "end": 1.28
+        },
+        {
+          "word": "planes",
+          "start": 1.28,
+          "end": 1.58
+        },
+        {
+          "word": "de",
+          "start": 1.58,
+          "end": 1.86
+        },
+        {
+          "word": "ejecución",
+          "start": 1.86,
+          "end": 2.34
+        },
+        {
+          "word": "en",
+          "start": 2.34,
+          "end": 2.74
+        },
+        {
+          "word": "tiempo",
+          "start": 2.74,
+          "end": 3.14
+        },
+        {
+          "word": "real.",
+          "start": 3.14,
+          "end": 3.5
+        },
+        {
+          "word": "Cuando",
+          "start": 5.82,
+          "end": 6.12
+        },
+        {
+          "word": "una",
+          "start": 6.12,
+          "end": 6.4
+        },
+        {
+          "word": "consulta",
+          "start": 6.4,
+          "end": 6.88
+        },
+        {
+          "word": "tarda",
+          "start": 6.88,
+          "end": 7.18
+        },
+        {
+          "word": "demasiado,",
+          "start": 7.18,
+          "end": 7.64
+        },
+        {
+          "word": "el",
+          "start": 8.1,
+          "end": 8.22
+        },
+        {
+          "word": "plan",
+          "start": 8.22,
+          "end": 8.4
+        },
+        {
+          "word": "de",
+          "start": 8.4,
+          "end": 8.58
+        },
+        {
+          "word": "ejecución",
+          "start": 8.58,
+          "end": 9.2
+        },
+        {
+          "word": "revela",
+          "start": 9.2,
+          "end": 9.64
+        },
+        {
+          "word": "el",
+          "start": 9.64,
+          "end": 9.8
+        },
+        {
+          "word": "verdadero",
+          "start": 9.8,
+          "end": 10.38
+        },
+        {
+          "word": "cuello",
+          "start": 10.38,
+          "end": 10.78
+        },
+        {
+          "word": "de",
+          "start": 10.78,
+          "end": 10.92
+        },
+        {
+          "word": "botella.",
+          "start": 10.92,
+          "end": 11.32
+        },
+        {
+          "word": "Observa",
+          "start": 13.73,
+          "end": 14.21
+        },
+        {
+          "word": "las",
+          "start": 14.21,
+          "end": 14.37
+        },
+        {
+          "word": "dos",
+          "start": 14.37,
+          "end": 14.63
+        },
+        {
+          "word": "barras",
+          "start": 14.63,
+          "end": 15.01
+        },
+        {
+          "word": "competiendo",
+          "start": 15.01,
+          "end": 15.57
+        },
+        {
+          "word": "en",
+          "start": 15.57,
+          "end": 15.75
+        },
+        {
+          "word": "pantalla.",
+          "start": 15.75,
+          "end": 16.11
+        },
+        {
+          "word": "Arriba,",
+          "start": 18.47,
+          "end": 18.89
+        },
+        {
+          "word": "el",
+          "start": 19.13,
+          "end": 19.33
+        },
+        {
+          "word": "barrido",
+          "start": 19.33,
+          "end": 19.65
+        },
+        {
+          "word": "secuencial",
+          "start": 19.65,
+          "end": 20.19
+        },
+        {
+          "word": "le",
+          "start": 20.19,
+          "end": 20.63
+        },
+        {
+          "word": "es",
+          "start": 20.63,
+          "end": 20.81
+        },
+        {
+          "word": "100",
+          "start": 20.81,
+          "end": 20.99
+        },
+        {
+          "word": ".000",
+          "start": 20.99,
+          "end": 21.35
+        },
+        {
+          "word": "filas",
+          "start": 21.35,
+          "end": 21.79
+        },
+        {
+          "word": "completas",
+          "start": 21.79,
+          "end": 22.39
+        },
+        {
+          "word": "disparando",
+          "start": 22.39,
+          "end": 23.07
+        },
+        {
+          "word": "el",
+          "start": 23.07,
+          "end": 23.23
+        },
+        {
+          "word": "costo.",
+          "start": 23.23,
+          "end": 23.59
+        },
+        {
+          "word": "Abajo,",
+          "start": 25.72,
+          "end": 26.2
+        },
+        {
+          "word": "el",
+          "start": 26.48,
+          "end": 26.6
+        },
+        {
+          "word": "recorrido",
+          "start": 26.6,
+          "end": 27.1
+        },
+        {
+          "word": "por",
+          "start": 27.1,
+          "end": 27.3
+        },
+        {
+          "word": "índice",
+          "start": 27.3,
+          "end": 27.66
+        },
+        {
+          "word": "salta",
+          "start": 27.66,
+          "end": 28.16
+        },
+        {
+          "word": "directo",
+          "start": 28.16,
+          "end": 28.74
+        },
+        {
+          "word": "a",
+          "start": 28.74,
+          "end": 28.82
+        },
+        {
+          "word": "las",
+          "start": 28.82,
+          "end": 28.98
+        },
+        {
+          "word": "filas",
+          "start": 28.98,
+          "end": 29.26
+        },
+        {
+          "word": "buscadas",
+          "start": 29.26,
+          "end": 29.66
+        },
+        {
+          "word": "en",
+          "start": 29.66,
+          "end": 29.98
+        },
+        {
+          "word": "apenas",
+          "start": 29.98,
+          "end": 30.32
+        },
+        {
+          "word": "2",
+          "start": 30.32,
+          "end": 30.8
+        },
+        {
+          "word": ".000",
+          "start": 30.8,
+          "end": 30.92
+        },
+        {
+          "word": ".000",
+          "start": 30.92,
+          "end": 31.06
+        },
+        {
+          "word": "segundos,",
+          "start": 31.06,
+          "end": 31.46
+        },
+        {
+          "word": "reduciendo",
+          "start": 31.82,
+          "end": 32.2
+        },
+        {
+          "word": "el",
+          "start": 32.2,
+          "end": 32.38
+        },
+        {
+          "word": "trabajo",
+          "start": 32.38,
+          "end": 32.76
+        },
+        {
+          "word": "casi",
+          "start": 32.76,
+          "end": 33.24
+        },
+        {
+          "word": "a",
+          "start": 33.24,
+          "end": 33.4
+        },
+        {
+          "word": "cero.",
+          "start": 33.4,
+          "end": 33.64
+        }
+      ]
+    },
+    {
+      "id": "scene_03_acid_mvcc",
+      "startSec": 60.97,
+      "sceneDurationSec": 24.65,
+      "audioDurationSec": 24.2,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.06,
+          "text": "Transacciones con currentes y versiones aisladas.",
+          "words": [
+            {
+              "word": "Transacciones",
+              "start": 0.0,
+              "end": 0.96
+            },
+            {
+              "word": "con",
+              "start": 0.96,
+              "end": 1.2
+            },
+            {
+              "word": "currentes",
+              "start": 1.2,
+              "end": 1.78
+            },
+            {
+              "word": "y",
+              "start": 1.78,
+              "end": 2.0
+            },
+            {
+              "word": "versiones",
+              "start": 2.0,
+              "end": 2.58
+            },
+            {
+              "word": "aisladas.",
+              "start": 2.58,
+              "end": 3.06
+            }
+          ]
+        },
+        {
+          "start": 3.62,
+          "end": 8.4,
+          "text": "Finalmente, el control multiversión permite que varios usuarios lean y escriban",
+          "words": [
+            {
+              "word": "Finalmente,",
+              "start": 3.62,
+              "end": 4.2
+            },
+            {
+              "word": "el",
+              "start": 4.5,
+              "end": 4.64
+            },
+            {
+              "word": "control",
+              "start": 4.64,
+              "end": 4.98
+            },
+            {
+              "word": "multiversión",
+              "start": 4.98,
+              "end": 5.82
+            },
+            {
+              "word": "permite",
+              "start": 5.82,
+              "end": 6.3
+            },
+            {
+              "word": "que",
+              "start": 6.3,
+              "end": 6.58
+            },
+            {
+              "word": "varios",
+              "start": 6.58,
+              "end": 6.96
+            },
+            {
+              "word": "usuarios",
+              "start": 6.96,
+              "end": 7.48
+            },
+            {
+              "word": "lean",
+              "start": 7.48,
+              "end": 7.88
+            },
+            {
+              "word": "y",
+              "start": 7.88,
+              "end": 8.0
+            },
+            {
+              "word": "escriban",
+              "start": 8.0,
+              "end": 8.4
+            }
+          ]
+        },
+        {
+          "start": 8.4,
+          "end": 9.96,
+          "text": "sin bloquearse mutuamente.",
+          "words": [
+            {
+              "word": "sin",
+              "start": 8.4,
+              "end": 8.7
+            },
+            {
+              "word": "bloquearse",
+              "start": 8.7,
+              "end": 9.32
+            },
+            {
+              "word": "mutuamente.",
+              "start": 9.32,
+              "end": 9.96
+            }
+          ]
+        },
+        {
+          "start": 10.52,
+          "end": 12.06,
+          "text": "Mirá las dos líneas paralelas.",
+          "words": [
+            {
+              "word": "Mirá",
+              "start": 10.52,
+              "end": 10.86
+            },
+            {
+              "word": "las",
+              "start": 10.86,
+              "end": 11.0
+            },
+            {
+              "word": "dos",
+              "start": 11.0,
+              "end": 11.24
+            },
+            {
+              "word": "líneas",
+              "start": 11.24,
+              "end": 11.6
+            },
+            {
+              "word": "paralelas.",
+              "start": 11.6,
+              "end": 12.06
+            }
+          ]
+        },
+        {
+          "start": 12.72,
+          "end": 16.24,
+          "text": "Mientras la transacción 2 actualiza el saldo creando una versión nueva,",
+          "words": [
+            {
+              "word": "Mientras",
+              "start": 12.72,
+              "end": 12.94
+            },
+            {
+              "word": "la",
+              "start": 12.94,
+              "end": 13.12
+            },
+            {
+              "word": "transacción",
+              "start": 13.12,
+              "end": 13.58
+            },
+            {
+              "word": "2",
+              "start": 13.58,
+              "end": 13.8
+            },
+            {
+              "word": "actualiza",
+              "start": 13.8,
+              "end": 14.54
+            },
+            {
+              "word": "el",
+              "start": 14.54,
+              "end": 14.68
+            },
+            {
+              "word": "saldo",
+              "start": 14.68,
+              "end": 14.94
+            },
+            {
+              "word": "creando",
+              "start": 14.94,
+              "end": 15.38
+            },
+            {
+              "word": "una",
+              "start": 15.38,
+              "end": 15.66
+            },
+            {
+              "word": "versión",
+              "start": 15.66,
+              "end": 15.88
+            },
+            {
+              "word": "nueva,",
+              "start": 15.88,
+              "end": 16.24
+            }
+          ]
+        },
+        {
+          "start": 16.7,
+          "end": 20.2,
+          "text": "la transacción 1 sigue leyendo su fotografía consistente anterior,",
+          "words": [
+            {
+              "word": "la",
+              "start": 16.7,
+              "end": 16.74
+            },
+            {
+              "word": "transacción",
+              "start": 16.74,
+              "end": 17.24
+            },
+            {
+              "word": "1",
+              "start": 17.24,
+              "end": 17.42
+            },
+            {
+              "word": "sigue",
+              "start": 17.42,
+              "end": 17.82
+            },
+            {
+              "word": "leyendo",
+              "start": 17.82,
+              "end": 18.26
+            },
+            {
+              "word": "su",
+              "start": 18.26,
+              "end": 18.42
+            },
+            {
+              "word": "fotografía",
+              "start": 18.42,
+              "end": 19.04
+            },
+            {
+              "word": "consistente",
+              "start": 19.04,
+              "end": 19.74
+            },
+            {
+              "word": "anterior,",
+              "start": 19.74,
+              "end": 20.2
+            }
+          ]
+        },
+        {
+          "start": 20.7,
+          "end": 23.76,
+          "text": "garantizando aislamiento total hasta confirmar el cambio.",
+          "words": [
+            {
+              "word": "garantizando",
+              "start": 20.7,
+              "end": 21.26
+            },
+            {
+              "word": "aislamiento",
+              "start": 21.26,
+              "end": 21.9
+            },
+            {
+              "word": "total",
+              "start": 21.9,
+              "end": 22.26
+            },
+            {
+              "word": "hasta",
+              "start": 22.26,
+              "end": 22.72
+            },
+            {
+              "word": "confirmar",
+              "start": 22.72,
+              "end": 23.3
+            },
+            {
+              "word": "el",
+              "start": 23.3,
+              "end": 23.44
+            },
+            {
+              "word": "cambio.",
+              "start": 23.44,
+              "end": 23.76
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Transacciones",
+          "start": 0.0,
+          "end": 0.96
+        },
+        {
+          "word": "con",
+          "start": 0.96,
+          "end": 1.2
+        },
+        {
+          "word": "currentes",
+          "start": 1.2,
+          "end": 1.78
+        },
+        {
+          "word": "y",
+          "start": 1.78,
+          "end": 2.0
+        },
+        {
+          "word": "versiones",
+          "start": 2.0,
+          "end": 2.58
+        },
+        {
+          "word": "aisladas.",
+          "start": 2.58,
+          "end": 3.06
+        },
+        {
+          "word": "Finalmente,",
+          "start": 3.62,
+          "end": 4.2
+        },
+        {
+          "word": "el",
+          "start": 4.5,
+          "end": 4.64
+        },
+        {
+          "word": "control",
+          "start": 4.64,
+          "end": 4.98
+        },
+        {
+          "word": "multiversión",
+          "start": 4.98,
+          "end": 5.82
+        },
+        {
+          "word": "permite",
+          "start": 5.82,
+          "end": 6.3
+        },
+        {
+          "word": "que",
+          "start": 6.3,
+          "end": 6.58
+        },
+        {
+          "word": "varios",
+          "start": 6.58,
+          "end": 6.96
+        },
+        {
+          "word": "usuarios",
+          "start": 6.96,
+          "end": 7.48
+        },
+        {
+          "word": "lean",
+          "start": 7.48,
+          "end": 7.88
+        },
+        {
+          "word": "y",
+          "start": 7.88,
+          "end": 8.0
+        },
+        {
+          "word": "escriban",
+          "start": 8.0,
+          "end": 8.4
+        },
+        {
+          "word": "sin",
+          "start": 8.4,
+          "end": 8.7
+        },
+        {
+          "word": "bloquearse",
+          "start": 8.7,
+          "end": 9.32
+        },
+        {
+          "word": "mutuamente.",
+          "start": 9.32,
+          "end": 9.96
+        },
+        {
+          "word": "Mirá",
+          "start": 10.52,
+          "end": 10.86
+        },
+        {
+          "word": "las",
+          "start": 10.86,
+          "end": 11.0
+        },
+        {
+          "word": "dos",
+          "start": 11.0,
+          "end": 11.24
+        },
+        {
+          "word": "líneas",
+          "start": 11.24,
+          "end": 11.6
+        },
+        {
+          "word": "paralelas.",
+          "start": 11.6,
+          "end": 12.06
+        },
+        {
+          "word": "Mientras",
+          "start": 12.72,
+          "end": 12.94
+        },
+        {
+          "word": "la",
+          "start": 12.94,
+          "end": 13.12
+        },
+        {
+          "word": "transacción",
+          "start": 13.12,
+          "end": 13.58
+        },
+        {
+          "word": "2",
+          "start": 13.58,
+          "end": 13.8
+        },
+        {
+          "word": "actualiza",
+          "start": 13.8,
+          "end": 14.54
+        },
+        {
+          "word": "el",
+          "start": 14.54,
+          "end": 14.68
+        },
+        {
+          "word": "saldo",
+          "start": 14.68,
+          "end": 14.94
+        },
+        {
+          "word": "creando",
+          "start": 14.94,
+          "end": 15.38
+        },
+        {
+          "word": "una",
+          "start": 15.38,
+          "end": 15.66
+        },
+        {
+          "word": "versión",
+          "start": 15.66,
+          "end": 15.88
+        },
+        {
+          "word": "nueva,",
+          "start": 15.88,
+          "end": 16.24
+        },
+        {
+          "word": "la",
+          "start": 16.7,
+          "end": 16.74
+        },
+        {
+          "word": "transacción",
+          "start": 16.74,
+          "end": 17.24
+        },
+        {
+          "word": "1",
+          "start": 17.24,
+          "end": 17.42
+        },
+        {
+          "word": "sigue",
+          "start": 17.42,
+          "end": 17.82
+        },
+        {
+          "word": "leyendo",
+          "start": 17.82,
+          "end": 18.26
+        },
+        {
+          "word": "su",
+          "start": 18.26,
+          "end": 18.42
+        },
+        {
+          "word": "fotografía",
+          "start": 18.42,
+          "end": 19.04
+        },
+        {
+          "word": "consistente",
+          "start": 19.04,
+          "end": 19.74
+        },
+        {
+          "word": "anterior,",
+          "start": 19.74,
+          "end": 20.2
+        },
+        {
+          "word": "garantizando",
+          "start": 20.7,
+          "end": 21.26
+        },
+        {
+          "word": "aislamiento",
+          "start": 21.26,
+          "end": 21.9
+        },
+        {
+          "word": "total",
+          "start": 21.9,
+          "end": 22.26
+        },
+        {
+          "word": "hasta",
+          "start": 22.26,
+          "end": 22.72
+        },
+        {
+          "word": "confirmar",
+          "start": 22.72,
+          "end": 23.3
+        },
+        {
+          "word": "el",
+          "start": 23.3,
+          "end": 23.44
+        },
+        {
+          "word": "cambio.",
+          "start": 23.44,
+          "end": 23.76
+        }
+      ]
+    }
+  ]
+}

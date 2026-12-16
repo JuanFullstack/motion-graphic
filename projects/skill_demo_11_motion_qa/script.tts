@@ -1,0 +1,14 @@
+<!-- SCENE:scene_01_fix_amateur -->
+### Corrección en vivo de fallos visuales amateur
+
+Esta habilidad es ideal para revisar cada escena antes de exportar y eliminar errores que delatan un video amateur. Mirá esta tarjeta flotando diminuta en medio de un mar vacío con letra ilegible. Al activar el control de calidad, el bloque se expande hasta llenar ochenta y dos por ciento del lienzo, la tipografía sube a un tamaño cómodo y el contraste supera el estándar profesional al instante.
+
+<!-- SCENE:scene_02_loop_check -->
+### Verificación exacta de bucles sin saltos
+
+Cuando diseñamos fondos animados o tarjetas en ciclo continuo, un desfase mínimo entre el último cuadro y el primero produce un tirón molesto. Por eso, la herramienta de verificación de bucles compara el cuadro inicial contra el cuadro final píxel por píxel. Observá cómo el medidor de diferencia baja a cero absoluto, confirmando un ciclo infinito e imperceptible.
+
+<!-- SCENE:scene_03_alpha_export -->
+### Exportación limpia con canal alfa transparente
+
+Finalmente, muchas veces necesitamos superponer un título o alerta sobre otro video editado. Al activar el modo transparente, el fondo oscuro desaparece revelando la cuadrícula ajedrezada real del canal alfa. Así exportamos capas nítidas sin bordes sucios, listas para colocar encima de cualquier grabación.

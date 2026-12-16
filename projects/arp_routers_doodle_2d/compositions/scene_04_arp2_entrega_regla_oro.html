@@ -1,0 +1,395 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #f9fbff;
+      font-family: "Nunito", "Inter", sans-serif;
+    }
+    #root .stage {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      transform-origin: 640px 360px;
+    }
+  </style>
+
+  <div id="root" class="scene-root" data-composition-id="scene_04_arp2_entrega_regla_oro" data-start="0" data-duration="63.02" data-width="1280" data-height="720">
+    <div class="stage" data-layout-allow-overflow></div>
+  </div>
+
+  <script src="assets/vendor/rough.min.js"></script>
+  <script src="compositions/lib/paper.js"></script>
+  <script src="compositions/lib/doodle.js"></script>
+  <script src="compositions/lib/character2d.js"></script>
+  <script src="compositions/lib/custom_props.js"></script>
+  <script>
+    (function () {
+      const COMP_ID = "scene_04_arp2_entrega_regla_oro";
+      const rootEl =
+        document.querySelector("#" + COMP_ID + " .scene-root") ||
+        document.querySelector('[data-composition-id="' + COMP_ID + '"].scene-root') ||
+        document.getElementById("root");
+      if (!rootEl) return;
+      const stageEl = rootEl.querySelector(".stage");
+
+      const PaperLib = window.PaperLib;
+      const DoodleLib = window.DoodleLib;
+      const Char2DLib = window.Char2DLib;
+      const CustomProps = window.CustomProps;
+
+      const nodeOf = function (r) {
+        return r && (r.root || r.g) ? (r.root || r.g) : r;
+      };
+
+      // 1. Papel cuadriculado prolijo y nítido (sin temblor en texto ni trazos)
+      const paper = PaperLib.mountNotebookPaper(rootEl, {
+        width: 1280,
+        height: 720,
+        gridSize: 28,
+        spiral: true,
+        boilScale: 0,
+        filterId: "boil-s4"
+      });
+      const svg = DoodleLib.createStageSvg(stageEl, 1280, 720, {});
+      const rc = window.rough.svg(svg);
+
+      // 2. Cabecera
+      const titleGroup = DoodleLib.svgEl("g", { class: "s4-title" });
+      const titleHl = nodeOf(
+        DoodleLib.drawHighlight(svg, {
+          x: 155,
+          y: 44,
+          w: 980,
+          h: 36,
+          color: "#fde047"
+        })
+      );
+      if (titleHl && titleHl.parentNode === svg) titleGroup.appendChild(titleHl);
+      titleGroup.appendChild(
+        DoodleLib.svgEl(
+          "text",
+          {
+            x: 645,
+            y: 62,
+            "text-anchor": "middle",
+            "dominant-baseline": "central",
+            "font-size": 24,
+            "font-weight": "800",
+            fill: "#111827"
+          },
+          "ARP #2 EN SUBRED B, RE-ENCAPSULACIÓN Y REGLA DE ORO"
+        )
+      );
+      svg.appendChild(titleGroup);
+
+      // 3. Router (izquierda) y PC-B + Mini Robot (derecha)
+      const router = CustomProps.drawRouter2D(svg, {
+        x: 245,
+        y: 235,
+        title: "ROUTER",
+        badgeY: 298,
+        rightIf: { line1: "G0/1 · 192.168.2.1", line2: "MAC R2:02" },
+        seed: 711
+      });
+
+      const pcB = CustomProps.drawPC2D(svg, {
+        x: 966,
+        y: 266,
+        label: "PC-B",
+        ip: "192.168.2.20",
+        mac: "BB:22",
+        accent: "#f97316",
+        seed: 721
+      });
+
+      const charB = Char2DLib.createMiniRobot(svg, {
+        x: 1142,
+        y: 276,
+        scale: 0.9,
+        accent: "#f97316",
+        screenBg: "#ffedd5"
+      });
+
+      // 4. Caché ARP del Router en Subred B (primero desconocida ???, luego BB:22)
+      const arpCacheMiss = CustomProps.drawArpTable2D(svg, {
+        x: 122,
+        y: 400,
+        width: 340,
+        title: "Caché ARP Router (G0/1)",
+        accent: "#f97316",
+        rows: [{ ip: "192.168.2.20", mac: "??? (falta)", highlight: false, macColor: "#dc2626" }],
+        seed: 731
+      });
+      const arpCacheHit = CustomProps.drawArpTable2D(svg, {
+        x: 122,
+        y: 400,
+        width: 340,
+        title: "Caché ARP Router (G0/1)",
+        accent: "#16a34a",
+        rows: [{ ip: "192.168.2.20", mac: "BB:22", highlight: true, macColor: "#14532d" }],
+        seed: 732
+      });
+
+      // 5. ARP #2 Broadcast en Subred B + Respuesta de PC-B
+      const arp2Bubble = nodeOf(
+        DoodleLib.drawSpeechBubble(svg, {
+          x: 342,
+          y: 96,
+          w: 465,
+          h: 68,
+          text: "ARP #2: ¿Quién tiene 192.168.2.20?",
+          stroke: "#f97316",
+          fill: "#fff7ed"
+        })
+      );
+      const arp2ReqArrow = nodeOf(
+        DoodleLib.drawArrow(svg, {
+          x1: 332,
+          y1: 212,
+          x2: 882,
+          y2: 212,
+          stroke: "#f97316",
+          strokeWidth: 3.8
+        })
+      );
+
+      const pcbReplyBubble = nodeOf(
+        DoodleLib.drawSpeechBubble(svg, {
+          x: 822,
+          y: 96,
+          w: 365,
+          h: 68,
+          text: "¡Soy yo! MAC: BB:22",
+          stroke: "#16a34a",
+          fill: "#f0fdf4"
+        })
+      );
+      const arp2RepArrow = nodeOf(
+        DoodleLib.drawArrow(svg, {
+          x1: 882,
+          y1: 256,
+          x2: 332,
+          y2: 256,
+          stroke: "#16a34a",
+          strokeWidth: 3.8
+        })
+      );
+
+      // 6. Trama re-encapsulada (Capa 2 NUEVA verde + Capa 3 INTACTA azul)
+      const newPacket = CustomProps.drawPacketEnvelope2D(svg, {
+        x: 346,
+        y: 120,
+        width: 448,
+        height: 152,
+        l2Title: "NUEVA CAPA 2 · MAC (SALTO 2)",
+        l2Src: "R2:02",
+        l2Dst: "BB:22",
+        l2Color: "#16a34a",
+        l2Fill: "#f0fdf4",
+        l3Title: "CAPA 3 · IP (SIN CAMBIOS)",
+        l3Src: "192.168.1.10",
+        l3Dst: "192.168.2.20",
+        seed: 741
+      });
+
+      // Check verde + destellos al entregar en PC-B
+      const badgeCheck = nodeOf(
+        DoodleLib.drawBadgeCheck(svg, {
+          x: 1034,
+          y: 182,
+          r: 28,
+          color: "#16a34a"
+        })
+      );
+      const sparkles = nodeOf(
+        DoodleLib.drawSparkles(svg, {
+          x: 1034,
+          y: 182,
+          r: 52,
+          color: "#16a34a"
+        })
+      );
+
+      // 7. Tarjeta resumen final + Sello azul REGLA DE ORO (prolija y despejada)
+      const goldenCard = CustomProps.drawCard2D(null, 496, 394, 712, 178, {
+        className: "s4-golden-card",
+        rx: 16,
+        fill: "#ffffff",
+        stroke: "#2563eb",
+        strokeWidth: 3.2
+      });
+
+      const ruleIpLine = CustomProps.drawCard2D(null, 516, 456, 672, 46, {
+        className: "s4-rule-ip",
+        rx: 10,
+        fill: "#eff6ff",
+        stroke: "#2563eb",
+        strokeWidth: 2.2,
+        shadow: false
+      });
+      ruleIpLine.appendChild(
+        DoodleLib.svgEl(
+          "text",
+          {
+            x: 852,
+            y: 479,
+            "text-anchor": "middle",
+            "dominant-baseline": "central",
+            "font-size": 21,
+            "font-weight": "800",
+            fill: "#1e3a8a"
+          },
+          "IP: de punta a punta (NO cambia)"
+        )
+      );
+      goldenCard.appendChild(ruleIpLine);
+
+      const ruleMacLine = CustomProps.drawCard2D(null, 516, 512, 672, 46, {
+        className: "s4-rule-mac",
+        rx: 10,
+        fill: "#fff7ed",
+        stroke: "#f97316",
+        strokeWidth: 2.2,
+        shadow: false
+      });
+      ruleMacLine.appendChild(
+        DoodleLib.svgEl(
+          "text",
+          {
+            x: 852,
+            y: 535,
+            "text-anchor": "middle",
+            "dominant-baseline": "central",
+            "font-size": 21,
+            "font-weight": "800",
+            fill: "#9a3412"
+          },
+          "MAC: salto a salto (cambia en cada router con ARP)"
+        )
+      );
+      goldenCard.appendChild(ruleMacLine);
+      svg.appendChild(goldenCard);
+
+      const goldenStamp = nodeOf(
+        DoodleLib.drawStamp(svg, {
+          x: 852,
+          y: 422,
+          text: "REGLA DE ORO",
+          color: "#2563eb"
+        })
+      );
+
+      // 8. Preparación drawOn y ocultado inicial FUERA del timeline
+      DoodleLib.prepDrawOn(arp2ReqArrow);
+      DoodleLib.prepDrawOn(arp2RepArrow);
+
+      gsap.set(
+        [
+          arpCacheMiss.g,
+          arpCacheHit.g,
+          arp2Bubble,
+          arp2ReqArrow,
+          pcbReplyBubble,
+          arp2RepArrow,
+          newPacket.g,
+          badgeCheck,
+          sparkles,
+          goldenCard,
+          ruleIpLine,
+          ruleMacLine,
+          goldenStamp
+        ],
+        { autoAlpha: 0 }
+      );
+
+      // 9. Marcas @SYNC
+      const T_CACHE = /* @SYNC: "caché" */ 9.56;
+      const T_ARP2_REQ = /* @SYNC: "segunda" */ 15.48;
+      const T_PCB_WAVE = /* @SYNC: "levanta" */ 27.06;
+      const T_REENCAP = /* @SYNC: "nueva" */ 34.30;
+      const T_DELIVER = /* @SYNC: "llega" */ 46.22;
+      const T_GOLDEN = /* @SYNC: "recuerda" */ 48.96;
+      const T_RULE_IP = /* @SYNC: "punta" */ 53.40;
+      const T_RULE_MAC = /* @SYNC: "salto" */ 57.58;
+
+      const camKeyframes = [
+        { t: 0, x: 0, y: 0, scale: 1.0, rot: 0 },
+        { t: T_GOLDEN - 0.4, x: 0, y: 0, scale: 1.0, rot: 0 },
+        { t: T_GOLDEN + 0.8, x: -16, y: -14, scale: 1.04, rot: 0 }
+      ];
+
+      function renderAt(t) {
+        PaperLib.updateBoil(paper.turbEl, t, 6);
+        PaperLib.applyCamera2D(stageEl, camKeyframes, t);
+
+        if (t < T_PCB_WAVE) {
+          Char2DLib.setExpression(charB, "normal");
+          Char2DLib.setLook(charB, -1, 0);
+          Char2DLib.applyPose(charB, t, "idle", 0);
+        } else if (t < T_DELIVER) {
+          Char2DLib.setExpression(charB, "happy");
+          Char2DLib.setLook(charB, -1, -0.2);
+          Char2DLib.applyPose(charB, t, "wave", 0.4);
+        } else {
+          Char2DLib.setExpression(charB, "happy");
+          Char2DLib.setLook(charB, -0.5, -0.3);
+          Char2DLib.applyPose(charB, t, "celebrate", 0.8);
+        }
+      }
+
+      // 10. Timeline GSAP determinista
+      const tl = gsap.timeline({
+        paused: true,
+        onUpdate: function () {
+          renderAt(tl.time());
+        }
+      });
+
+      DoodleLib.animPopIn(tl, arpCacheMiss.g, T_CACHE, 0.5);
+
+      DoodleLib.animPopIn(tl, arp2Bubble, T_ARP2_REQ, 0.45);
+      DoodleLib.animDrawOn(tl, arp2ReqArrow, T_ARP2_REQ + 0.25, 0.75);
+
+      DoodleLib.animPopIn(tl, pcbReplyBubble, T_PCB_WAVE, 0.45);
+      DoodleLib.animDrawOn(tl, arp2RepArrow, T_PCB_WAVE + 0.3, 0.75);
+
+      // Actualizar caché ARP del router con BB:22
+      DoodleLib.animHide(tl, arpCacheMiss.g, T_PCB_WAVE + 1.1, 0.25);
+      DoodleLib.animPopIn(tl, arpCacheHit.g, T_PCB_WAVE + 1.2, 0.45);
+
+      // Limpiar burbujas ARP #2 y mostrar el paquete re-encapsulado
+      DoodleLib.animHide(tl, arp2Bubble, T_REENCAP - 0.2, 0.3);
+      DoodleLib.animHide(tl, pcbReplyBubble, T_REENCAP - 0.2, 0.3);
+      DoodleLib.animHide(tl, arp2ReqArrow, T_REENCAP - 0.2, 0.3);
+      DoodleLib.animHide(tl, arp2RepArrow, T_REENCAP - 0.2, 0.3);
+
+      DoodleLib.animPopIn(tl, newPacket.g, T_REENCAP, 0.55);
+
+      // Entrega hacia PC-B + check verde + destellos (scale 0.96 para mantener texto >= 19px)
+      tl.to(
+        newPacket.g,
+        { x: 112, y: 10, scale: 0.96, duration: 1.4, ease: "power2.inOut" },
+        T_DELIVER - 0.4
+      );
+      DoodleLib.animPopIn(tl, badgeCheck, T_DELIVER + 0.65, 0.45);
+      DoodleLib.animPopIn(tl, sparkles, T_DELIVER + 0.8, 0.45);
+
+      // Cierre: Tarjeta Regla de Oro + sello azul
+      DoodleLib.animPopIn(tl, goldenCard, T_GOLDEN, 0.5);
+      DoodleLib.animStampSlam(tl, goldenStamp, T_GOLDEN + 0.35, -3);
+      DoodleLib.animPopIn(tl, ruleIpLine, T_RULE_IP, 0.45);
+      DoodleLib.animPopIn(tl, ruleMacLine, T_RULE_MAC, 0.45);
+
+      tl.to({}, { duration: 63.02 }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines[COMP_ID] = tl;
+      tl.seek(0);
+      renderAt(0);
+    })();
+  </script>
+</template>

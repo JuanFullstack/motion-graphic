@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s1-grid {
+      position:absolute; top:98px; left:44px; right:44px; bottom:32px;
+      display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:22px;
+    }
+    #root .s1-card {
+      border-radius:22px; background:rgba(15,23,42,0.92); border:2px solid rgba(148,163,184,0.3);
+      padding:24px 28px; display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s1-card.lit { border-color:#34d399; background:rgba(16,185,129,0.16); }
+    #root .s1-t { font-family:"Archivo Black",sans-serif; font-size:28px; }
+    #root .s1-m { font-family:"Space Mono",monospace; font-size:19px; color:#7dd3fc; }
+  </style>
+  <div id="root" data-composition-id="scene_01_cpu_synth" data-width="1280" data-height="720" data-duration="24.80">
+    <div class="s1-top">
+      <span style="color:#7dd3fc;font-weight:700;">23 · EARSHOT · SÍNTESIS DE SFX EN CPU</span>
+      <span id="s1-st" style="color:#34d399;">motor: 100% local · 0 descargas</span>
+    </div>
+    <div id="s1-grid">
+      <div id="s1-e0" class="s1-card lit"><div class="s1-t">01 · CLICK MECÁNICO</div><svg viewBox="0 0 360 70" style="width:100%;height:70px;"><path d="M0 35 L40 35 L58 8 L76 62 L94 22 L114 35 L360 35" fill="none" stroke="#38bdf8" stroke-width="4"/></svg><div class="s1-m">peak_s: 0.04s · -16 LUFS</div></div>
+      <div id="s1-e1" class="s1-card"><div class="s1-t">02 · BARRIDO SUAVE</div><svg viewBox="0 0 360 70" style="width:100%;height:70px;"><path d="M0 35 Q90 4 180 35 T360 35" fill="none" stroke="#a78bfa" stroke-width="4"/></svg><div class="s1-m">peak_s: 0.18s · -17 LUFS</div></div>
+      <div id="s1-e2" class="s1-card"><div class="s1-t">03 · INTERRUPTOR</div><svg viewBox="0 0 360 70" style="width:100%;height:70px;"><path d="M0 35 L50 12 L80 58 L140 16 L170 52 L210 35 L360 35" fill="none" stroke="#fbbf24" stroke-width="4"/></svg><div class="s1-m">peak_s: 0.06s · -16 LUFS</div></div>
+      <div id="s1-e3" class="s1-card"><div class="s1-t">04 · CIERRE ÉXITO</div><svg viewBox="0 0 360 70" style="width:100%;height:70px;"><path d="M0 35 L45 14 L95 56 L155 10 L220 60 L290 28 L360 35" fill="none" stroke="#34d399" stroke-width="4"/></svg><div class="s1-m">peak_s: 0.10s · -15 LUFS</div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 24.80;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tPeak = /* @SYNC: "pico exacto" */ 15.75;
+    const tFour = /* @SYNC: "cuatro hitos" */ 18.73;
+    const tWave = /* @SYNC: "onda sintetizada" */ 22.00;
+
+    const cs = [0,1,2,3].map((i) => q(`#s1-e${i}`));
+    const drv = { t: 0 };
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => {
+      const idx = Math.floor((drv.t / 3.8) % 4);
+      cs.forEach((c, i) => { c.className = i === idx ? "s1-card lit" : "s1-card"; });
+    } }, 0);
+    window.__timelines["scene_01_cpu_synth"] = tl;
+  </script>
+</template>

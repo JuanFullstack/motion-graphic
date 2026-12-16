@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_13_network_motion",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 113,
+  "title": "13 · Network Motion (Topologías, Paquetes y Terminal)",
+  "subtitle": "Habilidad: network-motion · Topología viva con viaje de paquetes, secuencia TCP y consola Shiki",
+  "category": "Bloque E · Ciencia, Redes y Datos",
+  "description": "Esta habilidad es ideal para animar topologías de red, viaje de paquetes, saludos TCP o DNS y consolas de comandos paso a paso.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano como locutor de tecnología moderno: ritmo ágil, vibrante, entusiasta y muy claro, marcando pausas breves entre cada demostración visual",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/skill_demo_13_network_motion/index.html",
+  "ttsPath": "projects/skill_demo_13_network_motion/script.tts",
+  "renderPath": "renders/skill_demo_13_network_motion.mp4"
+}

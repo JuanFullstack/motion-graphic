@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_07_sound_from_motion",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 107,
+  "title": "07 · Sound From Motion (Audio desde Geometría)",
+  "subtitle": "Habilidad: sound-from-motion · Tono por tamaño, paneo estéreo por posición X y familia coherente",
+  "category": "Bloque C · Audio y Ritmo",
+  "description": "Esta habilidad es ideal para derivar tono, paneo estéreo y timbre acústico directamente desde el tamaño, la posición y la curva de cada animación.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano como locutor de tecnología moderno: ritmo ágil, vibrante, entusiasta y muy claro, marcando pausas breves entre cada demostración visual",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/skill_demo_07_sound_from_motion/index.html",
+  "ttsPath": "projects/skill_demo_07_sound_from_motion/script.tts",
+  "renderPath": "renders/skill_demo_07_sound_from_motion.mp4"
+}

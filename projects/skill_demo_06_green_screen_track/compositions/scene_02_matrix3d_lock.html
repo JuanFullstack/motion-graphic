@@ -1,0 +1,97 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070b14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s2-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px; z-index:20;
+    }
+    #root #s2-stage { position:absolute; inset:80px 44px 74px 44px; display:flex; align-items:center; justify-content:center; perspective:1100px; }
+    #root #s2-device {
+      width:580px; height:360px; border-radius:30px; background:#1e293b; border:9px solid #475569;
+      padding:16px; position:relative; box-shadow:0 36px 80px rgba(0,0,0,0.75);
+    }
+    #root #s2-screen-wrap { position:relative; width:100%; height:100%; border-radius:18px; overflow:hidden; background:#00ff00; }
+    #root #s2-ui-live {
+      position:absolute; inset:0; background:linear-gradient(145deg,#0f172a,#1e1b4b);
+      padding:22px; display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s2-ui-h { display:flex; justify-content:space-between; align-items:center; }
+    #root .s2-ui-t { font-family:"Archivo Black",sans-serif; font-size:26px; color:#ffffff; }
+    #root .s2-ui-b { font-family:"Space Mono",monospace; font-size:19px; color:#34d399; padding:4px 12px; border-radius:999px; background:rgba(16,185,129,0.2); border:1px solid #34d399; }
+    #root .s2-ui-bars { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; height:150px; align-items:end; padding:14px; border-radius:14px; background:rgba(2,6,23,0.75); }
+    #root .s2-ub { border-radius:8px 8px 0 0; background:linear-gradient(180deg,#38bdf8,#6366f1); transform-origin:bottom center; height:100%; }
+    #root .s2-bot {
+      position:absolute; bottom:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(129,140,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px; color:#a5b4fc;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_02_matrix3d_lock" data-width="1280" data-height="720" data-duration="25.85">
+    <div class="s2-top">
+      <span style="color:#38bdf8;font-weight:700;">PROYECCIÓN CSS matrix3d EN VIVO</span>
+      <span id="s2-mat" style="color:#34d399;">homografía: activa · 0 px deriva</span>
+    </div>
+    <div id="s2-stage">
+      <div id="s2-device">
+        <div id="s2-screen-wrap">
+          <div id="s2-ui-live">
+            <div class="s2-ui-h">
+              <div class="s2-ui-t">Panel HTML Real</div>
+              <div class="s2-ui-b">LIVE UI</div>
+            </div>
+            <div class="s2-ui-bars">
+              <div id="s2-b0" class="s2-ub"></div>
+              <div id="s2-b1" class="s2-ub"></div>
+              <div id="s2-b2" class="s2-ub"></div>
+              <div id="s2-b3" class="s2-ub"></div>
+              <div id="s2-b4" class="s2-ub"></div>
+              <div id="s2-b5" class="s2-ub"></div>
+            </div>
+            <div style="font-family:'Space Mono',monospace;font-size:19px;color:#cbd5e1;">Interfaz viva clavada al cristal 3D</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s2-bot">
+      <span>transform: matrix3d(m00, m01, ..., 1)</span>
+      <span style="color:#34d399;">CERO PATINAJE</span>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 25.85;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tSwap   = /* @SYNC: "fondo verde desaparece" */ 11.48;
+    const tOsc    = /* @SYNC: "dispositivo oscila" */ 17.04;
+    const tSticker = /* @SYNC: "calcomanía" */ 20.34;
+
+    const dev = q("#s2-device");
+    const uiLive = q("#s2-ui-live");
+    const matEl = q("#s2-mat");
+    const bars = [0,1,2,3,4,5].map((i) => q(`#s2-b${i}`));
+
+    const drv = { t: 0 };
+    function render(t) {
+      const amp = t >= tOsc ? 1.25 : 0.85;
+      const rx = 14 * amp * Math.sin(t * 0.78);
+      const ry = 22 * amp * Math.cos(t * 0.62);
+      const rz = 4 * Math.sin(t * 0.4);
+      dev.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg)`;
+      const fade = Math.max(0, Math.min(1, (t - (tSwap - 0.6)) / 0.8));
+      uiLive.style.opacity = fade.toFixed(3);
+      matEl.textContent = fade > 0.5 ? `matrix3d(${Math.cos(ry*0.017).toFixed(2)}, 0, ..., 1) ✓` : "esperando reemplazo chroma...";
+      bars.forEach((b, i) => {
+        const h = 0.32 + 0.58 * (0.5 + 0.5 * Math.sin(t * 2.2 + i * 0.9));
+        b.style.transform = `scaleY(${h.toFixed(3)})`;
+      });
+      if (t >= tSticker) uiLive.style.boxShadow = "inset 0 0 0 3px rgba(52,211,153,0.7)";
+      else uiLive.style.boxShadow = "none";
+    }
+    render(0);
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => render(drv.t) }, 0);
+    window.__timelines["scene_02_matrix3d_lock"] = tl;
+  </script>
+</template>

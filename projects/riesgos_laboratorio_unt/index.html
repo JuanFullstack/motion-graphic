@@ -128,8 +128,22 @@
             for (const s of loaded) {
               const active = t >= s.start && t < s.start + s.duration;
               s.host.style.display = active ? "block" : "none";
+              const localT = Math.max(0, Math.min(s.duration, t - s.start));
               const subTl = window.__timelines[s.compId];
-              if (active && subTl) subTl.time(Math.max(0, Math.min(s.duration, t - s.start)), false);
+              if (active && subTl) subTl.time(localT, false);
+              if (active) {
+                s.host.querySelectorAll("video[data-start]").forEach((v) => {
+                  const vs = parseFloat(v.getAttribute("data-start") || "0");
+                  const vd = parseFloat(v.getAttribute("data-duration") || "0");
+                  const vActive = localT >= vs && localT < vs + vd;
+                  if (vActive && v.readyState >= 1 && isFinite(v.duration) && v.duration > 0) {
+                    const targetT = Math.max(0, (localT - vs) % v.duration);
+                    if (Math.abs(v.currentTime - targetT) > 0.15) {
+                      try { v.currentTime = targetT; } catch (_) {}
+                    }
+                  }
+                });
+              }
             }
           };
           mainTl.to({ t: 0 }, { t: 393.837, duration: 393.837, ease: "none", onUpdate: syncScenes }, 0);

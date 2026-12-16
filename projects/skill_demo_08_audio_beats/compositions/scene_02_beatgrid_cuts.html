@@ -1,0 +1,103 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#060913; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s2-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(251,191,36,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s2-hero {
+      position:absolute; top:96px; left:120px; right:120px; height:360px; border-radius:28px;
+      background:linear-gradient(135deg,#1e1b4b,#312e81); border:3px solid #818cf8;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+      box-shadow:0 28px 70px rgba(0,0,0,0.6);
+    }
+    #root #s2-beat-big { font-family:"Archivo Black",sans-serif; font-size:92px; color:#ffffff; line-height:1; }
+    #root #s2-beat-sub { font-family:"Space Mono",monospace; font-size:24px; color:#fbbf24; }
+    #root #s2-grid-wrap {
+      position:absolute; bottom:28px; left:44px; right:44px; height:196px; border-radius:22px;
+      background:rgba(15,23,42,0.92); border:2px solid rgba(148,163,184,0.3); padding:22px 30px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root #s2-track { position:relative; height:96px; border-radius:14px; background:#020617; display:grid; grid-template-columns:repeat(16,1fr); align-items:end; padding:10px 8px; gap:6px; }
+    #root .s2-tick { height:44px; border-radius:6px; background:rgba(148,163,184,0.3); }
+    #root .s2-tick.down { height:76px; background:rgba(56,189,248,0.55); }
+    #root .s2-tick.hit { background:#fbbf24; box-shadow:0 0 18px #fbbf24; }
+    #root #s2-playhead { position:absolute; top:0; bottom:0; width:4px; background:#fbbf24; box-shadow:0 0 16px #fbbf24; }
+  </style>
+  <div id="root" data-composition-id="scene_02_beatgrid_cuts" data-width="1280" data-height="720" data-duration="23.69">
+    <div class="s2-top">
+      <span style="color:#fbbf24;font-weight:700;">beatgrid.mjs · GRILLA EXACTA A 128 BPM</span>
+      <span id="s2-bar-info" style="color:#34d399;">compás 1 · pulso 1</span>
+    </div>
+    <div id="s2-hero">
+      <div id="s2-beat-big">CORTE 01</div>
+      <div id="s2-beat-sub">PULSO FUERTE · 0.00 ms DESFASE</div>
+    </div>
+    <div id="s2-grid-wrap">
+      <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:19px;color:#cbd5e1;">
+        <span>GRILLA DE 16 PULSOS (DOWNBEATS EN 1 · 5 · 9 · 13)</span>
+        <span>0.46875 s / BEAT</span>
+      </div>
+      <div id="s2-track">
+        <div id="s2-playhead"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 23.69;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tGrid  = /* @SYNC: "grilla de pulsos" */ 8.06;
+    const tHead  = /* @SYNC: "cabezal amarillo" */ 13.02;
+    const tPulse = /* @SYNC: "pulso fuerte" */ 18.48;
+
+    const track = q("#s2-track");
+    const playhead = q("#s2-playhead");
+    const hero = q("#s2-hero");
+    const beatBig = q("#s2-beat-big");
+    const barInfo = q("#s2-bar-info");
+
+    const ticks = [];
+    for (let i = 0; i < 16; i++) {
+      const d = document.createElement("div");
+      d.className = i % 4 === 0 ? "s2-tick down" : "s2-tick";
+      track.appendChild(d);
+      ticks.push(d);
+    }
+
+    const themes = [
+      ["linear-gradient(135deg,#1e1b4b,#312e81)", "#818cf8"],
+      ["linear-gradient(135deg,#064e3b,#047857)", "#34d399"],
+      ["linear-gradient(135deg,#0c4a6e,#0369a1)", "#38bdf8"],
+      ["linear-gradient(135deg,#4c1d95,#7c3aed)", "#c4b5fd"]
+    ];
+
+    const beatSec = 60 / 128;
+    const drv = { t: 0 };
+    function render(t) {
+      const totalBeat = t / beatSec;
+      const idx16 = Math.floor(totalBeat) % 16;
+      const frac16 = (totalBeat % 16) / 16;
+      const localPhase = totalBeat % 1;
+      const bar = Math.floor(idx16 / 4);
+      const pop = 1 + 0.045 * Math.exp(-localPhase * 8);
+
+      playhead.style.left = `${(frac16 * 100).toFixed(2)}%`;
+      hero.style.background = themes[bar][0];
+      hero.style.borderColor = themes[bar][1];
+      hero.style.transform = `scale(${pop.toFixed(3)})`;
+      beatBig.textContent = `CORTE 0${bar + 1}`;
+      barInfo.textContent = `compás ${bar + 1} · pulso ${(idx16 % 4) + 1}`;
+      ticks.forEach((el, i) => {
+        const base = i % 4 === 0 ? "s2-tick down" : "s2-tick";
+        el.className = i === idx16 ? `${base} hit` : base;
+      });
+    }
+    render(0);
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => render(drv.t) }, 0);
+    window.__timelines["scene_02_beatgrid_cuts"] = tl;
+  </script>
+</template>

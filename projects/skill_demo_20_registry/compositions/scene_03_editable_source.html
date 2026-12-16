@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s3-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(52,211,153,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s3-split { position:absolute; top:96px; left:44px; right:44px; bottom:32px; display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    #root .s3-code {
+      border-radius:22px; background:#0b1120; border:2px solid #334155; padding:30px;
+      font-family:"Space Mono",monospace; font-size:21px; line-height:1.6; display:flex; flex-direction:column; justify-content:center; gap:12px;
+    }
+    #root .s3-prev {
+      border-radius:22px; background:rgba(15,23,42,0.92); border:2px solid #38bdf8; padding:30px;
+      display:flex; align-items:center; justify-content:center;
+    }
+    #root #s3-card {
+      width:440px; padding:34px; border-radius:24px; background:#4f46e5; text-align:center;
+      box-shadow:0 24px 60px rgba(0,0,0,0.55);
+    }
+  </style>
+  <div id="root" data-composition-id="scene_03_editable_source" data-width="1280" data-height="720" data-duration="18.69">
+    <div class="s3-top">
+      <span style="color:#6ee7b7;font-weight:700;">CÓDIGO FUENTE PROPIO · CERO CAJAS NEGRAS</span>
+      <span id="s3-hex" style="color:#38bdf8;">accent: #4f46e5</span>
+    </div>
+    <div id="s3-split">
+      <div class="s3-code">
+        <div style="color:#94a3b8;">// components/hero-badge.html</div>
+        <div>const config = {</div>
+        <div>  title: <span style="color:#34d399;">"Mi Marca"</span>,</div>
+        <div>  accent: <span id="s3-code-hex" style="color:#fbbf24;font-weight:700;">"#4f46e5"</span>,</div>
+        <div>  radius: <span style="color:#38bdf8;">24</span></div>
+        <div>};</div>
+      </div>
+      <div class="s3-prev">
+        <div id="s3-card">
+          <div style="font-family:'Archivo Black',sans-serif;font-size:40px;color:#ffffff;">MI MARCA</div>
+          <div style="font-family:'Space Mono',monospace;font-size:20px;color:#e0f2fe;margin-top:8px;">Actualización instantánea ✓</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 18.69;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tCol = /* @SYNC: "color de acento" */ 12.02;
+    const tPre = /* @SYNC: "vista previa" */ 14.28;
+    const tMar = /* @SYNC: "propia marca" */ 15.89;
+
+    const card = q("#s3-card"), ch = q("#s3-code-hex"), hx = q("#s3-hex");
+    tl.call(() => { card.style.background = "#059669"; ch.textContent = '"#059669"'; hx.textContent = "accent: #059669 ✓"; }, null, tCol);
+    tl.call(() => { card.style.background = "#e11d48"; ch.textContent = '"#e11d48"'; hx.textContent = "accent: #e11d48 ✓"; }, null, tPre);
+    tl.call(() => { card.style.background = "#0284c7"; ch.textContent = '"#0284c7"'; hx.textContent = "accent: #0284c7 ✓"; }, null, tMar);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_03_editable_source"] = tl;
+  </script>
+</template>

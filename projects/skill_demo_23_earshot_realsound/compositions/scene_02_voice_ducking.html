@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s2-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(167,139,250,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s2-mixer {
+      position:absolute; top:98px; left:64px; right:64px; bottom:32px; border-radius:24px;
+      background:rgba(15,23,42,0.92); border:2px solid rgba(129,140,248,0.4); padding:34px 44px;
+      display:grid; grid-template-columns:repeat(3,1fr); gap:36px;
+    }
+    #root .s2-ch { display:flex; flex-direction:column; align-items:center; justify-content:space-between; }
+    #root .s2-rail { width:72px; height:360px; border-radius:18px; background:#020617; border:2px solid #334155; position:relative; overflow:hidden; }
+    #root .s2-fill { position:absolute; bottom:0; left:0; right:0; background:linear-gradient(180deg,#38bdf8,#4f46e5); }
+    #root .s2-lbl { font-family:"Archivo Black",sans-serif; font-size:24px; }
+    #root .s2-db { font-family:"Space Mono",monospace; font-size:20px; color:#fbbf24; }
+  </style>
+  <div id="root" data-composition-id="scene_02_voice_ducking" data-width="1280" data-height="720" data-duration="24.57">
+    <div class="s2-top">
+      <span style="color:#c4b5fd;font-weight:700;">REAL-SOUND · DUCKING AUTOMÁTICO BAJO VOZ</span>
+      <span id="s2-st" style="color:#34d399;">locución activa → música atenuada</span>
+    </div>
+    <div id="s2-mixer">
+      <div class="s2-ch"><div class="s2-lbl" style="color:#34d399;">VOZ (PUCK)</div><div class="s2-rail"><div id="s2-v" class="s2-fill" style="background:#34d399;height:88%;"></div></div><div id="s2-vd" class="s2-db">-14 dB</div></div>
+      <div class="s2-ch"><div class="s2-lbl" style="color:#38bdf8;">EFECTOS SFX</div><div class="s2-rail"><div id="s2-s" class="s2-fill" style="height:45%;"></div></div><div id="s2-sd" class="s2-db">-22 dB</div></div>
+      <div class="s2-ch"><div class="s2-lbl" style="color:#c4b5fd;">MÚSICA BASE</div><div class="s2-rail"><div id="s2-m" class="s2-fill" style="background:#a78bfa;height:36%;"></div></div><div id="s2-md" class="s2-db">-26 dB</div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 24.57;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tDuck  = /* @SYNC: "atenuación inteligente" */ 9.98;
+    const tSlide = /* @SYNC: "deslizadores bajan" */ 15.06;
+    const tPause = /* @SYNC: "cada pausa" */ 20.66;
+
+    const fv = q("#s2-v"), fs = q("#s2-s"), fm = q("#s2-m"), vd = q("#s2-vd"), sd = q("#s2-sd"), md = q("#s2-md"), st = q("#s2-st");
+    const drv = { t: 0 };
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => {
+      const talking = Math.sin(drv.t * 1.1) > -0.25;
+      const vH = talking ? 84 + 10 * Math.sin(drv.t * 8) : 14;
+      const sH = talking ? 42 : 74;
+      const mH = talking ? 30 : 68;
+      fv.style.height = `${vH.toFixed(1)}%`;
+      fs.style.height = `${sH.toFixed(1)}%`;
+      fm.style.height = `${mH.toFixed(1)}%`;
+      vd.textContent = talking ? "-14 dB" : "PAUSA";
+      sd.textContent = talking ? "-22 dB" : "-16 dB";
+      md.textContent = talking ? "-26 dB" : "-18 dB";
+      st.textContent = talking ? "locución activa → ducking activo" : "pausa → música sube suave";
+    } }, 0);
+    window.__timelines["scene_02_voice_ducking"] = tl;
+  </script>
+</template>

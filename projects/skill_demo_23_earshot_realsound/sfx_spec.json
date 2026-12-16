@@ -1,0 +1,19 @@
+{
+  "sounds": [
+    {
+      "name": "es_tap",
+      "want": "a crisp mechanical key tap",
+      "lufs": -16
+    },
+    {
+      "name": "es_whoosh",
+      "want": "a soft short swoosh",
+      "lufs": -17
+    },
+    {
+      "name": "es_shutter",
+      "want": "a soft success shutter sound",
+      "lufs": -15
+    }
+  ]
+}

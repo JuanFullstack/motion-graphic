@@ -1,0 +1,23 @@
+=== scene_01_chroma_capture (dur=27.16s) ===
+  [  0.00s ->   2.66s] Rastreo de esquinas sobre pantalla verde.
+  [  3.24s ->   8.78s] Esta habilidad es ideal para insertar interfaces web reales dentro de teléfonos o monitores
+  [  8.78s ->  10.06s] que se mueven en un video.
+  [ 10.88s ->  14.64s] Primero filmamos el dispositivo mostrando verde puro en su pantalla.
+  [ 15.36s ->  20.96s] Mirá como el teléfono gira e inclina su cuerpo mientras cuatro miras amarillas atrapan cada
+  [ 20.96s ->  26.66s] esquina cuadro por cuadro, guardando las coordenadas exactas de perspectiva en todo momento.
+
+=== scene_02_matrix3d_lock (dur=25.4s) ===
+  [  0.00s ->   6.48s] Proyección exacta con matriz tridimensional, con las cuatro esquinas medidas en cada cuadro entra en
+  [  6.48s ->  12.74s] acción la transformación de matriz tridimensional de CES. Observa cómo el fondo verde desaparece
+  [ 12.74s ->  18.12s] y nuestra interfaz animada se clava sobre el cristal inclinado mientras el dispositivo osila.
+  [ 18.66s ->  25.00s] Los gráficos se deforman en perspectiva exacta, igual que una calcumanía pegada al vidrio que nunca patina.
+
+=== scene_03_edge_despill (dur=25.12s) ===
+  [  0.00s ->   2.78s] limpieza de bordes y reflejo realista
+  [  2.78s ->   5.66s] para que el montaje se vea cinematográfico
+  [  5.66s ->   7.64s] falta pulir el borde del marco
+  [  7.64s ->  11.88s] mirar la línea divisoria barriendo la pantalla de izquierda a derecha
+  [ 11.88s ->  15.74s] del lado crudo queda un alo verdoso que delata el recorte
+  [ 15.74s ->  19.54s] del lado procesado el filtro elimina el rebote verde
+  [ 19.54s ->  22.44s] y agrega un brillo diagonal suave sobre el vidrio
+  [ 22.70s ->  24.74s] logrando una integración limpia

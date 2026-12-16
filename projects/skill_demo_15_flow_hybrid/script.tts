@@ -1,0 +1,14 @@
+<!-- SCENE:scene_01_infografia_cam -->
+### Recorrido vivo sobre una infografía editorial modular
+
+Esta habilidad es ideal para ahorrar tiempo y lograr calidad editorial combinando láminas visuales con animación interactiva. En lugar de programar bloques estáticos a mano, partimos de una infografía clara dividida en zonas. Mirá cómo la cámara recorre el tablero pastel, oscurece el entorno con foco selectivo y traza círculos a mano alzada sobre cada bloque justo al nombrarlo.
+
+<!-- SCENE:scene_02_chroma_prop -->
+### Recorte limpio de objetos en fondo verde puro
+
+Cuando un elemento protagonista necesita moverse libremente por encima del escenario, lo generamos aislado sobre verde puro. Observá la barrida en vivo. El fondo verde desaparece al instante sin dejar bordes verdosos, liberando el objeto recortado para que flote y escale con suavidad sobre cualquier lámina.
+
+<!-- SCENE:scene_03_flujo_orden -->
+### Orden obligatorio antes de escribir el guion
+
+Para evitar desfasajes entre imagen y voz, el flujo respeta siempre cuatro pasos exactos. Primero se genera y analiza la lámina real, luego se mapean sus zonas y recién después se redacta la narración sincronizada. Mirá cómo el escáner valida cada bloque en orden dejando el proyecto listo para producir.

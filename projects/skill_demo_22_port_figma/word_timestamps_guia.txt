@@ -1,0 +1,24 @@
+=== scene_01_remotion_port (dur=27.28s) ===
+  [  0.00s ->   3.34s] Migración directa de código externo a línea de tiempo.
+  [  3.70s ->   7.60s] Esta habilidad es ideal para atraer animaciones creadas en otras herramientas
+  [  7.60s ->  10.84s] y unificarlas dentro del estudio sin perder precisión.
+  [ 11.42s ->  12.90s] Mirar las dos columnas en pantalla.
+  [ 13.46s ->  17.00s] A la izquierda tenemos código de remotion calculando cuadros a mano.
+  [ 17.54s ->  22.48s] Al cruzar a la derecha se traduce limpiamente a una línea de tiempo determinista nativa.
+  [ 22.98s ->  26.96s] Mientras la vista inferior comprueba movimiento identico cuadro por cuadro.
+
+=== scene_02_figma_keyframes (dur=24.24s) ===
+  [  0.00s ->   3.38s] Marcos de Figma convertidos en estados continuos.
+  [  3.84s ->   5.86s] Al importar un guión gráfico desde Figma,
+  [  6.22s ->   9.90s] el error común es tratar cada marco como una diapositiva quieta.
+  [ 10.42s ->  13.86s] Por el contrario, esta habilidad lee tres marcos consecutivos
+  [ 13.86s ->  16.62s] como estados clave de una sola animación.
+  [ 17.18s ->  19.66s] Observa como el diseño A, el diseño B
+  [ 19.66s ->  23.96s] y el diseño C se fusionan en un único movimiento continuo.
+
+=== scene_03_tokens_sync (dur=17.2s) ===
+  [  0.00s ->   2.64s] Fichas de marcas sincronizadas desde diseño.
+  [  3.02s ->   9.42s] Finalmente los colores, radios y tipografías definidos por el equipo de diseño viajan directo al código final,
+  [  9.58s ->  12.00s] mirar cómo al aplicar las fichas de marca de figma,
+  [ 12.28s ->  15.30s] la composición adopta la identidad oficial al instante.
+  [ 15.72s ->  16.86s] Cinco piar valores a mano.

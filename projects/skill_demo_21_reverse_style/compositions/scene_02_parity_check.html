@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s2-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(52,211,153,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s2-box {
+      position:absolute; top:104px; left:84px; right:84px; bottom:40px; border-radius:26px;
+      background:rgba(15,23,42,0.94); border:2px solid #34d399; padding:38px 46px;
+      display:flex; flex-direction:column; justify-content:space-between; align-items:center;
+    }
+    #root #s2-score { font-family:"Archivo Black",sans-serif; font-size:96px; color:#34d399; line-height:1; }
+    #root .s2-bar-bg { width:100%; height:44px; border-radius:999px; background:#020617; overflow:hidden; padding:6px; }
+    #root #s2-bar-f { height:100%; width:100%; border-radius:999px; background:linear-gradient(90deg,#38bdf8,#34d399); transform-origin:left center; }
+  </style>
+  <div id="root" data-composition-id="scene_02_parity_check" data-width="1280" data-height="720" data-duration="19.53">
+    <div class="s2-top">
+      <span style="color:#6ee7b7;font-weight:700;">VERIFICACIÓN CUADRO CONTRA CUADRO</span>
+      <span id="s2-fr" style="color:#fbbf24;">keyframe 0 / 240</span>
+    </div>
+    <div id="s2-box">
+      <div style="font-family:'Space Mono',monospace;font-size:22px;color:#cbd5e1;">SIMILITUD VISUAL CON EL ORIGINAL (SSIM)</div>
+      <div id="s2-score">99.4%</div>
+      <div class="s2-bar-bg"><div id="s2-bar-f"></div></div>
+      <div style="font-family:'Space Mono',monospace;font-size:20px;color:#38bdf8;">Δ temporal: 0.00 ms · Timing idéntico ✓</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 19.53;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tComp = /* @SYNC: "similitud visual" */ 8.32;
+    const tHigh = /* @SYNC: "noventa y nueve" */ 11.62;
+    const tKey  = /* @SYNC: "cuadros clave" */ 16.73;
+
+    const sc = q("#s2-score"), bf = q("#s2-bar-f"), fr = q("#s2-fr");
+    const st = { v: 72.0, f: 0 };
+    function render() {
+      sc.textContent = `${st.v.toFixed(1)}%`;
+      bf.style.transform = `scaleX(${(st.v / 100).toFixed(3)})`;
+      fr.textContent = `keyframe ${Math.round(st.f)} / 240`;
+    }
+    render();
+    tl.to(st, { v: 99.4, duration: 2.2, ease: "power3.out", onUpdate: render }, tComp);
+    tl.to(st, { f: 240, duration: dur - 1.0, ease: "none", onUpdate: render }, 0.3);
+    window.__timelines["scene_02_parity_check"] = tl;
+  </script>
+</template>

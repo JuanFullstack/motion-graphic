@@ -1,0 +1,123 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(148,163,184,0.35);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s1-split { position:absolute; top:90px; left:44px; right:44px; bottom:28px; display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+    #root .s1-col {
+      border-radius:24px; background:rgba(15,23,42,0.92); border:2px solid #fb7185;
+      padding:24px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;
+    }
+    #root .s1-col.good { border-color:#34d399; }
+    #root .s1-ch { font-family:"Space Mono",monospace; font-size:20px; font-weight:700; color:#fda4af; }
+    #root .s1-col.good .s1-ch { color:#6ee7b7; }
+    #root .s1-stage {
+      position:relative; height:390px; border-radius:18px; background:#020617;
+      display:flex; align-items:center; justify-content:center; overflow:hidden;
+    }
+    #root #s1-bad-card {
+      width:400px; height:230px; border-radius:18px; background:#1e293b; border:2px solid #fb7185;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    }
+    #root #s1-good-card {
+      width:400px; height:230px; border-radius:18px; background:linear-gradient(135deg,#4f46e5,#0ea5e9);
+      border:2px solid #34d399; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    }
+    #root .s1-ct { font-family:"Archivo Black",sans-serif; font-size:34px; }
+    #root .s1-cs { font-family:"Space Mono",monospace; font-size:19px; color:#e2e8f0; }
+    #root .s1-flag {
+      padding:10px 16px; border-radius:12px; font-family:"Space Mono",monospace; font-size:19px;
+      background:rgba(244,63,94,0.2); color:#fda4af; text-align:center;
+    }
+    #root .s1-col.good .s1-flag { background:rgba(16,185,129,0.2); color:#6ee7b7; }
+  </style>
+  <div id="root" data-composition-id="scene_01_split_monotony" data-width="1280" data-height="720" data-duration="30.20">
+    <div class="s1-top">
+      <span style="color:#38bdf8;font-weight:700;">09 · VARIETY-AUDIT · COMPARATIVA EN VIVO</span>
+      <span id="s1-shot" style="color:#fbbf24;">toma 1 / 4</span>
+    </div>
+    <div id="s1-split">
+      <div class="s1-col">
+        <div class="s1-ch">✕ VIDEO MONÓTONO (SIN AUDITORÍA)</div>
+        <div class="s1-stage">
+          <div id="s1-bad-card">
+            <div id="s1-bad-t" class="s1-ct">BLOQUE 01</div>
+            <div class="s1-cs">fade-up repetido</div>
+          </div>
+        </div>
+        <div id="s1-bad-flag" class="s1-flag">⚠ ALERTA: MISMO FADE × 4</div>
+      </div>
+      <div class="s1-col good">
+        <div class="s1-ch">✓ VIDEO AUDITADO (variety_audit.py)</div>
+        <div class="s1-stage">
+          <div id="s1-good-card">
+            <div id="s1-good-t" class="s1-ct">BLOQUE 01</div>
+            <div id="s1-good-s" class="s1-cs">transición: BARRIDO</div>
+          </div>
+        </div>
+        <div class="s1-flag">✓ VARIEDAD APROBADA · 0 REPETICIONES</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 30.20;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tLeft  = /* @SYNC: "mismo fundido" */ 15.03;
+    const tRight = /* @SYNC: "versión auditada" */ 18.33;
+    const tMask  = /* @SYNC: "máscara" */ 27.40;
+
+    const bad = q("#s1-bad-card"), badT = q("#s1-bad-t"), badF = q("#s1-bad-flag");
+    const good = q("#s1-good-card"), goodT = q("#s1-good-t"), goodS = q("#s1-good-s");
+    const shotEl = q("#s1-shot");
+
+    const modes = ["BARRIDO LATERAL", "ZOOM-THROUGH", "MÁSCARA WIPE", "SPLIT REVEAL"];
+    const bgs = [
+      "linear-gradient(135deg,#4f46e5,#0ea5e9)",
+      "linear-gradient(135deg,#059669,#14b8a6)",
+      "linear-gradient(135deg,#7c3aed,#ec4899)",
+      "linear-gradient(135deg,#d97706,#ef4444)"
+    ];
+
+    const drv = { t: 0 };
+    function render(t) {
+      const idx = Math.floor(t / 4.2) % 4;
+      const loc = (t % 4.2) / 0.65;
+      const p = Math.min(1, loc);
+      const ease = 1 - Math.pow(1 - p, 3);
+
+      shotEl.textContent = `toma ${idx + 1} / 4`;
+      badT.textContent = `BLOQUE 0${idx + 1}`;
+      bad.style.opacity = ease.toFixed(2);
+      bad.style.transform = `translateY(${((1 - ease) * 36).toFixed(1)}px)`;
+      badF.textContent = `⚠ ALERTA: FADE REPETIDO × ${idx + 1}`;
+
+      goodT.textContent = `BLOQUE 0${idx + 1}`;
+      goodS.textContent = modes[idx];
+      good.style.background = bgs[idx];
+      good.style.clipPath = "none";
+      if (idx === 0) {
+        good.style.opacity = "1";
+        good.style.transform = `translateX(${((1 - ease) * -420).toFixed(1)}px)`;
+      } else if (idx === 1) {
+        good.style.opacity = ease.toFixed(2);
+        good.style.transform = `scale(${(0.35 + 0.65 * ease).toFixed(3)})`;
+      } else if (idx === 2) {
+        good.style.opacity = "1";
+        good.style.transform = "none";
+        good.style.clipPath = `inset(0 ${((1 - ease) * 100).toFixed(1)}% 0 0)`;
+      } else {
+        good.style.opacity = "1";
+        good.style.transform = `rotate(${((1 - ease) * -10).toFixed(1)}deg) translateY(${((1 - ease) * 260).toFixed(1)}px)`;
+      }
+    }
+    render(0);
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => render(drv.t) }, 0);
+    window.__timelines["scene_01_split_monotony"] = tl;
+  </script>
+</template>

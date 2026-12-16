@@ -1,0 +1,57 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s2-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(167,139,250,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s2-frames {
+      position:absolute; top:96px; left:64px; right:64px; height:170px;
+      display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+    }
+    #root .s2-kf {
+      border-radius:18px; background:rgba(15,23,42,0.92); border:2px solid #64748b; padding:20px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s2-kf.on { border-color:#34d399; background:rgba(16,185,129,0.16); }
+    #root #s2-stage {
+      position:absolute; top:292px; left:64px; right:64px; bottom:30px; border-radius:24px;
+      background:#020617; border:2px solid #818cf8; display:flex; align-items:center; justify-content:center;
+    }
+    #root #s2-morph {
+      width:240px; height:90px; border-radius:999px; background:linear-gradient(135deg,#4f46e5,#0ea5e9);
+      display:flex; align-items:center; justify-content:center; font-family:"Archivo Black",sans-serif; font-size:28px;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_02_figma_keyframes" data-width="1280" data-height="720" data-duration="24.69">
+    <div class="s2-top">
+      <span style="color:#c4b5fd;font-weight:700;">FIGMA STORYBOARD → KEYFRAMES INTERPOLADOS</span>
+      <span id="s2-st" style="color:#34d399;">estado: A → B → C</span>
+    </div>
+    <div id="s2-frames">
+      <div id="s2-k0" class="s2-kf on"><span style="font-family:'Space Mono',monospace;font-size:19px;color:#38bdf8;">FRAME A (t=0s)</span><span style="font-family:'Archivo Black',sans-serif;font-size:24px;">Botón Compacto</span></div>
+      <div id="s2-k1" class="s2-kf"><span style="font-family:'Space Mono',monospace;font-size:19px;color:#c4b5fd;">FRAME B (t=8s)</span><span style="font-family:'Archivo Black',sans-serif;font-size:24px;">Tarjeta Expandida</span></div>
+      <div id="s2-k2" class="s2-kf"><span style="font-family:'Space Mono',monospace;font-size:19px;color:#34d399;">FRAME C (t=16s)</span><span style="font-family:'Archivo Black',sans-serif;font-size:24px;">Panel Completo</span></div>
+    </div>
+    <div id="s2-stage"><div id="s2-morph">ESTADO A</div></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 24.69;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tA = /* @SYNC: "diseño A" */ 18.02;
+    const tB = /* @SYNC: "diseño B" */ 20.20;
+    const tC = /* @SYNC: "diseño C" */ 21.89;
+
+    const m = q("#s2-morph"), ks = [q("#s2-k0"), q("#s2-k1"), q("#s2-k2")];
+    function lit(n, txt) { ks.forEach((k, i) => { k.className = i === n ? "s2-kf on" : "s2-kf"; }); m.textContent = txt; }
+    tl.to(m, { width: 520, height: 180, borderRadius: 26, duration: 1.4, ease: "power3.inOut", onStart: () => lit(1, "ESTADO B · INTERPOLADO") }, tB);
+    tl.to(m, { width: 920, height: 300, borderRadius: 20, duration: 1.4, ease: "power3.inOut", onStart: () => lit(2, "ESTADO C · CONTINUO ✓") }, tC);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_02_figma_keyframes"] = tl;
+  </script>
+</template>

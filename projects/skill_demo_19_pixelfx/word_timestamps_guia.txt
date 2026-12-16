@@ -1,0 +1,21 @@
+=== scene_01_energy_particles (dur=26.92s) ===
+  [  0.00s ->   3.28s] Partículas orbitales y arcos de energía en tiempo real.
+  [  3.80s ->   7.84s] Esta habilidad es ideal para darle vida cinematográfica a cualquier escena
+  [  7.84s ->  11.00s] con efectos visuales sin usar archivos pesados de video.
+  [ 11.70s ->  14.28s] Mirar el núcleo luminoso en el centro de la pantalla.
+  [ 14.78s ->  18.02s] Secenta partículas orbitales giran a distintas velocidades
+  [ 18.02s ->  21.08s] mientras arcos eléctricos recorren el anillo exterior.
+  [ 21.54s ->  24.62s] Todo calculado de forma pura desde el tiempo exacto
+  [ 24.62s ->  26.50s] para que jamás cambia al exportar.
+
+=== scene_02_weather_fx (dur=21.04s) ===
+  [  0.00s ->   6.22s] Clima estilizado con lluvia, relámpagos y nieve. Para crear atmósferas narrativas en segundos,
+  [  6.56s ->  12.30s] el motor incluye capas completas de clima estilizado. Observa cómo la escena arranca con lluvia
+  [ 12.30s ->  18.68s] diagonal intensa acompañada de un destello eléctrico breve, y luego cambia suavemente a copos de nieve
+  [ 18.68s ->  20.64s] flotando en tres planos de profundidad.
+
+=== scene_03_stylized_glitch (dur=19.32s) ===
+  [  0.00s ->   3.26s] Destellos boque y pulsos estilizados de cierre.
+  [  3.78s ->   8.68s] Finalmente, podemos sumar capas de acabado visual como círculos boquedes enfocados,
+  [  9.10s ->  11.94s] destellos radiales y micropulsos cromáticos.
+  [ 12.40s ->  18.78s] Mirar cómo las luces flotan con su habilidad mientras el título se ilumina con energía limpia y profesional.

@@ -1,0 +1,14 @@
+{
+  "sounds": [
+    {
+      "name": "scan_wipe",
+      "want": "a soft short swoosh",
+      "lufs": -17
+    },
+    {
+      "name": "match_ok",
+      "want": "a soft success shutter sound",
+      "lufs": -15
+    }
+  ]
+}

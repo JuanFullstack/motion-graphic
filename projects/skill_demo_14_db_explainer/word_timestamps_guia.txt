@@ -1,0 +1,25 @@
+=== scene_01_btree_split (dur=25.92s) ===
+  [  0.00s ->   3.02s] División en vivo de un árbol B más al insertar.
+  [  3.42s ->   6.76s] Esta habilidad es ideal para explicar bases de datos avanzadas,
+  [  6.96s ->   9.82s] donde las estructuras internas cambian con cada consulta.
+  [ 10.32s ->  13.06s] Mirá esta hoja de un árbol B más con espacio lleno.
+  [ 13.58s ->  17.16s] Cuando insertamos la clave 45, el nodo se desborda en rojo.
+  [ 17.74s ->  21.34s] Al instante, la hoja se divide limpiamente en dos metades ordenadas
+  [ 21.34s ->  25.56s] y la clave central sube a la raíz, manteniendo el árbol balanceado y veloz.
+
+=== scene_02_explain_plan (dur=34s) ===
+  [  0.14s ->   3.50s] comparativa de planes de ejecución en tiempo real.
+  [  5.82s ->  10.78s] Cuando una consulta tarda demasiado, el plan de ejecución revela el verdadero cuello
+  [ 10.78s ->  16.11s] de botella. Observa las dos barras competiendo en pantalla.
+  [ 18.47s ->  23.59s] Arriba, el barrido secuencial le es 100.000 filas completas disparando el costo.
+  [ 25.72s ->  31.46s] Abajo, el recorrido por índice salta directo a las filas buscadas en apenas 2.000.000 segundos,
+  [ 31.82s ->  33.64s] reduciendo el trabajo casi a cero.
+
+=== scene_03_acid_mvcc (dur=24.2s) ===
+  [  0.00s ->   3.06s] Transacciones con currentes y versiones aisladas.
+  [  3.62s ->   8.40s] Finalmente, el control multiversión permite que varios usuarios lean y escriban
+  [  8.40s ->   9.96s] sin bloquearse mutuamente.
+  [ 10.52s ->  12.06s] Mirá las dos líneas paralelas.
+  [ 12.72s ->  16.24s] Mientras la transacción 2 actualiza el saldo creando una versión nueva,
+  [ 16.70s ->  20.20s] la transacción 1 sigue leyendo su fotografía consistente anterior,
+  [ 20.70s ->  23.76s] garantizando aislamiento total hasta confirmar el cambio.

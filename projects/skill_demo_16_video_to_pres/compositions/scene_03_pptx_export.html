@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s3-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(52,211,153,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s3-grid {
+      position:absolute; top:98px; left:54px; right:54px; bottom:34px;
+      display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:24px;
+    }
+    #root .s3-thumb {
+      border-radius:20px; background:#ffffff; color:#0f172a; border:4px solid #38bdf8;
+      padding:24px 28px; display:flex; flex-direction:column; justify-content:space-between;
+      box-shadow:0 20px 50px rgba(0,0,0,0.45);
+    }
+    #root .s3-tt { font-family:"Archivo Black",sans-serif; font-size:28px; color:#1e293b; }
+    #root .s3-tk { font-family:"Space Mono",monospace; font-size:19px; font-weight:700; color:#2563eb; }
+    #root .s3-tb { height:16px; border-radius:999px; background:#e2e8f0; overflow:hidden; }
+    #root .s3-tf { height:100%; background:#4f46e5; }
+  </style>
+  <div id="root" data-composition-id="scene_03_pptx_export" data-width="1280" data-height="720" data-duration="20.29">
+    <div class="s3-top">
+      <span style="color:#6ee7b7;font-weight:700;">EXPORTACIÓN EDITABLE · POWERPOINT / GOOGLE SLIDES</span>
+      <span style="color:#fbbf24;">presentacion.pptx ✓</span>
+    </div>
+    <div id="s3-grid">
+      <div id="s3-t0" class="s3-thumb"><div class="s3-tk">DIAPOSITIVA 01</div><div class="s3-tt">Portada y Objetivo</div><div class="s3-tb"><div class="s3-tf" style="width:90%"></div></div></div>
+      <div id="s3-t1" class="s3-thumb" style="border-color:#a78bfa;"><div class="s3-tk" style="color:#7c3aed;">DIAPOSITIVA 02</div><div class="s3-tt">Arquitectura Visual</div><div class="s3-tb"><div class="s3-tf" style="width:75%;background:#7c3aed;"></div></div></div>
+      <div id="s3-t2" class="s3-thumb" style="border-color:#34d399;"><div class="s3-tk" style="color:#059669;">DIAPOSITIVA 03</div><div class="s3-tt">Métricas y Gráficos</div><div class="s3-tb"><div class="s3-tf" style="width:85%;background:#059669;"></div></div></div>
+      <div id="s3-t3" class="s3-thumb" style="border-color:#f59e0b;"><div class="s3-tk" style="color:#d97706;">DIAPOSITIVA 04</div><div class="s3-tt">Conclusiones Clave</div><div class="s3-tb"><div class="s3-tf" style="width:95%;background:#d97706;"></div></div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 20.29;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tComp = /* @SYNC: "compila la misma" */ 8.80;
+    const tMini = /* @SYNC: "cuatro miniaturas" */ 14.64;
+    const tNit  = /* @SYNC: "gráficos nítidos" */ 17.49;
+
+    const ts = [0,1,2,3].map((i) => q(`#s3-t${i}`));
+    gsap.set(ts, { autoAlpha: 0, scale: 0.88, y: 20 });
+    tl.to(ts[0], { autoAlpha: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.3)" }, tComp);
+    tl.to([ts[1], ts[2], ts[3]], { autoAlpha: 1, scale: 1, y: 0, stagger: 0.35, duration: 0.55, ease: "back.out(1.3)" }, tMini);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_03_pptx_export"] = tl;
+  </script>
+</template>

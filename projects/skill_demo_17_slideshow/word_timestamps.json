@@ -1,0 +1,1916 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_fragments",
+      "startSec": 0.15,
+      "sceneDurationSec": 25.41,
+      "audioDurationSec": 24.96,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 9.86,
+          "text": "Revelado gradual por fragmentos al ritmo del orador, esta habilidad es ideal para presentar en vivo con la fluidez del Motion Graphics pero bajo tu control total.",
+          "words": [
+            {
+              "word": "Revelado",
+              "start": 0.0,
+              "end": 0.82
+            },
+            {
+              "word": "gradual",
+              "start": 0.82,
+              "end": 1.22
+            },
+            {
+              "word": "por",
+              "start": 1.22,
+              "end": 1.48
+            },
+            {
+              "word": "fragmentos",
+              "start": 1.48,
+              "end": 2.06
+            },
+            {
+              "word": "al",
+              "start": 2.06,
+              "end": 2.28
+            },
+            {
+              "word": "ritmo",
+              "start": 2.28,
+              "end": 2.62
+            },
+            {
+              "word": "del",
+              "start": 2.62,
+              "end": 2.78
+            },
+            {
+              "word": "orador,",
+              "start": 2.78,
+              "end": 3.18
+            },
+            {
+              "word": "esta",
+              "start": 3.6,
+              "end": 3.94
+            },
+            {
+              "word": "habilidad",
+              "start": 3.94,
+              "end": 4.32
+            },
+            {
+              "word": "es",
+              "start": 4.32,
+              "end": 4.54
+            },
+            {
+              "word": "ideal",
+              "start": 4.54,
+              "end": 4.92
+            },
+            {
+              "word": "para",
+              "start": 4.92,
+              "end": 5.16
+            },
+            {
+              "word": "presentar",
+              "start": 5.16,
+              "end": 5.68
+            },
+            {
+              "word": "en",
+              "start": 5.68,
+              "end": 5.82
+            },
+            {
+              "word": "vivo",
+              "start": 5.82,
+              "end": 6.0
+            },
+            {
+              "word": "con",
+              "start": 6.0,
+              "end": 6.28
+            },
+            {
+              "word": "la",
+              "start": 6.28,
+              "end": 6.42
+            },
+            {
+              "word": "fluidez",
+              "start": 6.42,
+              "end": 6.82
+            },
+            {
+              "word": "del",
+              "start": 6.82,
+              "end": 7.1
+            },
+            {
+              "word": "Motion",
+              "start": 7.1,
+              "end": 7.4
+            },
+            {
+              "word": "Graphics",
+              "start": 7.4,
+              "end": 7.92
+            },
+            {
+              "word": "pero",
+              "start": 7.92,
+              "end": 8.32
+            },
+            {
+              "word": "bajo",
+              "start": 8.32,
+              "end": 8.62
+            },
+            {
+              "word": "tu",
+              "start": 8.62,
+              "end": 8.82
+            },
+            {
+              "word": "control",
+              "start": 8.82,
+              "end": 9.28
+            },
+            {
+              "word": "total.",
+              "start": 9.28,
+              "end": 9.86
+            }
+          ]
+        },
+        {
+          "start": 10.36,
+          "end": 15.8,
+          "text": "En lugar de mostrar una lista entera de golpe, los fragmentos aparecen uno por uno a medida que hablas.",
+          "words": [
+            {
+              "word": "En",
+              "start": 10.36,
+              "end": 10.54
+            },
+            {
+              "word": "lugar",
+              "start": 10.54,
+              "end": 10.72
+            },
+            {
+              "word": "de",
+              "start": 10.72,
+              "end": 10.88
+            },
+            {
+              "word": "mostrar",
+              "start": 10.88,
+              "end": 11.16
+            },
+            {
+              "word": "una",
+              "start": 11.16,
+              "end": 11.4
+            },
+            {
+              "word": "lista",
+              "start": 11.4,
+              "end": 11.68
+            },
+            {
+              "word": "entera",
+              "start": 11.68,
+              "end": 12.14
+            },
+            {
+              "word": "de",
+              "start": 12.14,
+              "end": 12.32
+            },
+            {
+              "word": "golpe,",
+              "start": 12.32,
+              "end": 12.58
+            },
+            {
+              "word": "los",
+              "start": 13.02,
+              "end": 13.08
+            },
+            {
+              "word": "fragmentos",
+              "start": 13.08,
+              "end": 13.6
+            },
+            {
+              "word": "aparecen",
+              "start": 13.6,
+              "end": 14.04
+            },
+            {
+              "word": "uno",
+              "start": 14.04,
+              "end": 14.44
+            },
+            {
+              "word": "por",
+              "start": 14.44,
+              "end": 14.68
+            },
+            {
+              "word": "uno",
+              "start": 14.68,
+              "end": 14.94
+            },
+            {
+              "word": "a",
+              "start": 14.94,
+              "end": 15.04
+            },
+            {
+              "word": "medida",
+              "start": 15.04,
+              "end": 15.28
+            },
+            {
+              "word": "que",
+              "start": 15.28,
+              "end": 15.56
+            },
+            {
+              "word": "hablas.",
+              "start": 15.56,
+              "end": 15.8
+            }
+          ]
+        },
+        {
+          "start": 16.34,
+          "end": 24.4,
+          "text": "Mirá como cada punto clave entra el limpio en pantalla solo cuando lo necesitas, manteniendo al público enfocado en una sola idea a la vez.",
+          "words": [
+            {
+              "word": "Mirá",
+              "start": 16.34,
+              "end": 16.64
+            },
+            {
+              "word": "como",
+              "start": 16.64,
+              "end": 16.86
+            },
+            {
+              "word": "cada",
+              "start": 16.86,
+              "end": 17.18
+            },
+            {
+              "word": "punto",
+              "start": 17.18,
+              "end": 17.5
+            },
+            {
+              "word": "clave",
+              "start": 17.5,
+              "end": 17.9
+            },
+            {
+              "word": "entra",
+              "start": 17.9,
+              "end": 18.18
+            },
+            {
+              "word": "el",
+              "start": 18.18,
+              "end": 18.36
+            },
+            {
+              "word": "limpio",
+              "start": 18.36,
+              "end": 18.64
+            },
+            {
+              "word": "en",
+              "start": 18.64,
+              "end": 18.74
+            },
+            {
+              "word": "pantalla",
+              "start": 18.74,
+              "end": 19.08
+            },
+            {
+              "word": "solo",
+              "start": 19.08,
+              "end": 19.66
+            },
+            {
+              "word": "cuando",
+              "start": 19.66,
+              "end": 20.0
+            },
+            {
+              "word": "lo",
+              "start": 20.0,
+              "end": 20.2
+            },
+            {
+              "word": "necesitas,",
+              "start": 20.2,
+              "end": 20.74
+            },
+            {
+              "word": "manteniendo",
+              "start": 21.3,
+              "end": 21.78
+            },
+            {
+              "word": "al",
+              "start": 21.78,
+              "end": 21.94
+            },
+            {
+              "word": "público",
+              "start": 21.94,
+              "end": 22.22
+            },
+            {
+              "word": "enfocado",
+              "start": 22.22,
+              "end": 22.8
+            },
+            {
+              "word": "en",
+              "start": 22.8,
+              "end": 23.1
+            },
+            {
+              "word": "una",
+              "start": 23.1,
+              "end": 23.36
+            },
+            {
+              "word": "sola",
+              "start": 23.36,
+              "end": 23.64
+            },
+            {
+              "word": "idea",
+              "start": 23.64,
+              "end": 23.98
+            },
+            {
+              "word": "a",
+              "start": 23.98,
+              "end": 24.2
+            },
+            {
+              "word": "la",
+              "start": 24.2,
+              "end": 24.24
+            },
+            {
+              "word": "vez.",
+              "start": 24.24,
+              "end": 24.4
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Revelado",
+          "start": 0.0,
+          "end": 0.82
+        },
+        {
+          "word": "gradual",
+          "start": 0.82,
+          "end": 1.22
+        },
+        {
+          "word": "por",
+          "start": 1.22,
+          "end": 1.48
+        },
+        {
+          "word": "fragmentos",
+          "start": 1.48,
+          "end": 2.06
+        },
+        {
+          "word": "al",
+          "start": 2.06,
+          "end": 2.28
+        },
+        {
+          "word": "ritmo",
+          "start": 2.28,
+          "end": 2.62
+        },
+        {
+          "word": "del",
+          "start": 2.62,
+          "end": 2.78
+        },
+        {
+          "word": "orador,",
+          "start": 2.78,
+          "end": 3.18
+        },
+        {
+          "word": "esta",
+          "start": 3.6,
+          "end": 3.94
+        },
+        {
+          "word": "habilidad",
+          "start": 3.94,
+          "end": 4.32
+        },
+        {
+          "word": "es",
+          "start": 4.32,
+          "end": 4.54
+        },
+        {
+          "word": "ideal",
+          "start": 4.54,
+          "end": 4.92
+        },
+        {
+          "word": "para",
+          "start": 4.92,
+          "end": 5.16
+        },
+        {
+          "word": "presentar",
+          "start": 5.16,
+          "end": 5.68
+        },
+        {
+          "word": "en",
+          "start": 5.68,
+          "end": 5.82
+        },
+        {
+          "word": "vivo",
+          "start": 5.82,
+          "end": 6.0
+        },
+        {
+          "word": "con",
+          "start": 6.0,
+          "end": 6.28
+        },
+        {
+          "word": "la",
+          "start": 6.28,
+          "end": 6.42
+        },
+        {
+          "word": "fluidez",
+          "start": 6.42,
+          "end": 6.82
+        },
+        {
+          "word": "del",
+          "start": 6.82,
+          "end": 7.1
+        },
+        {
+          "word": "Motion",
+          "start": 7.1,
+          "end": 7.4
+        },
+        {
+          "word": "Graphics",
+          "start": 7.4,
+          "end": 7.92
+        },
+        {
+          "word": "pero",
+          "start": 7.92,
+          "end": 8.32
+        },
+        {
+          "word": "bajo",
+          "start": 8.32,
+          "end": 8.62
+        },
+        {
+          "word": "tu",
+          "start": 8.62,
+          "end": 8.82
+        },
+        {
+          "word": "control",
+          "start": 8.82,
+          "end": 9.28
+        },
+        {
+          "word": "total.",
+          "start": 9.28,
+          "end": 9.86
+        },
+        {
+          "word": "En",
+          "start": 10.36,
+          "end": 10.54
+        },
+        {
+          "word": "lugar",
+          "start": 10.54,
+          "end": 10.72
+        },
+        {
+          "word": "de",
+          "start": 10.72,
+          "end": 10.88
+        },
+        {
+          "word": "mostrar",
+          "start": 10.88,
+          "end": 11.16
+        },
+        {
+          "word": "una",
+          "start": 11.16,
+          "end": 11.4
+        },
+        {
+          "word": "lista",
+          "start": 11.4,
+          "end": 11.68
+        },
+        {
+          "word": "entera",
+          "start": 11.68,
+          "end": 12.14
+        },
+        {
+          "word": "de",
+          "start": 12.14,
+          "end": 12.32
+        },
+        {
+          "word": "golpe,",
+          "start": 12.32,
+          "end": 12.58
+        },
+        {
+          "word": "los",
+          "start": 13.02,
+          "end": 13.08
+        },
+        {
+          "word": "fragmentos",
+          "start": 13.08,
+          "end": 13.6
+        },
+        {
+          "word": "aparecen",
+          "start": 13.6,
+          "end": 14.04
+        },
+        {
+          "word": "uno",
+          "start": 14.04,
+          "end": 14.44
+        },
+        {
+          "word": "por",
+          "start": 14.44,
+          "end": 14.68
+        },
+        {
+          "word": "uno",
+          "start": 14.68,
+          "end": 14.94
+        },
+        {
+          "word": "a",
+          "start": 14.94,
+          "end": 15.04
+        },
+        {
+          "word": "medida",
+          "start": 15.04,
+          "end": 15.28
+        },
+        {
+          "word": "que",
+          "start": 15.28,
+          "end": 15.56
+        },
+        {
+          "word": "hablas.",
+          "start": 15.56,
+          "end": 15.8
+        },
+        {
+          "word": "Mirá",
+          "start": 16.34,
+          "end": 16.64
+        },
+        {
+          "word": "como",
+          "start": 16.64,
+          "end": 16.86
+        },
+        {
+          "word": "cada",
+          "start": 16.86,
+          "end": 17.18
+        },
+        {
+          "word": "punto",
+          "start": 17.18,
+          "end": 17.5
+        },
+        {
+          "word": "clave",
+          "start": 17.5,
+          "end": 17.9
+        },
+        {
+          "word": "entra",
+          "start": 17.9,
+          "end": 18.18
+        },
+        {
+          "word": "el",
+          "start": 18.18,
+          "end": 18.36
+        },
+        {
+          "word": "limpio",
+          "start": 18.36,
+          "end": 18.64
+        },
+        {
+          "word": "en",
+          "start": 18.64,
+          "end": 18.74
+        },
+        {
+          "word": "pantalla",
+          "start": 18.74,
+          "end": 19.08
+        },
+        {
+          "word": "solo",
+          "start": 19.08,
+          "end": 19.66
+        },
+        {
+          "word": "cuando",
+          "start": 19.66,
+          "end": 20.0
+        },
+        {
+          "word": "lo",
+          "start": 20.0,
+          "end": 20.2
+        },
+        {
+          "word": "necesitas,",
+          "start": 20.2,
+          "end": 20.74
+        },
+        {
+          "word": "manteniendo",
+          "start": 21.3,
+          "end": 21.78
+        },
+        {
+          "word": "al",
+          "start": 21.78,
+          "end": 21.94
+        },
+        {
+          "word": "público",
+          "start": 21.94,
+          "end": 22.22
+        },
+        {
+          "word": "enfocado",
+          "start": 22.22,
+          "end": 22.8
+        },
+        {
+          "word": "en",
+          "start": 22.8,
+          "end": 23.1
+        },
+        {
+          "word": "una",
+          "start": 23.1,
+          "end": 23.36
+        },
+        {
+          "word": "sola",
+          "start": 23.36,
+          "end": 23.64
+        },
+        {
+          "word": "idea",
+          "start": 23.64,
+          "end": 23.98
+        },
+        {
+          "word": "a",
+          "start": 23.98,
+          "end": 24.2
+        },
+        {
+          "word": "la",
+          "start": 24.2,
+          "end": 24.24
+        },
+        {
+          "word": "vez.",
+          "start": 24.24,
+          "end": 24.4
+        }
+      ]
+    },
+    {
+      "id": "scene_02_hotspots",
+      "startSec": 25.56,
+      "sceneDurationSec": 20.65,
+      "audioDurationSec": 20.2,
+      "phrases": [
+        {
+          "start": 0.08,
+          "end": 3.16,
+          "text": "puntos interactivos para explorar ramas al instante.",
+          "words": [
+            {
+              "word": "puntos",
+              "start": 0.08,
+              "end": 0.56
+            },
+            {
+              "word": "interactivos",
+              "start": 0.56,
+              "end": 1.26
+            },
+            {
+              "word": "para",
+              "start": 1.26,
+              "end": 1.5
+            },
+            {
+              "word": "explorar",
+              "start": 1.5,
+              "end": 1.94
+            },
+            {
+              "word": "ramas",
+              "start": 1.94,
+              "end": 2.42
+            },
+            {
+              "word": "al",
+              "start": 2.42,
+              "end": 2.56
+            },
+            {
+              "word": "instante.",
+              "start": 2.56,
+              "end": 3.16
+            }
+          ]
+        },
+        {
+          "start": 3.6,
+          "end": 6.2,
+          "text": "Cuando alguien en la audiencia pregunta por un detalle técnico,",
+          "words": [
+            {
+              "word": "Cuando",
+              "start": 3.6,
+              "end": 3.82
+            },
+            {
+              "word": "alguien",
+              "start": 3.82,
+              "end": 4.16
+            },
+            {
+              "word": "en",
+              "start": 4.16,
+              "end": 4.3
+            },
+            {
+              "word": "la",
+              "start": 4.3,
+              "end": 4.38
+            },
+            {
+              "word": "audiencia",
+              "start": 4.38,
+              "end": 4.68
+            },
+            {
+              "word": "pregunta",
+              "start": 4.68,
+              "end": 5.04
+            },
+            {
+              "word": "por",
+              "start": 5.04,
+              "end": 5.3
+            },
+            {
+              "word": "un",
+              "start": 5.3,
+              "end": 5.44
+            },
+            {
+              "word": "detalle",
+              "start": 5.44,
+              "end": 5.68
+            },
+            {
+              "word": "técnico,",
+              "start": 5.68,
+              "end": 6.2
+            }
+          ]
+        },
+        {
+          "start": 6.48,
+          "end": 9.56,
+          "text": "no hace falta salir de la charla ni buscar otra diapositiva.",
+          "words": [
+            {
+              "word": "no",
+              "start": 6.48,
+              "end": 6.62
+            },
+            {
+              "word": "hace",
+              "start": 6.62,
+              "end": 6.84
+            },
+            {
+              "word": "falta",
+              "start": 6.84,
+              "end": 7.0
+            },
+            {
+              "word": "salir",
+              "start": 7.0,
+              "end": 7.48
+            },
+            {
+              "word": "de",
+              "start": 7.48,
+              "end": 7.64
+            },
+            {
+              "word": "la",
+              "start": 7.64,
+              "end": 7.74
+            },
+            {
+              "word": "charla",
+              "start": 7.74,
+              "end": 8.1
+            },
+            {
+              "word": "ni",
+              "start": 8.1,
+              "end": 8.28
+            },
+            {
+              "word": "buscar",
+              "start": 8.28,
+              "end": 8.62
+            },
+            {
+              "word": "otra",
+              "start": 8.62,
+              "end": 8.94
+            },
+            {
+              "word": "diapositiva.",
+              "start": 8.94,
+              "end": 9.56
+            }
+          ]
+        },
+        {
+          "start": 10.12,
+          "end": 13.78,
+          "text": "Observa el puntero haciendo clic sobre los puntos luminosos del diagrama.",
+          "words": [
+            {
+              "word": "Observa",
+              "start": 10.12,
+              "end": 10.6
+            },
+            {
+              "word": "el",
+              "start": 10.6,
+              "end": 10.7
+            },
+            {
+              "word": "puntero",
+              "start": 10.7,
+              "end": 11.14
+            },
+            {
+              "word": "haciendo",
+              "start": 11.14,
+              "end": 11.4
+            },
+            {
+              "word": "clic",
+              "start": 11.4,
+              "end": 11.72
+            },
+            {
+              "word": "sobre",
+              "start": 11.72,
+              "end": 12.0
+            },
+            {
+              "word": "los",
+              "start": 12.0,
+              "end": 12.18
+            },
+            {
+              "word": "puntos",
+              "start": 12.18,
+              "end": 12.5
+            },
+            {
+              "word": "luminosos",
+              "start": 12.5,
+              "end": 13.04
+            },
+            {
+              "word": "del",
+              "start": 13.04,
+              "end": 13.26
+            },
+            {
+              "word": "diagrama.",
+              "start": 13.26,
+              "end": 13.78
+            }
+          ]
+        },
+        {
+          "start": 14.18,
+          "end": 16.72,
+          "text": "Cada punto abre al instante su tarjeta de detalle",
+          "words": [
+            {
+              "word": "Cada",
+              "start": 14.18,
+              "end": 14.44
+            },
+            {
+              "word": "punto",
+              "start": 14.44,
+              "end": 14.78
+            },
+            {
+              "word": "abre",
+              "start": 14.78,
+              "end": 15.04
+            },
+            {
+              "word": "al",
+              "start": 15.04,
+              "end": 15.18
+            },
+            {
+              "word": "instante",
+              "start": 15.18,
+              "end": 15.66
+            },
+            {
+              "word": "su",
+              "start": 15.66,
+              "end": 15.8
+            },
+            {
+              "word": "tarjeta",
+              "start": 15.8,
+              "end": 16.22
+            },
+            {
+              "word": "de",
+              "start": 16.22,
+              "end": 16.34
+            },
+            {
+              "word": "detalle",
+              "start": 16.34,
+              "end": 16.72
+            }
+          ]
+        },
+        {
+          "start": 16.72,
+          "end": 19.8,
+          "text": "y luego vuelve a la vista general sin perder el hilo.",
+          "words": [
+            {
+              "word": "y",
+              "start": 16.72,
+              "end": 17.1
+            },
+            {
+              "word": "luego",
+              "start": 17.1,
+              "end": 17.32
+            },
+            {
+              "word": "vuelve",
+              "start": 17.32,
+              "end": 17.84
+            },
+            {
+              "word": "a",
+              "start": 17.84,
+              "end": 17.94
+            },
+            {
+              "word": "la",
+              "start": 17.94,
+              "end": 18.02
+            },
+            {
+              "word": "vista",
+              "start": 18.02,
+              "end": 18.22
+            },
+            {
+              "word": "general",
+              "start": 18.22,
+              "end": 18.58
+            },
+            {
+              "word": "sin",
+              "start": 18.58,
+              "end": 19.02
+            },
+            {
+              "word": "perder",
+              "start": 19.02,
+              "end": 19.42
+            },
+            {
+              "word": "el",
+              "start": 19.42,
+              "end": 19.64
+            },
+            {
+              "word": "hilo.",
+              "start": 19.64,
+              "end": 19.8
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "puntos",
+          "start": 0.08,
+          "end": 0.56
+        },
+        {
+          "word": "interactivos",
+          "start": 0.56,
+          "end": 1.26
+        },
+        {
+          "word": "para",
+          "start": 1.26,
+          "end": 1.5
+        },
+        {
+          "word": "explorar",
+          "start": 1.5,
+          "end": 1.94
+        },
+        {
+          "word": "ramas",
+          "start": 1.94,
+          "end": 2.42
+        },
+        {
+          "word": "al",
+          "start": 2.42,
+          "end": 2.56
+        },
+        {
+          "word": "instante.",
+          "start": 2.56,
+          "end": 3.16
+        },
+        {
+          "word": "Cuando",
+          "start": 3.6,
+          "end": 3.82
+        },
+        {
+          "word": "alguien",
+          "start": 3.82,
+          "end": 4.16
+        },
+        {
+          "word": "en",
+          "start": 4.16,
+          "end": 4.3
+        },
+        {
+          "word": "la",
+          "start": 4.3,
+          "end": 4.38
+        },
+        {
+          "word": "audiencia",
+          "start": 4.38,
+          "end": 4.68
+        },
+        {
+          "word": "pregunta",
+          "start": 4.68,
+          "end": 5.04
+        },
+        {
+          "word": "por",
+          "start": 5.04,
+          "end": 5.3
+        },
+        {
+          "word": "un",
+          "start": 5.3,
+          "end": 5.44
+        },
+        {
+          "word": "detalle",
+          "start": 5.44,
+          "end": 5.68
+        },
+        {
+          "word": "técnico,",
+          "start": 5.68,
+          "end": 6.2
+        },
+        {
+          "word": "no",
+          "start": 6.48,
+          "end": 6.62
+        },
+        {
+          "word": "hace",
+          "start": 6.62,
+          "end": 6.84
+        },
+        {
+          "word": "falta",
+          "start": 6.84,
+          "end": 7.0
+        },
+        {
+          "word": "salir",
+          "start": 7.0,
+          "end": 7.48
+        },
+        {
+          "word": "de",
+          "start": 7.48,
+          "end": 7.64
+        },
+        {
+          "word": "la",
+          "start": 7.64,
+          "end": 7.74
+        },
+        {
+          "word": "charla",
+          "start": 7.74,
+          "end": 8.1
+        },
+        {
+          "word": "ni",
+          "start": 8.1,
+          "end": 8.28
+        },
+        {
+          "word": "buscar",
+          "start": 8.28,
+          "end": 8.62
+        },
+        {
+          "word": "otra",
+          "start": 8.62,
+          "end": 8.94
+        },
+        {
+          "word": "diapositiva.",
+          "start": 8.94,
+          "end": 9.56
+        },
+        {
+          "word": "Observa",
+          "start": 10.12,
+          "end": 10.6
+        },
+        {
+          "word": "el",
+          "start": 10.6,
+          "end": 10.7
+        },
+        {
+          "word": "puntero",
+          "start": 10.7,
+          "end": 11.14
+        },
+        {
+          "word": "haciendo",
+          "start": 11.14,
+          "end": 11.4
+        },
+        {
+          "word": "clic",
+          "start": 11.4,
+          "end": 11.72
+        },
+        {
+          "word": "sobre",
+          "start": 11.72,
+          "end": 12.0
+        },
+        {
+          "word": "los",
+          "start": 12.0,
+          "end": 12.18
+        },
+        {
+          "word": "puntos",
+          "start": 12.18,
+          "end": 12.5
+        },
+        {
+          "word": "luminosos",
+          "start": 12.5,
+          "end": 13.04
+        },
+        {
+          "word": "del",
+          "start": 13.04,
+          "end": 13.26
+        },
+        {
+          "word": "diagrama.",
+          "start": 13.26,
+          "end": 13.78
+        },
+        {
+          "word": "Cada",
+          "start": 14.18,
+          "end": 14.44
+        },
+        {
+          "word": "punto",
+          "start": 14.44,
+          "end": 14.78
+        },
+        {
+          "word": "abre",
+          "start": 14.78,
+          "end": 15.04
+        },
+        {
+          "word": "al",
+          "start": 15.04,
+          "end": 15.18
+        },
+        {
+          "word": "instante",
+          "start": 15.18,
+          "end": 15.66
+        },
+        {
+          "word": "su",
+          "start": 15.66,
+          "end": 15.8
+        },
+        {
+          "word": "tarjeta",
+          "start": 15.8,
+          "end": 16.22
+        },
+        {
+          "word": "de",
+          "start": 16.22,
+          "end": 16.34
+        },
+        {
+          "word": "detalle",
+          "start": 16.34,
+          "end": 16.72
+        },
+        {
+          "word": "y",
+          "start": 16.72,
+          "end": 17.1
+        },
+        {
+          "word": "luego",
+          "start": 17.1,
+          "end": 17.32
+        },
+        {
+          "word": "vuelve",
+          "start": 17.32,
+          "end": 17.84
+        },
+        {
+          "word": "a",
+          "start": 17.84,
+          "end": 17.94
+        },
+        {
+          "word": "la",
+          "start": 17.94,
+          "end": 18.02
+        },
+        {
+          "word": "vista",
+          "start": 18.02,
+          "end": 18.22
+        },
+        {
+          "word": "general",
+          "start": 18.22,
+          "end": 18.58
+        },
+        {
+          "word": "sin",
+          "start": 18.58,
+          "end": 19.02
+        },
+        {
+          "word": "perder",
+          "start": 19.02,
+          "end": 19.42
+        },
+        {
+          "word": "el",
+          "start": 19.42,
+          "end": 19.64
+        },
+        {
+          "word": "hilo.",
+          "start": 19.64,
+          "end": 19.8
+        }
+      ]
+    },
+    {
+      "id": "scene_03_presenter_mode",
+      "startSec": 46.21,
+      "sceneDurationSec": 19.01,
+      "audioDurationSec": 18.56,
+      "phrases": [
+        {
+          "start": 0.05,
+          "end": 3.27,
+          "text": "Modo presentador con notas y próxima lámina.",
+          "words": [
+            {
+              "word": "Modo",
+              "start": 0.05,
+              "end": 0.79
+            },
+            {
+              "word": "presentador",
+              "start": 0.79,
+              "end": 1.39
+            },
+            {
+              "word": "con",
+              "start": 1.39,
+              "end": 1.69
+            },
+            {
+              "word": "notas",
+              "start": 1.69,
+              "end": 2.15
+            },
+            {
+              "word": "y",
+              "start": 2.15,
+              "end": 2.39
+            },
+            {
+              "word": "próxima",
+              "start": 2.39,
+              "end": 2.85
+            },
+            {
+              "word": "lámina.",
+              "start": 2.85,
+              "end": 3.27
+            }
+          ]
+        },
+        {
+          "start": 3.85,
+          "end": 9.15,
+          "text": "Finalmente, la vista de orador divide tu pantalla privada para que nunca te pierdas al exponer.",
+          "words": [
+            {
+              "word": "Finalmente,",
+              "start": 3.85,
+              "end": 4.45
+            },
+            {
+              "word": "la",
+              "start": 4.69,
+              "end": 4.85
+            },
+            {
+              "word": "vista",
+              "start": 4.85,
+              "end": 5.13
+            },
+            {
+              "word": "de",
+              "start": 5.13,
+              "end": 5.29
+            },
+            {
+              "word": "orador",
+              "start": 5.29,
+              "end": 5.61
+            },
+            {
+              "word": "divide",
+              "start": 5.61,
+              "end": 5.99
+            },
+            {
+              "word": "tu",
+              "start": 5.99,
+              "end": 6.31
+            },
+            {
+              "word": "pantalla",
+              "start": 6.31,
+              "end": 6.61
+            },
+            {
+              "word": "privada",
+              "start": 6.61,
+              "end": 7.09
+            },
+            {
+              "word": "para",
+              "start": 7.09,
+              "end": 7.37
+            },
+            {
+              "word": "que",
+              "start": 7.37,
+              "end": 7.55
+            },
+            {
+              "word": "nunca",
+              "start": 7.55,
+              "end": 7.95
+            },
+            {
+              "word": "te",
+              "start": 7.95,
+              "end": 8.19
+            },
+            {
+              "word": "pierdas",
+              "start": 8.19,
+              "end": 8.55
+            },
+            {
+              "word": "al",
+              "start": 8.55,
+              "end": 8.73
+            },
+            {
+              "word": "exponer.",
+              "start": 8.73,
+              "end": 9.15
+            }
+          ]
+        },
+        {
+          "start": 9.67,
+          "end": 11.45,
+          "text": "A la izquierda, ves la lámina actual.",
+          "words": [
+            {
+              "word": "A",
+              "start": 9.67,
+              "end": 9.79
+            },
+            {
+              "word": "la",
+              "start": 9.79,
+              "end": 9.87
+            },
+            {
+              "word": "izquierda,",
+              "start": 9.87,
+              "end": 10.33
+            },
+            {
+              "word": "ves",
+              "start": 10.53,
+              "end": 10.63
+            },
+            {
+              "word": "la",
+              "start": 10.63,
+              "end": 10.81
+            },
+            {
+              "word": "lámina",
+              "start": 10.81,
+              "end": 11.15
+            },
+            {
+              "word": "actual.",
+              "start": 11.15,
+              "end": 11.45
+            }
+          ]
+        },
+        {
+          "start": 12.01,
+          "end": 18.01,
+          "text": "Arriba a la derecha anticipas la siguiente y abajo corren tus notas del orador junto al cronómetro en vivo.",
+          "words": [
+            {
+              "word": "Arriba",
+              "start": 12.01,
+              "end": 12.43
+            },
+            {
+              "word": "a",
+              "start": 12.43,
+              "end": 12.53
+            },
+            {
+              "word": "la",
+              "start": 12.53,
+              "end": 12.61
+            },
+            {
+              "word": "derecha",
+              "start": 12.61,
+              "end": 12.99
+            },
+            {
+              "word": "anticipas",
+              "start": 12.99,
+              "end": 13.79
+            },
+            {
+              "word": "la",
+              "start": 13.79,
+              "end": 13.91
+            },
+            {
+              "word": "siguiente",
+              "start": 13.91,
+              "end": 14.21
+            },
+            {
+              "word": "y",
+              "start": 14.21,
+              "end": 14.83
+            },
+            {
+              "word": "abajo",
+              "start": 14.83,
+              "end": 15.17
+            },
+            {
+              "word": "corren",
+              "start": 15.17,
+              "end": 15.59
+            },
+            {
+              "word": "tus",
+              "start": 15.59,
+              "end": 15.83
+            },
+            {
+              "word": "notas",
+              "start": 15.83,
+              "end": 16.21
+            },
+            {
+              "word": "del",
+              "start": 16.21,
+              "end": 16.33
+            },
+            {
+              "word": "orador",
+              "start": 16.33,
+              "end": 16.67
+            },
+            {
+              "word": "junto",
+              "start": 16.67,
+              "end": 16.89
+            },
+            {
+              "word": "al",
+              "start": 16.89,
+              "end": 17.17
+            },
+            {
+              "word": "cronómetro",
+              "start": 17.17,
+              "end": 17.63
+            },
+            {
+              "word": "en",
+              "start": 17.63,
+              "end": 17.81
+            },
+            {
+              "word": "vivo.",
+              "start": 17.81,
+              "end": 18.01
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Modo",
+          "start": 0.05,
+          "end": 0.79
+        },
+        {
+          "word": "presentador",
+          "start": 0.79,
+          "end": 1.39
+        },
+        {
+          "word": "con",
+          "start": 1.39,
+          "end": 1.69
+        },
+        {
+          "word": "notas",
+          "start": 1.69,
+          "end": 2.15
+        },
+        {
+          "word": "y",
+          "start": 2.15,
+          "end": 2.39
+        },
+        {
+          "word": "próxima",
+          "start": 2.39,
+          "end": 2.85
+        },
+        {
+          "word": "lámina.",
+          "start": 2.85,
+          "end": 3.27
+        },
+        {
+          "word": "Finalmente,",
+          "start": 3.85,
+          "end": 4.45
+        },
+        {
+          "word": "la",
+          "start": 4.69,
+          "end": 4.85
+        },
+        {
+          "word": "vista",
+          "start": 4.85,
+          "end": 5.13
+        },
+        {
+          "word": "de",
+          "start": 5.13,
+          "end": 5.29
+        },
+        {
+          "word": "orador",
+          "start": 5.29,
+          "end": 5.61
+        },
+        {
+          "word": "divide",
+          "start": 5.61,
+          "end": 5.99
+        },
+        {
+          "word": "tu",
+          "start": 5.99,
+          "end": 6.31
+        },
+        {
+          "word": "pantalla",
+          "start": 6.31,
+          "end": 6.61
+        },
+        {
+          "word": "privada",
+          "start": 6.61,
+          "end": 7.09
+        },
+        {
+          "word": "para",
+          "start": 7.09,
+          "end": 7.37
+        },
+        {
+          "word": "que",
+          "start": 7.37,
+          "end": 7.55
+        },
+        {
+          "word": "nunca",
+          "start": 7.55,
+          "end": 7.95
+        },
+        {
+          "word": "te",
+          "start": 7.95,
+          "end": 8.19
+        },
+        {
+          "word": "pierdas",
+          "start": 8.19,
+          "end": 8.55
+        },
+        {
+          "word": "al",
+          "start": 8.55,
+          "end": 8.73
+        },
+        {
+          "word": "exponer.",
+          "start": 8.73,
+          "end": 9.15
+        },
+        {
+          "word": "A",
+          "start": 9.67,
+          "end": 9.79
+        },
+        {
+          "word": "la",
+          "start": 9.79,
+          "end": 9.87
+        },
+        {
+          "word": "izquierda,",
+          "start": 9.87,
+          "end": 10.33
+        },
+        {
+          "word": "ves",
+          "start": 10.53,
+          "end": 10.63
+        },
+        {
+          "word": "la",
+          "start": 10.63,
+          "end": 10.81
+        },
+        {
+          "word": "lámina",
+          "start": 10.81,
+          "end": 11.15
+        },
+        {
+          "word": "actual.",
+          "start": 11.15,
+          "end": 11.45
+        },
+        {
+          "word": "Arriba",
+          "start": 12.01,
+          "end": 12.43
+        },
+        {
+          "word": "a",
+          "start": 12.43,
+          "end": 12.53
+        },
+        {
+          "word": "la",
+          "start": 12.53,
+          "end": 12.61
+        },
+        {
+          "word": "derecha",
+          "start": 12.61,
+          "end": 12.99
+        },
+        {
+          "word": "anticipas",
+          "start": 12.99,
+          "end": 13.79
+        },
+        {
+          "word": "la",
+          "start": 13.79,
+          "end": 13.91
+        },
+        {
+          "word": "siguiente",
+          "start": 13.91,
+          "end": 14.21
+        },
+        {
+          "word": "y",
+          "start": 14.21,
+          "end": 14.83
+        },
+        {
+          "word": "abajo",
+          "start": 14.83,
+          "end": 15.17
+        },
+        {
+          "word": "corren",
+          "start": 15.17,
+          "end": 15.59
+        },
+        {
+          "word": "tus",
+          "start": 15.59,
+          "end": 15.83
+        },
+        {
+          "word": "notas",
+          "start": 15.83,
+          "end": 16.21
+        },
+        {
+          "word": "del",
+          "start": 16.21,
+          "end": 16.33
+        },
+        {
+          "word": "orador",
+          "start": 16.33,
+          "end": 16.67
+        },
+        {
+          "word": "junto",
+          "start": 16.67,
+          "end": 16.89
+        },
+        {
+          "word": "al",
+          "start": 16.89,
+          "end": 17.17
+        },
+        {
+          "word": "cronómetro",
+          "start": 17.17,
+          "end": 17.63
+        },
+        {
+          "word": "en",
+          "start": 17.63,
+          "end": 17.81
+        },
+        {
+          "word": "vivo.",
+          "start": 17.81,
+          "end": 18.01
+        }
+      ]
+    }
+  ]
+}

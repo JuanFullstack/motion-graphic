@@ -1,0 +1,546 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(760px 420px at 26% 28%, rgba(56, 189, 248, 0.14), transparent 72%),
+        radial-gradient(760px 420px at 78% 76%, rgba(16, 185, 129, 0.14), transparent 72%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        #070a14;
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+      color: #f8fafc;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+
+    #root #s2-hud-top {
+      position: absolute;
+      top: 20px;
+      left: 44px;
+      right: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 22px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      z-index: 20;
+    }
+    #root .s2-badge {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+    #root #s2-tel {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      color: #34d399;
+    }
+
+    /* Bloque Superior: Carrera en vivo de Resortes Cerrados (stepR) */
+    #root #s2-spring-lab {
+      position: absolute;
+      top: 86px;
+      left: 44px;
+      right: 44px;
+      height: 292px;
+      border-radius: 22px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 2px solid rgba(148, 163, 184, 0.28);
+      padding: 20px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #root .s2-lab-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #root .s2-lab-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 24px;
+      color: #f8fafc;
+    }
+    #root .s2-lab-sub {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      color: #94a3b8;
+    }
+
+    #root .s2-rail-row {
+      display: grid;
+      grid-template-columns: 275px 1fr 220px;
+      gap: 20px;
+      align-items: center;
+    }
+    #root .s2-rail-label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    #root .s2-rail-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    #root .s2-cyan { color: #38bdf8; }
+    #root .s2-green { color: #34d399; }
+    #root .s2-rail-desc {
+      font-size: 19px;
+      color: #cbd5e1;
+    }
+
+    #root .s2-track {
+      position: relative;
+      height: 76px;
+      border-radius: 16px;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      overflow: visible;
+    }
+    #root .s2-target-line {
+      position: absolute;
+      left: 510px;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
+      background: rgba(251, 191, 36, 0.7);
+      border-radius: 2px;
+    }
+    #root .s2-puck {
+      position: absolute;
+      top: 10px;
+      left: 16px;
+      width: 148px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      will-change: transform;
+    }
+    #root #s2-puck-crit {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+    }
+    #root #s2-puck-ui {
+      background: linear-gradient(135deg, #059669, #34d399);
+      box-shadow: 0 8px 24px rgba(52, 211, 153, 0.35);
+    }
+
+    #root .s2-curve-box {
+      height: 76px;
+      border-radius: 14px;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      padding: 6px 10px;
+    }
+    #root .s2-curve-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Bloque Inferior: Edge-Split Elastic Tabs & Toggle */
+    #root #s2-edge-lab {
+      position: absolute;
+      top: 398px;
+      left: 44px;
+      right: 44px;
+      bottom: 24px;
+      border-radius: 22px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 2px solid rgba(129, 140, 248, 0.38);
+      padding: 22px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #root .s2-edge-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      align-items: center;
+      flex: 1;
+    }
+
+    /* Segmented Tabs con borde delantero (w=34) y trasero (w=19) */
+    #root .s2-tabs-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    #root .s2-tabs-bar {
+      position: relative;
+      width: 636px;
+      height: 86px;
+      border-radius: 20px;
+      background: rgba(2, 6, 23, 0.9);
+      border: 2px solid rgba(129, 140, 248, 0.36);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      padding: 8px;
+    }
+    #root #s2-tab-pill {
+      position: absolute;
+      top: 8px;
+      height: 66px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #4f46e5, #818cf8);
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.45);
+      pointer-events: none;
+    }
+    #root .s2-tab-btn {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 23px;
+      color: #e2e8f0;
+    }
+
+    /* Toggle Gigante Edge-Split */
+    #root .s2-toggle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 24px;
+      border-radius: 18px;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    #root .s2-toggle-label {
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    #root #s2-toggle-track {
+      position: relative;
+      width: 240px;
+      height: 88px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 2px solid rgba(148, 163, 184, 0.4);
+    }
+    #root #s2-toggle-knob {
+      position: absolute;
+      top: 8px;
+      height: 68px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+    #root #s2-edge-readout {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      color: #fbbf24;
+    }
+
+    /* Estela y Cursor */
+    #root #s2-trail {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      pointer-events: none;
+      z-index: 28;
+    }
+    #root #s2-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 44px;
+      height: 44px;
+      transform-origin: 6px 4px;
+      pointer-events: none;
+      z-index: 30;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_02_springs_edge" data-width="1280" data-height="720" data-duration="34.53">
+    <div id="s2-hud-top">
+      <div class="s2-badge">RESORTES CERRADOS stepR(tau) + EDGE-SPLIT ELÁSTICO</div>
+      <div id="s2-tel">t = 0.00s · 100% seek-safe</div>
+    </div>
+
+    <div id="s2-spring-lab">
+      <div class="s2-lab-head">
+        <div class="s2-lab-title">Respuesta Escalón Analítica (Cero Estado Acumulado)</div>
+        <div class="s2-lab-sub">meta = línea dorada</div>
+      </div>
+
+      <div class="s2-rail-row">
+        <div class="s2-rail-label">
+          <div class="s2-rail-tag s2-cyan">z = 1.00 · CRÍTICO</div>
+          <div class="s2-rail-desc">Cero rebote (paneles)</div>
+        </div>
+        <div class="s2-track">
+          <div class="s2-target-line"></div>
+          <div id="s2-puck-crit" class="s2-puck">PANEL</div>
+        </div>
+        <div class="s2-curve-box">
+          <svg class="s2-curve-svg" viewBox="0 0 200 64">
+            <line x1="0" y1="16" x2="200" y2="16" stroke="rgba(251,191,36,0.45)" stroke-dasharray="4 4" stroke-width="1.5" />
+            <path id="s2-path-crit" d="" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+            <circle id="s2-dot-crit" cx="0" cy="56" r="5" fill="#38bdf8" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="s2-rail-row">
+        <div class="s2-rail-label">
+          <div class="s2-rail-tag s2-green">z = 0.78 · UI ELÁSTICO</div>
+          <div class="s2-rail-desc">Micro-rebote elegante</div>
+        </div>
+        <div class="s2-track">
+          <div class="s2-target-line"></div>
+          <div id="s2-puck-ui" class="s2-puck">TARJETA</div>
+        </div>
+        <div class="s2-curve-box">
+          <svg class="s2-curve-svg" viewBox="0 0 200 64">
+            <line x1="0" y1="16" x2="200" y2="16" stroke="rgba(251,191,36,0.45)" stroke-dasharray="4 4" stroke-width="1.5" />
+            <path id="s2-path-ui" d="" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" />
+            <circle id="s2-dot-ui" cx="0" cy="56" r="5" fill="#34d399" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="s2-edge-lab">
+      <div class="s2-lab-head">
+        <div class="s2-lab-title">Estiramiento Edge-Split (Delantero w=34 · Trasero w=19)</div>
+        <div id="s2-edge-readout">ancho cápsula: 204px</div>
+      </div>
+
+      <div class="s2-edge-grid">
+        <div class="s2-tabs-wrap">
+          <div class="s2-tabs-bar">
+            <div id="s2-tab-pill"></div>
+            <div class="s2-tab-btn">Diseño</div>
+            <div class="s2-tab-btn">Física</div>
+            <div class="s2-tab-btn">Lanzar</div>
+          </div>
+        </div>
+
+        <div class="s2-toggle-wrap">
+          <div class="s2-toggle-label">INTERRUPTOR TURBO</div>
+          <div id="s2-toggle-track">
+            <div id="s2-toggle-knob"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="s2-trail" width="1280" height="720"></canvas>
+    <svg id="s2-cursor" viewBox="0 0 36 36" fill="none">
+      <path d="M5 3L30 15.5L18.5 19.2L14 31L5 3Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 34.53;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    // Marcas @SYNC en orden cronologico para sync_beats_from_whisper.js
+    const tCrit   = /* @SYNC: "amortiguamiento uno" */ 15.18;
+    const tUi     = /* @SYNC: "baja a" */ 19.60;
+    const tTabs   = /* @SYNC: "toca" */ 25.40;
+    const tToggle = /* @SYNC: "interruptor" */ 28.00;
+
+    function stepR(tau, { w = 24, z = 0.85 } = {}) {
+      if (tau <= 0) return 0;
+      if (z >= 1) {
+        const x = w * tau;
+        return 1 - Math.exp(-x) * (1 + x);
+      }
+      const wd = w * Math.sqrt(1 - z * z);
+      return 1 - Math.exp(-z * w * tau) * (Math.cos(wd * tau) + (z * w / wd) * Math.sin(wd * tau));
+    }
+
+    class SpringTrack {
+      constructor(v0) { this.v0 = v0; this.cur = v0; this.ev = []; }
+      to(t, v, sp) {
+        if (v !== this.cur) { this.ev.push([t, v - this.cur, sp]); this.cur = v; }
+        return this;
+      }
+      at(t) {
+        let v = this.v0;
+        for (const [ti, d, sp] of this.ev) v += d * stepR(t - ti, sp);
+        return v;
+      }
+    }
+
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+    // Precomputar curvas SVG estáticas de referencia
+    function buildCurvePath(z) {
+      let d = "M 0 56";
+      for (let i = 1; i <= 60; i++) {
+        const frac = i / 60;
+        const tau = frac * 1.4;
+        const val = stepR(tau, { w: 14, z });
+        const x = (frac * 200).toFixed(1);
+        const y = (56 - val * 40).toFixed(1);
+        d += ` L ${x} ${y}`;
+      }
+      return d;
+    }
+    q("#s2-path-crit").setAttribute("d", buildCurvePath(1.0));
+    q("#s2-path-ui").setAttribute("d", buildCurvePath(0.68));
+
+    // Tracks de los pucks (se disparan en t=0.5s, vuelven y se disparan de nuevo al narrarlos)
+    const puckCritX = new SpringTrack(0)
+      .to(0.50, 346, { w: 14, z: 1.0 })
+      .to(tCrit - 1.1, 0, { w: 18, z: 1.0 })
+      .to(tCrit, 346, { w: 14, z: 1.0 });
+
+    const puckUiX = new SpringTrack(0)
+      .to(0.50, 346, { w: 14, z: 0.68 })
+      .to(tUi - 1.1, 0, { w: 18, z: 1.0 })
+      .to(tUi, 346, { w: 14, z: 0.68 });
+
+    // Edge-Split para las 3 pestañas (ancho interior 620px -> 3 columnas de ~206px)
+    // Al ir a la derecha: rightEdge w=34 (rápido), leftEdge w=19 (lento) -> estiramiento!
+    // Al volver a la izquierda: leftEdge w=34, rightEdge w=19 -> estiramiento inverso!
+    const tTabClick1 = tTabs + 0.45;
+    const tTabClick2 = tTabs + 1.30;
+    const tTabClick3 = tToggle + 2.15;
+
+    const tabL = new SpringTrack(8)
+      .to(tTabClick1, 216, { w: 16, z: 0.88 })
+      .to(tTabClick2, 424, { w: 16, z: 0.88 })
+      .to(tTabClick3, 8,   { w: 32, z: 0.88 });
+    const tabR = new SpringTrack(212)
+      .to(tTabClick1, 420, { w: 34, z: 0.88 })
+      .to(tTabClick2, 628, { w: 34, z: 0.88 })
+      .to(tTabClick3, 212, { w: 16, z: 0.88 });
+
+    // Edge-Split para el Toggle Switch (240px)
+    const tTogClick1 = tToggle + 0.35;
+    const tTogClick2 = tToggle + 3.20;
+    const togL = new SpringTrack(8)
+      .to(tTogClick1, 160, { w: 16, z: 0.88 })
+      .to(tTogClick2, 8,   { w: 34, z: 0.88 });
+    const togR = new SpringTrack(76)
+      .to(tTogClick1, 228, { w: 36, z: 0.88 })
+      .to(tTogClick2, 76,  { w: 16, z: 0.88 });
+    const togOn = new SpringTrack(0)
+      .to(tTogClick1, 1, { w: 18, z: 1 })
+      .to(tTogClick2, 0, { w: 18, z: 1 });
+
+    // Cursor físico operando pestañas e interruptor
+    const curX = new SpringTrack(1120)
+      .to(0.4, 960, { w: 8, z: 1 })
+      .to(tTabs - 0.5, 385, { w: 14, z: 0.96 })
+      .to(tTabClick2 - 0.5, 595, { w: 14, z: 0.96 })
+      .to(tToggle - 0.4, 985, { w: 13, z: 0.96 })
+      .to(tTabClick3 - 0.5, 180, { w: 13, z: 0.96 })
+      .to(tTogClick2 - 0.4, 985, { w: 13, z: 0.96 });
+
+    const curY = new SpringTrack(120)
+      .to(0.4, 240, { w: 8, z: 1 })
+      .to(tTabs - 0.5, 570, { w: 14, z: 0.96 })
+      .to(tTabClick2 - 0.5, 570, { w: 14, z: 0.96 })
+      .to(tToggle - 0.4, 595, { w: 13, z: 0.96 })
+      .to(tTabClick3 - 0.5, 570, { w: 13, z: 0.96 })
+      .to(tTogClick2 - 0.4, 595, { w: 13, z: 0.96 });
+
+    const puckCrit = q("#s2-puck-crit");
+    const puckUi = q("#s2-puck-ui");
+    const dotCrit = q("#s2-dot-crit");
+    const dotUi = q("#s2-dot-ui");
+    const tabPill = q("#s2-tab-pill");
+    const togTrack = q("#s2-toggle-track");
+    const togKnob = q("#s2-toggle-knob");
+    const edgeReadout = q("#s2-edge-readout");
+    const telEl = q("#s2-tel");
+    const cursorEl = q("#s2-cursor");
+    const trailCanvas = q("#s2-trail");
+    const ctx = trailCanvas.getContext("2d");
+
+    function renderAt(t) {
+      telEl.textContent = `t = ${t.toFixed(2)}s · 100% seek-safe`;
+
+      // Pucks de resortes
+      const xc = puckCritX.at(t);
+      const xu = puckUiX.at(t);
+      puckCrit.style.transform = `translateX(${xc.toFixed(1)}px)`;
+      puckUi.style.transform = `translateX(${xu.toFixed(1)}px)`;
+
+      // Puntos animados sobre las curvas SVG
+      const tauC = t >= tCrit ? t - tCrit : Math.max(0, t - 0.50);
+      const tauU = t >= tUi ? t - tUi : Math.max(0, t - 0.50);
+      const fc = clamp(tauC / 1.4, 0, 1);
+      const fu = clamp(tauU / 1.4, 0, 1);
+      dotCrit.setAttribute("cx", (fc * 200).toFixed(1));
+      dotCrit.setAttribute("cy", (56 - stepR(tauC, { w: 14, z: 1.0 }) * 40).toFixed(1));
+      dotUi.setAttribute("cx", (fu * 200).toFixed(1));
+      dotUi.setAttribute("cy", (56 - stepR(tauU, { w: 14, z: 0.68 }) * 40).toFixed(1));
+
+      // Edge-split tabs
+      const tlL = tabL.at(t);
+      const tlR = tabR.at(t);
+      const tabW = Math.max(40, tlR - tlL);
+      tabPill.style.left = `${tlL.toFixed(1)}px`;
+      tabPill.style.width = `${tabW.toFixed(1)}px`;
+
+      // Edge-split toggle
+      const tgL = togL.at(t);
+      const tgR = togR.at(t);
+      const tgW = Math.max(40, tgR - tgL);
+      togKnob.style.left = `${tgL.toFixed(1)}px`;
+      togKnob.style.width = `${tgW.toFixed(1)}px`;
+      const onMix = clamp(togOn.at(t), 0, 1);
+      const rCol = Math.round(30 + (16 - 30) * onMix);
+      const gCol = Math.round(41 + (185 - 41) * onMix);
+      const bCol = Math.round(59 + (129 - 59) * onMix);
+      togTrack.style.background = `rgb(${rCol}, ${gCol}, ${bCol})`;
+
+      edgeReadout.textContent = `ancho cápsula: ${Math.round(tabW)}px · perilla: ${Math.round(tgW)}px`;
+
+      // Cursor físico + estela
+      const x = curX.at(t);
+      const y = curY.at(t);
+      const vx = (x - curX.at(t - 0.01)) / 0.01;
+      const lean = clamp(-vx * 0.0045, -14, 14);
+      const clicks = [tTabClick1, tTabClick2, tTogClick1, tTabClick3, tTogClick2];
+      let press = 0;
+      for (const tc of clicks) press += 0.17 * Math.exp(-Math.pow((t - tc) / 0.045, 2));
+      const pressScale = 1 - Math.min(0.22, press);
+      cursorEl.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${lean.toFixed(2)}deg) scale(${pressScale.toFixed(3)})`;
+
+      ctx.clearRect(0, 0, 1280, 720);
+      for (let k = 18; k >= 1; k--) {
+        const tk = t - k * 0.009;
+        if (tk < 0) continue;
+        const px = curX.at(tk) + 6;
+        const py = curY.at(tk) + 6;
+        const alpha = (1 - k / 19) * 0.38;
+        const rad = (1 - k / 19) * 7 + 1.5;
+        ctx.beginPath();
+        ctx.arc(px, py, rad, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(129, 140, 248, ${alpha.toFixed(3)})`;
+        ctx.fill();
+      }
+    }
+
+    const driver = { t: 0 };
+    renderAt(0);
+    tl.to(driver, { t: dur, duration: dur, ease: "none", onUpdate: () => renderAt(driver.t) }, 0);
+    window.__timelines["scene_02_springs_edge"] = tl;
+  </script>
+</template>

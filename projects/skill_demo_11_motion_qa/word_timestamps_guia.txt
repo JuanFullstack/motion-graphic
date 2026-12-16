@@ -1,0 +1,23 @@
+=== scene_01_fix_amateur (dur=27.72s) ===
+  [  0.00s ->   2.66s] Corrección en vivo de fallos visuales a mater.
+  [  3.26s ->   8.62s] Esta habilidad es ideal para revisar cada escena antes de exportar y eliminar errores
+  [  8.62s ->   9.98s] que delata en un video a mater.
+  [ 10.72s ->  15.32s] Mira esta tarjeta flotando de ininuta en medio de un mar vacío con letra elegible.
+  [ 16.08s ->  21.40s] Al activar el control de calidad, el bloque se expande hasta llenar 82% del lienzo.
+  [ 21.78s ->  26.46s] La tipografía sube a un tamaño cómodo y el contraste supera el estándar profesional
+  [ 26.46s ->  27.28s] al instante.
+
+=== scene_02_loop_check (dur=25.04s) ===
+  [  0.00s ->   2.94s] Verificación exacta de bucles sin saltos.
+  [  3.30s ->   6.60s] Cuando diseñamos fondos animados o tarjetas en ciclo continuo,
+  [  6.94s ->  11.26s] un desfase mínimo entre el último cuadro y el primero produce un tirón molesto.
+  [ 11.80s ->  16.54s] Por eso, la herramienta de verificación de bucles compara el cuadro inicial contra el cuadro final
+  [ 16.54s ->  17.80s] pixel por pixel.
+  [ 18.22s ->  21.76s] Observa cómo el medidor de diferencia baja a cero absoluto,
+  [ 22.10s ->  24.62s] confirmando un ciclo infinito e imperceptible.
+
+=== scene_03_alpha_export (dur=23.56s) ===
+  [  0.00s ->   3.18s] Exportación limpia con canal alfa transparente.
+  [  3.68s ->   9.00s] Finalmente, muchas veces necesitamos superponer un título o alerta sobre otro vídeo editado.
+  [  9.46s ->  16.26s] Al activar el modo transparente, el fondo oscuro desaparece revelando la cuadrícula agedresada real del canal alfa.
+  [ 16.78s ->  23.06s] Así exportamos capas nitidas sin borde sucios listas para colocar encima de cualquier grabación.

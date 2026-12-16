@@ -1,0 +1,14 @@
+<!-- SCENE:scene_01_one_shape -->
+### Una sola forma que nunca corta
+
+Esta habilidad es ideal para demos de software y lanzamientos sin cortes duros. Cuando un video salta entre tarjetas sueltas, el ojo pierde el hilo. Por eso, mirá cómo este botón muta sin desaparecer. Al presionar el cursor, la misma caja crece hacia una barra de comandos mientras el texto hace un intercambio con desenfoque. Luego, otro clic despliega el panel de métricas, igual que una hoja que se abre sin cortarse.
+
+<!-- SCENE:scene_02_springs_edge -->
+### Resortes cerrados y estiramiento elástico
+
+Para mover cada pieza sin romper el retroceso cuadro por cuadro, usamos resortes matemáticos cerrados. Mirá las dos tarjetas arriba. La superior frena en seco con amortiguamiento uno, ideal para paneles serios. La inferior baja a cero coma setenta y ocho y suma un rebote elegante. Abajo, cuando el cursor toca las pestañas y el interruptor, el borde delantero corre más rápido que el trasero y estira la cápsula en pleno vuelo.
+
+<!-- SCENE:scene_03_cursor_odometer -->
+### Cursor físico, estela y odómetro sin saltos
+
+Finalmente, aquí el cursor provoca cada acción en la consola. Al acelerar hacia el control deslizante, se inclina con la velocidad y deja una estela exacta en pantalla. Cuando presiona y arrastra hacia la derecha, los dígitos del odómetro giran columna por columna con recorte vertical de ce ese ese, sin temblores horizontales. Al hacer clic en publicar, el botón muta a confirmación activa y la escena descansa en calma.

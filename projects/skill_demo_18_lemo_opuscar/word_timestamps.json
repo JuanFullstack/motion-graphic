@@ -1,0 +1,1856 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_style_morph",
+      "startSec": 0.15,
+      "sceneDurationSec": 29.53,
+      "audioDurationSec": 29.08,
+      "phrases": [
+        {
+          "start": 0.11,
+          "end": 6.13,
+          "text": "Una misma escena mutando entre estilos cinematográficos, esta habilidad es ideal para definir",
+          "words": [
+            {
+              "word": "Una",
+              "start": 0.11,
+              "end": 0.59
+            },
+            {
+              "word": "misma",
+              "start": 0.59,
+              "end": 0.99
+            },
+            {
+              "word": "escena",
+              "start": 0.99,
+              "end": 1.47
+            },
+            {
+              "word": "mutando",
+              "start": 1.47,
+              "end": 1.97
+            },
+            {
+              "word": "entre",
+              "start": 1.97,
+              "end": 2.27
+            },
+            {
+              "word": "estilos",
+              "start": 2.27,
+              "end": 2.65
+            },
+            {
+              "word": "cinematográficos,",
+              "start": 2.65,
+              "end": 3.65
+            },
+            {
+              "word": "esta",
+              "start": 3.97,
+              "end": 4.33
+            },
+            {
+              "word": "habilidad",
+              "start": 4.33,
+              "end": 4.75
+            },
+            {
+              "word": "es",
+              "start": 4.75,
+              "end": 5.07
+            },
+            {
+              "word": "ideal",
+              "start": 5.07,
+              "end": 5.39
+            },
+            {
+              "word": "para",
+              "start": 5.39,
+              "end": 5.69
+            },
+            {
+              "word": "definir",
+              "start": 5.69,
+              "end": 6.13
+            }
+          ]
+        },
+        {
+          "start": 6.13,
+          "end": 11.23,
+          "text": "una dirección de arte memorable sin inventar paletas desde cero. En lugar de cambiar el",
+          "words": [
+            {
+              "word": "una",
+              "start": 6.13,
+              "end": 6.33
+            },
+            {
+              "word": "dirección",
+              "start": 6.33,
+              "end": 6.73
+            },
+            {
+              "word": "de",
+              "start": 6.73,
+              "end": 6.93
+            },
+            {
+              "word": "arte",
+              "start": 6.93,
+              "end": 7.17
+            },
+            {
+              "word": "memorable",
+              "start": 7.17,
+              "end": 7.65
+            },
+            {
+              "word": "sin",
+              "start": 7.65,
+              "end": 8.11
+            },
+            {
+              "word": "inventar",
+              "start": 8.11,
+              "end": 8.69
+            },
+            {
+              "word": "paletas",
+              "start": 8.69,
+              "end": 9.05
+            },
+            {
+              "word": "desde",
+              "start": 9.05,
+              "end": 9.33
+            },
+            {
+              "word": "cero.",
+              "start": 9.33,
+              "end": 9.67
+            },
+            {
+              "word": "En",
+              "start": 10.19,
+              "end": 10.31
+            },
+            {
+              "word": "lugar",
+              "start": 10.31,
+              "end": 10.51
+            },
+            {
+              "word": "de",
+              "start": 10.51,
+              "end": 10.73
+            },
+            {
+              "word": "cambiar",
+              "start": 10.73,
+              "end": 11.01
+            },
+            {
+              "word": "el",
+              "start": 11.01,
+              "end": 11.23
+            }
+          ]
+        },
+        {
+          "start": 11.23,
+          "end": 16.73,
+          "text": "contenido, aplicamos perfiles completos de color, tipografía y contraste. Mirá como",
+          "words": [
+            {
+              "word": "contenido,",
+              "start": 11.23,
+              "end": 11.65
+            },
+            {
+              "word": "aplicamos",
+              "start": 12.01,
+              "end": 12.41
+            },
+            {
+              "word": "perfiles",
+              "start": 12.41,
+              "end": 12.89
+            },
+            {
+              "word": "completos",
+              "start": 12.89,
+              "end": 13.59
+            },
+            {
+              "word": "de",
+              "start": 13.59,
+              "end": 13.69
+            },
+            {
+              "word": "color,",
+              "start": 13.69,
+              "end": 13.99
+            },
+            {
+              "word": "tipografía",
+              "start": 14.29,
+              "end": 14.85
+            },
+            {
+              "word": "y",
+              "start": 14.85,
+              "end": 15.15
+            },
+            {
+              "word": "contraste.",
+              "start": 15.15,
+              "end": 15.71
+            },
+            {
+              "word": "Mirá",
+              "start": 16.15,
+              "end": 16.47
+            },
+            {
+              "word": "como",
+              "start": 16.47,
+              "end": 16.73
+            }
+          ]
+        },
+        {
+          "start": 16.73,
+          "end": 22.35,
+          "text": "este mismo panel de lanzamiento se transforma en vivo. Arranca en editorial suizo, salta a",
+          "words": [
+            {
+              "word": "este",
+              "start": 16.73,
+              "end": 17.05
+            },
+            {
+              "word": "mismo",
+              "start": 17.05,
+              "end": 17.47
+            },
+            {
+              "word": "panel",
+              "start": 17.47,
+              "end": 17.71
+            },
+            {
+              "word": "de",
+              "start": 17.71,
+              "end": 17.95
+            },
+            {
+              "word": "lanzamiento",
+              "start": 17.95,
+              "end": 18.41
+            },
+            {
+              "word": "se",
+              "start": 18.41,
+              "end": 18.69
+            },
+            {
+              "word": "transforma",
+              "start": 18.69,
+              "end": 19.29
+            },
+            {
+              "word": "en",
+              "start": 19.29,
+              "end": 19.41
+            },
+            {
+              "word": "vivo.",
+              "start": 19.41,
+              "end": 19.65
+            },
+            {
+              "word": "Arranca",
+              "start": 20.11,
+              "end": 20.51
+            },
+            {
+              "word": "en",
+              "start": 20.51,
+              "end": 20.67
+            },
+            {
+              "word": "editorial",
+              "start": 20.67,
+              "end": 20.97
+            },
+            {
+              "word": "suizo,",
+              "start": 20.97,
+              "end": 21.57
+            },
+            {
+              "word": "salta",
+              "start": 22.03,
+              "end": 22.23
+            },
+            {
+              "word": "a",
+              "start": 22.23,
+              "end": 22.35
+            }
+          ]
+        },
+        {
+          "start": 22.35,
+          "end": 28.75,
+          "text": "neon futurista, pasa así en negro de alto contraste y cierra en pastel minimalistas sin cortar jamás.",
+          "words": [
+            {
+              "word": "neon",
+              "start": 22.35,
+              "end": 22.65
+            },
+            {
+              "word": "futurista,",
+              "start": 22.65,
+              "end": 23.27
+            },
+            {
+              "word": "pasa",
+              "start": 23.61,
+              "end": 23.81
+            },
+            {
+              "word": "así",
+              "start": 23.81,
+              "end": 24.17
+            },
+            {
+              "word": "en",
+              "start": 24.17,
+              "end": 24.27
+            },
+            {
+              "word": "negro",
+              "start": 24.27,
+              "end": 24.59
+            },
+            {
+              "word": "de",
+              "start": 24.59,
+              "end": 24.79
+            },
+            {
+              "word": "alto",
+              "start": 24.79,
+              "end": 25.05
+            },
+            {
+              "word": "contraste",
+              "start": 25.05,
+              "end": 25.87
+            },
+            {
+              "word": "y",
+              "start": 25.87,
+              "end": 25.99
+            },
+            {
+              "word": "cierra",
+              "start": 25.99,
+              "end": 26.35
+            },
+            {
+              "word": "en",
+              "start": 26.35,
+              "end": 26.49
+            },
+            {
+              "word": "pastel",
+              "start": 26.49,
+              "end": 26.83
+            },
+            {
+              "word": "minimalistas",
+              "start": 26.83,
+              "end": 27.59
+            },
+            {
+              "word": "sin",
+              "start": 27.59,
+              "end": 27.81
+            },
+            {
+              "word": "cortar",
+              "start": 27.81,
+              "end": 28.17
+            },
+            {
+              "word": "jamás.",
+              "start": 28.17,
+              "end": 28.75
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Una",
+          "start": 0.11,
+          "end": 0.59
+        },
+        {
+          "word": "misma",
+          "start": 0.59,
+          "end": 0.99
+        },
+        {
+          "word": "escena",
+          "start": 0.99,
+          "end": 1.47
+        },
+        {
+          "word": "mutando",
+          "start": 1.47,
+          "end": 1.97
+        },
+        {
+          "word": "entre",
+          "start": 1.97,
+          "end": 2.27
+        },
+        {
+          "word": "estilos",
+          "start": 2.27,
+          "end": 2.65
+        },
+        {
+          "word": "cinematográficos,",
+          "start": 2.65,
+          "end": 3.65
+        },
+        {
+          "word": "esta",
+          "start": 3.97,
+          "end": 4.33
+        },
+        {
+          "word": "habilidad",
+          "start": 4.33,
+          "end": 4.75
+        },
+        {
+          "word": "es",
+          "start": 4.75,
+          "end": 5.07
+        },
+        {
+          "word": "ideal",
+          "start": 5.07,
+          "end": 5.39
+        },
+        {
+          "word": "para",
+          "start": 5.39,
+          "end": 5.69
+        },
+        {
+          "word": "definir",
+          "start": 5.69,
+          "end": 6.13
+        },
+        {
+          "word": "una",
+          "start": 6.13,
+          "end": 6.33
+        },
+        {
+          "word": "dirección",
+          "start": 6.33,
+          "end": 6.73
+        },
+        {
+          "word": "de",
+          "start": 6.73,
+          "end": 6.93
+        },
+        {
+          "word": "arte",
+          "start": 6.93,
+          "end": 7.17
+        },
+        {
+          "word": "memorable",
+          "start": 7.17,
+          "end": 7.65
+        },
+        {
+          "word": "sin",
+          "start": 7.65,
+          "end": 8.11
+        },
+        {
+          "word": "inventar",
+          "start": 8.11,
+          "end": 8.69
+        },
+        {
+          "word": "paletas",
+          "start": 8.69,
+          "end": 9.05
+        },
+        {
+          "word": "desde",
+          "start": 9.05,
+          "end": 9.33
+        },
+        {
+          "word": "cero.",
+          "start": 9.33,
+          "end": 9.67
+        },
+        {
+          "word": "En",
+          "start": 10.19,
+          "end": 10.31
+        },
+        {
+          "word": "lugar",
+          "start": 10.31,
+          "end": 10.51
+        },
+        {
+          "word": "de",
+          "start": 10.51,
+          "end": 10.73
+        },
+        {
+          "word": "cambiar",
+          "start": 10.73,
+          "end": 11.01
+        },
+        {
+          "word": "el",
+          "start": 11.01,
+          "end": 11.23
+        },
+        {
+          "word": "contenido,",
+          "start": 11.23,
+          "end": 11.65
+        },
+        {
+          "word": "aplicamos",
+          "start": 12.01,
+          "end": 12.41
+        },
+        {
+          "word": "perfiles",
+          "start": 12.41,
+          "end": 12.89
+        },
+        {
+          "word": "completos",
+          "start": 12.89,
+          "end": 13.59
+        },
+        {
+          "word": "de",
+          "start": 13.59,
+          "end": 13.69
+        },
+        {
+          "word": "color,",
+          "start": 13.69,
+          "end": 13.99
+        },
+        {
+          "word": "tipografía",
+          "start": 14.29,
+          "end": 14.85
+        },
+        {
+          "word": "y",
+          "start": 14.85,
+          "end": 15.15
+        },
+        {
+          "word": "contraste.",
+          "start": 15.15,
+          "end": 15.71
+        },
+        {
+          "word": "Mirá",
+          "start": 16.15,
+          "end": 16.47
+        },
+        {
+          "word": "como",
+          "start": 16.47,
+          "end": 16.73
+        },
+        {
+          "word": "este",
+          "start": 16.73,
+          "end": 17.05
+        },
+        {
+          "word": "mismo",
+          "start": 17.05,
+          "end": 17.47
+        },
+        {
+          "word": "panel",
+          "start": 17.47,
+          "end": 17.71
+        },
+        {
+          "word": "de",
+          "start": 17.71,
+          "end": 17.95
+        },
+        {
+          "word": "lanzamiento",
+          "start": 17.95,
+          "end": 18.41
+        },
+        {
+          "word": "se",
+          "start": 18.41,
+          "end": 18.69
+        },
+        {
+          "word": "transforma",
+          "start": 18.69,
+          "end": 19.29
+        },
+        {
+          "word": "en",
+          "start": 19.29,
+          "end": 19.41
+        },
+        {
+          "word": "vivo.",
+          "start": 19.41,
+          "end": 19.65
+        },
+        {
+          "word": "Arranca",
+          "start": 20.11,
+          "end": 20.51
+        },
+        {
+          "word": "en",
+          "start": 20.51,
+          "end": 20.67
+        },
+        {
+          "word": "editorial",
+          "start": 20.67,
+          "end": 20.97
+        },
+        {
+          "word": "suizo,",
+          "start": 20.97,
+          "end": 21.57
+        },
+        {
+          "word": "salta",
+          "start": 22.03,
+          "end": 22.23
+        },
+        {
+          "word": "a",
+          "start": 22.23,
+          "end": 22.35
+        },
+        {
+          "word": "neon",
+          "start": 22.35,
+          "end": 22.65
+        },
+        {
+          "word": "futurista,",
+          "start": 22.65,
+          "end": 23.27
+        },
+        {
+          "word": "pasa",
+          "start": 23.61,
+          "end": 23.81
+        },
+        {
+          "word": "así",
+          "start": 23.81,
+          "end": 24.17
+        },
+        {
+          "word": "en",
+          "start": 24.17,
+          "end": 24.27
+        },
+        {
+          "word": "negro",
+          "start": 24.27,
+          "end": 24.59
+        },
+        {
+          "word": "de",
+          "start": 24.59,
+          "end": 24.79
+        },
+        {
+          "word": "alto",
+          "start": 24.79,
+          "end": 25.05
+        },
+        {
+          "word": "contraste",
+          "start": 25.05,
+          "end": 25.87
+        },
+        {
+          "word": "y",
+          "start": 25.87,
+          "end": 25.99
+        },
+        {
+          "word": "cierra",
+          "start": 25.99,
+          "end": 26.35
+        },
+        {
+          "word": "en",
+          "start": 26.35,
+          "end": 26.49
+        },
+        {
+          "word": "pastel",
+          "start": 26.49,
+          "end": 26.83
+        },
+        {
+          "word": "minimalistas",
+          "start": 26.83,
+          "end": 27.59
+        },
+        {
+          "word": "sin",
+          "start": 27.59,
+          "end": 27.81
+        },
+        {
+          "word": "cortar",
+          "start": 27.81,
+          "end": 28.17
+        },
+        {
+          "word": "jamás.",
+          "start": 28.17,
+          "end": 28.75
+        }
+      ]
+    },
+    {
+      "id": "scene_02_palette_type",
+      "startSec": 29.68,
+      "sceneDurationSec": 19.65,
+      "audioDurationSec": 19.2,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 6.56,
+          "text": "Fichas de color y jerarquía tipográfica coherentes, cada uno de los 99 estilos trae sus reglas",
+          "words": [
+            {
+              "word": "Fichas",
+              "start": 0.0,
+              "end": 0.64
+            },
+            {
+              "word": "de",
+              "start": 0.64,
+              "end": 0.74
+            },
+            {
+              "word": "color",
+              "start": 0.74,
+              "end": 1.0
+            },
+            {
+              "word": "y",
+              "start": 1.0,
+              "end": 1.34
+            },
+            {
+              "word": "jerarquía",
+              "start": 1.34,
+              "end": 1.84
+            },
+            {
+              "word": "tipográfica",
+              "start": 1.84,
+              "end": 2.58
+            },
+            {
+              "word": "coherentes,",
+              "start": 2.58,
+              "end": 3.3
+            },
+            {
+              "word": "cada",
+              "start": 3.62,
+              "end": 3.9
+            },
+            {
+              "word": "uno",
+              "start": 3.9,
+              "end": 4.18
+            },
+            {
+              "word": "de",
+              "start": 4.18,
+              "end": 4.3
+            },
+            {
+              "word": "los",
+              "start": 4.3,
+              "end": 4.44
+            },
+            {
+              "word": "99",
+              "start": 4.44,
+              "end": 4.86
+            },
+            {
+              "word": "estilos",
+              "start": 4.86,
+              "end": 5.56
+            },
+            {
+              "word": "trae",
+              "start": 5.56,
+              "end": 6.0
+            },
+            {
+              "word": "sus",
+              "start": 6.0,
+              "end": 6.2
+            },
+            {
+              "word": "reglas",
+              "start": 6.2,
+              "end": 6.56
+            }
+          ]
+        },
+        {
+          "start": 6.56,
+          "end": 12.98,
+          "text": "exactas de fondo, asento y lectura cómoda. Observa abajo cómo cambian las 5 muestras de color",
+          "words": [
+            {
+              "word": "exactas",
+              "start": 6.56,
+              "end": 7.18
+            },
+            {
+              "word": "de",
+              "start": 7.18,
+              "end": 7.26
+            },
+            {
+              "word": "fondo,",
+              "start": 7.26,
+              "end": 7.6
+            },
+            {
+              "word": "asento",
+              "start": 7.94,
+              "end": 8.28
+            },
+            {
+              "word": "y",
+              "start": 8.28,
+              "end": 8.62
+            },
+            {
+              "word": "lectura",
+              "start": 8.62,
+              "end": 9.04
+            },
+            {
+              "word": "cómoda.",
+              "start": 9.04,
+              "end": 9.7
+            },
+            {
+              "word": "Observa",
+              "start": 10.14,
+              "end": 10.56
+            },
+            {
+              "word": "abajo",
+              "start": 10.56,
+              "end": 10.9
+            },
+            {
+              "word": "cómo",
+              "start": 10.9,
+              "end": 11.3
+            },
+            {
+              "word": "cambian",
+              "start": 11.3,
+              "end": 11.7
+            },
+            {
+              "word": "las",
+              "start": 11.7,
+              "end": 11.84
+            },
+            {
+              "word": "5",
+              "start": 11.84,
+              "end": 12.1
+            },
+            {
+              "word": "muestras",
+              "start": 12.1,
+              "end": 12.58
+            },
+            {
+              "word": "de",
+              "start": 12.58,
+              "end": 12.72
+            },
+            {
+              "word": "color",
+              "start": 12.72,
+              "end": 12.98
+            }
+          ]
+        },
+        {
+          "start": 12.98,
+          "end": 18.74,
+          "text": "y el peso del titular al mismo tiempo, manteniendo siempre un contraste mítido para cualquier pantalla.",
+          "words": [
+            {
+              "word": "y",
+              "start": 12.98,
+              "end": 13.28
+            },
+            {
+              "word": "el",
+              "start": 13.28,
+              "end": 13.42
+            },
+            {
+              "word": "peso",
+              "start": 13.42,
+              "end": 13.66
+            },
+            {
+              "word": "del",
+              "start": 13.66,
+              "end": 13.86
+            },
+            {
+              "word": "titular",
+              "start": 13.86,
+              "end": 14.18
+            },
+            {
+              "word": "al",
+              "start": 14.18,
+              "end": 14.52
+            },
+            {
+              "word": "mismo",
+              "start": 14.52,
+              "end": 14.86
+            },
+            {
+              "word": "tiempo,",
+              "start": 14.86,
+              "end": 15.32
+            },
+            {
+              "word": "manteniendo",
+              "start": 15.66,
+              "end": 16.12
+            },
+            {
+              "word": "siempre",
+              "start": 16.12,
+              "end": 16.52
+            },
+            {
+              "word": "un",
+              "start": 16.52,
+              "end": 16.68
+            },
+            {
+              "word": "contraste",
+              "start": 16.68,
+              "end": 17.18
+            },
+            {
+              "word": "mítido",
+              "start": 17.18,
+              "end": 17.62
+            },
+            {
+              "word": "para",
+              "start": 17.62,
+              "end": 17.84
+            },
+            {
+              "word": "cualquier",
+              "start": 17.84,
+              "end": 18.28
+            },
+            {
+              "word": "pantalla.",
+              "start": 18.28,
+              "end": 18.74
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Fichas",
+          "start": 0.0,
+          "end": 0.64
+        },
+        {
+          "word": "de",
+          "start": 0.64,
+          "end": 0.74
+        },
+        {
+          "word": "color",
+          "start": 0.74,
+          "end": 1.0
+        },
+        {
+          "word": "y",
+          "start": 1.0,
+          "end": 1.34
+        },
+        {
+          "word": "jerarquía",
+          "start": 1.34,
+          "end": 1.84
+        },
+        {
+          "word": "tipográfica",
+          "start": 1.84,
+          "end": 2.58
+        },
+        {
+          "word": "coherentes,",
+          "start": 2.58,
+          "end": 3.3
+        },
+        {
+          "word": "cada",
+          "start": 3.62,
+          "end": 3.9
+        },
+        {
+          "word": "uno",
+          "start": 3.9,
+          "end": 4.18
+        },
+        {
+          "word": "de",
+          "start": 4.18,
+          "end": 4.3
+        },
+        {
+          "word": "los",
+          "start": 4.3,
+          "end": 4.44
+        },
+        {
+          "word": "99",
+          "start": 4.44,
+          "end": 4.86
+        },
+        {
+          "word": "estilos",
+          "start": 4.86,
+          "end": 5.56
+        },
+        {
+          "word": "trae",
+          "start": 5.56,
+          "end": 6.0
+        },
+        {
+          "word": "sus",
+          "start": 6.0,
+          "end": 6.2
+        },
+        {
+          "word": "reglas",
+          "start": 6.2,
+          "end": 6.56
+        },
+        {
+          "word": "exactas",
+          "start": 6.56,
+          "end": 7.18
+        },
+        {
+          "word": "de",
+          "start": 7.18,
+          "end": 7.26
+        },
+        {
+          "word": "fondo,",
+          "start": 7.26,
+          "end": 7.6
+        },
+        {
+          "word": "asento",
+          "start": 7.94,
+          "end": 8.28
+        },
+        {
+          "word": "y",
+          "start": 8.28,
+          "end": 8.62
+        },
+        {
+          "word": "lectura",
+          "start": 8.62,
+          "end": 9.04
+        },
+        {
+          "word": "cómoda.",
+          "start": 9.04,
+          "end": 9.7
+        },
+        {
+          "word": "Observa",
+          "start": 10.14,
+          "end": 10.56
+        },
+        {
+          "word": "abajo",
+          "start": 10.56,
+          "end": 10.9
+        },
+        {
+          "word": "cómo",
+          "start": 10.9,
+          "end": 11.3
+        },
+        {
+          "word": "cambian",
+          "start": 11.3,
+          "end": 11.7
+        },
+        {
+          "word": "las",
+          "start": 11.7,
+          "end": 11.84
+        },
+        {
+          "word": "5",
+          "start": 11.84,
+          "end": 12.1
+        },
+        {
+          "word": "muestras",
+          "start": 12.1,
+          "end": 12.58
+        },
+        {
+          "word": "de",
+          "start": 12.58,
+          "end": 12.72
+        },
+        {
+          "word": "color",
+          "start": 12.72,
+          "end": 12.98
+        },
+        {
+          "word": "y",
+          "start": 12.98,
+          "end": 13.28
+        },
+        {
+          "word": "el",
+          "start": 13.28,
+          "end": 13.42
+        },
+        {
+          "word": "peso",
+          "start": 13.42,
+          "end": 13.66
+        },
+        {
+          "word": "del",
+          "start": 13.66,
+          "end": 13.86
+        },
+        {
+          "word": "titular",
+          "start": 13.86,
+          "end": 14.18
+        },
+        {
+          "word": "al",
+          "start": 14.18,
+          "end": 14.52
+        },
+        {
+          "word": "mismo",
+          "start": 14.52,
+          "end": 14.86
+        },
+        {
+          "word": "tiempo,",
+          "start": 14.86,
+          "end": 15.32
+        },
+        {
+          "word": "manteniendo",
+          "start": 15.66,
+          "end": 16.12
+        },
+        {
+          "word": "siempre",
+          "start": 16.12,
+          "end": 16.52
+        },
+        {
+          "word": "un",
+          "start": 16.52,
+          "end": 16.68
+        },
+        {
+          "word": "contraste",
+          "start": 16.68,
+          "end": 17.18
+        },
+        {
+          "word": "mítido",
+          "start": 17.18,
+          "end": 17.62
+        },
+        {
+          "word": "para",
+          "start": 17.62,
+          "end": 17.84
+        },
+        {
+          "word": "cualquier",
+          "start": 17.84,
+          "end": 18.28
+        },
+        {
+          "word": "pantalla.",
+          "start": 18.28,
+          "end": 18.74
+        }
+      ]
+    },
+    {
+      "id": "scene_03_gallery_99",
+      "startSec": 49.33,
+      "sceneDurationSec": 23.05,
+      "audioDurationSec": 22.6,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.02,
+          "text": "Catálogo listo para cualquier marca o género.",
+          "words": [
+            {
+              "word": "Catálogo",
+              "start": 0.0,
+              "end": 0.94
+            },
+            {
+              "word": "listo",
+              "start": 0.94,
+              "end": 1.46
+            },
+            {
+              "word": "para",
+              "start": 1.46,
+              "end": 1.62
+            },
+            {
+              "word": "cualquier",
+              "start": 1.62,
+              "end": 2.02
+            },
+            {
+              "word": "marca",
+              "start": 2.02,
+              "end": 2.44
+            },
+            {
+              "word": "o",
+              "start": 2.44,
+              "end": 2.6
+            },
+            {
+              "word": "género.",
+              "start": 2.6,
+              "end": 3.02
+            }
+          ]
+        },
+        {
+          "start": 3.38,
+          "end": 8.7,
+          "text": "Ya sea un documental serio, una clase universitaria o un lanzamiento comercial vibrante,",
+          "words": [
+            {
+              "word": "Ya",
+              "start": 3.38,
+              "end": 3.6
+            },
+            {
+              "word": "sea",
+              "start": 3.6,
+              "end": 3.72
+            },
+            {
+              "word": "un",
+              "start": 3.72,
+              "end": 3.84
+            },
+            {
+              "word": "documental",
+              "start": 3.84,
+              "end": 4.32
+            },
+            {
+              "word": "serio,",
+              "start": 4.32,
+              "end": 4.84
+            },
+            {
+              "word": "una",
+              "start": 5.1,
+              "end": 5.26
+            },
+            {
+              "word": "clase",
+              "start": 5.26,
+              "end": 5.58
+            },
+            {
+              "word": "universitaria",
+              "start": 5.58,
+              "end": 6.48
+            },
+            {
+              "word": "o",
+              "start": 6.48,
+              "end": 6.82
+            },
+            {
+              "word": "un",
+              "start": 6.82,
+              "end": 7.0
+            },
+            {
+              "word": "lanzamiento",
+              "start": 7.0,
+              "end": 7.48
+            },
+            {
+              "word": "comercial",
+              "start": 7.48,
+              "end": 8.04
+            },
+            {
+              "word": "vibrante,",
+              "start": 8.04,
+              "end": 8.7
+            }
+          ]
+        },
+        {
+          "start": 9.08,
+          "end": 12.76,
+          "text": "la galería deslizable permite elegir el perfil exacto en segundos",
+          "words": [
+            {
+              "word": "la",
+              "start": 9.08,
+              "end": 9.16
+            },
+            {
+              "word": "galería",
+              "start": 9.16,
+              "end": 9.52
+            },
+            {
+              "word": "deslizable",
+              "start": 9.52,
+              "end": 10.14
+            },
+            {
+              "word": "permite",
+              "start": 10.14,
+              "end": 10.5
+            },
+            {
+              "word": "elegir",
+              "start": 10.5,
+              "end": 11.0
+            },
+            {
+              "word": "el",
+              "start": 11.0,
+              "end": 11.14
+            },
+            {
+              "word": "perfil",
+              "start": 11.14,
+              "end": 11.58
+            },
+            {
+              "word": "exacto",
+              "start": 11.58,
+              "end": 12.22
+            },
+            {
+              "word": "en",
+              "start": 12.22,
+              "end": 12.3
+            },
+            {
+              "word": "segundos",
+              "start": 12.3,
+              "end": 12.76
+            }
+          ]
+        },
+        {
+          "start": 12.76,
+          "end": 17.44,
+          "text": "y aplicarlo de punta a punta en todo el proyecto con identidad visual unificada,",
+          "words": [
+            {
+              "word": "y",
+              "start": 12.76,
+              "end": 13.18
+            },
+            {
+              "word": "aplicarlo",
+              "start": 13.18,
+              "end": 13.66
+            },
+            {
+              "word": "de",
+              "start": 13.66,
+              "end": 13.8
+            },
+            {
+              "word": "punta",
+              "start": 13.8,
+              "end": 14.26
+            },
+            {
+              "word": "a",
+              "start": 14.26,
+              "end": 14.38
+            },
+            {
+              "word": "punta",
+              "start": 14.38,
+              "end": 14.74
+            },
+            {
+              "word": "en",
+              "start": 14.74,
+              "end": 14.84
+            },
+            {
+              "word": "todo",
+              "start": 14.84,
+              "end": 15.1
+            },
+            {
+              "word": "el",
+              "start": 15.1,
+              "end": 15.32
+            },
+            {
+              "word": "proyecto",
+              "start": 15.32,
+              "end": 15.6
+            },
+            {
+              "word": "con",
+              "start": 15.6,
+              "end": 15.94
+            },
+            {
+              "word": "identidad",
+              "start": 15.94,
+              "end": 16.44
+            },
+            {
+              "word": "visual",
+              "start": 16.44,
+              "end": 16.8
+            },
+            {
+              "word": "unificada,",
+              "start": 16.8,
+              "end": 17.44
+            }
+          ]
+        },
+        {
+          "start": 17.92,
+          "end": 22.26,
+          "text": "logrando piezas memorables con estética profesional desde el primer cuadro.",
+          "words": [
+            {
+              "word": "logrando",
+              "start": 17.92,
+              "end": 18.22
+            },
+            {
+              "word": "piezas",
+              "start": 18.22,
+              "end": 18.7
+            },
+            {
+              "word": "memorables",
+              "start": 18.7,
+              "end": 19.44
+            },
+            {
+              "word": "con",
+              "start": 19.44,
+              "end": 19.68
+            },
+            {
+              "word": "estética",
+              "start": 19.68,
+              "end": 20.14
+            },
+            {
+              "word": "profesional",
+              "start": 20.14,
+              "end": 20.72
+            },
+            {
+              "word": "desde",
+              "start": 20.72,
+              "end": 21.16
+            },
+            {
+              "word": "el",
+              "start": 21.16,
+              "end": 21.4
+            },
+            {
+              "word": "primer",
+              "start": 21.4,
+              "end": 21.74
+            },
+            {
+              "word": "cuadro.",
+              "start": 21.74,
+              "end": 22.26
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Catálogo",
+          "start": 0.0,
+          "end": 0.94
+        },
+        {
+          "word": "listo",
+          "start": 0.94,
+          "end": 1.46
+        },
+        {
+          "word": "para",
+          "start": 1.46,
+          "end": 1.62
+        },
+        {
+          "word": "cualquier",
+          "start": 1.62,
+          "end": 2.02
+        },
+        {
+          "word": "marca",
+          "start": 2.02,
+          "end": 2.44
+        },
+        {
+          "word": "o",
+          "start": 2.44,
+          "end": 2.6
+        },
+        {
+          "word": "género.",
+          "start": 2.6,
+          "end": 3.02
+        },
+        {
+          "word": "Ya",
+          "start": 3.38,
+          "end": 3.6
+        },
+        {
+          "word": "sea",
+          "start": 3.6,
+          "end": 3.72
+        },
+        {
+          "word": "un",
+          "start": 3.72,
+          "end": 3.84
+        },
+        {
+          "word": "documental",
+          "start": 3.84,
+          "end": 4.32
+        },
+        {
+          "word": "serio,",
+          "start": 4.32,
+          "end": 4.84
+        },
+        {
+          "word": "una",
+          "start": 5.1,
+          "end": 5.26
+        },
+        {
+          "word": "clase",
+          "start": 5.26,
+          "end": 5.58
+        },
+        {
+          "word": "universitaria",
+          "start": 5.58,
+          "end": 6.48
+        },
+        {
+          "word": "o",
+          "start": 6.48,
+          "end": 6.82
+        },
+        {
+          "word": "un",
+          "start": 6.82,
+          "end": 7.0
+        },
+        {
+          "word": "lanzamiento",
+          "start": 7.0,
+          "end": 7.48
+        },
+        {
+          "word": "comercial",
+          "start": 7.48,
+          "end": 8.04
+        },
+        {
+          "word": "vibrante,",
+          "start": 8.04,
+          "end": 8.7
+        },
+        {
+          "word": "la",
+          "start": 9.08,
+          "end": 9.16
+        },
+        {
+          "word": "galería",
+          "start": 9.16,
+          "end": 9.52
+        },
+        {
+          "word": "deslizable",
+          "start": 9.52,
+          "end": 10.14
+        },
+        {
+          "word": "permite",
+          "start": 10.14,
+          "end": 10.5
+        },
+        {
+          "word": "elegir",
+          "start": 10.5,
+          "end": 11.0
+        },
+        {
+          "word": "el",
+          "start": 11.0,
+          "end": 11.14
+        },
+        {
+          "word": "perfil",
+          "start": 11.14,
+          "end": 11.58
+        },
+        {
+          "word": "exacto",
+          "start": 11.58,
+          "end": 12.22
+        },
+        {
+          "word": "en",
+          "start": 12.22,
+          "end": 12.3
+        },
+        {
+          "word": "segundos",
+          "start": 12.3,
+          "end": 12.76
+        },
+        {
+          "word": "y",
+          "start": 12.76,
+          "end": 13.18
+        },
+        {
+          "word": "aplicarlo",
+          "start": 13.18,
+          "end": 13.66
+        },
+        {
+          "word": "de",
+          "start": 13.66,
+          "end": 13.8
+        },
+        {
+          "word": "punta",
+          "start": 13.8,
+          "end": 14.26
+        },
+        {
+          "word": "a",
+          "start": 14.26,
+          "end": 14.38
+        },
+        {
+          "word": "punta",
+          "start": 14.38,
+          "end": 14.74
+        },
+        {
+          "word": "en",
+          "start": 14.74,
+          "end": 14.84
+        },
+        {
+          "word": "todo",
+          "start": 14.84,
+          "end": 15.1
+        },
+        {
+          "word": "el",
+          "start": 15.1,
+          "end": 15.32
+        },
+        {
+          "word": "proyecto",
+          "start": 15.32,
+          "end": 15.6
+        },
+        {
+          "word": "con",
+          "start": 15.6,
+          "end": 15.94
+        },
+        {
+          "word": "identidad",
+          "start": 15.94,
+          "end": 16.44
+        },
+        {
+          "word": "visual",
+          "start": 16.44,
+          "end": 16.8
+        },
+        {
+          "word": "unificada,",
+          "start": 16.8,
+          "end": 17.44
+        },
+        {
+          "word": "logrando",
+          "start": 17.92,
+          "end": 18.22
+        },
+        {
+          "word": "piezas",
+          "start": 18.22,
+          "end": 18.7
+        },
+        {
+          "word": "memorables",
+          "start": 18.7,
+          "end": 19.44
+        },
+        {
+          "word": "con",
+          "start": 19.44,
+          "end": 19.68
+        },
+        {
+          "word": "estética",
+          "start": 19.68,
+          "end": 20.14
+        },
+        {
+          "word": "profesional",
+          "start": 20.14,
+          "end": 20.72
+        },
+        {
+          "word": "desde",
+          "start": 20.72,
+          "end": 21.16
+        },
+        {
+          "word": "el",
+          "start": 21.16,
+          "end": 21.4
+        },
+        {
+          "word": "primer",
+          "start": 21.4,
+          "end": 21.74
+        },
+        {
+          "word": "cuadro.",
+          "start": 21.74,
+          "end": 22.26
+        }
+      ]
+    }
+  ]
+}

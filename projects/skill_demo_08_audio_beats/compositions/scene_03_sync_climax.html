@@ -1,0 +1,83 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#060913; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s3-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(52,211,153,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px; z-index:20;
+    }
+    #root #s3-canvas { position:absolute; inset:0; width:1280px; height:720px; }
+    #root #s3-center-lbl {
+      position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); text-align:center; pointer-events:none;
+    }
+    #root #s3-bpm-num { font-family:"Archivo Black",sans-serif; font-size:76px; color:#ffffff; line-height:1; }
+    #root #s3-bpm-tag { font-family:"Space Mono",monospace; font-size:21px; color:#38bdf8; margin-top:8px; }
+  </style>
+  <div id="root" data-composition-id="scene_03_sync_climax" data-width="1280" data-height="720" data-duration="23.49">
+    <div class="s3-top">
+      <span style="color:#6ee7b7;font-weight:700;">VISUALIZADOR AUDIO-REACTIVO COMPLETO</span>
+      <span id="s3-tel" style="color:#fbbf24;">pulso 1 · 24 FPS exactos</span>
+    </div>
+    <canvas id="s3-canvas" width="1280" height="720"></canvas>
+    <div id="s3-center-lbl">
+      <div id="s3-bpm-num">128 BPM</div>
+      <div id="s3-bpm-tag">FFT + BEATGRID EN VIVO</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 23.49;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tRing  = /* @SYNC: "anillo central" */ 11.34;
+    const tFloor = /* @SYNC: "suelo de barras" */ 14.08;
+    const tCount = /* @SYNC: "contador de compases" */ 16.68;
+
+    const canvas = q("#s3-canvas");
+    const ctx = canvas.getContext("2d");
+    const tel = q("#s3-tel");
+    const bpmNum = q("#s3-bpm-num");
+
+    const beatSec = 60 / 128;
+    const drv = { t: 0 };
+    function render(t) {
+      const beat = Math.floor(t / beatSec);
+      const ph = (t % beatSec) / beatSec;
+      const kick = Math.exp(-ph * 6.5);
+      tel.textContent = `compás ${Math.floor(beat / 4) + 1} · pulso ${(beat % 4) + 1}`;
+      bpmNum.style.transform = `scale(${(1 + 0.08 * kick).toFixed(3)})`;
+
+      ctx.clearRect(0, 0, 1280, 720);
+      // Anillo radial de graves
+      const cx = 640, cy = 330;
+      const baseR = 148 + 38 * kick;
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseR, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(56, 189, 248, ${(0.45 + 0.5 * kick).toFixed(2)})`;
+      ctx.lineWidth = 6 + 6 * kick;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseR + 28, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(167, 139, 250, ${(0.25 + 0.45 * kick).toFixed(2)})`;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Suelo de 32 barras FFT reactivas
+      const count = 32;
+      const bw = 28, gap = 8;
+      const startX = (1280 - (count * (bw + gap) - gap)) / 2;
+      for (let i = 0; i < count; i++) {
+        const dist = Math.abs(i - 15.5) / 15.5;
+        const h = 24 + (110 * (1 - dist * 0.55)) * (0.25 + 0.75 * kick * (0.5 + 0.5 * Math.sin(t * 5 + i * 0.6)));
+        const x = startX + i * (bw + gap);
+        ctx.fillStyle = i % 2 === 0 ? "#38bdf8" : "#34d399";
+        ctx.fillRect(x, 680 - h, bw, h);
+      }
+    }
+    render(0);
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => render(drv.t) }, 0);
+    window.__timelines["scene_03_sync_climax"] = tl;
+  </script>
+</template>

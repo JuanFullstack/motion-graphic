@@ -1,0 +1,25 @@
+=== scene_01_silence_wave (dur=30.6s) ===
+  [  0.00s ->   3.26s] Recorte automático de silencios muertos en vivo.
+  [  3.62s ->   7.10s] Esta habilidad es ideal para editar videos hablados en cámara
+  [  7.10s ->   9.74s] sin pasar horas buscando pausa a mano.
+  [ 10.18s ->  12.20s] Mira la forma de onda arriba en pantalla.
+  [ 12.72s ->  14.44s] Las zonas verdes tienen voz útil,
+  [ 14.86s ->  19.48s] pero entre frases aparecen huecos rojos de aire muerto que frena en el ritmo.
+  [ 19.88s ->  23.42s] Al pasar el cabezal de corte, cada silencio sobrante se marca,
+  [ 23.82s ->  29.68s] se elimina con precisión y los bloques útiles se juntan automáticamente en una pista compacta
+
+=== scene_02_stutter_detect (dur=26.64s) ===
+  [  0.00s ->   3.06s] Detección inteligente de tartamudeos y retomas.
+  [  3.84s ->   8.66s] Limpiar pausas no alcanza cuando alguien se traba a alablar o repite una frase dos veces.
+  [  9.28s ->  14.66s] Por eso, el detector analiza la transcripción palabra por palabra para ubicar arranques en falso.
+  [ 15.38s ->  16.96s] Observa los subtítulos en vivo.
+  [ 17.48s ->  23.02s] Cuando aparece una repetición o muletilla dudosa, se tacha en rojo y se resalta la toma buena,
+  [ 23.50s ->  26.30s] dejando solo las palabras claras sin perder el hilo.
+
+=== scene_03_compact_export (dur=22.44s) ===
+  [  0.05s ->   3.37s] Lista de cortes exacta y vídeo final fluido.
+  [  3.95s ->   8.21s] Antes de tocar el archivo original, el sistema genera una lista de edición editable
+  [  8.21s ->  10.97s] y reajusta cada subtítulo al nuevo tiempo.
+  [ 11.47s ->  12.95s] Mirá la barra comparativa abajo.
+  [ 13.59s ->  19.03s] Una grabación lenta de 40 segundos se comprime a 28 segundos fluidos sin cortes bruscos.
+  [ 19.49s ->  22.07s] Lista para publicar o sumar animaciones encima.

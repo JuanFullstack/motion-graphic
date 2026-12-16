@@ -1,0 +1,29 @@
+{
+  "sounds": [
+    {
+      "name": "pop_in",
+      "want": "soft warm marker pen tap and gentle paper pop when a sketch element appears",
+      "dur": 0.25
+    },
+    {
+      "name": "stamp_slam",
+      "want": "crisp rubber ink stamp thud slamming onto notebook paper, punchy dry impact",
+      "dur": 0.35
+    },
+    {
+      "name": "packet_whoosh",
+      "want": "light airy paper envelope sliding smoothly across a desk, subtle whoosh",
+      "dur": 0.42
+    },
+    {
+      "name": "scene_cut",
+      "want": "soft spiral notebook page turn swoosh, clean studio recording",
+      "dur": 0.40
+    },
+    {
+      "name": "check_ok",
+      "want": "warm minimal marimba double chime confirmation, calm didactic success",
+      "dur": 0.45
+    }
+  ]
+}

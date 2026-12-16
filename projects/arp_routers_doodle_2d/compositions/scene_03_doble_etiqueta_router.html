@@ -1,0 +1,329 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #f9fbff;
+      font-family: "Nunito", "Inter", sans-serif;
+    }
+    #root .stage {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      transform-origin: 640px 360px;
+    }
+  </style>
+
+  <div id="root" class="scene-root" data-composition-id="scene_03_doble_etiqueta_router" data-start="0" data-duration="56.94" data-width="1280" data-height="720">
+    <div class="stage" data-layout-allow-overflow></div>
+  </div>
+
+  <script src="assets/vendor/rough.min.js"></script>
+  <script src="compositions/lib/paper.js"></script>
+  <script src="compositions/lib/doodle.js"></script>
+  <script src="compositions/lib/character2d.js"></script>
+  <script src="compositions/lib/custom_props.js"></script>
+  <script>
+    (function () {
+      const COMP_ID = "scene_03_doble_etiqueta_router";
+      const rootEl =
+        document.querySelector("#" + COMP_ID + " .scene-root") ||
+        document.querySelector('[data-composition-id="' + COMP_ID + '"].scene-root') ||
+        document.getElementById("root");
+      if (!rootEl) return;
+      const stageEl = rootEl.querySelector(".stage");
+
+      const PaperLib = window.PaperLib;
+      const DoodleLib = window.DoodleLib;
+      const Char2DLib = window.Char2DLib;
+      const CustomProps = window.CustomProps;
+
+      const nodeOf = function (r) {
+        return r && (r.root || r.g) ? (r.root || r.g) : r;
+      };
+
+      // 1. Papel cuadriculado prolijo y nítido (sin temblor en texto ni trazos)
+      const paper = PaperLib.mountNotebookPaper(rootEl, {
+        width: 1280,
+        height: 720,
+        gridSize: 28,
+        spiral: true,
+        boilScale: 0,
+        filterId: "boil-s3"
+      });
+      const svg = DoodleLib.createStageSvg(stageEl, 1280, 720, {});
+      const rc = window.rough.svg(svg);
+
+      // 2. Título
+      const titleGroup = DoodleLib.svgEl("g", { class: "s3-title" });
+      const titleHl = nodeOf(
+        DoodleLib.drawHighlight(svg, {
+          x: 165,
+          y: 44,
+          w: 960,
+          h: 36,
+          color: "#fde047"
+        })
+      );
+      if (titleHl && titleHl.parentNode === svg) titleGroup.appendChild(titleHl);
+      titleGroup.appendChild(
+        DoodleLib.svgEl(
+          "text",
+          {
+            x: 645,
+            y: 62,
+            "text-anchor": "middle",
+            "dominant-baseline": "central",
+            "font-size": 24,
+            "font-weight": "800",
+            fill: "#111827"
+          },
+          "EL SOBRE DOBLE: CAPA 3 (IP) INTACTA · CAPA 2 (MAC) CAMBIA"
+        )
+      );
+      svg.appendChild(titleGroup);
+
+      // 3. PC-A a la izquierda + personaje + Router al centro
+      const charA = Char2DLib.createStickFigure(svg, {
+        x: 168,
+        y: 432,
+        scale: 0.84,
+        accent: "#2563eb",
+        hat: "hardhat",
+        glasses: false
+      });
+      const pcA = CustomProps.drawPC2D(svg, {
+        x: 332,
+        y: 422,
+        label: "PC-A",
+        ip: "192.168.1.10",
+        mac: "AA:11",
+        accent: "#2563eb",
+        seed: 611
+      });
+
+      const router = CustomProps.drawRouter2D(svg, {
+        x: 618,
+        y: 222,
+        title: "ROUTER",
+        badgeY: 294,
+        stackedBadges: true,
+        leftIf: { line1: "G0/0 · 192.168.1.1", line2: "MAC R1:01" },
+        rightIf: { line1: "G0/1 · 192.168.2.1", line2: "MAC R2:02" },
+        seed: 621
+      });
+
+      // Flecha de viaje hacia G0/0
+      const travelArrow = nodeOf(
+        DoodleLib.drawArrow(svg, {
+          x1: 425,
+          y1: 356,
+          x2: 545,
+          y2: 242,
+          stroke: "#2563eb",
+          strokeWidth: 3.6
+        })
+      );
+
+      // 4. Sobre doble (Capa 3 IP interior + Capa 2 MAC exterior)
+      const packet = CustomProps.drawPacketEnvelope2D(svg, {
+        x: 126,
+        y: 112,
+        width: 446,
+        height: 152,
+        l2Title: "CAPA 2 · MAC (EXTERIOR)",
+        l2Src: "AA:11",
+        l2Dst: "R1:01",
+        l2Color: "#f97316",
+        l2Fill: "#fff7ed",
+        l3Title: "CAPA 3 · IP (INTERIOR FIJO)",
+        l3Src: "192.168.1.10",
+        l3Dst: "192.168.2.20",
+        seed: 631
+      });
+
+      // Nota didáctica "¡MAC del Router, NO PC-B!"
+      const macNote = CustomProps.drawCard2D(null, 142, 274, 412, 42, {
+        className: "s3-mac-note",
+        rx: 10,
+        fill: "#fef08a",
+        stroke: "#f97316",
+        strokeWidth: 2.6
+      });
+      macNote.appendChild(
+        DoodleLib.svgEl(
+          "text",
+          {
+            x: 348,
+            y: 295,
+            "text-anchor": "middle",
+            "dominant-baseline": "central",
+            "font-size": 20,
+            "font-weight": "800",
+            fill: "#9a3412"
+          },
+          "¡Dest MAC = Router R1:01 (NO PC-B)!"
+        )
+      );
+      svg.appendChild(macNote);
+
+      // Sello "MAC VIEJA DESCARTADA" y badge "IP INTACTA"
+      const discardStamp = nodeOf(
+        DoodleLib.drawStamp(svg, {
+          x: 990,
+          y: 132,
+          text: "CAPA 2 VIEJA DESCARTADA",
+          color: "#dc2626"
+        })
+      );
+
+      const intactBadge = CustomProps.drawCard2D(null, 764, 286, 434, 46, {
+        className: "s3-ip-intact",
+        rx: 11,
+        fill: "#dbeafe",
+        stroke: "#2563eb",
+        strokeWidth: 2.8
+      });
+      intactBadge.appendChild(
+        DoodleLib.svgEl(
+          "text",
+          {
+            x: 981,
+            y: 309,
+            "text-anchor": "middle",
+            "dominant-baseline": "central",
+            "font-size": 20,
+            "font-weight": "800",
+            fill: "#1e3a8a"
+          },
+          "IP INTACTA: 192.168.1.10 → 192.168.2.20"
+        )
+      );
+      svg.appendChild(intactBadge);
+
+      // 5. Tabla de Enrutamiento del Router (y = 376..544, despejada sobre subtítulos)
+      const routingTable = CustomProps.drawRoutingTable2D(svg, {
+        x: 764,
+        y: 376,
+        width: 438,
+        title: "Tabla de Enrutamiento (Router)",
+        rows: [
+          { net: "192.168.1.0/24", iface: "G0/0" },
+          { net: "192.168.2.0/24", iface: "G0/1" }
+        ],
+        seed: 651
+      });
+
+      // 6. Preparación drawOn y estado inicial FUERA del timeline
+      DoodleLib.prepDrawOn(travelArrow);
+      gsap.set(
+        [
+          packet.g,
+          packet.gL3,
+          packet.gL2,
+          macNote,
+          travelArrow,
+          discardStamp,
+          intactBadge,
+          routingTable.g,
+          routingTable.highlightRects[0],
+          routingTable.highlightRects[1]
+        ],
+        { autoAlpha: 0 }
+      );
+
+      // 7. Marcas @SYNC
+      const T_ENVELOPE = /* @SYNC: "sobre" */ 9.32;
+      const T_L3 = /* @SYNC: "capa tres" */ 11.46;
+      const T_L2 = /* @SYNC: "capa dos" */ 21.56;
+      const T_TRAVEL = /* @SYNC: "trama entra" */ 34.68;
+      const T_PEEL = /* @SYNC: "descarta" */ 40.80;
+      const T_INTACT = /* @SYNC: "intacta" */ 46.44;
+      const T_RTABLE = /* @SYNC: "enrutamiento" */ 50.12;
+      const T_RMATCH = /* @SYNC: "cero uno" */ 53.42;
+
+      // Acercamiento de cámara 2D cuando el sobre entra al router
+      const camKeyframes = [
+        { t: 0, x: 0, y: 0, scale: 1.0, rot: 0 },
+        { t: T_PEEL - 0.5, x: 0, y: 0, scale: 1.0, rot: 0 },
+        { t: T_PEEL + 0.9, x: -75, y: 12, scale: 1.14, rot: 0 },
+        { t: T_RTABLE - 0.3, x: -75, y: 12, scale: 1.14, rot: 0 },
+        { t: T_RTABLE + 0.9, x: -55, y: -26, scale: 1.10, rot: 0 }
+      ];
+
+      function renderAt(t) {
+        PaperLib.updateBoil(paper.turbEl, t, 6);
+        PaperLib.applyCamera2D(stageEl, camKeyframes, t);
+
+        if (t < T_TRAVEL) {
+          Char2DLib.setExpression(charA, "talk");
+          Char2DLib.setLook(charA, 0.5, -0.7);
+          Char2DLib.applyPose(charA, t, "pointR", 0);
+        } else {
+          Char2DLib.setExpression(charA, "happy");
+          Char2DLib.setLook(charA, 1, -0.5);
+          Char2DLib.applyPose(charA, t, "idle", 0.5);
+        }
+      }
+
+      // 8. Timeline GSAP determinista
+      const tl = gsap.timeline({
+        paused: true,
+        onUpdate: function () {
+          renderAt(tl.time());
+        }
+      });
+
+      DoodleLib.animPopIn(tl, packet.g, T_ENVELOPE, 0.45);
+      DoodleLib.animPopIn(tl, packet.gL3, T_L3, 0.55);
+      DoodleLib.animPopIn(tl, packet.gL2, T_L2, 0.55);
+      DoodleLib.animPopIn(tl, macNote, T_L2 + 0.7, 0.45);
+
+      DoodleLib.animHide(tl, macNote, T_TRAVEL - 0.2, 0.3);
+      DoodleLib.animDrawOn(tl, travelArrow, T_TRAVEL, 0.7);
+
+      // El sobre se desplaza hacia la zona de inspección del router
+      tl.to(
+        packet.g,
+        { x: 632, y: -4, duration: 1.5, ease: "power2.inOut" },
+        T_TRAVEL + 0.2
+      );
+
+      // El router despega y descarta la vieja cabecera MAC (gL2)
+      tl.to(
+        packet.gL2,
+        {
+          y: -74,
+          rotation: -12,
+          autoAlpha: 0.12,
+          duration: 1.0,
+          ease: "power2.out"
+        },
+        T_PEEL
+      );
+      DoodleLib.animStampSlam(tl, discardStamp, T_PEEL + 0.45, -6);
+
+      // Confirma que la IP interior queda intacta
+      DoodleLib.animPopIn(tl, intactBadge, T_INTACT, 0.55);
+
+      // Consulta Tabla de Enrutamiento y resalta la fila coincidente (192.168.2.0/24 -> G0/1)
+      DoodleLib.animPopIn(tl, routingTable.g, T_RTABLE, 0.55);
+      tl.fromTo(
+        routingTable.highlightRects[1],
+        { autoAlpha: 0, scaleX: 0.7, transformOrigin: "left center" },
+        { autoAlpha: 1, scaleX: 1, duration: 0.55, ease: "back.out(1.6)", immediateRender: false },
+        T_RMATCH
+      );
+
+      tl.to({}, { duration: 56.94 }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines[COMP_ID] = tl;
+      tl.seek(0);
+      renderAt(0);
+    })();
+  </script>
+</template>

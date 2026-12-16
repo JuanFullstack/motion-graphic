@@ -3,6 +3,8 @@ const path = require('path');
 const { getSharedTts } = require('../lib/loadSharedTts');
 const {
     DEFAULT_ACTING_STYLE,
+    DEFAULT_TTS_BUCKET,
+    resolveTtsBucket,
     resolveNaturalAudioCacheDir,
     buildNaturalSlotKeys,
     getOrGenerateNaturalTts,
@@ -62,6 +64,7 @@ function getProjectMeta(slug) {
             height: Number(meta.height) || 1080,
             fps: Number(meta.fps) || 30,
             voice: meta.voice || 'Charon',
+            ttsBucket: meta.ttsBucket || meta.bucket || DEFAULT_TTS_BUCKET,
             compositionPath: meta.compositionPath || `projects/${slug}/index.html`,
             ttsPath: meta.ttsPath || `projects/${slug}/script.tts`,
             renderPath: renderFile,
@@ -98,6 +101,7 @@ async function buildProjectTimeline({
     rawText,
     voice = 'Charon',
     style = DEFAULT_ACTING_STYLE,
+    bucket = DEFAULT_TTS_BUCKET,
     fps = 30,
     tailPauseSec = 0.45,
     introPadSec = 0.2,
@@ -109,6 +113,9 @@ async function buildProjectTimeline({
     const { normalizeDocSlug, buildNarratorSteps } = getSharedTts();
     const normSlug = normalizeDocSlug(docSlug || 'demo');
     const cleanStyle = String(style || DEFAULT_ACTING_STYLE).trim();
+    const resolvedBucket = resolveTtsBucket(bucket, voice);
+    const effVoice = resolvedBucket.safeVoice;
+    const effBucket = resolvedBucket.bucketId;
     const safeFps = Math.max(1, Math.min(120, Number(fps) || 30));
     const safeTailPause = Math.max(0, Number(tailPauseSec) || 0);
     const safeIntroPad = Math.max(0, Number(introPadSec) || 0);
@@ -121,8 +128,9 @@ async function buildProjectTimeline({
     const texts = steps.map(s => s.phoneticText);
     const status = await getNaturalCacheStatus({
         docSlug: normSlug,
-        voice,
+        voice: effVoice,
         style: cleanStyle,
+        bucket: effBucket,
         texts
     });
 
@@ -143,8 +151,9 @@ async function buildProjectTimeline({
                 try {
                     audioInfo = await getOrGenerateNaturalTts({
                         text: step.phoneticText,
-                        voice,
+                        voice: effVoice,
                         style: cleanStyle,
+                        bucket: effBucket,
                         docSlug: normSlug,
                         sectionIndex: i,
                         maxSubChunkChars: 1100,
@@ -171,8 +180,9 @@ async function buildProjectTimeline({
         const slotMeta = buildNaturalSlotKeys({
             docSlug: normSlug,
             sectionIndex: i,
-            voice,
+            voice: effVoice,
             style: cleanStyle,
+            bucket: effBucket,
             text: step.phoneticText
         });
 
@@ -206,6 +216,8 @@ async function buildProjectTimeline({
             estimated: !audioInfo,
             contentHash: slotMeta.contentHash,
             usedModel: audioInfo?.usedModel || null,
+            usedBucket: audioInfo?.usedBucket || effBucket,
+            usedCategory: audioInfo?.usedCategory || resolvedBucket.category,
             audioDurationMs: audioDurationMs || Math.round(audioDurationSec * 1000),
             audioDurationSec,
             sceneDurationSec,
@@ -227,7 +239,9 @@ async function buildProjectTimeline({
     const totalDurationSec = Number(Math.max(cursorSec, 1).toFixed(3));
     const timeline = {
         docSlug: normSlug,
-        voice,
+        voice: effVoice,
+        ttsBucket: effBucket,
+        ttsCategory: resolvedBucket.category,
         style: cleanStyle,
         fps: safeFps,
         introPadSec: safeIntroPad,

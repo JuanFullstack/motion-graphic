@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "openmontage-svg-character-animation": {
+      "version": "1.0.0",
+      "installedAt": "2026-12-14T02:21:13.591Z",
+      "platform": "gemini",
+      "contentHash": "b2d430914b6fbdaf9cdc630b8fc8d04a4aa45fca31710f06425e459e8b7aa617"
+    }
+  }
+}

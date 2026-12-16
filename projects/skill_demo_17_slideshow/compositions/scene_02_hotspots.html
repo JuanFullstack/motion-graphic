@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s2-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(167,139,250,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s2-map {
+      position:absolute; top:96px; left:54px; right:54px; bottom:32px; border-radius:24px;
+      background:rgba(15,23,42,0.92); border:2px solid rgba(56,189,248,0.35);
+    }
+    #root .s2-hs {
+      position:absolute; width:64px; height:64px; border-radius:999px; background:#4f46e5;
+      border:4px solid #38bdf8; display:flex; align-items:center; justify-content:center;
+      font-family:"Archivo Black",sans-serif; font-size:26px; color:#ffffff; box-shadow:0 0 28px rgba(56,189,248,0.65);
+    }
+    #root #s2-pop {
+      position:absolute; right:46px; bottom:42px; width:460px; padding:26px 30px; border-radius:20px;
+      background:#020617; border:3px solid #34d399; box-shadow:0 24px 60px rgba(0,0,0,0.7);
+    }
+    #root #s2-pop-t { font-family:"Archivo Black",sans-serif; font-size:28px; color:#6ee7b7; }
+    #root #s2-pop-d { font-size:21px; color:#e2e8f0; margin-top:8px; line-height:1.35; }
+    #root #s2-cur { position:absolute; width:44px; height:44px; pointer-events:none; z-index:20; }
+  </style>
+  <div id="root" data-composition-id="scene_02_hotspots" data-width="1280" data-height="720" data-duration="20.65">
+    <div class="s2-top">
+      <span style="color:#c4b5fd;font-weight:700;">HOTSPOTS RAMIFICADOS · EXPLORACIÓN EN VIVO</span>
+      <span id="s2-act" style="color:#34d399;">hotspot: vista general</span>
+    </div>
+    <div id="s2-map">
+      <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1172 592">
+        <line x1="210" y1="260" x2="540" y2="180" stroke="#38bdf8" stroke-width="5" stroke-dasharray="10 8" />
+        <line x1="540" y1="180" x2="860" y2="260" stroke="#a78bfa" stroke-width="5" stroke-dasharray="10 8" />
+      </svg>
+      <div class="s2-hs" style="left:178px;top:228px;">1</div>
+      <div class="s2-hs" style="left:508px;top:148px;background:#7c3aed;border-color:#c4b5fd;">2</div>
+      <div class="s2-hs" style="left:828px;top:228px;background:#059669;border-color:#6ee7b7;">3</div>
+      <div id="s2-pop">
+        <div id="s2-pop-t">Detalle Hotspot #2</div>
+        <div id="s2-pop-d">Abre contexto profundo sin salir del diagrama principal.</div>
+      </div>
+    </div>
+    <svg id="s2-cur" viewBox="0 0 36 36" fill="none">
+      <path d="M5 3L30 15.5L18.5 19.2L14 31L5 3Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 20.65;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tPts  = /* @SYNC: "puntos luminosos" */ 12.18;
+    const tCard = /* @SYNC: "tarjeta de detalle" */ 15.80;
+    const tBack = /* @SYNC: "vista general" */ 17.85;
+
+    const cur = q("#s2-cur"), pop = q("#s2-pop"), pt = q("#s2-pop-t"), pd = q("#s2-pop-d"), act = q("#s2-act");
+    gsap.set(pop, { autoAlpha: 0, scale: 0.9, y: 18 });
+    gsap.set(cur, { x: 260, y: 420 });
+
+    tl.to(cur, { x: 590, y: 274, duration: 1.4, ease: "power3.inOut" }, tPts);
+    tl.fromTo(pop, { autoAlpha: 0, scale: 0.9, y: 18 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.4)", immediateRender: false, onStart: () => { act.textContent = "hotspot #2 abierto ✓"; } }, tCard);
+    tl.to(cur, { x: 910, y: 354, duration: 1.3, ease: "power3.inOut", onComplete: () => { pt.textContent = "Detalle Hotspot #3"; pd.textContent = "Salta directo a métricas de salida y vuelve al mapa."; act.textContent = "hotspot #3 abierto ✓"; } }, tCard + 2.4);
+    tl.to(pop, { autoAlpha: 0, y: 14, duration: 0.45, onComplete: () => { act.textContent = "hotspot: vista general ✓"; } }, tBack);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_02_hotspots"] = tl;
+  </script>
+</template>

@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_16_video_to_pres",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 116,
+  "title": "16 · Video → Presentación (Web Deck y PowerPoint)",
+  "subtitle": "Habilidad: video-to-presentation · De escenas de video a Web Deck GSAP interactivo y .pptx al clic",
+  "category": "Bloque F · Híbrido y Presentaciones",
+  "description": "Esta habilidad es ideal para transformar cualquier video animado del estudio en una presentación interactiva al clic o en archivo editable de PowerPoint.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano como locutor de tecnología moderno: ritmo ágil, vibrante, entusiasta y muy claro, marcando pausas breves entre cada demostración visual",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/skill_demo_16_video_to_pres/index.html",
+  "ttsPath": "projects/skill_demo_16_video_to_pres/script.tts",
+  "renderPath": "renders/skill_demo_16_video_to_pres.mp4"
+}

@@ -1,0 +1,50 @@
+=== scene_01_empresa_dos_subredes (dur=47.72s) ===
+  [  0.00s ->   3.80s] Misma empresa, dos subredes separadas por un router.
+  [  4.48s ->   8.84s] En una misma empresa, dos oficinas pueden vivir en redes distintas.
+  [  9.32s ->  13.56s] A la izquierda está la subred A, de ventas, con la PCA.
+  [ 14.20s ->  18.50s] A la derecha vemos la subred B, de sistemas, con la PCB.
+  [ 19.16s ->  24.24s] En el centro, un router interno une ambos sectores con dos puertas independientes.
+  [ 24.24s ->  30.18s] La dirección IP es una dirección lógica, como oficina y piso del edificio.
+  [ 30.68s ->  36.26s] En cambio, la dirección Mac es el identificador físico único de cada tarjeta de red.
+  [ 36.82s ->  43.40s] Por eso existe el protocolo ARP, que traduce una IP en su Mac física dentro de una red local.
+  [ 44.14s ->  47.46s] Sin embargo, al cruzar un router, el proceso cambia.
+
+=== scene_02_mascara_y_arp_gateway (dur=53.76s) ===
+  [  0.00s ->   5.22s] ¿Por qué ARP no cruza el router y aparece la puerta de enlace?
+  [  6.16s ->  12.78s] La PCA en 1.10 quiere escribirle a la PCB en 2.20.
+  [ 13.64s ->  19.16s] Antes de enviar, aplica su máscara de su red, la regla que separa red y equipo.
+  [ 19.74s ->  26.86s] Con 255, 255, 255, 0 detecta redes distintas.
+  [ 26.86s ->  32.48s] En consecuencia, un grito de difusión ARP chocaría contra el router,
+  [ 32.98s ->  35.74s] porque los routers bloquean el tráfico de difusión.
+  [ 36.38s ->  39.84s] Entonces, consulta su puerta de enlace predeterminada.
+  [ 40.32s ->  44.42s] 1.1 y lanza la primera consulta ARP.
+  [ 45.16s ->  53.34s] El router responde imprimado con su Mac R1-01 y la PCA guarda ese dato en su tabla ARP.
+
+=== scene_03_doble_etiqueta_router (dur=56.44s) ===
+  [  0.00s ->   3.36s] el sobre doble y cómo deshide el router.
+  [  4.18s ->  10.26s] Con esa Mac guardada, la PCA arma a la trama como un sobre doble.
+  [ 11.08s ->  12.58s] En la capa 3 interior,
+  [ 12.84s ->  15.64s] escríbe las direcciones IP definitivas,
+  [ 16.06s ->  19.52s] desde 1.10 hasta 2.20.
+  [ 20.24s ->  22.88s] Sin embargo, en la capa 2 exterior,
+  [ 23.30s ->  26.62s] coloca su Mac a a 11 como origen,
+  [ 26.62s ->  31.00s] y la Mac del router, R1-01 como destino,
+  [ 31.50s ->  32.84s] nunca la de PCV.
+  [ 33.86s ->  38.30s] Así, la trama entra por la interfaz G-00 del router.
+  [ 39.20s ->  43.00s] Al llegar, el router descarta esa vieja cabeza a Mac
+  [ 43.00s ->  47.00s] y lee la dirección IP destino, que sigue intacta.
+  [ 47.84s ->  50.60s] Como resultado, revisa su tabla de enrutamiento
+  [ 50.60s ->  56.04s] y confirma que la red 2.0 sale por la interfaz G-01.
+
+=== scene_04_arp2_entrega_regla_oro (dur=62.52s) ===
+  [  0.08s ->   5.54s] Segunda consulta ARP, entrega final y regla de oro.
+  [  6.38s ->  13.12s] El router ya sabe por donde salir, pero su caché ARP desconoce la Mac de la PCV.
+  [ 13.84s ->  18.30s] Por eso, lanza una segunda consulta ARP por difusión,
+  [ 18.88s ->  24.38s] únicamente dentro de la subred B, preguntando quién tiene 2.20.
+  [ 25.04s ->  30.86s] Al escucharlo, la PCV levanta la mano y responde su Mac BB-22.
+  [ 31.74s ->  35.88s] En consecuencia, el router pega una nueva cabecera de K2,
+  [ 36.48s ->  44.36s] de R2-02 hacia BB-22, manteniendo intactas las direcciones IP originales.
+  [ 45.04s ->  48.02s] Así, la trama llega sin errores a destino.
+  [ 48.96s ->  50.62s] Recuerda esta regla de oro.
+  [ 50.62s ->  55.22s] La dirección IP viaja de punta a punta sin cambiar.
+  [ 55.98s ->  61.80s] Mientras que la Mac cambia salto a salto en cada router, gracias al protocolo ARP.

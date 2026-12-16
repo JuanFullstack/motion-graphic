@@ -1,0 +1,2195 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_silence_wave",
+      "startSec": 0.15,
+      "sceneDurationSec": 31.05,
+      "audioDurationSec": 30.6,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.26,
+          "text": "Recorte automático de silencios muertos en vivo.",
+          "words": [
+            {
+              "word": "Recorte",
+              "start": 0.0,
+              "end": 0.8
+            },
+            {
+              "word": "automático",
+              "start": 0.8,
+              "end": 1.52
+            },
+            {
+              "word": "de",
+              "start": 1.52,
+              "end": 1.74
+            },
+            {
+              "word": "silencios",
+              "start": 1.74,
+              "end": 2.28
+            },
+            {
+              "word": "muertos",
+              "start": 2.28,
+              "end": 2.68
+            },
+            {
+              "word": "en",
+              "start": 2.68,
+              "end": 2.96
+            },
+            {
+              "word": "vivo.",
+              "start": 2.96,
+              "end": 3.26
+            }
+          ]
+        },
+        {
+          "start": 3.62,
+          "end": 7.1,
+          "text": "Esta habilidad es ideal para editar videos hablados en cámara",
+          "words": [
+            {
+              "word": "Esta",
+              "start": 3.62,
+              "end": 3.96
+            },
+            {
+              "word": "habilidad",
+              "start": 3.96,
+              "end": 4.38
+            },
+            {
+              "word": "es",
+              "start": 4.38,
+              "end": 4.7
+            },
+            {
+              "word": "ideal",
+              "start": 4.7,
+              "end": 5.12
+            },
+            {
+              "word": "para",
+              "start": 5.12,
+              "end": 5.42
+            },
+            {
+              "word": "editar",
+              "start": 5.42,
+              "end": 5.78
+            },
+            {
+              "word": "videos",
+              "start": 5.78,
+              "end": 6.12
+            },
+            {
+              "word": "hablados",
+              "start": 6.12,
+              "end": 6.6
+            },
+            {
+              "word": "en",
+              "start": 6.6,
+              "end": 6.8
+            },
+            {
+              "word": "cámara",
+              "start": 6.8,
+              "end": 7.1
+            }
+          ]
+        },
+        {
+          "start": 7.1,
+          "end": 9.74,
+          "text": "sin pasar horas buscando pausa a mano.",
+          "words": [
+            {
+              "word": "sin",
+              "start": 7.1,
+              "end": 7.52
+            },
+            {
+              "word": "pasar",
+              "start": 7.52,
+              "end": 7.86
+            },
+            {
+              "word": "horas",
+              "start": 7.86,
+              "end": 8.36
+            },
+            {
+              "word": "buscando",
+              "start": 8.36,
+              "end": 8.84
+            },
+            {
+              "word": "pausa",
+              "start": 8.84,
+              "end": 9.28
+            },
+            {
+              "word": "a",
+              "start": 9.28,
+              "end": 9.46
+            },
+            {
+              "word": "mano.",
+              "start": 9.46,
+              "end": 9.74
+            }
+          ]
+        },
+        {
+          "start": 10.18,
+          "end": 12.2,
+          "text": "Mira la forma de onda arriba en pantalla.",
+          "words": [
+            {
+              "word": "Mira",
+              "start": 10.18,
+              "end": 10.4
+            },
+            {
+              "word": "la",
+              "start": 10.4,
+              "end": 10.54
+            },
+            {
+              "word": "forma",
+              "start": 10.54,
+              "end": 10.82
+            },
+            {
+              "word": "de",
+              "start": 10.82,
+              "end": 11.0
+            },
+            {
+              "word": "onda",
+              "start": 11.0,
+              "end": 11.16
+            },
+            {
+              "word": "arriba",
+              "start": 11.16,
+              "end": 11.62
+            },
+            {
+              "word": "en",
+              "start": 11.62,
+              "end": 11.82
+            },
+            {
+              "word": "pantalla.",
+              "start": 11.82,
+              "end": 12.2
+            }
+          ]
+        },
+        {
+          "start": 12.72,
+          "end": 14.44,
+          "text": "Las zonas verdes tienen voz útil,",
+          "words": [
+            {
+              "word": "Las",
+              "start": 12.72,
+              "end": 12.86
+            },
+            {
+              "word": "zonas",
+              "start": 12.86,
+              "end": 13.08
+            },
+            {
+              "word": "verdes",
+              "start": 13.08,
+              "end": 13.5
+            },
+            {
+              "word": "tienen",
+              "start": 13.5,
+              "end": 13.8
+            },
+            {
+              "word": "voz",
+              "start": 13.8,
+              "end": 14.04
+            },
+            {
+              "word": "útil,",
+              "start": 14.04,
+              "end": 14.44
+            }
+          ]
+        },
+        {
+          "start": 14.86,
+          "end": 19.48,
+          "text": "pero entre frases aparecen huecos rojos de aire muerto que frena en el ritmo.",
+          "words": [
+            {
+              "word": "pero",
+              "start": 14.86,
+              "end": 14.98
+            },
+            {
+              "word": "entre",
+              "start": 14.98,
+              "end": 15.22
+            },
+            {
+              "word": "frases",
+              "start": 15.22,
+              "end": 15.66
+            },
+            {
+              "word": "aparecen",
+              "start": 15.66,
+              "end": 16.32
+            },
+            {
+              "word": "huecos",
+              "start": 16.32,
+              "end": 16.74
+            },
+            {
+              "word": "rojos",
+              "start": 16.74,
+              "end": 17.32
+            },
+            {
+              "word": "de",
+              "start": 17.32,
+              "end": 17.54
+            },
+            {
+              "word": "aire",
+              "start": 17.54,
+              "end": 17.74
+            },
+            {
+              "word": "muerto",
+              "start": 17.74,
+              "end": 18.18
+            },
+            {
+              "word": "que",
+              "start": 18.18,
+              "end": 18.42
+            },
+            {
+              "word": "frena",
+              "start": 18.42,
+              "end": 18.9
+            },
+            {
+              "word": "en",
+              "start": 18.9,
+              "end": 19.0
+            },
+            {
+              "word": "el",
+              "start": 19.0,
+              "end": 19.14
+            },
+            {
+              "word": "ritmo.",
+              "start": 19.14,
+              "end": 19.48
+            }
+          ]
+        },
+        {
+          "start": 19.88,
+          "end": 23.42,
+          "text": "Al pasar el cabezal de corte, cada silencio sobrante se marca,",
+          "words": [
+            {
+              "word": "Al",
+              "start": 19.88,
+              "end": 20.08
+            },
+            {
+              "word": "pasar",
+              "start": 20.08,
+              "end": 20.32
+            },
+            {
+              "word": "el",
+              "start": 20.32,
+              "end": 20.52
+            },
+            {
+              "word": "cabezal",
+              "start": 20.52,
+              "end": 20.84
+            },
+            {
+              "word": "de",
+              "start": 20.84,
+              "end": 20.96
+            },
+            {
+              "word": "corte,",
+              "start": 20.96,
+              "end": 21.5
+            },
+            {
+              "word": "cada",
+              "start": 21.68,
+              "end": 21.8
+            },
+            {
+              "word": "silencio",
+              "start": 21.8,
+              "end": 22.34
+            },
+            {
+              "word": "sobrante",
+              "start": 22.34,
+              "end": 22.78
+            },
+            {
+              "word": "se",
+              "start": 22.78,
+              "end": 23.02
+            },
+            {
+              "word": "marca,",
+              "start": 23.02,
+              "end": 23.42
+            }
+          ]
+        },
+        {
+          "start": 23.82,
+          "end": 29.68,
+          "text": "se elimina con precisión y los bloques útiles se juntan automáticamente en una pista compacta",
+          "words": [
+            {
+              "word": "se",
+              "start": 23.82,
+              "end": 23.9
+            },
+            {
+              "word": "elimina",
+              "start": 23.9,
+              "end": 24.42
+            },
+            {
+              "word": "con",
+              "start": 24.42,
+              "end": 24.6
+            },
+            {
+              "word": "precisión",
+              "start": 24.6,
+              "end": 25.12
+            },
+            {
+              "word": "y",
+              "start": 25.12,
+              "end": 25.52
+            },
+            {
+              "word": "los",
+              "start": 25.52,
+              "end": 25.72
+            },
+            {
+              "word": "bloques",
+              "start": 25.72,
+              "end": 26.04
+            },
+            {
+              "word": "útiles",
+              "start": 26.04,
+              "end": 26.46
+            },
+            {
+              "word": "se",
+              "start": 26.46,
+              "end": 26.78
+            },
+            {
+              "word": "juntan",
+              "start": 26.78,
+              "end": 27.2
+            },
+            {
+              "word": "automáticamente",
+              "start": 27.2,
+              "end": 28.06
+            },
+            {
+              "word": "en",
+              "start": 28.06,
+              "end": 28.48
+            },
+            {
+              "word": "una",
+              "start": 28.48,
+              "end": 28.66
+            },
+            {
+              "word": "pista",
+              "start": 28.66,
+              "end": 28.94
+            },
+            {
+              "word": "compacta",
+              "start": 28.94,
+              "end": 29.68
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Recorte",
+          "start": 0.0,
+          "end": 0.8
+        },
+        {
+          "word": "automático",
+          "start": 0.8,
+          "end": 1.52
+        },
+        {
+          "word": "de",
+          "start": 1.52,
+          "end": 1.74
+        },
+        {
+          "word": "silencios",
+          "start": 1.74,
+          "end": 2.28
+        },
+        {
+          "word": "muertos",
+          "start": 2.28,
+          "end": 2.68
+        },
+        {
+          "word": "en",
+          "start": 2.68,
+          "end": 2.96
+        },
+        {
+          "word": "vivo.",
+          "start": 2.96,
+          "end": 3.26
+        },
+        {
+          "word": "Esta",
+          "start": 3.62,
+          "end": 3.96
+        },
+        {
+          "word": "habilidad",
+          "start": 3.96,
+          "end": 4.38
+        },
+        {
+          "word": "es",
+          "start": 4.38,
+          "end": 4.7
+        },
+        {
+          "word": "ideal",
+          "start": 4.7,
+          "end": 5.12
+        },
+        {
+          "word": "para",
+          "start": 5.12,
+          "end": 5.42
+        },
+        {
+          "word": "editar",
+          "start": 5.42,
+          "end": 5.78
+        },
+        {
+          "word": "videos",
+          "start": 5.78,
+          "end": 6.12
+        },
+        {
+          "word": "hablados",
+          "start": 6.12,
+          "end": 6.6
+        },
+        {
+          "word": "en",
+          "start": 6.6,
+          "end": 6.8
+        },
+        {
+          "word": "cámara",
+          "start": 6.8,
+          "end": 7.1
+        },
+        {
+          "word": "sin",
+          "start": 7.1,
+          "end": 7.52
+        },
+        {
+          "word": "pasar",
+          "start": 7.52,
+          "end": 7.86
+        },
+        {
+          "word": "horas",
+          "start": 7.86,
+          "end": 8.36
+        },
+        {
+          "word": "buscando",
+          "start": 8.36,
+          "end": 8.84
+        },
+        {
+          "word": "pausa",
+          "start": 8.84,
+          "end": 9.28
+        },
+        {
+          "word": "a",
+          "start": 9.28,
+          "end": 9.46
+        },
+        {
+          "word": "mano.",
+          "start": 9.46,
+          "end": 9.74
+        },
+        {
+          "word": "Mira",
+          "start": 10.18,
+          "end": 10.4
+        },
+        {
+          "word": "la",
+          "start": 10.4,
+          "end": 10.54
+        },
+        {
+          "word": "forma",
+          "start": 10.54,
+          "end": 10.82
+        },
+        {
+          "word": "de",
+          "start": 10.82,
+          "end": 11.0
+        },
+        {
+          "word": "onda",
+          "start": 11.0,
+          "end": 11.16
+        },
+        {
+          "word": "arriba",
+          "start": 11.16,
+          "end": 11.62
+        },
+        {
+          "word": "en",
+          "start": 11.62,
+          "end": 11.82
+        },
+        {
+          "word": "pantalla.",
+          "start": 11.82,
+          "end": 12.2
+        },
+        {
+          "word": "Las",
+          "start": 12.72,
+          "end": 12.86
+        },
+        {
+          "word": "zonas",
+          "start": 12.86,
+          "end": 13.08
+        },
+        {
+          "word": "verdes",
+          "start": 13.08,
+          "end": 13.5
+        },
+        {
+          "word": "tienen",
+          "start": 13.5,
+          "end": 13.8
+        },
+        {
+          "word": "voz",
+          "start": 13.8,
+          "end": 14.04
+        },
+        {
+          "word": "útil,",
+          "start": 14.04,
+          "end": 14.44
+        },
+        {
+          "word": "pero",
+          "start": 14.86,
+          "end": 14.98
+        },
+        {
+          "word": "entre",
+          "start": 14.98,
+          "end": 15.22
+        },
+        {
+          "word": "frases",
+          "start": 15.22,
+          "end": 15.66
+        },
+        {
+          "word": "aparecen",
+          "start": 15.66,
+          "end": 16.32
+        },
+        {
+          "word": "huecos",
+          "start": 16.32,
+          "end": 16.74
+        },
+        {
+          "word": "rojos",
+          "start": 16.74,
+          "end": 17.32
+        },
+        {
+          "word": "de",
+          "start": 17.32,
+          "end": 17.54
+        },
+        {
+          "word": "aire",
+          "start": 17.54,
+          "end": 17.74
+        },
+        {
+          "word": "muerto",
+          "start": 17.74,
+          "end": 18.18
+        },
+        {
+          "word": "que",
+          "start": 18.18,
+          "end": 18.42
+        },
+        {
+          "word": "frena",
+          "start": 18.42,
+          "end": 18.9
+        },
+        {
+          "word": "en",
+          "start": 18.9,
+          "end": 19.0
+        },
+        {
+          "word": "el",
+          "start": 19.0,
+          "end": 19.14
+        },
+        {
+          "word": "ritmo.",
+          "start": 19.14,
+          "end": 19.48
+        },
+        {
+          "word": "Al",
+          "start": 19.88,
+          "end": 20.08
+        },
+        {
+          "word": "pasar",
+          "start": 20.08,
+          "end": 20.32
+        },
+        {
+          "word": "el",
+          "start": 20.32,
+          "end": 20.52
+        },
+        {
+          "word": "cabezal",
+          "start": 20.52,
+          "end": 20.84
+        },
+        {
+          "word": "de",
+          "start": 20.84,
+          "end": 20.96
+        },
+        {
+          "word": "corte,",
+          "start": 20.96,
+          "end": 21.5
+        },
+        {
+          "word": "cada",
+          "start": 21.68,
+          "end": 21.8
+        },
+        {
+          "word": "silencio",
+          "start": 21.8,
+          "end": 22.34
+        },
+        {
+          "word": "sobrante",
+          "start": 22.34,
+          "end": 22.78
+        },
+        {
+          "word": "se",
+          "start": 22.78,
+          "end": 23.02
+        },
+        {
+          "word": "marca,",
+          "start": 23.02,
+          "end": 23.42
+        },
+        {
+          "word": "se",
+          "start": 23.82,
+          "end": 23.9
+        },
+        {
+          "word": "elimina",
+          "start": 23.9,
+          "end": 24.42
+        },
+        {
+          "word": "con",
+          "start": 24.42,
+          "end": 24.6
+        },
+        {
+          "word": "precisión",
+          "start": 24.6,
+          "end": 25.12
+        },
+        {
+          "word": "y",
+          "start": 25.12,
+          "end": 25.52
+        },
+        {
+          "word": "los",
+          "start": 25.52,
+          "end": 25.72
+        },
+        {
+          "word": "bloques",
+          "start": 25.72,
+          "end": 26.04
+        },
+        {
+          "word": "útiles",
+          "start": 26.04,
+          "end": 26.46
+        },
+        {
+          "word": "se",
+          "start": 26.46,
+          "end": 26.78
+        },
+        {
+          "word": "juntan",
+          "start": 26.78,
+          "end": 27.2
+        },
+        {
+          "word": "automáticamente",
+          "start": 27.2,
+          "end": 28.06
+        },
+        {
+          "word": "en",
+          "start": 28.06,
+          "end": 28.48
+        },
+        {
+          "word": "una",
+          "start": 28.48,
+          "end": 28.66
+        },
+        {
+          "word": "pista",
+          "start": 28.66,
+          "end": 28.94
+        },
+        {
+          "word": "compacta",
+          "start": 28.94,
+          "end": 29.68
+        }
+      ]
+    },
+    {
+      "id": "scene_02_stutter_detect",
+      "startSec": 31.2,
+      "sceneDurationSec": 27.09,
+      "audioDurationSec": 26.64,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.06,
+          "text": "Detección inteligente de tartamudeos y retomas.",
+          "words": [
+            {
+              "word": "Detección",
+              "start": 0.0,
+              "end": 0.88
+            },
+            {
+              "word": "inteligente",
+              "start": 0.88,
+              "end": 1.52
+            },
+            {
+              "word": "de",
+              "start": 1.52,
+              "end": 1.7
+            },
+            {
+              "word": "tartamudeos",
+              "start": 1.7,
+              "end": 2.42
+            },
+            {
+              "word": "y",
+              "start": 2.42,
+              "end": 2.66
+            },
+            {
+              "word": "retomas.",
+              "start": 2.66,
+              "end": 3.06
+            }
+          ]
+        },
+        {
+          "start": 3.84,
+          "end": 8.66,
+          "text": "Limpiar pausas no alcanza cuando alguien se traba a alablar o repite una frase dos veces.",
+          "words": [
+            {
+              "word": "Limpiar",
+              "start": 3.84,
+              "end": 4.28
+            },
+            {
+              "word": "pausas",
+              "start": 4.28,
+              "end": 4.68
+            },
+            {
+              "word": "no",
+              "start": 4.68,
+              "end": 4.9
+            },
+            {
+              "word": "alcanza",
+              "start": 4.9,
+              "end": 5.36
+            },
+            {
+              "word": "cuando",
+              "start": 5.36,
+              "end": 5.58
+            },
+            {
+              "word": "alguien",
+              "start": 5.58,
+              "end": 5.96
+            },
+            {
+              "word": "se",
+              "start": 5.96,
+              "end": 6.14
+            },
+            {
+              "word": "traba",
+              "start": 6.14,
+              "end": 6.46
+            },
+            {
+              "word": "a",
+              "start": 6.46,
+              "end": 6.58
+            },
+            {
+              "word": "alablar",
+              "start": 6.58,
+              "end": 6.88
+            },
+            {
+              "word": "o",
+              "start": 6.88,
+              "end": 7.16
+            },
+            {
+              "word": "repite",
+              "start": 7.16,
+              "end": 7.5
+            },
+            {
+              "word": "una",
+              "start": 7.5,
+              "end": 7.74
+            },
+            {
+              "word": "frase",
+              "start": 7.74,
+              "end": 7.96
+            },
+            {
+              "word": "dos",
+              "start": 7.96,
+              "end": 8.3
+            },
+            {
+              "word": "veces.",
+              "start": 8.3,
+              "end": 8.66
+            }
+          ]
+        },
+        {
+          "start": 9.28,
+          "end": 14.66,
+          "text": "Por eso, el detector analiza la transcripción palabra por palabra para ubicar arranques en falso.",
+          "words": [
+            {
+              "word": "Por",
+              "start": 9.28,
+              "end": 9.54
+            },
+            {
+              "word": "eso,",
+              "start": 9.54,
+              "end": 9.8
+            },
+            {
+              "word": "el",
+              "start": 10.08,
+              "end": 10.18
+            },
+            {
+              "word": "detector",
+              "start": 10.18,
+              "end": 10.44
+            },
+            {
+              "word": "analiza",
+              "start": 10.44,
+              "end": 11.06
+            },
+            {
+              "word": "la",
+              "start": 11.06,
+              "end": 11.2
+            },
+            {
+              "word": "transcripción",
+              "start": 11.2,
+              "end": 11.78
+            },
+            {
+              "word": "palabra",
+              "start": 11.78,
+              "end": 12.22
+            },
+            {
+              "word": "por",
+              "start": 12.22,
+              "end": 12.54
+            },
+            {
+              "word": "palabra",
+              "start": 12.54,
+              "end": 12.92
+            },
+            {
+              "word": "para",
+              "start": 12.92,
+              "end": 13.32
+            },
+            {
+              "word": "ubicar",
+              "start": 13.32,
+              "end": 13.66
+            },
+            {
+              "word": "arranques",
+              "start": 13.66,
+              "end": 14.14
+            },
+            {
+              "word": "en",
+              "start": 14.14,
+              "end": 14.34
+            },
+            {
+              "word": "falso.",
+              "start": 14.34,
+              "end": 14.66
+            }
+          ]
+        },
+        {
+          "start": 15.38,
+          "end": 16.96,
+          "text": "Observa los subtítulos en vivo.",
+          "words": [
+            {
+              "word": "Observa",
+              "start": 15.38,
+              "end": 15.92
+            },
+            {
+              "word": "los",
+              "start": 15.92,
+              "end": 16.06
+            },
+            {
+              "word": "subtítulos",
+              "start": 16.06,
+              "end": 16.52
+            },
+            {
+              "word": "en",
+              "start": 16.52,
+              "end": 16.74
+            },
+            {
+              "word": "vivo.",
+              "start": 16.74,
+              "end": 16.96
+            }
+          ]
+        },
+        {
+          "start": 17.48,
+          "end": 23.02,
+          "text": "Cuando aparece una repetición o muletilla dudosa, se tacha en rojo y se resalta la toma buena,",
+          "words": [
+            {
+              "word": "Cuando",
+              "start": 17.48,
+              "end": 17.7
+            },
+            {
+              "word": "aparece",
+              "start": 17.7,
+              "end": 18.02
+            },
+            {
+              "word": "una",
+              "start": 18.02,
+              "end": 18.32
+            },
+            {
+              "word": "repetición",
+              "start": 18.32,
+              "end": 18.88
+            },
+            {
+              "word": "o",
+              "start": 18.88,
+              "end": 19.1
+            },
+            {
+              "word": "muletilla",
+              "start": 19.1,
+              "end": 19.64
+            },
+            {
+              "word": "dudosa,",
+              "start": 19.64,
+              "end": 20.14
+            },
+            {
+              "word": "se",
+              "start": 20.44,
+              "end": 20.5
+            },
+            {
+              "word": "tacha",
+              "start": 20.5,
+              "end": 20.86
+            },
+            {
+              "word": "en",
+              "start": 20.86,
+              "end": 21.04
+            },
+            {
+              "word": "rojo",
+              "start": 21.04,
+              "end": 21.36
+            },
+            {
+              "word": "y",
+              "start": 21.36,
+              "end": 21.62
+            },
+            {
+              "word": "se",
+              "start": 21.62,
+              "end": 21.76
+            },
+            {
+              "word": "resalta",
+              "start": 21.76,
+              "end": 22.16
+            },
+            {
+              "word": "la",
+              "start": 22.16,
+              "end": 22.38
+            },
+            {
+              "word": "toma",
+              "start": 22.38,
+              "end": 22.6
+            },
+            {
+              "word": "buena,",
+              "start": 22.6,
+              "end": 23.02
+            }
+          ]
+        },
+        {
+          "start": 23.5,
+          "end": 26.3,
+          "text": "dejando solo las palabras claras sin perder el hilo.",
+          "words": [
+            {
+              "word": "dejando",
+              "start": 23.5,
+              "end": 23.86
+            },
+            {
+              "word": "solo",
+              "start": 23.86,
+              "end": 24.14
+            },
+            {
+              "word": "las",
+              "start": 24.14,
+              "end": 24.4
+            },
+            {
+              "word": "palabras",
+              "start": 24.4,
+              "end": 24.72
+            },
+            {
+              "word": "claras",
+              "start": 24.72,
+              "end": 25.22
+            },
+            {
+              "word": "sin",
+              "start": 25.22,
+              "end": 25.56
+            },
+            {
+              "word": "perder",
+              "start": 25.56,
+              "end": 25.9
+            },
+            {
+              "word": "el",
+              "start": 25.9,
+              "end": 26.12
+            },
+            {
+              "word": "hilo.",
+              "start": 26.12,
+              "end": 26.3
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Detección",
+          "start": 0.0,
+          "end": 0.88
+        },
+        {
+          "word": "inteligente",
+          "start": 0.88,
+          "end": 1.52
+        },
+        {
+          "word": "de",
+          "start": 1.52,
+          "end": 1.7
+        },
+        {
+          "word": "tartamudeos",
+          "start": 1.7,
+          "end": 2.42
+        },
+        {
+          "word": "y",
+          "start": 2.42,
+          "end": 2.66
+        },
+        {
+          "word": "retomas.",
+          "start": 2.66,
+          "end": 3.06
+        },
+        {
+          "word": "Limpiar",
+          "start": 3.84,
+          "end": 4.28
+        },
+        {
+          "word": "pausas",
+          "start": 4.28,
+          "end": 4.68
+        },
+        {
+          "word": "no",
+          "start": 4.68,
+          "end": 4.9
+        },
+        {
+          "word": "alcanza",
+          "start": 4.9,
+          "end": 5.36
+        },
+        {
+          "word": "cuando",
+          "start": 5.36,
+          "end": 5.58
+        },
+        {
+          "word": "alguien",
+          "start": 5.58,
+          "end": 5.96
+        },
+        {
+          "word": "se",
+          "start": 5.96,
+          "end": 6.14
+        },
+        {
+          "word": "traba",
+          "start": 6.14,
+          "end": 6.46
+        },
+        {
+          "word": "a",
+          "start": 6.46,
+          "end": 6.58
+        },
+        {
+          "word": "alablar",
+          "start": 6.58,
+          "end": 6.88
+        },
+        {
+          "word": "o",
+          "start": 6.88,
+          "end": 7.16
+        },
+        {
+          "word": "repite",
+          "start": 7.16,
+          "end": 7.5
+        },
+        {
+          "word": "una",
+          "start": 7.5,
+          "end": 7.74
+        },
+        {
+          "word": "frase",
+          "start": 7.74,
+          "end": 7.96
+        },
+        {
+          "word": "dos",
+          "start": 7.96,
+          "end": 8.3
+        },
+        {
+          "word": "veces.",
+          "start": 8.3,
+          "end": 8.66
+        },
+        {
+          "word": "Por",
+          "start": 9.28,
+          "end": 9.54
+        },
+        {
+          "word": "eso,",
+          "start": 9.54,
+          "end": 9.8
+        },
+        {
+          "word": "el",
+          "start": 10.08,
+          "end": 10.18
+        },
+        {
+          "word": "detector",
+          "start": 10.18,
+          "end": 10.44
+        },
+        {
+          "word": "analiza",
+          "start": 10.44,
+          "end": 11.06
+        },
+        {
+          "word": "la",
+          "start": 11.06,
+          "end": 11.2
+        },
+        {
+          "word": "transcripción",
+          "start": 11.2,
+          "end": 11.78
+        },
+        {
+          "word": "palabra",
+          "start": 11.78,
+          "end": 12.22
+        },
+        {
+          "word": "por",
+          "start": 12.22,
+          "end": 12.54
+        },
+        {
+          "word": "palabra",
+          "start": 12.54,
+          "end": 12.92
+        },
+        {
+          "word": "para",
+          "start": 12.92,
+          "end": 13.32
+        },
+        {
+          "word": "ubicar",
+          "start": 13.32,
+          "end": 13.66
+        },
+        {
+          "word": "arranques",
+          "start": 13.66,
+          "end": 14.14
+        },
+        {
+          "word": "en",
+          "start": 14.14,
+          "end": 14.34
+        },
+        {
+          "word": "falso.",
+          "start": 14.34,
+          "end": 14.66
+        },
+        {
+          "word": "Observa",
+          "start": 15.38,
+          "end": 15.92
+        },
+        {
+          "word": "los",
+          "start": 15.92,
+          "end": 16.06
+        },
+        {
+          "word": "subtítulos",
+          "start": 16.06,
+          "end": 16.52
+        },
+        {
+          "word": "en",
+          "start": 16.52,
+          "end": 16.74
+        },
+        {
+          "word": "vivo.",
+          "start": 16.74,
+          "end": 16.96
+        },
+        {
+          "word": "Cuando",
+          "start": 17.48,
+          "end": 17.7
+        },
+        {
+          "word": "aparece",
+          "start": 17.7,
+          "end": 18.02
+        },
+        {
+          "word": "una",
+          "start": 18.02,
+          "end": 18.32
+        },
+        {
+          "word": "repetición",
+          "start": 18.32,
+          "end": 18.88
+        },
+        {
+          "word": "o",
+          "start": 18.88,
+          "end": 19.1
+        },
+        {
+          "word": "muletilla",
+          "start": 19.1,
+          "end": 19.64
+        },
+        {
+          "word": "dudosa,",
+          "start": 19.64,
+          "end": 20.14
+        },
+        {
+          "word": "se",
+          "start": 20.44,
+          "end": 20.5
+        },
+        {
+          "word": "tacha",
+          "start": 20.5,
+          "end": 20.86
+        },
+        {
+          "word": "en",
+          "start": 20.86,
+          "end": 21.04
+        },
+        {
+          "word": "rojo",
+          "start": 21.04,
+          "end": 21.36
+        },
+        {
+          "word": "y",
+          "start": 21.36,
+          "end": 21.62
+        },
+        {
+          "word": "se",
+          "start": 21.62,
+          "end": 21.76
+        },
+        {
+          "word": "resalta",
+          "start": 21.76,
+          "end": 22.16
+        },
+        {
+          "word": "la",
+          "start": 22.16,
+          "end": 22.38
+        },
+        {
+          "word": "toma",
+          "start": 22.38,
+          "end": 22.6
+        },
+        {
+          "word": "buena,",
+          "start": 22.6,
+          "end": 23.02
+        },
+        {
+          "word": "dejando",
+          "start": 23.5,
+          "end": 23.86
+        },
+        {
+          "word": "solo",
+          "start": 23.86,
+          "end": 24.14
+        },
+        {
+          "word": "las",
+          "start": 24.14,
+          "end": 24.4
+        },
+        {
+          "word": "palabras",
+          "start": 24.4,
+          "end": 24.72
+        },
+        {
+          "word": "claras",
+          "start": 24.72,
+          "end": 25.22
+        },
+        {
+          "word": "sin",
+          "start": 25.22,
+          "end": 25.56
+        },
+        {
+          "word": "perder",
+          "start": 25.56,
+          "end": 25.9
+        },
+        {
+          "word": "el",
+          "start": 25.9,
+          "end": 26.12
+        },
+        {
+          "word": "hilo.",
+          "start": 26.12,
+          "end": 26.3
+        }
+      ]
+    },
+    {
+      "id": "scene_03_compact_export",
+      "startSec": 58.29,
+      "sceneDurationSec": 22.89,
+      "audioDurationSec": 22.44,
+      "phrases": [
+        {
+          "start": 0.05,
+          "end": 3.37,
+          "text": "Lista de cortes exacta y vídeo final fluido.",
+          "words": [
+            {
+              "word": "Lista",
+              "start": 0.05,
+              "end": 0.75
+            },
+            {
+              "word": "de",
+              "start": 0.75,
+              "end": 0.91
+            },
+            {
+              "word": "cortes",
+              "start": 0.91,
+              "end": 1.27
+            },
+            {
+              "word": "exacta",
+              "start": 1.27,
+              "end": 1.79
+            },
+            {
+              "word": "y",
+              "start": 1.79,
+              "end": 2.09
+            },
+            {
+              "word": "vídeo",
+              "start": 2.09,
+              "end": 2.37
+            },
+            {
+              "word": "final",
+              "start": 2.37,
+              "end": 2.83
+            },
+            {
+              "word": "fluido.",
+              "start": 2.83,
+              "end": 3.37
+            }
+          ]
+        },
+        {
+          "start": 3.95,
+          "end": 8.21,
+          "text": "Antes de tocar el archivo original, el sistema genera una lista de edición editable",
+          "words": [
+            {
+              "word": "Antes",
+              "start": 3.95,
+              "end": 4.19
+            },
+            {
+              "word": "de",
+              "start": 4.19,
+              "end": 4.35
+            },
+            {
+              "word": "tocar",
+              "start": 4.35,
+              "end": 4.57
+            },
+            {
+              "word": "el",
+              "start": 4.57,
+              "end": 4.73
+            },
+            {
+              "word": "archivo",
+              "start": 4.73,
+              "end": 5.03
+            },
+            {
+              "word": "original,",
+              "start": 5.03,
+              "end": 5.47
+            },
+            {
+              "word": "el",
+              "start": 5.85,
+              "end": 5.95
+            },
+            {
+              "word": "sistema",
+              "start": 5.95,
+              "end": 6.19
+            },
+            {
+              "word": "genera",
+              "start": 6.19,
+              "end": 6.69
+            },
+            {
+              "word": "una",
+              "start": 6.69,
+              "end": 6.85
+            },
+            {
+              "word": "lista",
+              "start": 6.85,
+              "end": 7.15
+            },
+            {
+              "word": "de",
+              "start": 7.15,
+              "end": 7.33
+            },
+            {
+              "word": "edición",
+              "start": 7.33,
+              "end": 7.69
+            },
+            {
+              "word": "editable",
+              "start": 7.69,
+              "end": 8.21
+            }
+          ]
+        },
+        {
+          "start": 8.21,
+          "end": 10.97,
+          "text": "y reajusta cada subtítulo al nuevo tiempo.",
+          "words": [
+            {
+              "word": "y",
+              "start": 8.21,
+              "end": 8.59
+            },
+            {
+              "word": "reajusta",
+              "start": 8.59,
+              "end": 8.99
+            },
+            {
+              "word": "cada",
+              "start": 8.99,
+              "end": 9.43
+            },
+            {
+              "word": "subtítulo",
+              "start": 9.43,
+              "end": 9.97
+            },
+            {
+              "word": "al",
+              "start": 9.97,
+              "end": 10.25
+            },
+            {
+              "word": "nuevo",
+              "start": 10.25,
+              "end": 10.47
+            },
+            {
+              "word": "tiempo.",
+              "start": 10.47,
+              "end": 10.97
+            }
+          ]
+        },
+        {
+          "start": 11.47,
+          "end": 12.95,
+          "text": "Mirá la barra comparativa abajo.",
+          "words": [
+            {
+              "word": "Mirá",
+              "start": 11.47,
+              "end": 11.79
+            },
+            {
+              "word": "la",
+              "start": 11.79,
+              "end": 11.91
+            },
+            {
+              "word": "barra",
+              "start": 11.91,
+              "end": 12.13
+            },
+            {
+              "word": "comparativa",
+              "start": 12.13,
+              "end": 12.59
+            },
+            {
+              "word": "abajo.",
+              "start": 12.59,
+              "end": 12.95
+            }
+          ]
+        },
+        {
+          "start": 13.59,
+          "end": 19.03,
+          "text": "Una grabación lenta de 40 segundos se comprime a 28 segundos fluidos sin cortes bruscos.",
+          "words": [
+            {
+              "word": "Una",
+              "start": 13.59,
+              "end": 13.79
+            },
+            {
+              "word": "grabación",
+              "start": 13.79,
+              "end": 14.19
+            },
+            {
+              "word": "lenta",
+              "start": 14.19,
+              "end": 14.49
+            },
+            {
+              "word": "de",
+              "start": 14.49,
+              "end": 14.63
+            },
+            {
+              "word": "40",
+              "start": 14.63,
+              "end": 14.97
+            },
+            {
+              "word": "segundos",
+              "start": 14.97,
+              "end": 15.51
+            },
+            {
+              "word": "se",
+              "start": 15.51,
+              "end": 15.97
+            },
+            {
+              "word": "comprime",
+              "start": 15.97,
+              "end": 16.37
+            },
+            {
+              "word": "a",
+              "start": 16.37,
+              "end": 16.47
+            },
+            {
+              "word": "28",
+              "start": 16.47,
+              "end": 16.95
+            },
+            {
+              "word": "segundos",
+              "start": 16.95,
+              "end": 17.35
+            },
+            {
+              "word": "fluidos",
+              "start": 17.35,
+              "end": 17.85
+            },
+            {
+              "word": "sin",
+              "start": 17.85,
+              "end": 18.25
+            },
+            {
+              "word": "cortes",
+              "start": 18.25,
+              "end": 18.67
+            },
+            {
+              "word": "bruscos.",
+              "start": 18.67,
+              "end": 19.03
+            }
+          ]
+        },
+        {
+          "start": 19.49,
+          "end": 22.07,
+          "text": "Lista para publicar o sumar animaciones encima.",
+          "words": [
+            {
+              "word": "Lista",
+              "start": 19.49,
+              "end": 19.81
+            },
+            {
+              "word": "para",
+              "start": 19.81,
+              "end": 20.03
+            },
+            {
+              "word": "publicar",
+              "start": 20.03,
+              "end": 20.55
+            },
+            {
+              "word": "o",
+              "start": 20.55,
+              "end": 20.81
+            },
+            {
+              "word": "sumar",
+              "start": 20.81,
+              "end": 21.13
+            },
+            {
+              "word": "animaciones",
+              "start": 21.13,
+              "end": 21.63
+            },
+            {
+              "word": "encima.",
+              "start": 21.63,
+              "end": 22.07
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Lista",
+          "start": 0.05,
+          "end": 0.75
+        },
+        {
+          "word": "de",
+          "start": 0.75,
+          "end": 0.91
+        },
+        {
+          "word": "cortes",
+          "start": 0.91,
+          "end": 1.27
+        },
+        {
+          "word": "exacta",
+          "start": 1.27,
+          "end": 1.79
+        },
+        {
+          "word": "y",
+          "start": 1.79,
+          "end": 2.09
+        },
+        {
+          "word": "vídeo",
+          "start": 2.09,
+          "end": 2.37
+        },
+        {
+          "word": "final",
+          "start": 2.37,
+          "end": 2.83
+        },
+        {
+          "word": "fluido.",
+          "start": 2.83,
+          "end": 3.37
+        },
+        {
+          "word": "Antes",
+          "start": 3.95,
+          "end": 4.19
+        },
+        {
+          "word": "de",
+          "start": 4.19,
+          "end": 4.35
+        },
+        {
+          "word": "tocar",
+          "start": 4.35,
+          "end": 4.57
+        },
+        {
+          "word": "el",
+          "start": 4.57,
+          "end": 4.73
+        },
+        {
+          "word": "archivo",
+          "start": 4.73,
+          "end": 5.03
+        },
+        {
+          "word": "original,",
+          "start": 5.03,
+          "end": 5.47
+        },
+        {
+          "word": "el",
+          "start": 5.85,
+          "end": 5.95
+        },
+        {
+          "word": "sistema",
+          "start": 5.95,
+          "end": 6.19
+        },
+        {
+          "word": "genera",
+          "start": 6.19,
+          "end": 6.69
+        },
+        {
+          "word": "una",
+          "start": 6.69,
+          "end": 6.85
+        },
+        {
+          "word": "lista",
+          "start": 6.85,
+          "end": 7.15
+        },
+        {
+          "word": "de",
+          "start": 7.15,
+          "end": 7.33
+        },
+        {
+          "word": "edición",
+          "start": 7.33,
+          "end": 7.69
+        },
+        {
+          "word": "editable",
+          "start": 7.69,
+          "end": 8.21
+        },
+        {
+          "word": "y",
+          "start": 8.21,
+          "end": 8.59
+        },
+        {
+          "word": "reajusta",
+          "start": 8.59,
+          "end": 8.99
+        },
+        {
+          "word": "cada",
+          "start": 8.99,
+          "end": 9.43
+        },
+        {
+          "word": "subtítulo",
+          "start": 9.43,
+          "end": 9.97
+        },
+        {
+          "word": "al",
+          "start": 9.97,
+          "end": 10.25
+        },
+        {
+          "word": "nuevo",
+          "start": 10.25,
+          "end": 10.47
+        },
+        {
+          "word": "tiempo.",
+          "start": 10.47,
+          "end": 10.97
+        },
+        {
+          "word": "Mirá",
+          "start": 11.47,
+          "end": 11.79
+        },
+        {
+          "word": "la",
+          "start": 11.79,
+          "end": 11.91
+        },
+        {
+          "word": "barra",
+          "start": 11.91,
+          "end": 12.13
+        },
+        {
+          "word": "comparativa",
+          "start": 12.13,
+          "end": 12.59
+        },
+        {
+          "word": "abajo.",
+          "start": 12.59,
+          "end": 12.95
+        },
+        {
+          "word": "Una",
+          "start": 13.59,
+          "end": 13.79
+        },
+        {
+          "word": "grabación",
+          "start": 13.79,
+          "end": 14.19
+        },
+        {
+          "word": "lenta",
+          "start": 14.19,
+          "end": 14.49
+        },
+        {
+          "word": "de",
+          "start": 14.49,
+          "end": 14.63
+        },
+        {
+          "word": "40",
+          "start": 14.63,
+          "end": 14.97
+        },
+        {
+          "word": "segundos",
+          "start": 14.97,
+          "end": 15.51
+        },
+        {
+          "word": "se",
+          "start": 15.51,
+          "end": 15.97
+        },
+        {
+          "word": "comprime",
+          "start": 15.97,
+          "end": 16.37
+        },
+        {
+          "word": "a",
+          "start": 16.37,
+          "end": 16.47
+        },
+        {
+          "word": "28",
+          "start": 16.47,
+          "end": 16.95
+        },
+        {
+          "word": "segundos",
+          "start": 16.95,
+          "end": 17.35
+        },
+        {
+          "word": "fluidos",
+          "start": 17.35,
+          "end": 17.85
+        },
+        {
+          "word": "sin",
+          "start": 17.85,
+          "end": 18.25
+        },
+        {
+          "word": "cortes",
+          "start": 18.25,
+          "end": 18.67
+        },
+        {
+          "word": "bruscos.",
+          "start": 18.67,
+          "end": 19.03
+        },
+        {
+          "word": "Lista",
+          "start": 19.49,
+          "end": 19.81
+        },
+        {
+          "word": "para",
+          "start": 19.81,
+          "end": 20.03
+        },
+        {
+          "word": "publicar",
+          "start": 20.03,
+          "end": 20.55
+        },
+        {
+          "word": "o",
+          "start": 20.55,
+          "end": 20.81
+        },
+        {
+          "word": "sumar",
+          "start": 20.81,
+          "end": 21.13
+        },
+        {
+          "word": "animaciones",
+          "start": 21.13,
+          "end": 21.63
+        },
+        {
+          "word": "encima.",
+          "start": 21.63,
+          "end": 22.07
+        }
+      ]
+    }
+  ]
+}

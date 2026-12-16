@@ -1,0 +1,1863 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_frame_rebuild",
+      "startSec": 0.15,
+      "sceneDurationSec": 26.93,
+      "audioDurationSec": 26.48,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.78,
+          "text": "Reconstrucción en capas editables desde un video real.",
+          "words": [
+            {
+              "word": "Reconstrucción",
+              "start": 0.0,
+              "end": 1.16
+            },
+            {
+              "word": "en",
+              "start": 1.16,
+              "end": 1.34
+            },
+            {
+              "word": "capas",
+              "start": 1.34,
+              "end": 1.74
+            },
+            {
+              "word": "editables",
+              "start": 1.74,
+              "end": 2.26
+            },
+            {
+              "word": "desde",
+              "start": 2.26,
+              "end": 2.6
+            },
+            {
+              "word": "un",
+              "start": 2.6,
+              "end": 2.94
+            },
+            {
+              "word": "video",
+              "start": 2.94,
+              "end": 3.28
+            },
+            {
+              "word": "real.",
+              "start": 3.28,
+              "end": 3.78
+            }
+          ]
+        },
+        {
+          "start": 4.18,
+          "end": 11.36,
+          "text": "Esta habilidad es ideal para tomar un video que te gustó y reconstruirlo como proyecto editable cuadro por cuadro.",
+          "words": [
+            {
+              "word": "Esta",
+              "start": 4.18,
+              "end": 4.64
+            },
+            {
+              "word": "habilidad",
+              "start": 4.64,
+              "end": 5.14
+            },
+            {
+              "word": "es",
+              "start": 5.14,
+              "end": 5.44
+            },
+            {
+              "word": "ideal",
+              "start": 5.44,
+              "end": 5.8
+            },
+            {
+              "word": "para",
+              "start": 5.8,
+              "end": 6.08
+            },
+            {
+              "word": "tomar",
+              "start": 6.08,
+              "end": 6.32
+            },
+            {
+              "word": "un",
+              "start": 6.32,
+              "end": 6.5
+            },
+            {
+              "word": "video",
+              "start": 6.5,
+              "end": 6.76
+            },
+            {
+              "word": "que",
+              "start": 6.76,
+              "end": 6.94
+            },
+            {
+              "word": "te",
+              "start": 6.94,
+              "end": 7.08
+            },
+            {
+              "word": "gustó",
+              "start": 7.08,
+              "end": 7.46
+            },
+            {
+              "word": "y",
+              "start": 7.46,
+              "end": 7.72
+            },
+            {
+              "word": "reconstruirlo",
+              "start": 7.72,
+              "end": 8.8
+            },
+            {
+              "word": "como",
+              "start": 8.8,
+              "end": 9.06
+            },
+            {
+              "word": "proyecto",
+              "start": 9.06,
+              "end": 9.52
+            },
+            {
+              "word": "editable",
+              "start": 9.52,
+              "end": 10.24
+            },
+            {
+              "word": "cuadro",
+              "start": 10.24,
+              "end": 10.78
+            },
+            {
+              "word": "por",
+              "start": 10.78,
+              "end": 10.96
+            },
+            {
+              "word": "cuadro.",
+              "start": 10.96,
+              "end": 11.36
+            }
+          ]
+        },
+        {
+          "start": 11.9,
+          "end": 14.1,
+          "text": "Mirar la línea amarilla varriendo la pantalla.",
+          "words": [
+            {
+              "word": "Mirar",
+              "start": 11.9,
+              "end": 12.26
+            },
+            {
+              "word": "la",
+              "start": 12.26,
+              "end": 12.4
+            },
+            {
+              "word": "línea",
+              "start": 12.4,
+              "end": 12.64
+            },
+            {
+              "word": "amarilla",
+              "start": 12.64,
+              "end": 13.12
+            },
+            {
+              "word": "varriendo",
+              "start": 13.12,
+              "end": 13.58
+            },
+            {
+              "word": "la",
+              "start": 13.58,
+              "end": 13.72
+            },
+            {
+              "word": "pantalla.",
+              "start": 13.72,
+              "end": 14.1
+            }
+          ]
+        },
+        {
+          "start": 14.78,
+          "end": 26.08,
+          "text": "A la izquierda corre el video original cerrado, pero al cruzar hacia la derecha se desarma en capas limpias de fondo, vectores y tipografía que podés modificar con total libertad.",
+          "words": [
+            {
+              "word": "A",
+              "start": 14.78,
+              "end": 14.88
+            },
+            {
+              "word": "la",
+              "start": 14.88,
+              "end": 14.96
+            },
+            {
+              "word": "izquierda",
+              "start": 14.96,
+              "end": 15.44
+            },
+            {
+              "word": "corre",
+              "start": 15.44,
+              "end": 15.82
+            },
+            {
+              "word": "el",
+              "start": 15.82,
+              "end": 16.06
+            },
+            {
+              "word": "video",
+              "start": 16.06,
+              "end": 16.3
+            },
+            {
+              "word": "original",
+              "start": 16.3,
+              "end": 16.78
+            },
+            {
+              "word": "cerrado,",
+              "start": 16.78,
+              "end": 17.32
+            },
+            {
+              "word": "pero",
+              "start": 17.8,
+              "end": 18.0
+            },
+            {
+              "word": "al",
+              "start": 18.0,
+              "end": 18.14
+            },
+            {
+              "word": "cruzar",
+              "start": 18.14,
+              "end": 18.54
+            },
+            {
+              "word": "hacia",
+              "start": 18.54,
+              "end": 18.82
+            },
+            {
+              "word": "la",
+              "start": 18.82,
+              "end": 18.96
+            },
+            {
+              "word": "derecha",
+              "start": 18.96,
+              "end": 19.38
+            },
+            {
+              "word": "se",
+              "start": 19.38,
+              "end": 19.72
+            },
+            {
+              "word": "desarma",
+              "start": 19.72,
+              "end": 20.24
+            },
+            {
+              "word": "en",
+              "start": 20.24,
+              "end": 20.36
+            },
+            {
+              "word": "capas",
+              "start": 20.36,
+              "end": 20.8
+            },
+            {
+              "word": "limpias",
+              "start": 20.8,
+              "end": 21.22
+            },
+            {
+              "word": "de",
+              "start": 21.22,
+              "end": 21.4
+            },
+            {
+              "word": "fondo,",
+              "start": 21.4,
+              "end": 21.82
+            },
+            {
+              "word": "vectores",
+              "start": 22.1,
+              "end": 22.62
+            },
+            {
+              "word": "y",
+              "start": 22.62,
+              "end": 22.82
+            },
+            {
+              "word": "tipografía",
+              "start": 22.82,
+              "end": 23.48
+            },
+            {
+              "word": "que",
+              "start": 23.48,
+              "end": 23.7
+            },
+            {
+              "word": "podés",
+              "start": 23.7,
+              "end": 24.08
+            },
+            {
+              "word": "modificar",
+              "start": 24.08,
+              "end": 24.64
+            },
+            {
+              "word": "con",
+              "start": 24.64,
+              "end": 24.98
+            },
+            {
+              "word": "total",
+              "start": 24.98,
+              "end": 25.48
+            },
+            {
+              "word": "libertad.",
+              "start": 25.48,
+              "end": 26.08
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Reconstrucción",
+          "start": 0.0,
+          "end": 1.16
+        },
+        {
+          "word": "en",
+          "start": 1.16,
+          "end": 1.34
+        },
+        {
+          "word": "capas",
+          "start": 1.34,
+          "end": 1.74
+        },
+        {
+          "word": "editables",
+          "start": 1.74,
+          "end": 2.26
+        },
+        {
+          "word": "desde",
+          "start": 2.26,
+          "end": 2.6
+        },
+        {
+          "word": "un",
+          "start": 2.6,
+          "end": 2.94
+        },
+        {
+          "word": "video",
+          "start": 2.94,
+          "end": 3.28
+        },
+        {
+          "word": "real.",
+          "start": 3.28,
+          "end": 3.78
+        },
+        {
+          "word": "Esta",
+          "start": 4.18,
+          "end": 4.64
+        },
+        {
+          "word": "habilidad",
+          "start": 4.64,
+          "end": 5.14
+        },
+        {
+          "word": "es",
+          "start": 5.14,
+          "end": 5.44
+        },
+        {
+          "word": "ideal",
+          "start": 5.44,
+          "end": 5.8
+        },
+        {
+          "word": "para",
+          "start": 5.8,
+          "end": 6.08
+        },
+        {
+          "word": "tomar",
+          "start": 6.08,
+          "end": 6.32
+        },
+        {
+          "word": "un",
+          "start": 6.32,
+          "end": 6.5
+        },
+        {
+          "word": "video",
+          "start": 6.5,
+          "end": 6.76
+        },
+        {
+          "word": "que",
+          "start": 6.76,
+          "end": 6.94
+        },
+        {
+          "word": "te",
+          "start": 6.94,
+          "end": 7.08
+        },
+        {
+          "word": "gustó",
+          "start": 7.08,
+          "end": 7.46
+        },
+        {
+          "word": "y",
+          "start": 7.46,
+          "end": 7.72
+        },
+        {
+          "word": "reconstruirlo",
+          "start": 7.72,
+          "end": 8.8
+        },
+        {
+          "word": "como",
+          "start": 8.8,
+          "end": 9.06
+        },
+        {
+          "word": "proyecto",
+          "start": 9.06,
+          "end": 9.52
+        },
+        {
+          "word": "editable",
+          "start": 9.52,
+          "end": 10.24
+        },
+        {
+          "word": "cuadro",
+          "start": 10.24,
+          "end": 10.78
+        },
+        {
+          "word": "por",
+          "start": 10.78,
+          "end": 10.96
+        },
+        {
+          "word": "cuadro.",
+          "start": 10.96,
+          "end": 11.36
+        },
+        {
+          "word": "Mirar",
+          "start": 11.9,
+          "end": 12.26
+        },
+        {
+          "word": "la",
+          "start": 12.26,
+          "end": 12.4
+        },
+        {
+          "word": "línea",
+          "start": 12.4,
+          "end": 12.64
+        },
+        {
+          "word": "amarilla",
+          "start": 12.64,
+          "end": 13.12
+        },
+        {
+          "word": "varriendo",
+          "start": 13.12,
+          "end": 13.58
+        },
+        {
+          "word": "la",
+          "start": 13.58,
+          "end": 13.72
+        },
+        {
+          "word": "pantalla.",
+          "start": 13.72,
+          "end": 14.1
+        },
+        {
+          "word": "A",
+          "start": 14.78,
+          "end": 14.88
+        },
+        {
+          "word": "la",
+          "start": 14.88,
+          "end": 14.96
+        },
+        {
+          "word": "izquierda",
+          "start": 14.96,
+          "end": 15.44
+        },
+        {
+          "word": "corre",
+          "start": 15.44,
+          "end": 15.82
+        },
+        {
+          "word": "el",
+          "start": 15.82,
+          "end": 16.06
+        },
+        {
+          "word": "video",
+          "start": 16.06,
+          "end": 16.3
+        },
+        {
+          "word": "original",
+          "start": 16.3,
+          "end": 16.78
+        },
+        {
+          "word": "cerrado,",
+          "start": 16.78,
+          "end": 17.32
+        },
+        {
+          "word": "pero",
+          "start": 17.8,
+          "end": 18.0
+        },
+        {
+          "word": "al",
+          "start": 18.0,
+          "end": 18.14
+        },
+        {
+          "word": "cruzar",
+          "start": 18.14,
+          "end": 18.54
+        },
+        {
+          "word": "hacia",
+          "start": 18.54,
+          "end": 18.82
+        },
+        {
+          "word": "la",
+          "start": 18.82,
+          "end": 18.96
+        },
+        {
+          "word": "derecha",
+          "start": 18.96,
+          "end": 19.38
+        },
+        {
+          "word": "se",
+          "start": 19.38,
+          "end": 19.72
+        },
+        {
+          "word": "desarma",
+          "start": 19.72,
+          "end": 20.24
+        },
+        {
+          "word": "en",
+          "start": 20.24,
+          "end": 20.36
+        },
+        {
+          "word": "capas",
+          "start": 20.36,
+          "end": 20.8
+        },
+        {
+          "word": "limpias",
+          "start": 20.8,
+          "end": 21.22
+        },
+        {
+          "word": "de",
+          "start": 21.22,
+          "end": 21.4
+        },
+        {
+          "word": "fondo,",
+          "start": 21.4,
+          "end": 21.82
+        },
+        {
+          "word": "vectores",
+          "start": 22.1,
+          "end": 22.62
+        },
+        {
+          "word": "y",
+          "start": 22.62,
+          "end": 22.82
+        },
+        {
+          "word": "tipografía",
+          "start": 22.82,
+          "end": 23.48
+        },
+        {
+          "word": "que",
+          "start": 23.48,
+          "end": 23.7
+        },
+        {
+          "word": "podés",
+          "start": 23.7,
+          "end": 24.08
+        },
+        {
+          "word": "modificar",
+          "start": 24.08,
+          "end": 24.64
+        },
+        {
+          "word": "con",
+          "start": 24.64,
+          "end": 24.98
+        },
+        {
+          "word": "total",
+          "start": 24.98,
+          "end": 25.48
+        },
+        {
+          "word": "libertad.",
+          "start": 25.48,
+          "end": 26.08
+        }
+      ]
+    },
+    {
+      "id": "scene_02_parity_check",
+      "startSec": 27.08,
+      "sceneDurationSec": 19.53,
+      "audioDurationSec": 19.08,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 2.98,
+          "text": "Verificación de fidelidad cuadro contra cuadro",
+          "words": [
+            {
+              "word": "Verificación",
+              "start": 0.0,
+              "end": 0.82
+            },
+            {
+              "word": "de",
+              "start": 0.82,
+              "end": 1.16
+            },
+            {
+              "word": "fidelidad",
+              "start": 1.16,
+              "end": 1.66
+            },
+            {
+              "word": "cuadro",
+              "start": 1.66,
+              "end": 2.26
+            },
+            {
+              "word": "contra",
+              "start": 2.26,
+              "end": 2.54
+            },
+            {
+              "word": "cuadro",
+              "start": 2.54,
+              "end": 2.98
+            }
+          ]
+        },
+        {
+          "start": 2.98,
+          "end": 6.8,
+          "text": "Para asegurar que la copia respete el ritmo y la estética del original",
+          "words": [
+            {
+              "word": "Para",
+              "start": 2.98,
+              "end": 3.58
+            },
+            {
+              "word": "asegurar",
+              "start": 3.58,
+              "end": 3.94
+            },
+            {
+              "word": "que",
+              "start": 3.94,
+              "end": 4.14
+            },
+            {
+              "word": "la",
+              "start": 4.14,
+              "end": 4.26
+            },
+            {
+              "word": "copia",
+              "start": 4.26,
+              "end": 4.6
+            },
+            {
+              "word": "respete",
+              "start": 4.6,
+              "end": 5.02
+            },
+            {
+              "word": "el",
+              "start": 5.02,
+              "end": 5.2
+            },
+            {
+              "word": "ritmo",
+              "start": 5.2,
+              "end": 5.56
+            },
+            {
+              "word": "y",
+              "start": 5.56,
+              "end": 5.68
+            },
+            {
+              "word": "la",
+              "start": 5.68,
+              "end": 5.8
+            },
+            {
+              "word": "estética",
+              "start": 5.8,
+              "end": 6.18
+            },
+            {
+              "word": "del",
+              "start": 6.18,
+              "end": 6.38
+            },
+            {
+              "word": "original",
+              "start": 6.38,
+              "end": 6.8
+            }
+          ]
+        },
+        {
+          "start": 6.8,
+          "end": 10.78,
+          "text": "el comparador mide la similitud visual en cada instante clave",
+          "words": [
+            {
+              "word": "el",
+              "start": 6.8,
+              "end": 7.32
+            },
+            {
+              "word": "comparador",
+              "start": 7.32,
+              "end": 7.82
+            },
+            {
+              "word": "mide",
+              "start": 7.82,
+              "end": 8.2
+            },
+            {
+              "word": "la",
+              "start": 8.2,
+              "end": 8.32
+            },
+            {
+              "word": "similitud",
+              "start": 8.32,
+              "end": 8.78
+            },
+            {
+              "word": "visual",
+              "start": 8.78,
+              "end": 9.2
+            },
+            {
+              "word": "en",
+              "start": 9.2,
+              "end": 9.52
+            },
+            {
+              "word": "cada",
+              "start": 9.52,
+              "end": 9.84
+            },
+            {
+              "word": "instante",
+              "start": 9.84,
+              "end": 10.4
+            },
+            {
+              "word": "clave",
+              "start": 10.4,
+              "end": 10.78
+            }
+          ]
+        },
+        {
+          "start": 10.78,
+          "end": 15.2,
+          "text": "Observa cómo el indicador de fidelidad sube hasta 99%",
+          "words": [
+            {
+              "word": "Observa",
+              "start": 10.78,
+              "end": 11.76
+            },
+            {
+              "word": "cómo",
+              "start": 11.76,
+              "end": 12.08
+            },
+            {
+              "word": "el",
+              "start": 12.08,
+              "end": 12.24
+            },
+            {
+              "word": "indicador",
+              "start": 12.24,
+              "end": 12.62
+            },
+            {
+              "word": "de",
+              "start": 12.62,
+              "end": 12.78
+            },
+            {
+              "word": "fidelidad",
+              "start": 12.78,
+              "end": 13.32
+            },
+            {
+              "word": "sube",
+              "start": 13.32,
+              "end": 13.66
+            },
+            {
+              "word": "hasta",
+              "start": 13.66,
+              "end": 13.86
+            },
+            {
+              "word": "99",
+              "start": 13.86,
+              "end": 14.42
+            },
+            {
+              "word": "%",
+              "start": 14.42,
+              "end": 15.2
+            }
+          ]
+        },
+        {
+          "start": 15.2,
+          "end": 18.6,
+          "text": "mientras el cabezal recorre los cuadros clave sin desfasajes",
+          "words": [
+            {
+              "word": "mientras",
+              "start": 15.2,
+              "end": 15.7
+            },
+            {
+              "word": "el",
+              "start": 15.7,
+              "end": 15.92
+            },
+            {
+              "word": "cabezal",
+              "start": 15.92,
+              "end": 16.34
+            },
+            {
+              "word": "recorre",
+              "start": 16.34,
+              "end": 16.7
+            },
+            {
+              "word": "los",
+              "start": 16.7,
+              "end": 16.88
+            },
+            {
+              "word": "cuadros",
+              "start": 16.88,
+              "end": 17.24
+            },
+            {
+              "word": "clave",
+              "start": 17.24,
+              "end": 17.58
+            },
+            {
+              "word": "sin",
+              "start": 17.58,
+              "end": 17.96
+            },
+            {
+              "word": "desfasajes",
+              "start": 17.96,
+              "end": 18.6
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Verificación",
+          "start": 0.0,
+          "end": 0.82
+        },
+        {
+          "word": "de",
+          "start": 0.82,
+          "end": 1.16
+        },
+        {
+          "word": "fidelidad",
+          "start": 1.16,
+          "end": 1.66
+        },
+        {
+          "word": "cuadro",
+          "start": 1.66,
+          "end": 2.26
+        },
+        {
+          "word": "contra",
+          "start": 2.26,
+          "end": 2.54
+        },
+        {
+          "word": "cuadro",
+          "start": 2.54,
+          "end": 2.98
+        },
+        {
+          "word": "Para",
+          "start": 2.98,
+          "end": 3.58
+        },
+        {
+          "word": "asegurar",
+          "start": 3.58,
+          "end": 3.94
+        },
+        {
+          "word": "que",
+          "start": 3.94,
+          "end": 4.14
+        },
+        {
+          "word": "la",
+          "start": 4.14,
+          "end": 4.26
+        },
+        {
+          "word": "copia",
+          "start": 4.26,
+          "end": 4.6
+        },
+        {
+          "word": "respete",
+          "start": 4.6,
+          "end": 5.02
+        },
+        {
+          "word": "el",
+          "start": 5.02,
+          "end": 5.2
+        },
+        {
+          "word": "ritmo",
+          "start": 5.2,
+          "end": 5.56
+        },
+        {
+          "word": "y",
+          "start": 5.56,
+          "end": 5.68
+        },
+        {
+          "word": "la",
+          "start": 5.68,
+          "end": 5.8
+        },
+        {
+          "word": "estética",
+          "start": 5.8,
+          "end": 6.18
+        },
+        {
+          "word": "del",
+          "start": 6.18,
+          "end": 6.38
+        },
+        {
+          "word": "original",
+          "start": 6.38,
+          "end": 6.8
+        },
+        {
+          "word": "el",
+          "start": 6.8,
+          "end": 7.32
+        },
+        {
+          "word": "comparador",
+          "start": 7.32,
+          "end": 7.82
+        },
+        {
+          "word": "mide",
+          "start": 7.82,
+          "end": 8.2
+        },
+        {
+          "word": "la",
+          "start": 8.2,
+          "end": 8.32
+        },
+        {
+          "word": "similitud",
+          "start": 8.32,
+          "end": 8.78
+        },
+        {
+          "word": "visual",
+          "start": 8.78,
+          "end": 9.2
+        },
+        {
+          "word": "en",
+          "start": 9.2,
+          "end": 9.52
+        },
+        {
+          "word": "cada",
+          "start": 9.52,
+          "end": 9.84
+        },
+        {
+          "word": "instante",
+          "start": 9.84,
+          "end": 10.4
+        },
+        {
+          "word": "clave",
+          "start": 10.4,
+          "end": 10.78
+        },
+        {
+          "word": "Observa",
+          "start": 10.78,
+          "end": 11.76
+        },
+        {
+          "word": "cómo",
+          "start": 11.76,
+          "end": 12.08
+        },
+        {
+          "word": "el",
+          "start": 12.08,
+          "end": 12.24
+        },
+        {
+          "word": "indicador",
+          "start": 12.24,
+          "end": 12.62
+        },
+        {
+          "word": "de",
+          "start": 12.62,
+          "end": 12.78
+        },
+        {
+          "word": "fidelidad",
+          "start": 12.78,
+          "end": 13.32
+        },
+        {
+          "word": "sube",
+          "start": 13.32,
+          "end": 13.66
+        },
+        {
+          "word": "hasta",
+          "start": 13.66,
+          "end": 13.86
+        },
+        {
+          "word": "99",
+          "start": 13.86,
+          "end": 14.42
+        },
+        {
+          "word": "%",
+          "start": 14.42,
+          "end": 15.2
+        },
+        {
+          "word": "mientras",
+          "start": 15.2,
+          "end": 15.7
+        },
+        {
+          "word": "el",
+          "start": 15.7,
+          "end": 15.92
+        },
+        {
+          "word": "cabezal",
+          "start": 15.92,
+          "end": 16.34
+        },
+        {
+          "word": "recorre",
+          "start": 16.34,
+          "end": 16.7
+        },
+        {
+          "word": "los",
+          "start": 16.7,
+          "end": 16.88
+        },
+        {
+          "word": "cuadros",
+          "start": 16.88,
+          "end": 17.24
+        },
+        {
+          "word": "clave",
+          "start": 17.24,
+          "end": 17.58
+        },
+        {
+          "word": "sin",
+          "start": 17.58,
+          "end": 17.96
+        },
+        {
+          "word": "desfasajes",
+          "start": 17.96,
+          "end": 18.6
+        }
+      ]
+    },
+    {
+      "id": "scene_03_style_templates",
+      "startSec": 46.61,
+      "sceneDurationSec": 26.49,
+      "audioDurationSec": 26.04,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 5.36,
+          "text": "Muestreo de estilo para crear episodios nuevos, una vez dominada la receta visual,",
+          "words": [
+            {
+              "word": "Muestreo",
+              "start": 0.0,
+              "end": 0.88
+            },
+            {
+              "word": "de",
+              "start": 0.88,
+              "end": 1.0
+            },
+            {
+              "word": "estilo",
+              "start": 1.0,
+              "end": 1.32
+            },
+            {
+              "word": "para",
+              "start": 1.32,
+              "end": 1.68
+            },
+            {
+              "word": "crear",
+              "start": 1.68,
+              "end": 2.04
+            },
+            {
+              "word": "episodios",
+              "start": 2.04,
+              "end": 2.72
+            },
+            {
+              "word": "nuevos,",
+              "start": 2.72,
+              "end": 2.98
+            },
+            {
+              "word": "una",
+              "start": 3.64,
+              "end": 3.8
+            },
+            {
+              "word": "vez",
+              "start": 3.8,
+              "end": 4.0
+            },
+            {
+              "word": "dominada",
+              "start": 4.0,
+              "end": 4.48
+            },
+            {
+              "word": "la",
+              "start": 4.48,
+              "end": 4.64
+            },
+            {
+              "word": "receta",
+              "start": 4.64,
+              "end": 5.0
+            },
+            {
+              "word": "visual,",
+              "start": 5.0,
+              "end": 5.36
+            }
+          ]
+        },
+        {
+          "start": 5.74,
+          "end": 10.24,
+          "text": "el muestreo de estilo permite aplicar formatos probados a cualquier tema nuevo.",
+          "words": [
+            {
+              "word": "el",
+              "start": 5.74,
+              "end": 5.82
+            },
+            {
+              "word": "muestreo",
+              "start": 5.82,
+              "end": 6.38
+            },
+            {
+              "word": "de",
+              "start": 6.38,
+              "end": 6.5
+            },
+            {
+              "word": "estilo",
+              "start": 6.5,
+              "end": 6.82
+            },
+            {
+              "word": "permite",
+              "start": 6.82,
+              "end": 7.22
+            },
+            {
+              "word": "aplicar",
+              "start": 7.22,
+              "end": 7.76
+            },
+            {
+              "word": "formatos",
+              "start": 7.76,
+              "end": 8.3
+            },
+            {
+              "word": "probados",
+              "start": 8.3,
+              "end": 8.72
+            },
+            {
+              "word": "a",
+              "start": 8.72,
+              "end": 8.98
+            },
+            {
+              "word": "cualquier",
+              "start": 8.98,
+              "end": 9.48
+            },
+            {
+              "word": "tema",
+              "start": 9.48,
+              "end": 9.86
+            },
+            {
+              "word": "nuevo.",
+              "start": 9.86,
+              "end": 10.24
+            }
+          ]
+        },
+        {
+          "start": 10.68,
+          "end": 14.86,
+          "text": "Mirá como el mismo concepto cambia en vivo entre explicativo financiero,",
+          "words": [
+            {
+              "word": "Mirá",
+              "start": 10.68,
+              "end": 11.0
+            },
+            {
+              "word": "como",
+              "start": 11.0,
+              "end": 11.24
+            },
+            {
+              "word": "el",
+              "start": 11.24,
+              "end": 11.4
+            },
+            {
+              "word": "mismo",
+              "start": 11.4,
+              "end": 11.72
+            },
+            {
+              "word": "concepto",
+              "start": 11.72,
+              "end": 12.3
+            },
+            {
+              "word": "cambia",
+              "start": 12.3,
+              "end": 12.68
+            },
+            {
+              "word": "en",
+              "start": 12.68,
+              "end": 12.82
+            },
+            {
+              "word": "vivo",
+              "start": 12.82,
+              "end": 13.04
+            },
+            {
+              "word": "entre",
+              "start": 13.04,
+              "end": 13.4
+            },
+            {
+              "word": "explicativo",
+              "start": 13.4,
+              "end": 14.2
+            },
+            {
+              "word": "financiero,",
+              "start": 14.2,
+              "end": 14.86
+            }
+          ]
+        },
+        {
+          "start": 15.26,
+          "end": 18.64,
+          "text": "colache editorial y ciencia animada con un solo ajuste.",
+          "words": [
+            {
+              "word": "colache",
+              "start": 15.26,
+              "end": 15.58
+            },
+            {
+              "word": "editorial",
+              "start": 15.58,
+              "end": 15.96
+            },
+            {
+              "word": "y",
+              "start": 15.96,
+              "end": 16.4
+            },
+            {
+              "word": "ciencia",
+              "start": 16.4,
+              "end": 16.88
+            },
+            {
+              "word": "animada",
+              "start": 16.88,
+              "end": 17.34
+            },
+            {
+              "word": "con",
+              "start": 17.34,
+              "end": 17.6
+            },
+            {
+              "word": "un",
+              "start": 17.6,
+              "end": 17.84
+            },
+            {
+              "word": "solo",
+              "start": 17.84,
+              "end": 18.12
+            },
+            {
+              "word": "ajuste.",
+              "start": 18.12,
+              "end": 18.64
+            }
+          ]
+        },
+        {
+          "start": 19.1,
+          "end": 25.64,
+          "text": "De este modo, escalas tu producción semanal manteniendo siempre la misma calidad cinematográfica en cada entrega.",
+          "words": [
+            {
+              "word": "De",
+              "start": 19.1,
+              "end": 19.22
+            },
+            {
+              "word": "este",
+              "start": 19.22,
+              "end": 19.44
+            },
+            {
+              "word": "modo,",
+              "start": 19.44,
+              "end": 19.74
+            },
+            {
+              "word": "escalas",
+              "start": 20.02,
+              "end": 20.4
+            },
+            {
+              "word": "tu",
+              "start": 20.4,
+              "end": 20.56
+            },
+            {
+              "word": "producción",
+              "start": 20.56,
+              "end": 20.96
+            },
+            {
+              "word": "semanal",
+              "start": 20.96,
+              "end": 21.44
+            },
+            {
+              "word": "manteniendo",
+              "start": 21.44,
+              "end": 22.16
+            },
+            {
+              "word": "siempre",
+              "start": 22.16,
+              "end": 22.64
+            },
+            {
+              "word": "la",
+              "start": 22.64,
+              "end": 22.84
+            },
+            {
+              "word": "misma",
+              "start": 22.84,
+              "end": 23.2
+            },
+            {
+              "word": "calidad",
+              "start": 23.2,
+              "end": 23.58
+            },
+            {
+              "word": "cinematográfica",
+              "start": 23.58,
+              "end": 24.56
+            },
+            {
+              "word": "en",
+              "start": 24.56,
+              "end": 24.78
+            },
+            {
+              "word": "cada",
+              "start": 24.78,
+              "end": 25.12
+            },
+            {
+              "word": "entrega.",
+              "start": 25.12,
+              "end": 25.64
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Muestreo",
+          "start": 0.0,
+          "end": 0.88
+        },
+        {
+          "word": "de",
+          "start": 0.88,
+          "end": 1.0
+        },
+        {
+          "word": "estilo",
+          "start": 1.0,
+          "end": 1.32
+        },
+        {
+          "word": "para",
+          "start": 1.32,
+          "end": 1.68
+        },
+        {
+          "word": "crear",
+          "start": 1.68,
+          "end": 2.04
+        },
+        {
+          "word": "episodios",
+          "start": 2.04,
+          "end": 2.72
+        },
+        {
+          "word": "nuevos,",
+          "start": 2.72,
+          "end": 2.98
+        },
+        {
+          "word": "una",
+          "start": 3.64,
+          "end": 3.8
+        },
+        {
+          "word": "vez",
+          "start": 3.8,
+          "end": 4.0
+        },
+        {
+          "word": "dominada",
+          "start": 4.0,
+          "end": 4.48
+        },
+        {
+          "word": "la",
+          "start": 4.48,
+          "end": 4.64
+        },
+        {
+          "word": "receta",
+          "start": 4.64,
+          "end": 5.0
+        },
+        {
+          "word": "visual,",
+          "start": 5.0,
+          "end": 5.36
+        },
+        {
+          "word": "el",
+          "start": 5.74,
+          "end": 5.82
+        },
+        {
+          "word": "muestreo",
+          "start": 5.82,
+          "end": 6.38
+        },
+        {
+          "word": "de",
+          "start": 6.38,
+          "end": 6.5
+        },
+        {
+          "word": "estilo",
+          "start": 6.5,
+          "end": 6.82
+        },
+        {
+          "word": "permite",
+          "start": 6.82,
+          "end": 7.22
+        },
+        {
+          "word": "aplicar",
+          "start": 7.22,
+          "end": 7.76
+        },
+        {
+          "word": "formatos",
+          "start": 7.76,
+          "end": 8.3
+        },
+        {
+          "word": "probados",
+          "start": 8.3,
+          "end": 8.72
+        },
+        {
+          "word": "a",
+          "start": 8.72,
+          "end": 8.98
+        },
+        {
+          "word": "cualquier",
+          "start": 8.98,
+          "end": 9.48
+        },
+        {
+          "word": "tema",
+          "start": 9.48,
+          "end": 9.86
+        },
+        {
+          "word": "nuevo.",
+          "start": 9.86,
+          "end": 10.24
+        },
+        {
+          "word": "Mirá",
+          "start": 10.68,
+          "end": 11.0
+        },
+        {
+          "word": "como",
+          "start": 11.0,
+          "end": 11.24
+        },
+        {
+          "word": "el",
+          "start": 11.24,
+          "end": 11.4
+        },
+        {
+          "word": "mismo",
+          "start": 11.4,
+          "end": 11.72
+        },
+        {
+          "word": "concepto",
+          "start": 11.72,
+          "end": 12.3
+        },
+        {
+          "word": "cambia",
+          "start": 12.3,
+          "end": 12.68
+        },
+        {
+          "word": "en",
+          "start": 12.68,
+          "end": 12.82
+        },
+        {
+          "word": "vivo",
+          "start": 12.82,
+          "end": 13.04
+        },
+        {
+          "word": "entre",
+          "start": 13.04,
+          "end": 13.4
+        },
+        {
+          "word": "explicativo",
+          "start": 13.4,
+          "end": 14.2
+        },
+        {
+          "word": "financiero,",
+          "start": 14.2,
+          "end": 14.86
+        },
+        {
+          "word": "colache",
+          "start": 15.26,
+          "end": 15.58
+        },
+        {
+          "word": "editorial",
+          "start": 15.58,
+          "end": 15.96
+        },
+        {
+          "word": "y",
+          "start": 15.96,
+          "end": 16.4
+        },
+        {
+          "word": "ciencia",
+          "start": 16.4,
+          "end": 16.88
+        },
+        {
+          "word": "animada",
+          "start": 16.88,
+          "end": 17.34
+        },
+        {
+          "word": "con",
+          "start": 17.34,
+          "end": 17.6
+        },
+        {
+          "word": "un",
+          "start": 17.6,
+          "end": 17.84
+        },
+        {
+          "word": "solo",
+          "start": 17.84,
+          "end": 18.12
+        },
+        {
+          "word": "ajuste.",
+          "start": 18.12,
+          "end": 18.64
+        },
+        {
+          "word": "De",
+          "start": 19.1,
+          "end": 19.22
+        },
+        {
+          "word": "este",
+          "start": 19.22,
+          "end": 19.44
+        },
+        {
+          "word": "modo,",
+          "start": 19.44,
+          "end": 19.74
+        },
+        {
+          "word": "escalas",
+          "start": 20.02,
+          "end": 20.4
+        },
+        {
+          "word": "tu",
+          "start": 20.4,
+          "end": 20.56
+        },
+        {
+          "word": "producción",
+          "start": 20.56,
+          "end": 20.96
+        },
+        {
+          "word": "semanal",
+          "start": 20.96,
+          "end": 21.44
+        },
+        {
+          "word": "manteniendo",
+          "start": 21.44,
+          "end": 22.16
+        },
+        {
+          "word": "siempre",
+          "start": 22.16,
+          "end": 22.64
+        },
+        {
+          "word": "la",
+          "start": 22.64,
+          "end": 22.84
+        },
+        {
+          "word": "misma",
+          "start": 22.84,
+          "end": 23.2
+        },
+        {
+          "word": "calidad",
+          "start": 23.2,
+          "end": 23.58
+        },
+        {
+          "word": "cinematográfica",
+          "start": 23.58,
+          "end": 24.56
+        },
+        {
+          "word": "en",
+          "start": 24.56,
+          "end": 24.78
+        },
+        {
+          "word": "cada",
+          "start": 24.78,
+          "end": 25.12
+        },
+        {
+          "word": "entrega.",
+          "start": 25.12,
+          "end": 25.64
+        }
+      ]
+    }
+  ]
+}

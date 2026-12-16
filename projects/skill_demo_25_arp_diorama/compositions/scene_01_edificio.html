@@ -1,0 +1,123 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #dbeafe;
+    }
+    #gl_stage {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+    }
+    .chapter-tag {
+      position: absolute;
+      top: 32px;
+      left: 56px;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.88);
+      border: 3px solid #111827;
+      border-radius: 12px;
+      padding: 8px 18px;
+      box-shadow: 4px 4px 0 #111827;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_01_edificio" data-start="0" data-duration="32.95" data-width="1280" data-height="720">
+    <div id="gl_stage" data-layout-allow-overflow></div>
+    <div class="chapter-tag" id="tag_s1">1 · EMPRESA TECH CORP · 2 SUBREDES</div>
+  </div>
+
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="compositions/lib/toon.js"></script>
+  <script src="compositions/lib/character.js"></script>
+  <script src="compositions/lib/props.js"></script>
+  <script src="compositions/lib/camera_path.js"></script>
+  <script src="compositions/lib/diorama_world.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const root = document.querySelector('[data-composition-id="scene_01_edificio"]');
+      if (!root || !window.THREE) return;
+      const DUR = 32.95;
+      const C = window.CharLib;
+      const Cam = window.CamLib;
+      const DW = window.DioramaWorld;
+
+      const stage = root.querySelector("#gl_stage");
+      let ctx3d = null;
+      let W = null;
+
+      Cam.setupSceneRenderer(stage, (obj) => {
+        ctx3d = obj;
+        W = DW.buildWorld(obj.scene);
+      });
+
+      const camKeys = [
+        { t: 0.0, pos: [14, 7.5, 18], look: [0, 2.8, 0] },
+        { t: 10.5, pos: [6.5, 5.2, 14.5], look: [0, 3.0, 0] },
+        { t: 16.5, pos: [-2.2, 2.2, 9.2], look: [-1.2, 1.4, 0] },
+        { t: 21.5, pos: [2.2, 4.9, 9.2], look: [1.0, 4.3, 0] },
+        { t: 28.0, pos: [0.2, 3.6, 11.5], look: [0, 2.8, 0] }
+      ];
+
+      function renderAt(t) {
+        if (!ctx3d || !W) return;
+        Cam.evalCamera(ctx3d.camera, camKeys, t);
+
+        // Abrir fachada suavemente entre t=21.5s y 24.5s (y pre-abrir parcialmente al presentar pisos)
+        const open1 = Cam.smoothstep(13.0, 15.2, t);
+        W.facade.position.y = open1 * 8.5;
+        W.facade.visible = open1 < 0.98;
+
+        // Bit saluda en Piso 1 (14.4s - 18.2s)
+        DW.applyIdleLife(W.bit, t, 0);
+        const bitWave = Cam.smoothstep(14.3, 14.9, t) * (1 - Cam.smoothstep(17.8, 18.4, t));
+        W.bit.userData.rig.armR.rotation.z = bitWave * (2.3 + Math.sin(t * 9) * 0.35);
+        C.setExpression(W.bit, bitWave > 0.2 ? "happy" : "normal");
+
+        // Byte saluda en Piso 2 (19.0s - 22.3s)
+        DW.applyIdleLife(W.byte, t, 1.1);
+        const byteWave = Cam.smoothstep(18.9, 19.5, t) * (1 - Cam.smoothstep(22.0, 22.6, t));
+        W.byte.userData.rig.armL.rotation.z = -byteWave * (2.3 + Math.sin(t * 9) * 0.35);
+        C.setExpression(W.byte, byteWave > 0.2 ? "happy" : "normal");
+
+        // Brillo alterno en leds del router al final
+        const pulse = Math.sin(t * 6) > 0;
+        W.router.userData.leds.ledMatG0.color.setHex(pulse ? 0x38bdf8 : 0xfbbf24);
+        W.cableMat.color.setHex(t > 23.4 && pulse ? 0xfbbf24 : 0x38bdf8);
+
+        ctx3d.renderer.render(ctx3d.scene, ctx3d.camera);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        root.querySelector("#tag_s1"),
+        { y: -12, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: 0.45, ease: "power2.out", immediateRender: false },
+        0.15
+      );
+      tl.to(
+        { p: 0 },
+        {
+          p: DUR,
+          duration: DUR,
+          ease: "none",
+          onUpdate: function () {
+            renderAt(tl.time());
+          }
+        },
+        0
+      );
+
+      renderAt(0);
+      window.__timelines["scene_01_edificio"] = tl;
+    })();
+  </script>
+</template>

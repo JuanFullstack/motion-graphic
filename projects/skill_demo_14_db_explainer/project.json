@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_14_db_explainer",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 114,
+  "title": "14 · DB Explainer (Árbol B+, EXPLAIN y MVCC)",
+  "subtitle": "Habilidad: db-explainer · División de árbol B+ en vivo, plan de ejecución y transacciones concurrentes",
+  "category": "Bloque E · Ciencia, Redes y Datos",
+  "description": "Esta habilidad es ideal para animar estructuras de bases de datos de posgrado: división de árboles B+, planes EXPLAIN y aislamiento MVCC.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano como locutor de tecnología moderno: ritmo ágil, vibrante, entusiasta y muy claro, marcando pausas breves entre cada demostración visual",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/skill_demo_14_db_explainer/index.html",
+  "ttsPath": "projects/skill_demo_14_db_explainer/script.tts",
+  "renderPath": "renders/skill_demo_14_db_explainer.mp4"
+}

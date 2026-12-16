@@ -1,0 +1,164 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #dbeafe;
+    }
+    #gl_stage {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+    }
+    .chapter-tag {
+      position: absolute;
+      top: 32px;
+      left: 56px;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.88);
+      border: 3px solid #111827;
+      border-radius: 12px;
+      padding: 8px 18px;
+      box-shadow: 4px 4px 0 #111827;
+    }
+    .golden-rule {
+      position: absolute;
+      bottom: 138px;
+      left: 88px;
+      right: 88px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.9);
+      border: 3px solid #4ade80;
+      border-radius: 14px;
+      padding: 10px 20px;
+      box-shadow: 4px 4px 0 #111827;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_04_entrega_final" data-start="0" data-duration="39.63" data-width="1280" data-height="720">
+    <div id="gl_stage" data-layout-allow-overflow></div>
+    <div class="chapter-tag" id="tag_s4">4 · PISO 2: ARP RESUELVE A BYTE</div>
+    <div class="golden-rule" id="golden_rule">REGLA DE ORO: LA IP VIAJA DE PUNTA A PUNTA · LA MAC CAMBIA EN CADA SALTO</div>
+  </div>
+
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="compositions/lib/toon.js"></script>
+  <script src="compositions/lib/character.js"></script>
+  <script src="compositions/lib/props.js"></script>
+  <script src="compositions/lib/camera_path.js"></script>
+  <script src="compositions/lib/diorama_world.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const root = document.querySelector('[data-composition-id="scene_04_entrega_final"]');
+      if (!root || !window.THREE) return;
+      const DUR = 39.63;
+      const C = window.CharLib;
+      const Cam = window.CamLib;
+      const DW = window.DioramaWorld;
+
+      const stage = root.querySelector("#gl_stage");
+      let ctx3d = null;
+      let W = null;
+
+      Cam.setupSceneRenderer(stage, (obj) => {
+        ctx3d = obj;
+        W = DW.buildWorld(obj.scene);
+        W.facade.visible = false;
+        W.envelope.visible = true;
+        W.envelope.userData.setMacLabel("MAC: R1:22 -> BB:BB", "#4ade80");
+        W.envelope.position.set(-1.6, 4.2, 0.9);
+        W.waveRing.position.set(-2.2, 3.8, 0.2);
+      });
+
+      const camKeys = [
+        { t: 0.0, pos: [0.0, 5.2, 8.6], look: [0.0, 4.1, 0] },
+        { t: 15.0, pos: [0.4, 5.0, 8.0], look: [0.4, 4.2, 0] },
+        { t: 25.0, pos: [1.8, 5.0, 8.4], look: [0.8, 4.2, 0] },
+        { t: 36.0, pos: [11.5, 7.8, 17.5], look: [0, 2.8, 0] }
+      ];
+
+      function renderAt(t) {
+        if (!ctx3d || !W) return;
+        Cam.evalCamera(ctx3d.camera, camKeys, t);
+        DW.applyIdleLife(W.bit, t, 0.3);
+        DW.applyIdleLife(W.byte, t, 1.0);
+
+        const byteRig = W.byte.userData.rig;
+
+        // 10.3s - 15.0s: Nueva onda ARP en el Piso 2 desde routerTop
+        if (t >= 10.0 && t <= 15.2) {
+          const p = (t - 10.0) % 1.5;
+          W.waveRing.visible = true;
+          W.waveRing.scale.setScalar(0.6 + p * 2.3);
+          W.waveMat.opacity = Math.max(0, 0.9 - p * 0.65);
+        } else {
+          W.waveRing.visible = false;
+        }
+
+        // 16.8s - 20.5s: Byte levanta la mano derecha y sonríe
+        const handUp = Cam.smoothstep(16.6, 17.4, t) * (1 - Cam.smoothstep(23.5, 24.5, t));
+        if (t >= 16.8) {
+          C.setExpression(W.byte, "happy");
+          byteRig.armR.rotation.z = handUp * 2.2;
+        }
+
+        // 19.5s - 24.0s: Sobre vuela desde el Router del Piso 2 al escritorio de Byte
+        const fly = Cam.smoothstep(19.5, 23.8, t);
+        W.envelope.position.set(Cam.lerp(-1.6, 1.9, fly), 4.2 + Math.sin(fly * Math.PI) * 0.4, 0.9);
+        W.envelope.scale.setScalar(1.05 - fly * 0.2);
+
+        // 24.0s+: Byte festeja con salto y brazos asimétricos
+        if (t >= 23.8 && t <= 32.0) {
+          const jump = Math.abs(Math.sin((t - 23.8) * 4.5)) * 0.35 * (1 - Cam.smoothstep(29.0, 32.0, t));
+          W.byte.position.y = 3.19 + jump;
+          byteRig.armL.rotation.z = -2.1;
+          byteRig.armR.rotation.z = 2.4;
+        } else {
+          W.byte.position.y = 3.19;
+        }
+
+        ctx3d.renderer.render(ctx3d.scene, ctx3d.camera);
+      }
+
+      gsap.set(root.querySelector("#golden_rule"), { autoAlpha: 0 });
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        root.querySelector("#tag_s4"),
+        { y: -12, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: 0.45, ease: "power2.out", immediateRender: false },
+        0.15
+      );
+      tl.fromTo(
+        root.querySelector("#golden_rule"),
+        { y: -16, autoAlpha: 0, scale: 0.94 },
+        { y: 0, autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)", immediateRender: false },
+        26.0
+      );
+      tl.to(
+        { p: 0 },
+        {
+          p: DUR,
+          duration: DUR,
+          ease: "none",
+          onUpdate: function () {
+            renderAt(tl.time());
+          }
+        },
+        0
+      );
+
+      renderAt(0);
+      window.__timelines["scene_04_entrega_final"] = tl;
+    })();
+  </script>
+</template>

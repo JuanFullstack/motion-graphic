@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s3-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(52,211,153,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s3-grid {
+      position:absolute; top:94px; left:44px; right:44px; bottom:28px;
+      display:grid; grid-template-columns:1.4fr 1fr; gap:22px;
+    }
+    #root .s3-main {
+      border-radius:22px; background:linear-gradient(135deg,#1e1b4b,#0f172a); border:3px solid #38bdf8;
+      padding:32px; display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s3-side { display:flex; flex-direction:column; gap:20px; }
+    #root .s3-next {
+      flex:1; border-radius:20px; background:rgba(15,23,42,0.94); border:2px solid #a78bfa; padding:22px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s3-notes {
+      flex:1.25; border-radius:20px; background:#020617; border:2px solid #34d399; padding:22px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s3-lbl { font-family:"Space Mono",monospace; font-size:19px; font-weight:700; color:#7dd3fc; }
+  </style>
+  <div id="root" data-composition-id="scene_03_presenter_mode" data-width="1280" data-height="720" data-duration="19.01">
+    <div class="s3-top">
+      <span style="color:#6ee7b7;font-weight:700;">VISTA DE PRESENTADOR · NOTAS Y CRONÓMETRO</span>
+      <span id="s3-clock" style="color:#fbbf24;">⏱ 00:00</span>
+    </div>
+    <div id="s3-grid">
+      <div class="s3-main">
+        <div class="s3-lbl">LÁMINA ACTUAL EN PROYECTOR</div>
+        <div style="font-family:'Archivo Black',sans-serif;font-size:44px;">Resultados Q4 en Vivo</div>
+        <div style="font-size:22px;color:#cbd5e1;">Vista limpia para la audiencia sin notas privadas.</div>
+      </div>
+      <div class="s3-side">
+        <div class="s3-next">
+          <div class="s3-lbl" style="color:#c4b5fd;">PRÓXIMA LÁMINA</div>
+          <div style="font-family:'Archivo Black',sans-serif;font-size:26px;">Hoja de Ruta 2027 →</div>
+          <div style="font-size:19px;color:#94a3b8;">Previsualización anticipada</div>
+        </div>
+        <div class="s3-notes">
+          <div class="s3-lbl" style="color:#6ee7b7;">NOTAS DEL ORADOR</div>
+          <div style="font-size:21px;color:#e2e8f0;line-height:1.4;">"Recordar enfatizar la mejora del 40% en latencia antes de abrir preguntas."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 19.01;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tLeft  = /* @SYNC: "lámina actual" */ 10.81;
+    const tNext  = /* @SYNC: "siguiente" */ 13.91;
+    const tNotes = /* @SYNC: "notas del orador" */ 15.83;
+
+    const clock = q("#s3-clock");
+    const drv = { t: 0 };
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => {
+      const s = Math.floor(drv.t);
+      clock.textContent = `⏱ 00:${String(s).padStart(2, "0")}`;
+    } }, 0);
+    window.__timelines["scene_03_presenter_mode"] = tl;
+  </script>
+</template>

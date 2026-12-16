@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <title>24 · Conectores Narrativos + Narración TTS y Whisper</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body, #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #070a14;
+        color: #f8fafc;
+        font-family: "Inter", system-ui, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="73.50" data-width="1280" data-height="720">
+      <div id="scene_01_broken_vs_connected" class="clip" data-composition-id="scene_01_broken_vs_connected" data-composition-src="compositions/scene_01_broken_vs_connected.html" data-start="0.00" data-duration="29.92" data-track-index="1" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+      <div id="scene_02_phonetic_clean" class="clip" data-composition-id="scene_02_phonetic_clean" data-composition-src="compositions/scene_02_phonetic_clean.html" data-start="29.92" data-duration="22.89" data-track-index="1" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+      <div id="scene_03_whisper_karaoke" class="clip" data-composition-id="scene_03_whisper_karaoke" data-composition-src="compositions/scene_03_whisper_karaoke.html" data-start="52.81" data-duration="20.69" data-track-index="1" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+
+      <!-- TTS_AUDIO_TRACKS_START -->
+      <audio id="voice-01" class="clip" preload="none" src="assets/voice/voice_01.wav" data-start="0.15" data-duration="29.32" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-02" class="clip" preload="none" src="assets/voice/voice_02.wav" data-start="29.92" data-duration="22.44" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-03" class="clip" preload="none" src="assets/voice/voice_03.wav" data-start="52.81" data-duration="20.24" data-volume="1" data-track-index="2"></audio>
+      <!-- TTS_AUDIO_TRACKS_END -->
+      <!-- EARSHOT SFX (ducked bajo voz) -->
+      <audio id="sfx-24-1" class="clip" src="assets/sfx/word_tick.wav" data-start="42.50" data-duration="0.12" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx-24-2" class="clip" src="assets/sfx/sync_done.wav" data-start="69.94" data-duration="0.35" data-volume="0.48" data-track-index="3"></audio>
+    </div>
+
+    <!-- TTS_TIMELINE_DATA_START -->
+    <script id="tts-timeline-data">
+      window.__TTS_TIMELINE__ = {"docSlug":"skill_demo_24_narracion","fps":24,"totalDuration":73.5,"totalDurationSec":73.5,"scenes":[{"id":"scene_01_broken_vs_connected","title":"Guion roto frente a prosa conectada con contexto","startSec":0.15,"endSec":29.92,"audioDurationSec":29.32,"sceneDurationSec":29.77},{"id":"scene_02_phonetic_clean","title":"Limpieza fonética estricta para voz natural en español","startSec":29.92,"endSec":52.81,"audioDurationSec":22.44,"sceneDurationSec":22.89},{"id":"scene_03_whisper_karaoke","title":"Sincronización exacta palabra por palabra con Whisper","startSec":52.81,"endSec":73.5,"audioDurationSec":20.24,"sceneDurationSec":20.69}]};
+    </script>
+    <!-- TTS_TIMELINE_DATA_END -->
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const rootEl = document.getElementById("root");
+      const totalDur = Math.max(1, parseFloat(rootEl.getAttribute("data-duration") || "73.00"));
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.to({}, { duration: totalDur }, 0);
+      window.__timelines["main"] = mainTl;
+
+      if (!window.__hyperframes) {
+        (async () => {
+          const hosts = Array.from(document.querySelectorAll("[data-composition-src]"));
+          const loaded = [];
+          for (const host of hosts) {
+            const src = host.getAttribute("data-composition-src");
+            const compId = host.getAttribute("data-composition-id");
+            const start = parseFloat(host.getAttribute("data-start") || "0");
+            const duration = parseFloat(host.getAttribute("data-duration") || "5");
+            host.style.position = "absolute";
+            host.style.inset = "0";
+            host.style.display = "none";
+            try {
+              const res = await fetch(src);
+              const html = await res.text();
+              const doc = new DOMParser().parseFromString(html, "text/html");
+              const tpl = doc.querySelector("template");
+              if (!tpl) continue;
+              const frag = tpl.content.cloneNode(true);
+              const styleEl = frag.querySelector("style");
+              if (styleEl) {
+                styleEl.textContent = styleEl.textContent.replace(/#root\b/g, `#${compId}`);
+                host.appendChild(styleEl);
+              }
+              const scriptEl = frag.querySelector("script");
+              if (scriptEl) scriptEl.remove();
+              const innerRoot = frag.querySelector("#root");
+              if (innerRoot) {
+                innerRoot.removeAttribute("id");
+                innerRoot.style.position = "absolute";
+                innerRoot.style.inset = "0";
+                host.appendChild(innerRoot);
+              }
+              if (scriptEl) {
+                const run = document.createElement("script");
+                run.textContent = `(function(){${scriptEl.textContent}})();`;
+                document.body.appendChild(run);
+              }
+              loaded.push({ host, compId, start, duration });
+            } catch (e) {
+              console.error("Error cargando sub-composición:", src, e);
+            }
+          }
+          const syncScenes = () => {
+            const t = mainTl.time();
+            for (const s of loaded) {
+              const active = t >= s.start && t < s.start + s.duration;
+              s.host.style.display = active ? "block" : "none";
+              const subTl = window.__timelines[s.compId];
+              if (active && subTl) {
+                subTl.time(Math.max(0, Math.min(s.duration, t - s.start)), false);
+              }
+            }
+          };
+          const driver = { t: 0 };
+          mainTl.to(driver, { t: totalDur, duration: totalDur, ease: "none", onUpdate: syncScenes }, 0);
+          const origTime = mainTl.time.bind(mainTl);
+          mainTl.time = function (...args) {
+            const res = origTime(...args);
+            if (args.length > 0) syncScenes();
+            return res;
+          };
+          const origSeek = mainTl.seek.bind(mainTl);
+          mainTl.seek = function (...args) {
+            const res = origSeek(...args);
+            syncScenes();
+            return res;
+          };
+          syncScenes();
+        })();
+      }
+    </script>
+  </body>
+</html>

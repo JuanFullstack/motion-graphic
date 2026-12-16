@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s1-cols { position:absolute; top:92px; left:44px; right:44px; height:320px; display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    #root .s1-code {
+      border-radius:20px; background:#0b1120; border:2px solid #475569; padding:24px 28px;
+      font-family:"Space Mono",monospace; font-size:20px; line-height:1.55;
+    }
+    #root .s1-code.dst { border-color:#34d399; }
+    #root #s1-prev {
+      position:absolute; bottom:28px; left:44px; right:44px; height:246px; border-radius:22px;
+      background:rgba(15,23,42,0.92); border:2px solid #818cf8; padding:22px 34px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s1-track { position:relative; height:96px; border-radius:14px; background:#020617; }
+    #root #s1-box {
+      position:absolute; top:16px; left:24px; width:140px; height:64px; border-radius:14px;
+      background:linear-gradient(90deg,#3730a3,#1d4ed8); color:#ffffff; display:flex; align-items:center; justify-content:center;
+      font-family:"Archivo Black",sans-serif; font-size:22px;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_01_remotion_port" data-width="1280" data-height="720" data-duration="27.88">
+    <div class="s1-top">
+      <span style="color:#7dd3fc;font-weight:700;">22 · REMOTION → HYPERFRAMES (PORTADO NATIVO)</span>
+      <span style="color:#34d399;">paridad: 100% · Δ 0.00 px</span>
+    </div>
+    <div id="s1-cols">
+      <div class="s1-code">
+        <div style="color:#fbbf24;margin-bottom:8px;">// Remotion (React)</div>
+        <div>const frame = useCurrentFrame();</div>
+        <div>const x = interpolate(frame,</div>
+        <div>  [0, 48], [0, 860]);</div>
+        <div>return &lt;Box style={{ x }} /&gt;;</div>
+      </div>
+      <div id="s1-code-dst" class="s1-code dst">
+        <div style="color:#34d399;margin-bottom:8px;">// HyperFrames Nativo (GSAP)</div>
+        <div>const tl = gsap.timeline({ paused: true });</div>
+        <div>tl.fromTo("#box", { x: 0 },</div>
+        <div>  { x: 860, duration: 2.0 }, 0);</div>
+        <div>window.__timelines[compId] = tl;</div>
+      </div>
+    </div>
+    <div id="s1-prev">
+      <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:19px;color:#cbd5e1;">
+        <span>VISTA SINCRONIZADA EN VIVO</span><span id="s1-x">x: 0 px</span>
+      </div>
+      <div class="s1-track"><div id="s1-box">BLOQUE</div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 27.88;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tRem  = /* @SYNC: "código de Remotion" */ 14.63;
+    const tNat  = /* @SYNC: "determinista nativa" */ 21.47;
+    const tPar  = /* @SYNC: "movimiento idéntico" */ 24.89;
+
+    const box = q("#s1-box"), xEl = q("#s1-x");
+    const drv = { t: 0 };
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => {
+      const p = 0.5 - 0.5 * Math.cos(drv.t * 1.4);
+      const x = p * 920;
+      box.style.transform = `translateX(${x.toFixed(1)}px)`;
+      xEl.textContent = `x: ${Math.round(x)} px · 24 FPS ✓`;
+    } }, 0);
+    window.__timelines["scene_01_remotion_port"] = tl;
+  </script>
+</template>

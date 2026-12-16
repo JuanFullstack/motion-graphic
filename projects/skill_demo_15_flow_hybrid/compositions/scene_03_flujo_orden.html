@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070b14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s3-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s3-row {
+      position:absolute; top:120px; left:44px; right:44px; height:420px;
+      display:grid; grid-template-columns:repeat(4,1fr); gap:20px; align-items:stretch;
+    }
+    #root .s3-st {
+      border-radius:22px; background:rgba(15,23,42,0.92); border:2px solid rgba(148,163,184,0.3);
+      padding:24px; display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s3-st.on { border-color:#34d399; background:rgba(16,185,129,0.16); box-shadow:0 0 36px rgba(52,211,153,0.3); }
+    #root .s3-num { font-family:"Archivo Black",sans-serif; font-size:52px; color:#38bdf8; }
+    #root .s3-st.on .s3-num { color:#34d399; }
+    #root .s3-t { font-family:"Archivo Black",sans-serif; font-size:26px; }
+    #root .s3-d { font-size:20px; color:#cbd5e1; line-height:1.35; }
+    #root .s3-bot {
+      position:absolute; bottom:24px; left:44px; right:44px; padding:12px 24px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid #34d399; font-family:"Space Mono",monospace;
+      font-size:20px; color:#6ee7b7; text-align:center;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_03_flujo_orden" data-width="1280" data-height="720" data-duration="22.41">
+    <div class="s3-top">
+      <span style="color:#7dd3fc;font-weight:700;">ORDEN OBLIGATORIO: IMAGEN → ANÁLISIS → MARCADO → VOZ</span>
+      <span id="s3-idx" style="color:#34d399;">paso 1 / 4</span>
+    </div>
+    <div id="s3-row">
+      <div id="s3-c0" class="s3-st on"><div class="s3-num">01</div><div class="s3-t">Imagen Flow</div><div class="s3-d">Infografía editorial clara en español.</div></div>
+      <div id="s3-c1" class="s3-st"><div class="s3-num">02</div><div class="s3-t">Análisis Visual</div><div class="s3-d">Inspección real de cada bloque generado.</div></div>
+      <div id="s3-c2" class="s3-st"><div class="s3-num">03</div><div class="s3-t">Mapa de Zonas</div><div class="s3-d">Ruta de cámara, foco y trazos roughjs.</div></div>
+      <div id="s3-c3" class="s3-st"><div class="s3-num">04</div><div class="s3-t">Guion + Sync</div><div class="s3-d">Voz sincronizada palabra por palabra.</div></div>
+    </div>
+    <div class="s3-bot">CERO DESFASAJES ENTRE LÁMINA Y NARRACIÓN ✓</div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 22.41;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tOne  = /* @SYNC: "lámina real" */ 10.52;
+    const tMap  = /* @SYNC: "mapean sus zonas" */ 12.32;
+    const tScan = /* @SYNC: "escáner valida" */ 17.44;
+
+    const cs = [0,1,2,3].map((i) => q(`#s3-c${i}`));
+    const idxEl = q("#s3-idx");
+    function setStep(n) {
+      cs.forEach((c, i) => { c.className = i <= n ? "s3-st on" : "s3-st"; });
+      idxEl.textContent = `paso ${n + 1} / 4 ✓`;
+    }
+    setStep(0);
+    tl.call(() => setStep(1), null, tOne);
+    tl.call(() => setStep(2), null, tMap);
+    tl.call(() => setStep(3), null, tScan);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_03_flujo_orden"] = tl;
+  </script>
+</template>

@@ -1,0 +1,1878 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_broken_vs_connected",
+      "startSec": 0.15,
+      "sceneDurationSec": 29.77,
+      "audioDurationSec": 29.32,
+      "phrases": [
+        {
+          "start": 0.11,
+          "end": 3.39,
+          "text": "guión roto frente a prosa conectada con contexto.",
+          "words": [
+            {
+              "word": "guión",
+              "start": 0.11,
+              "end": 0.83
+            },
+            {
+              "word": "roto",
+              "start": 0.83,
+              "end": 1.31
+            },
+            {
+              "word": "frente",
+              "start": 1.31,
+              "end": 1.59
+            },
+            {
+              "word": "a",
+              "start": 1.59,
+              "end": 1.79
+            },
+            {
+              "word": "prosa",
+              "start": 1.79,
+              "end": 2.11
+            },
+            {
+              "word": "conectada",
+              "start": 2.11,
+              "end": 2.61
+            },
+            {
+              "word": "con",
+              "start": 2.61,
+              "end": 2.91
+            },
+            {
+              "word": "contexto.",
+              "start": 2.91,
+              "end": 3.39
+            }
+          ]
+        },
+        {
+          "start": 3.93,
+          "end": 6.85,
+          "text": "Esta habilidad es ideal para que cualquier explicación",
+          "words": [
+            {
+              "word": "Esta",
+              "start": 3.93,
+              "end": 4.31
+            },
+            {
+              "word": "habilidad",
+              "start": 4.31,
+              "end": 4.77
+            },
+            {
+              "word": "es",
+              "start": 4.77,
+              "end": 4.99
+            },
+            {
+              "word": "ideal",
+              "start": 4.99,
+              "end": 5.39
+            },
+            {
+              "word": "para",
+              "start": 5.39,
+              "end": 5.67
+            },
+            {
+              "word": "que",
+              "start": 5.67,
+              "end": 5.81
+            },
+            {
+              "word": "cualquier",
+              "start": 5.81,
+              "end": 6.21
+            },
+            {
+              "word": "explicación",
+              "start": 6.21,
+              "end": 6.85
+            }
+          ]
+        },
+        {
+          "start": 6.85,
+          "end": 10.41,
+          "text": "se entienda a la primera, sin sonar robótica ni desordenada.",
+          "words": [
+            {
+              "word": "se",
+              "start": 6.85,
+              "end": 7.09
+            },
+            {
+              "word": "entienda",
+              "start": 7.09,
+              "end": 7.45
+            },
+            {
+              "word": "a",
+              "start": 7.45,
+              "end": 7.59
+            },
+            {
+              "word": "la",
+              "start": 7.59,
+              "end": 7.69
+            },
+            {
+              "word": "primera,",
+              "start": 7.69,
+              "end": 8.01
+            },
+            {
+              "word": "sin",
+              "start": 8.49,
+              "end": 8.61
+            },
+            {
+              "word": "sonar",
+              "start": 8.61,
+              "end": 8.91
+            },
+            {
+              "word": "robótica",
+              "start": 8.91,
+              "end": 9.55
+            },
+            {
+              "word": "ni",
+              "start": 9.55,
+              "end": 9.75
+            },
+            {
+              "word": "desordenada.",
+              "start": 9.75,
+              "end": 10.41
+            }
+          ]
+        },
+        {
+          "start": 11.09,
+          "end": 12.97,
+          "text": "Mira la comparativa lado a lado.",
+          "words": [
+            {
+              "word": "Mira",
+              "start": 11.09,
+              "end": 11.43
+            },
+            {
+              "word": "la",
+              "start": 11.43,
+              "end": 11.57
+            },
+            {
+              "word": "comparativa",
+              "start": 11.57,
+              "end": 12.17
+            },
+            {
+              "word": "lado",
+              "start": 12.17,
+              "end": 12.53
+            },
+            {
+              "word": "a",
+              "start": 12.53,
+              "end": 12.69
+            },
+            {
+              "word": "lado.",
+              "start": 12.69,
+              "end": 12.97
+            }
+          ]
+        },
+        {
+          "start": 13.53,
+          "end": 16.67,
+          "text": "A la izquierda, un guión roto sueltado aislados",
+          "words": [
+            {
+              "word": "A",
+              "start": 13.53,
+              "end": 13.73
+            },
+            {
+              "word": "la",
+              "start": 13.73,
+              "end": 13.81
+            },
+            {
+              "word": "izquierda,",
+              "start": 13.81,
+              "end": 14.35
+            },
+            {
+              "word": "un",
+              "start": 14.49,
+              "end": 14.75
+            },
+            {
+              "word": "guión",
+              "start": 14.75,
+              "end": 15.05
+            },
+            {
+              "word": "roto",
+              "start": 15.05,
+              "end": 15.41
+            },
+            {
+              "word": "sueltado",
+              "start": 15.41,
+              "end": 15.77
+            },
+            {
+              "word": "aislados",
+              "start": 15.77,
+              "end": 16.67
+            }
+          ]
+        },
+        {
+          "start": 16.67,
+          "end": 19.61,
+          "text": "consigue la sin explicar que confunden al oyente.",
+          "words": [
+            {
+              "word": "consigue",
+              "start": 16.67,
+              "end": 17.27
+            },
+            {
+              "word": "la",
+              "start": 17.27,
+              "end": 17.47
+            },
+            {
+              "word": "sin",
+              "start": 17.47,
+              "end": 17.55
+            },
+            {
+              "word": "explicar",
+              "start": 17.55,
+              "end": 17.95
+            },
+            {
+              "word": "que",
+              "start": 17.95,
+              "end": 18.41
+            },
+            {
+              "word": "confunden",
+              "start": 18.41,
+              "end": 19.03
+            },
+            {
+              "word": "al",
+              "start": 19.03,
+              "end": 19.21
+            },
+            {
+              "word": "oyente.",
+              "start": 19.21,
+              "end": 19.61
+            }
+          ]
+        },
+        {
+          "start": 20.31,
+          "end": 22.65,
+          "text": "A la derecha, nuestra regla de conectores",
+          "words": [
+            {
+              "word": "A",
+              "start": 20.31,
+              "end": 20.51
+            },
+            {
+              "word": "la",
+              "start": 20.51,
+              "end": 20.61
+            },
+            {
+              "word": "derecha,",
+              "start": 20.61,
+              "end": 21.07
+            },
+            {
+              "word": "nuestra",
+              "start": 21.33,
+              "end": 21.73
+            },
+            {
+              "word": "regla",
+              "start": 21.73,
+              "end": 22.03
+            },
+            {
+              "word": "de",
+              "start": 22.03,
+              "end": 22.17
+            },
+            {
+              "word": "conectores",
+              "start": 22.17,
+              "end": 22.65
+            }
+          ]
+        },
+        {
+          "start": 22.65,
+          "end": 25.61,
+          "text": "une cada idea con puentes causales claros,",
+          "words": [
+            {
+              "word": "une",
+              "start": 22.65,
+              "end": 23.09
+            },
+            {
+              "word": "cada",
+              "start": 23.09,
+              "end": 23.45
+            },
+            {
+              "word": "idea",
+              "start": 23.45,
+              "end": 23.79
+            },
+            {
+              "word": "con",
+              "start": 23.79,
+              "end": 24.13
+            },
+            {
+              "word": "puentes",
+              "start": 24.13,
+              "end": 24.51
+            },
+            {
+              "word": "causales",
+              "start": 24.51,
+              "end": 25.01
+            },
+            {
+              "word": "claros,",
+              "start": 25.01,
+              "end": 25.61
+            }
+          ]
+        },
+        {
+          "start": 26.11,
+          "end": 28.93,
+          "text": "guiando al espectador desde el problema hasta la solución.",
+          "words": [
+            {
+              "word": "guiando",
+              "start": 26.11,
+              "end": 26.37
+            },
+            {
+              "word": "al",
+              "start": 26.37,
+              "end": 26.51
+            },
+            {
+              "word": "espectador",
+              "start": 26.51,
+              "end": 27.01
+            },
+            {
+              "word": "desde",
+              "start": 27.01,
+              "end": 27.33
+            },
+            {
+              "word": "el",
+              "start": 27.33,
+              "end": 27.45
+            },
+            {
+              "word": "problema",
+              "start": 27.45,
+              "end": 27.83
+            },
+            {
+              "word": "hasta",
+              "start": 27.83,
+              "end": 28.39
+            },
+            {
+              "word": "la",
+              "start": 28.39,
+              "end": 28.53
+            },
+            {
+              "word": "solución.",
+              "start": 28.53,
+              "end": 28.93
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "guión",
+          "start": 0.11,
+          "end": 0.83
+        },
+        {
+          "word": "roto",
+          "start": 0.83,
+          "end": 1.31
+        },
+        {
+          "word": "frente",
+          "start": 1.31,
+          "end": 1.59
+        },
+        {
+          "word": "a",
+          "start": 1.59,
+          "end": 1.79
+        },
+        {
+          "word": "prosa",
+          "start": 1.79,
+          "end": 2.11
+        },
+        {
+          "word": "conectada",
+          "start": 2.11,
+          "end": 2.61
+        },
+        {
+          "word": "con",
+          "start": 2.61,
+          "end": 2.91
+        },
+        {
+          "word": "contexto.",
+          "start": 2.91,
+          "end": 3.39
+        },
+        {
+          "word": "Esta",
+          "start": 3.93,
+          "end": 4.31
+        },
+        {
+          "word": "habilidad",
+          "start": 4.31,
+          "end": 4.77
+        },
+        {
+          "word": "es",
+          "start": 4.77,
+          "end": 4.99
+        },
+        {
+          "word": "ideal",
+          "start": 4.99,
+          "end": 5.39
+        },
+        {
+          "word": "para",
+          "start": 5.39,
+          "end": 5.67
+        },
+        {
+          "word": "que",
+          "start": 5.67,
+          "end": 5.81
+        },
+        {
+          "word": "cualquier",
+          "start": 5.81,
+          "end": 6.21
+        },
+        {
+          "word": "explicación",
+          "start": 6.21,
+          "end": 6.85
+        },
+        {
+          "word": "se",
+          "start": 6.85,
+          "end": 7.09
+        },
+        {
+          "word": "entienda",
+          "start": 7.09,
+          "end": 7.45
+        },
+        {
+          "word": "a",
+          "start": 7.45,
+          "end": 7.59
+        },
+        {
+          "word": "la",
+          "start": 7.59,
+          "end": 7.69
+        },
+        {
+          "word": "primera,",
+          "start": 7.69,
+          "end": 8.01
+        },
+        {
+          "word": "sin",
+          "start": 8.49,
+          "end": 8.61
+        },
+        {
+          "word": "sonar",
+          "start": 8.61,
+          "end": 8.91
+        },
+        {
+          "word": "robótica",
+          "start": 8.91,
+          "end": 9.55
+        },
+        {
+          "word": "ni",
+          "start": 9.55,
+          "end": 9.75
+        },
+        {
+          "word": "desordenada.",
+          "start": 9.75,
+          "end": 10.41
+        },
+        {
+          "word": "Mira",
+          "start": 11.09,
+          "end": 11.43
+        },
+        {
+          "word": "la",
+          "start": 11.43,
+          "end": 11.57
+        },
+        {
+          "word": "comparativa",
+          "start": 11.57,
+          "end": 12.17
+        },
+        {
+          "word": "lado",
+          "start": 12.17,
+          "end": 12.53
+        },
+        {
+          "word": "a",
+          "start": 12.53,
+          "end": 12.69
+        },
+        {
+          "word": "lado.",
+          "start": 12.69,
+          "end": 12.97
+        },
+        {
+          "word": "A",
+          "start": 13.53,
+          "end": 13.73
+        },
+        {
+          "word": "la",
+          "start": 13.73,
+          "end": 13.81
+        },
+        {
+          "word": "izquierda,",
+          "start": 13.81,
+          "end": 14.35
+        },
+        {
+          "word": "un",
+          "start": 14.49,
+          "end": 14.75
+        },
+        {
+          "word": "guión",
+          "start": 14.75,
+          "end": 15.05
+        },
+        {
+          "word": "roto",
+          "start": 15.05,
+          "end": 15.41
+        },
+        {
+          "word": "sueltado",
+          "start": 15.41,
+          "end": 15.77
+        },
+        {
+          "word": "aislados",
+          "start": 15.77,
+          "end": 16.67
+        },
+        {
+          "word": "consigue",
+          "start": 16.67,
+          "end": 17.27
+        },
+        {
+          "word": "la",
+          "start": 17.27,
+          "end": 17.47
+        },
+        {
+          "word": "sin",
+          "start": 17.47,
+          "end": 17.55
+        },
+        {
+          "word": "explicar",
+          "start": 17.55,
+          "end": 17.95
+        },
+        {
+          "word": "que",
+          "start": 17.95,
+          "end": 18.41
+        },
+        {
+          "word": "confunden",
+          "start": 18.41,
+          "end": 19.03
+        },
+        {
+          "word": "al",
+          "start": 19.03,
+          "end": 19.21
+        },
+        {
+          "word": "oyente.",
+          "start": 19.21,
+          "end": 19.61
+        },
+        {
+          "word": "A",
+          "start": 20.31,
+          "end": 20.51
+        },
+        {
+          "word": "la",
+          "start": 20.51,
+          "end": 20.61
+        },
+        {
+          "word": "derecha,",
+          "start": 20.61,
+          "end": 21.07
+        },
+        {
+          "word": "nuestra",
+          "start": 21.33,
+          "end": 21.73
+        },
+        {
+          "word": "regla",
+          "start": 21.73,
+          "end": 22.03
+        },
+        {
+          "word": "de",
+          "start": 22.03,
+          "end": 22.17
+        },
+        {
+          "word": "conectores",
+          "start": 22.17,
+          "end": 22.65
+        },
+        {
+          "word": "une",
+          "start": 22.65,
+          "end": 23.09
+        },
+        {
+          "word": "cada",
+          "start": 23.09,
+          "end": 23.45
+        },
+        {
+          "word": "idea",
+          "start": 23.45,
+          "end": 23.79
+        },
+        {
+          "word": "con",
+          "start": 23.79,
+          "end": 24.13
+        },
+        {
+          "word": "puentes",
+          "start": 24.13,
+          "end": 24.51
+        },
+        {
+          "word": "causales",
+          "start": 24.51,
+          "end": 25.01
+        },
+        {
+          "word": "claros,",
+          "start": 25.01,
+          "end": 25.61
+        },
+        {
+          "word": "guiando",
+          "start": 26.11,
+          "end": 26.37
+        },
+        {
+          "word": "al",
+          "start": 26.37,
+          "end": 26.51
+        },
+        {
+          "word": "espectador",
+          "start": 26.51,
+          "end": 27.01
+        },
+        {
+          "word": "desde",
+          "start": 27.01,
+          "end": 27.33
+        },
+        {
+          "word": "el",
+          "start": 27.33,
+          "end": 27.45
+        },
+        {
+          "word": "problema",
+          "start": 27.45,
+          "end": 27.83
+        },
+        {
+          "word": "hasta",
+          "start": 27.83,
+          "end": 28.39
+        },
+        {
+          "word": "la",
+          "start": 28.39,
+          "end": 28.53
+        },
+        {
+          "word": "solución.",
+          "start": 28.53,
+          "end": 28.93
+        }
+      ]
+    },
+    {
+      "id": "scene_02_phonetic_clean",
+      "startSec": 29.92,
+      "sceneDurationSec": 22.89,
+      "audioDurationSec": 22.44,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.48,
+          "text": "Limpieza fonética estricta para voz natural en español.",
+          "words": [
+            {
+              "word": "Limpieza",
+              "start": 0.0,
+              "end": 0.9
+            },
+            {
+              "word": "fonética",
+              "start": 0.9,
+              "end": 1.36
+            },
+            {
+              "word": "estricta",
+              "start": 1.36,
+              "end": 1.94
+            },
+            {
+              "word": "para",
+              "start": 1.94,
+              "end": 2.2
+            },
+            {
+              "word": "voz",
+              "start": 2.2,
+              "end": 2.44
+            },
+            {
+              "word": "natural",
+              "start": 2.44,
+              "end": 2.78
+            },
+            {
+              "word": "en",
+              "start": 2.78,
+              "end": 3.1
+            },
+            {
+              "word": "español.",
+              "start": 3.1,
+              "end": 3.48
+            }
+          ]
+        },
+        {
+          "start": 4.2,
+          "end": 9.34,
+          "text": "Los motores de voz se traban cuando leen barras, símbolos o siglas inglesas crudas.",
+          "words": [
+            {
+              "word": "Los",
+              "start": 4.2,
+              "end": 4.46
+            },
+            {
+              "word": "motores",
+              "start": 4.46,
+              "end": 4.78
+            },
+            {
+              "word": "de",
+              "start": 4.78,
+              "end": 4.96
+            },
+            {
+              "word": "voz",
+              "start": 4.96,
+              "end": 5.08
+            },
+            {
+              "word": "se",
+              "start": 5.08,
+              "end": 5.3
+            },
+            {
+              "word": "traban",
+              "start": 5.3,
+              "end": 5.72
+            },
+            {
+              "word": "cuando",
+              "start": 5.72,
+              "end": 6.04
+            },
+            {
+              "word": "leen",
+              "start": 6.04,
+              "end": 6.38
+            },
+            {
+              "word": "barras,",
+              "start": 6.38,
+              "end": 6.84
+            },
+            {
+              "word": "símbolos",
+              "start": 7.28,
+              "end": 7.78
+            },
+            {
+              "word": "o",
+              "start": 7.78,
+              "end": 8.0
+            },
+            {
+              "word": "siglas",
+              "start": 8.0,
+              "end": 8.36
+            },
+            {
+              "word": "inglesas",
+              "start": 8.36,
+              "end": 8.84
+            },
+            {
+              "word": "crudas.",
+              "start": 8.84,
+              "end": 9.34
+            }
+          ]
+        },
+        {
+          "start": 9.82,
+          "end": 15.0,
+          "text": "Por eso, el protocolo convierte cada expresión a fonética española pura antes de sintetizar.",
+          "words": [
+            {
+              "word": "Por",
+              "start": 9.82,
+              "end": 10.02
+            },
+            {
+              "word": "eso,",
+              "start": 10.02,
+              "end": 10.32
+            },
+            {
+              "word": "el",
+              "start": 10.48,
+              "end": 10.58
+            },
+            {
+              "word": "protocolo",
+              "start": 10.58,
+              "end": 11.12
+            },
+            {
+              "word": "convierte",
+              "start": 11.12,
+              "end": 11.62
+            },
+            {
+              "word": "cada",
+              "start": 11.62,
+              "end": 12.0
+            },
+            {
+              "word": "expresión",
+              "start": 12.0,
+              "end": 12.48
+            },
+            {
+              "word": "a",
+              "start": 12.48,
+              "end": 12.58
+            },
+            {
+              "word": "fonética",
+              "start": 12.58,
+              "end": 13.0
+            },
+            {
+              "word": "española",
+              "start": 13.0,
+              "end": 13.48
+            },
+            {
+              "word": "pura",
+              "start": 13.48,
+              "end": 13.84
+            },
+            {
+              "word": "antes",
+              "start": 13.84,
+              "end": 14.28
+            },
+            {
+              "word": "de",
+              "start": 14.28,
+              "end": 14.48
+            },
+            {
+              "word": "sintetizar.",
+              "start": 14.48,
+              "end": 15.0
+            }
+          ]
+        },
+        {
+          "start": 15.72,
+          "end": 19.86,
+          "text": "Observa cómo los símbolos técnicos se transforman en vivo en palabras pronunciables",
+          "words": [
+            {
+              "word": "Observa",
+              "start": 15.72,
+              "end": 16.22
+            },
+            {
+              "word": "cómo",
+              "start": 16.22,
+              "end": 16.42
+            },
+            {
+              "word": "los",
+              "start": 16.42,
+              "end": 16.62
+            },
+            {
+              "word": "símbolos",
+              "start": 16.62,
+              "end": 17.0
+            },
+            {
+              "word": "técnicos",
+              "start": 17.0,
+              "end": 17.4
+            },
+            {
+              "word": "se",
+              "start": 17.4,
+              "end": 17.58
+            },
+            {
+              "word": "transforman",
+              "start": 17.58,
+              "end": 18.22
+            },
+            {
+              "word": "en",
+              "start": 18.22,
+              "end": 18.36
+            },
+            {
+              "word": "vivo",
+              "start": 18.36,
+              "end": 18.52
+            },
+            {
+              "word": "en",
+              "start": 18.52,
+              "end": 18.76
+            },
+            {
+              "word": "palabras",
+              "start": 18.76,
+              "end": 19.1
+            },
+            {
+              "word": "pronunciables",
+              "start": 19.1,
+              "end": 19.86
+            }
+          ]
+        },
+        {
+          "start": 19.86,
+          "end": 22.06,
+          "text": "que fluyen con naturalidad al oído.",
+          "words": [
+            {
+              "word": "que",
+              "start": 19.86,
+              "end": 20.26
+            },
+            {
+              "word": "fluyen",
+              "start": 20.26,
+              "end": 20.68
+            },
+            {
+              "word": "con",
+              "start": 20.68,
+              "end": 20.9
+            },
+            {
+              "word": "naturalidad",
+              "start": 20.9,
+              "end": 21.58
+            },
+            {
+              "word": "al",
+              "start": 21.58,
+              "end": 21.78
+            },
+            {
+              "word": "oído.",
+              "start": 21.78,
+              "end": 22.06
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Limpieza",
+          "start": 0.0,
+          "end": 0.9
+        },
+        {
+          "word": "fonética",
+          "start": 0.9,
+          "end": 1.36
+        },
+        {
+          "word": "estricta",
+          "start": 1.36,
+          "end": 1.94
+        },
+        {
+          "word": "para",
+          "start": 1.94,
+          "end": 2.2
+        },
+        {
+          "word": "voz",
+          "start": 2.2,
+          "end": 2.44
+        },
+        {
+          "word": "natural",
+          "start": 2.44,
+          "end": 2.78
+        },
+        {
+          "word": "en",
+          "start": 2.78,
+          "end": 3.1
+        },
+        {
+          "word": "español.",
+          "start": 3.1,
+          "end": 3.48
+        },
+        {
+          "word": "Los",
+          "start": 4.2,
+          "end": 4.46
+        },
+        {
+          "word": "motores",
+          "start": 4.46,
+          "end": 4.78
+        },
+        {
+          "word": "de",
+          "start": 4.78,
+          "end": 4.96
+        },
+        {
+          "word": "voz",
+          "start": 4.96,
+          "end": 5.08
+        },
+        {
+          "word": "se",
+          "start": 5.08,
+          "end": 5.3
+        },
+        {
+          "word": "traban",
+          "start": 5.3,
+          "end": 5.72
+        },
+        {
+          "word": "cuando",
+          "start": 5.72,
+          "end": 6.04
+        },
+        {
+          "word": "leen",
+          "start": 6.04,
+          "end": 6.38
+        },
+        {
+          "word": "barras,",
+          "start": 6.38,
+          "end": 6.84
+        },
+        {
+          "word": "símbolos",
+          "start": 7.28,
+          "end": 7.78
+        },
+        {
+          "word": "o",
+          "start": 7.78,
+          "end": 8.0
+        },
+        {
+          "word": "siglas",
+          "start": 8.0,
+          "end": 8.36
+        },
+        {
+          "word": "inglesas",
+          "start": 8.36,
+          "end": 8.84
+        },
+        {
+          "word": "crudas.",
+          "start": 8.84,
+          "end": 9.34
+        },
+        {
+          "word": "Por",
+          "start": 9.82,
+          "end": 10.02
+        },
+        {
+          "word": "eso,",
+          "start": 10.02,
+          "end": 10.32
+        },
+        {
+          "word": "el",
+          "start": 10.48,
+          "end": 10.58
+        },
+        {
+          "word": "protocolo",
+          "start": 10.58,
+          "end": 11.12
+        },
+        {
+          "word": "convierte",
+          "start": 11.12,
+          "end": 11.62
+        },
+        {
+          "word": "cada",
+          "start": 11.62,
+          "end": 12.0
+        },
+        {
+          "word": "expresión",
+          "start": 12.0,
+          "end": 12.48
+        },
+        {
+          "word": "a",
+          "start": 12.48,
+          "end": 12.58
+        },
+        {
+          "word": "fonética",
+          "start": 12.58,
+          "end": 13.0
+        },
+        {
+          "word": "española",
+          "start": 13.0,
+          "end": 13.48
+        },
+        {
+          "word": "pura",
+          "start": 13.48,
+          "end": 13.84
+        },
+        {
+          "word": "antes",
+          "start": 13.84,
+          "end": 14.28
+        },
+        {
+          "word": "de",
+          "start": 14.28,
+          "end": 14.48
+        },
+        {
+          "word": "sintetizar.",
+          "start": 14.48,
+          "end": 15.0
+        },
+        {
+          "word": "Observa",
+          "start": 15.72,
+          "end": 16.22
+        },
+        {
+          "word": "cómo",
+          "start": 16.22,
+          "end": 16.42
+        },
+        {
+          "word": "los",
+          "start": 16.42,
+          "end": 16.62
+        },
+        {
+          "word": "símbolos",
+          "start": 16.62,
+          "end": 17.0
+        },
+        {
+          "word": "técnicos",
+          "start": 17.0,
+          "end": 17.4
+        },
+        {
+          "word": "se",
+          "start": 17.4,
+          "end": 17.58
+        },
+        {
+          "word": "transforman",
+          "start": 17.58,
+          "end": 18.22
+        },
+        {
+          "word": "en",
+          "start": 18.22,
+          "end": 18.36
+        },
+        {
+          "word": "vivo",
+          "start": 18.36,
+          "end": 18.52
+        },
+        {
+          "word": "en",
+          "start": 18.52,
+          "end": 18.76
+        },
+        {
+          "word": "palabras",
+          "start": 18.76,
+          "end": 19.1
+        },
+        {
+          "word": "pronunciables",
+          "start": 19.1,
+          "end": 19.86
+        },
+        {
+          "word": "que",
+          "start": 19.86,
+          "end": 20.26
+        },
+        {
+          "word": "fluyen",
+          "start": 20.26,
+          "end": 20.68
+        },
+        {
+          "word": "con",
+          "start": 20.68,
+          "end": 20.9
+        },
+        {
+          "word": "naturalidad",
+          "start": 20.9,
+          "end": 21.58
+        },
+        {
+          "word": "al",
+          "start": 21.58,
+          "end": 21.78
+        },
+        {
+          "word": "oído.",
+          "start": 21.78,
+          "end": 22.06
+        }
+      ]
+    },
+    {
+      "id": "scene_03_whisper_karaoke",
+      "startSec": 52.81,
+      "sceneDurationSec": 20.69,
+      "audioDurationSec": 20.24,
+      "phrases": [
+        {
+          "start": 0.05,
+          "end": 3.55,
+          "text": "Sincronización exacta palabra por palabra con Whisper.",
+          "words": [
+            {
+              "word": "Sincronización",
+              "start": 0.05,
+              "end": 1.05
+            },
+            {
+              "word": "exacta",
+              "start": 1.05,
+              "end": 1.75
+            },
+            {
+              "word": "palabra",
+              "start": 1.75,
+              "end": 2.17
+            },
+            {
+              "word": "por",
+              "start": 2.17,
+              "end": 2.47
+            },
+            {
+              "word": "palabra",
+              "start": 2.47,
+              "end": 2.79
+            },
+            {
+              "word": "con",
+              "start": 2.79,
+              "end": 3.15
+            },
+            {
+              "word": "Whisper.",
+              "start": 3.15,
+              "end": 3.55
+            }
+          ]
+        },
+        {
+          "start": 4.09,
+          "end": 7.79,
+          "text": "Finalmente, nunca adivinamos en qué segundo entra una animación.",
+          "words": [
+            {
+              "word": "Finalmente,",
+              "start": 4.09,
+              "end": 4.67
+            },
+            {
+              "word": "nunca",
+              "start": 4.89,
+              "end": 5.27
+            },
+            {
+              "word": "adivinamos",
+              "start": 5.27,
+              "end": 5.83
+            },
+            {
+              "word": "en",
+              "start": 5.83,
+              "end": 6.07
+            },
+            {
+              "word": "qué",
+              "start": 6.07,
+              "end": 6.29
+            },
+            {
+              "word": "segundo",
+              "start": 6.29,
+              "end": 6.75
+            },
+            {
+              "word": "entra",
+              "start": 6.75,
+              "end": 7.05
+            },
+            {
+              "word": "una",
+              "start": 7.05,
+              "end": 7.29
+            },
+            {
+              "word": "animación.",
+              "start": 7.29,
+              "end": 7.79
+            }
+          ]
+        },
+        {
+          "start": 8.19,
+          "end": 11.31,
+          "text": "Al transcribir el audio real con marcas exactas por palabra,",
+          "words": [
+            {
+              "word": "Al",
+              "start": 8.19,
+              "end": 8.37
+            },
+            {
+              "word": "transcribir",
+              "start": 8.37,
+              "end": 8.87
+            },
+            {
+              "word": "el",
+              "start": 8.87,
+              "end": 9.03
+            },
+            {
+              "word": "audio",
+              "start": 9.03,
+              "end": 9.19
+            },
+            {
+              "word": "real",
+              "start": 9.19,
+              "end": 9.57
+            },
+            {
+              "word": "con",
+              "start": 9.57,
+              "end": 9.81
+            },
+            {
+              "word": "marcas",
+              "start": 9.81,
+              "end": 10.13
+            },
+            {
+              "word": "exactas",
+              "start": 10.13,
+              "end": 10.81
+            },
+            {
+              "word": "por",
+              "start": 10.81,
+              "end": 10.95
+            },
+            {
+              "word": "palabra,",
+              "start": 10.95,
+              "end": 11.31
+            }
+          ]
+        },
+        {
+          "start": 11.69,
+          "end": 16.35,
+          "text": "cada palabra iluminada en dorado dispara al milicegundo su evento visual en pantalla,",
+          "words": [
+            {
+              "word": "cada",
+              "start": 11.69,
+              "end": 11.93
+            },
+            {
+              "word": "palabra",
+              "start": 11.93,
+              "end": 12.41
+            },
+            {
+              "word": "iluminada",
+              "start": 12.41,
+              "end": 12.91
+            },
+            {
+              "word": "en",
+              "start": 12.91,
+              "end": 13.03
+            },
+            {
+              "word": "dorado",
+              "start": 13.03,
+              "end": 13.45
+            },
+            {
+              "word": "dispara",
+              "start": 13.45,
+              "end": 14.11
+            },
+            {
+              "word": "al",
+              "start": 14.11,
+              "end": 14.27
+            },
+            {
+              "word": "milicegundo",
+              "start": 14.27,
+              "end": 15.03
+            },
+            {
+              "word": "su",
+              "start": 15.03,
+              "end": 15.21
+            },
+            {
+              "word": "evento",
+              "start": 15.21,
+              "end": 15.45
+            },
+            {
+              "word": "visual",
+              "start": 15.45,
+              "end": 15.83
+            },
+            {
+              "word": "en",
+              "start": 15.83,
+              "end": 16.01
+            },
+            {
+              "word": "pantalla,",
+              "start": 16.01,
+              "end": 16.35
+            }
+          ]
+        },
+        {
+          "start": 16.81,
+          "end": 19.75,
+          "text": "logrando sincronía perfecta de principio a fin.",
+          "words": [
+            {
+              "word": "logrando",
+              "start": 16.81,
+              "end": 17.13
+            },
+            {
+              "word": "sincronía",
+              "start": 17.13,
+              "end": 17.75
+            },
+            {
+              "word": "perfecta",
+              "start": 17.75,
+              "end": 18.43
+            },
+            {
+              "word": "de",
+              "start": 18.43,
+              "end": 18.65
+            },
+            {
+              "word": "principio",
+              "start": 18.65,
+              "end": 19.17
+            },
+            {
+              "word": "a",
+              "start": 19.17,
+              "end": 19.57
+            },
+            {
+              "word": "fin.",
+              "start": 19.57,
+              "end": 19.75
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Sincronización",
+          "start": 0.05,
+          "end": 1.05
+        },
+        {
+          "word": "exacta",
+          "start": 1.05,
+          "end": 1.75
+        },
+        {
+          "word": "palabra",
+          "start": 1.75,
+          "end": 2.17
+        },
+        {
+          "word": "por",
+          "start": 2.17,
+          "end": 2.47
+        },
+        {
+          "word": "palabra",
+          "start": 2.47,
+          "end": 2.79
+        },
+        {
+          "word": "con",
+          "start": 2.79,
+          "end": 3.15
+        },
+        {
+          "word": "Whisper.",
+          "start": 3.15,
+          "end": 3.55
+        },
+        {
+          "word": "Finalmente,",
+          "start": 4.09,
+          "end": 4.67
+        },
+        {
+          "word": "nunca",
+          "start": 4.89,
+          "end": 5.27
+        },
+        {
+          "word": "adivinamos",
+          "start": 5.27,
+          "end": 5.83
+        },
+        {
+          "word": "en",
+          "start": 5.83,
+          "end": 6.07
+        },
+        {
+          "word": "qué",
+          "start": 6.07,
+          "end": 6.29
+        },
+        {
+          "word": "segundo",
+          "start": 6.29,
+          "end": 6.75
+        },
+        {
+          "word": "entra",
+          "start": 6.75,
+          "end": 7.05
+        },
+        {
+          "word": "una",
+          "start": 7.05,
+          "end": 7.29
+        },
+        {
+          "word": "animación.",
+          "start": 7.29,
+          "end": 7.79
+        },
+        {
+          "word": "Al",
+          "start": 8.19,
+          "end": 8.37
+        },
+        {
+          "word": "transcribir",
+          "start": 8.37,
+          "end": 8.87
+        },
+        {
+          "word": "el",
+          "start": 8.87,
+          "end": 9.03
+        },
+        {
+          "word": "audio",
+          "start": 9.03,
+          "end": 9.19
+        },
+        {
+          "word": "real",
+          "start": 9.19,
+          "end": 9.57
+        },
+        {
+          "word": "con",
+          "start": 9.57,
+          "end": 9.81
+        },
+        {
+          "word": "marcas",
+          "start": 9.81,
+          "end": 10.13
+        },
+        {
+          "word": "exactas",
+          "start": 10.13,
+          "end": 10.81
+        },
+        {
+          "word": "por",
+          "start": 10.81,
+          "end": 10.95
+        },
+        {
+          "word": "palabra,",
+          "start": 10.95,
+          "end": 11.31
+        },
+        {
+          "word": "cada",
+          "start": 11.69,
+          "end": 11.93
+        },
+        {
+          "word": "palabra",
+          "start": 11.93,
+          "end": 12.41
+        },
+        {
+          "word": "iluminada",
+          "start": 12.41,
+          "end": 12.91
+        },
+        {
+          "word": "en",
+          "start": 12.91,
+          "end": 13.03
+        },
+        {
+          "word": "dorado",
+          "start": 13.03,
+          "end": 13.45
+        },
+        {
+          "word": "dispara",
+          "start": 13.45,
+          "end": 14.11
+        },
+        {
+          "word": "al",
+          "start": 14.11,
+          "end": 14.27
+        },
+        {
+          "word": "milicegundo",
+          "start": 14.27,
+          "end": 15.03
+        },
+        {
+          "word": "su",
+          "start": 15.03,
+          "end": 15.21
+        },
+        {
+          "word": "evento",
+          "start": 15.21,
+          "end": 15.45
+        },
+        {
+          "word": "visual",
+          "start": 15.45,
+          "end": 15.83
+        },
+        {
+          "word": "en",
+          "start": 15.83,
+          "end": 16.01
+        },
+        {
+          "word": "pantalla,",
+          "start": 16.01,
+          "end": 16.35
+        },
+        {
+          "word": "logrando",
+          "start": 16.81,
+          "end": 17.13
+        },
+        {
+          "word": "sincronía",
+          "start": 17.13,
+          "end": 17.75
+        },
+        {
+          "word": "perfecta",
+          "start": 17.75,
+          "end": 18.43
+        },
+        {
+          "word": "de",
+          "start": 18.43,
+          "end": 18.65
+        },
+        {
+          "word": "principio",
+          "start": 18.65,
+          "end": 19.17
+        },
+        {
+          "word": "a",
+          "start": 19.17,
+          "end": 19.57
+        },
+        {
+          "word": "fin.",
+          "start": 19.57,
+          "end": 19.75
+        }
+      ]
+    }
+  ]
+}

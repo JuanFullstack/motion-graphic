@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_19_pixelfx",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 119,
+  "title": "19 · PixelFX (Partículas, Clima y Energía en Vivo)",
+  "subtitle": "Habilidad: pixelfx · Partículas orbitales, lluvia y nieve estilizada, y efectos luminosos deterministas",
+  "category": "Bloque G · Dirección de Arte y FX",
+  "description": "Esta habilidad es ideal para sumar partículas de energía, clima estilizado y destellos luminosos en tiempo real totalmente deterministas.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano como locutor de tecnología moderno: ritmo ágil, vibrante, entusiasta y muy claro, marcando pausas breves entre cada demostración visual",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/skill_demo_19_pixelfx/index.html",
+  "ttsPath": "projects/skill_demo_19_pixelfx/script.tts",
+  "renderPath": "renders/skill_demo_19_pixelfx.mp4"
+}

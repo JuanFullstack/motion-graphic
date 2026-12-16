@@ -1,0 +1,22 @@
+=== scene_01_topology_packet (dur=26.24s) ===
+  [  0.00s ->   5.86s] Topología viva con viaje real de paquetes, esta habilidad es ideal para explicar redes
+  [  5.86s ->  10.22s] e infraestructura mostrando el tráfico en movimiento en lugar de diagramas mudos.
+  [ 10.72s ->  12.78s] Mirar la topología completa en pantalla.
+  [ 13.34s ->  17.68s] Cuando el cliente consulta un sitio, el paquete luminoso salta primero al servidor de
+  [ 17.68s ->  22.86s] nombres para resolver la dirección, cruza luego el enrutador central y alcanza el servidor
+  [ 22.86s ->  25.78s] final, iluminando cada salto en tiempo real.
+
+=== scene_02_tcp_sequence (dur=24.76s) ===
+  [  0.27s ->   2.95s] Secuencia de saludo en tres pasos animada.
+  [  3.67s ->  10.63s] Para explicar protocolos con precisión, la escena despliega un diagrama de secuencia vertical vivo entre cliente y servidor.
+  [ 11.41s ->  14.99s] Observa cómo baja la primera flecha de sincronización hacia la derecha,
+  [ 15.43s ->  20.25s] regresa la confirmación de respuesta efímera y finalmente se cierra el tercer paso,
+  [ 20.65s ->  24.33s] encendiendo el canal verde de conexión establecida sin dejar dudas.
+
+=== scene_03_cli_terminal (dur=22.96s) ===
+  [  0.00s ->   3.30s] consola de comandos resaltada línea por línea.
+  [  4.24s ->   8.44s] Finalmente, para conectar la teoría con la práctica real de administración,
+  [  8.94s ->  12.82s] la habilidad anima una terminal con resaltado de sintaxis profesional.
+  [ 13.52s ->  15.98s] Mirá cómo se escribe el comando de consulta de nombres.
+  [ 16.48s ->  18.80s] Aparece la respuesta exacta con su dirección
+  [ 18.80s ->  22.56s] y se resalta el tiempo de latencia final en milisegundos.

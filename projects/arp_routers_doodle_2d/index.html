@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <title>Protocolo ARP en Routers: Dos Subredes en la Misma Empresa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700;800&family=Nunito:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #f9fbff;
+        color: #111827;
+        font-family: "Nunito", "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #f9fbff;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1280px;
+        height: 720px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="222.59" data-width="1280" data-height="720">
+      <!-- 4 ESCENAS NOTEBOOK DOODLE 2D (Track 1: Graphics) -->
+      <div
+        id="scene_01_empresa_dos_subredes"
+        class="clip"
+        data-composition-id="scene_01_empresa_dos_subredes"
+        data-composition-src="compositions/scene_01_empresa_dos_subredes.html"
+        data-start="0.00"
+        data-duration="48.37"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+      <div
+        id="scene_02_mascara_y_arp_gateway"
+        class="clip"
+        data-composition-id="scene_02_mascara_y_arp_gateway"
+        data-composition-src="compositions/scene_02_mascara_y_arp_gateway.html"
+        data-start="48.37"
+        data-duration="54.26"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+      <div
+        id="scene_03_doble_etiqueta_router"
+        class="clip"
+        data-composition-id="scene_03_doble_etiqueta_router"
+        data-composition-src="compositions/scene_03_doble_etiqueta_router.html"
+        data-start="102.63"
+        data-duration="56.94"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+      <div
+        id="scene_04_arp2_entrega_regla_oro"
+        class="clip"
+        data-composition-id="scene_04_arp2_entrega_regla_oro"
+        data-composition-src="compositions/scene_04_arp2_entrega_regla_oro.html"
+        data-start="159.57"
+        data-duration="63.02"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <!-- OVERLAY DE SUBTÍTULOS WHISPER (Track 2: Captions) -->
+      <div
+        id="captions_overlay"
+        class="clip"
+        data-composition-id="captions_overlay"
+        data-composition-src="compositions/captions_overlay.html"
+        data-start="0.00"
+        data-duration="222.59"
+        data-track-index="2"
+        data-track-kind="captions"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <!-- TTS_AUDIO_TRACKS_START -->
+      <audio id="voice-01" class="clip" src="assets/voice/voice_01.wav" data-start="0.15" data-duration="47.72" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-02" class="clip" src="assets/voice/voice_02.wav" data-start="48.37" data-duration="53.76" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-03" class="clip" src="assets/voice/voice_03.wav" data-start="102.63" data-duration="56.44" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-04" class="clip" src="assets/voice/voice_04.wav" data-start="159.57" data-duration="62.52" data-volume="1" data-track-index="2"></audio>
+      <!-- TTS_AUDIO_TRACKS_END -->
+
+      <!-- EARSHOT SFX LIVIANOS (Track 4 · sincronizados a tiempos reales de Whisper) -->
+      <audio id="sfx-open" class="clip" src="assets/sfx/pop_in.wav" data-start="0.20" data-duration="0.06" data-volume="0.35" data-track-index="4"></audio>
+      <audio id="sfx-cut-02" class="clip" src="assets/sfx/scene_cut.wav" data-start="48.10" data-duration="0.77" data-volume="0.35" data-track-index="4"></audio>
+      <audio id="sfx-stamp-wall" class="clip" src="assets/sfx/stamp_slam.wav" data-start="79.55" data-duration="0.51" data-volume="0.48" data-track-index="4"></audio>
+      <audio id="sfx-cut-03" class="clip" src="assets/sfx/scene_cut.wav" data-start="102.35" data-duration="0.77" data-volume="0.35" data-track-index="4"></audio>
+      <audio id="sfx-packet-send" class="clip" src="assets/sfx/packet_whoosh.wav" data-start="137.30" data-duration="0.32" data-volume="0.40" data-track-index="4"></audio>
+      <audio id="sfx-cut-04" class="clip" src="assets/sfx/scene_cut.wav" data-start="159.30" data-duration="0.77" data-volume="0.35" data-track-index="4"></audio>
+      <audio id="sfx-deliver-ok" class="clip" src="assets/sfx/check_ok.wav" data-start="206.40" data-duration="0.45" data-volume="0.45" data-track-index="4"></audio>
+      <audio id="sfx-golden-stamp" class="clip" src="assets/sfx/stamp_slam.wav" data-start="208.85" data-duration="0.51" data-volume="0.42" data-track-index="4"></audio>
+    </div>
+
+    <!-- TTS_TIMELINE_DATA_START -->
+    <script id="tts-timeline-data">
+      window.__TTS_TIMELINE__ = {"docSlug":"arp_routers_doodle_2d","fps":24,"totalDuration":222.59,"totalDurationSec":222.59,"scenes":[{"id":"scene_01_empresa_dos_subredes","title":"Misma empresa, dos subredes separadas por un router","startSec":0.15,"endSec":48.37,"audioDurationSec":47.72,"sceneDurationSec":48.22},{"id":"scene_02_mascara_y_arp_gateway","title":"Por qué a erre pe no cruza el router y aparece la puerta de enlace","startSec":48.37,"endSec":102.63,"audioDurationSec":53.76,"sceneDurationSec":54.26},{"id":"scene_03_doble_etiqueta_router","title":"El sobre doble y cómo decide el router","startSec":102.63,"endSec":159.57,"audioDurationSec":56.44,"sceneDurationSec":56.94},{"id":"scene_04_arp2_entrega_regla_oro","title":"Segunda consulta a erre pe, entrega final y regla de oro","startSec":159.57,"endSec":222.59,"audioDurationSec":62.52,"sceneDurationSec":63.02}]};
+    </script>
+    <!-- TTS_TIMELINE_DATA_END -->
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const data = window.__TTS_TIMELINE__ || {};
+        const totalDur = Math.max(1, Number(data.totalDurationSec) || 131.0);
+        const rootEl = document.getElementById("root");
+        rootEl.setAttribute("data-duration", String(totalDur));
+
+        // Actualizar data-start y data-duration desde __TTS_TIMELINE__
+        (data.scenes || []).forEach(function (sc) {
+          const el = document.getElementById(sc.id);
+          if (!el) return;
+          el.setAttribute("data-start", String(sc.startSec));
+          el.setAttribute("data-duration", String(sc.sceneDurationSec));
+        });
+        const capEl = document.getElementById("captions_overlay");
+        if (capEl) capEl.setAttribute("data-duration", String(totalDur));
+
+        const mainTl = gsap.timeline({ paused: true });
+        mainTl.to({}, { duration: totalDur }, 0);
+        window.__timelines["main"] = mainTl;
+
+        // Cargador secuencial de Canvas Vivo
+        if (!window.__hyperframes) {
+          const loadedScripts = {};
+          function loadScriptSeq(urls) {
+            return urls.reduce(function (chain, url) {
+              return chain.then(function () {
+                if (loadedScripts[url]) return Promise.resolve();
+                return new Promise(function (resolve) {
+                  const s = document.createElement("script");
+                  s.src = url;
+                  s.onload = function () {
+                    loadedScripts[url] = true;
+                    resolve();
+                  };
+                  s.onerror = function () {
+                    resolve();
+                  };
+                  document.head.appendChild(s);
+                });
+              });
+            }, Promise.resolve());
+          }
+
+          (async function () {
+            await loadScriptSeq([
+              "assets/vendor/rough.min.js",
+              "compositions/lib/paper.js",
+              "compositions/lib/doodle.js",
+              "compositions/lib/character2d.js",
+              "compositions/lib/custom_props.js"
+            ]);
+
+            const hosts = Array.from(document.querySelectorAll("[data-composition-src]"));
+            const loaded = [];
+            for (const host of hosts) {
+              const src = host.getAttribute("data-composition-src");
+              const compId = host.getAttribute("data-composition-id");
+              const start = parseFloat(host.getAttribute("data-start") || "0");
+              const duration = parseFloat(host.getAttribute("data-duration") || "30");
+              host.style.position = "absolute";
+              host.style.inset = "0";
+              host.style.display = "none";
+
+              let res;
+              try {
+                res = await fetch(src);
+              } catch (e) {
+                continue;
+              }
+              if (!res || !res.ok) continue;
+
+              const html = await res.text();
+              const doc = new DOMParser().parseFromString(html, "text/html");
+              const tpl = doc.querySelector("template");
+              if (!tpl) continue;
+
+              const frag = tpl.content.cloneNode(true);
+              const styleEl = frag.querySelector("style");
+              if (styleEl) {
+                styleEl.textContent = styleEl.textContent.replace(/#root\b/g, "#" + compId);
+                host.appendChild(styleEl);
+              }
+              const innerRoot = frag.querySelector("#root");
+              if (innerRoot) {
+                innerRoot.removeAttribute("id");
+                innerRoot.style.position = "absolute";
+                innerRoot.style.inset = "0";
+                host.appendChild(innerRoot);
+              }
+
+              const scripts = Array.from(frag.querySelectorAll("script"));
+              for (const scriptEl of scripts) {
+                const extSrc = scriptEl.getAttribute("src");
+                if (extSrc) {
+                  await loadScriptSeq([extSrc]);
+                  scriptEl.remove();
+                  continue;
+                }
+                const run = document.createElement("script");
+                run.textContent = "(function(){" + scriptEl.textContent + "})();";
+                document.body.appendChild(run);
+                scriptEl.remove();
+              }
+
+              loaded.push({ host: host, compId: compId, start: start, duration: duration });
+            }
+
+            const syncScenes = function () {
+              const t = mainTl.time();
+              for (const s of loaded) {
+                const active = t >= s.start && t < s.start + s.duration;
+                s.host.style.display = active ? "block" : "none";
+                const subTl = window.__timelines[s.compId];
+                if (active && subTl) {
+                  subTl.time(Math.max(0, Math.min(s.duration, t - s.start)), false);
+                }
+              }
+            };
+
+            mainTl.to({ t: 0 }, { t: totalDur, duration: totalDur, ease: "none", onUpdate: syncScenes }, 0);
+            const origTime = mainTl.time.bind(mainTl);
+            mainTl.time = function () {
+              const r = origTime.apply(mainTl, arguments);
+              if (arguments.length > 0) syncScenes();
+              return r;
+            };
+            const origSeek = mainTl.seek.bind(mainTl);
+            mainTl.seek = function () {
+              const r = origSeek.apply(mainTl, arguments);
+              syncScenes();
+              return r;
+            };
+            syncScenes();
+          })();
+        }
+      })();
+    </script>
+  </body>
+</html>

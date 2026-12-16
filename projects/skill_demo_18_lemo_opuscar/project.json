@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_18_lemo_opuscar",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 118,
+  "title": "18 · Lemo Opuscar (99 Estilos Cinematográficos)",
+  "subtitle": "Habilidad: lemo-opuscar · Transformación en vivo de una misma escena entre estilos visuales",
+  "category": "Bloque G · Dirección de Arte y FX",
+  "description": "Esta habilidad es ideal para aplicar dirección de arte instantánea eligiendo entre noventa y nueve estilos cinematográficos con paleta y tipografía coherentes.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano como locutor de tecnología moderno: ritmo ágil, vibrante, entusiasta y muy claro, marcando pausas breves entre cada demostración visual",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/skill_demo_18_lemo_opuscar/index.html",
+  "ttsPath": "projects/skill_demo_18_lemo_opuscar/script.tts",
+  "renderPath": "renders/skill_demo_18_lemo_opuscar.mp4"
+}

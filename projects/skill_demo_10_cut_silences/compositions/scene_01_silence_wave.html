@@ -1,0 +1,107 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s1-box {
+      position:absolute; top:94px; left:44px; right:44px; bottom:30px; border-radius:24px;
+      background:rgba(15,23,42,0.92); border:2px solid rgba(148,163,184,0.3); padding:28px 34px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s1-lbl { font-family:"Space Mono",monospace; font-size:20px; color:#cbd5e1; margin-bottom:10px; }
+    #root #s1-raw-track {
+      position:relative; height:170px; border-radius:18px; background:#020617;
+      display:flex; align-items:center; padding:16px; gap:6px; overflow:hidden;
+    }
+    #root .s1-seg {
+      height:126px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+      gap:4px; padding:0 10px; overflow:hidden;
+    }
+    #root .s1-voice { background:rgba(16,185,129,0.22); border:2px solid #34d399; }
+    #root .s1-dead { background:rgba(244,63,94,0.22); border:2px dashed #fb7185; font-family:"Space Mono",monospace; font-size:19px; color:#fda4af; }
+    #root .s1-bar { width:7px; border-radius:4px; background:#34d399; }
+    #root #s1-playhead { position:absolute; top:0; bottom:0; width:4px; background:#fbbf24; box-shadow:0 0 18px #fbbf24; left:0; }
+    #root #s1-clean-track {
+      height:130px; border-radius:18px; background:#020617; border:2px solid rgba(52,211,153,0.45);
+      display:flex; align-items:center; padding:14px; gap:8px;
+    }
+    #root .s1-cseg {
+      height:94px; border-radius:12px; background:linear-gradient(135deg,#059669,#0ea5e9);
+      display:flex; align-items:center; justify-content:center; font-family:"Archivo Black",sans-serif; font-size:21px; color:#ffffff;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_01_silence_wave" data-width="1280" data-height="720" data-duration="31.20">
+    <div class="s1-top">
+      <span style="color:#7dd3fc;font-weight:700;">10 · CUT-SILENCES-MISTAKES · cut-silences.mjs</span>
+      <span id="s1-saved" style="color:#34d399;">silencio eliminado: 0.0s</span>
+    </div>
+    <div id="s1-box">
+      <div>
+        <div class="s1-lbl">PISTA ORIGINAL (VOZ VERDE + HUECOS ROJOS DE AIRE MUERTO)</div>
+        <div id="s1-raw-track">
+          <div id="s1-v1" class="s1-seg s1-voice" style="width:240px;"></div>
+          <div id="s1-d1" class="s1-seg s1-dead" style="width:170px;">SILENCIO</div>
+          <div id="s1-v2" class="s1-seg s1-voice" style="width:270px;"></div>
+          <div id="s1-d2" class="s1-seg s1-dead" style="width:190px;">SILENCIO</div>
+          <div id="s1-v3" class="s1-seg s1-voice" style="width:220px;"></div>
+          <div id="s1-playhead"></div>
+        </div>
+      </div>
+      <div>
+        <div class="s1-lbl" style="color:#6ee7b7;">PISTA COMPACTA RESULTANTE (CERO PAUSAS MUERTAS)</div>
+        <div id="s1-clean-track">
+          <div id="s1-c1" class="s1-cseg" style="width:240px;">TOMA 01</div>
+          <div id="s1-c2" class="s1-cseg" style="width:270px;">TOMA 02</div>
+          <div id="s1-c3" class="s1-cseg" style="width:220px;">TOMA 03</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 31.20;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tDead = /* @SYNC: "huecos rojos" */ 16.47;
+    const tCut  = /* @SYNC: "cabezal de corte" */ 20.67;
+    const tJoin = /* @SYNC: "bloques útiles" */ 25.87;
+
+    function fillWave(id, count) {
+      const el = q(id);
+      for (let i = 0; i < count; i++) {
+        const b = document.createElement("div");
+        b.className = "s1-bar";
+        const h = 24 + Math.round(76 * Math.abs(Math.sin(i * 1.3 + count)));
+        b.style.height = `${h}px`;
+        el.appendChild(b);
+      }
+    }
+    fillWave("#s1-v1", 18); fillWave("#s1-v2", 20); fillWave("#s1-v3", 16);
+
+    const d1 = q("#s1-d1"), d2 = q("#s1-d2"), head = q("#s1-playhead"), saved = q("#s1-saved");
+    const c1 = q("#s1-c1"), c2 = q("#s1-c2"), c3 = q("#s1-c3");
+    gsap.set([c1, c2, c3], { opacity: 0.25, scale: 0.94 });
+
+    const st = { p: 0, s1: 1, s2: 1 };
+    function render() {
+      head.style.left = `${(st.p * 100).toFixed(1)}%`;
+      d1.style.width = `${(170 * st.s1).toFixed(1)}px`;
+      d1.style.opacity = st.s1.toFixed(2);
+      d2.style.width = `${(190 * st.s2).toFixed(1)}px`;
+      d2.style.opacity = st.s2.toFixed(2);
+      const sec = ((1 - st.s1) * 4.2 + (1 - st.s2) * 5.1);
+      saved.textContent = `silencio eliminado: ${sec.toFixed(1)}s`;
+    }
+    render();
+
+    tl.to(st, { p: 1, duration: dur - 2.0, ease: "none", onUpdate: render }, 0.4);
+    tl.to(st, { s1: 0, duration: 0.85, ease: "power3.inOut", onUpdate: render }, tCut);
+    tl.to(st, { s2: 0, duration: 0.85, ease: "power3.inOut", onUpdate: render }, tCut + 2.4);
+    tl.to([c1, c2, c3], { opacity: 1, scale: 1, stagger: 0.25, duration: 0.55, ease: "back.out(1.4)" }, tJoin);
+    window.__timelines["scene_01_silence_wave"] = tl;
+  </script>
+</template>

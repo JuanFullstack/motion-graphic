@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#060b18; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s1-net { position:absolute; inset:90px 44px 70px 44px; border-radius:24px; background:rgba(15,23,42,0.9); border:2px solid rgba(56,189,248,0.35); }
+    #root .s1-node {
+      position:absolute; width:220px; height:150px; border-radius:20px; background:#0b1326;
+      border:3px solid #38bdf8; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+      box-shadow:0 18px 40px rgba(0,0,0,0.5); z-index:5;
+    }
+    #root .s1-node.lit { border-color:#34d399; box-shadow:0 0 36px rgba(52,211,153,0.45); }
+    #root .s1-nt { font-family:"Archivo Black",sans-serif; font-size:24px; }
+    #root .s1-ip { font-family:"Space Mono",monospace; font-size:19px; color:#7dd3fc; }
+    #root #s1-pkt {
+      position:absolute; width:34px; height:34px; margin-left:-17px; margin-top:-17px;
+      border-radius:999px; background:#fbbf24; box-shadow:0 0 26px #fbbf24; z-index:3;
+    }
+    #root .s1-bot {
+      position:absolute; bottom:18px; left:44px; right:44px; padding:10px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(148,163,184,0.3);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px; color:#fbbf24;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_01_topology_packet" data-width="1280" data-height="720" data-duration="26.84">
+    <div class="s1-top">
+      <span style="color:#7dd3fc;font-weight:700;">13 · NETWORK-MOTION · TOPOLOGÍA Y PAQUETES EN VIVO</span>
+      <span id="s1-hop" style="color:#34d399;">salto activo: CLIENTE → DNS</span>
+    </div>
+    <div id="s1-net">
+      <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1192 560">
+        <line x1="210" y1="340" x2="450" y2="140" stroke="#38bdf8" stroke-width="5" stroke-dasharray="12 8" />
+        <line x1="210" y1="340" x2="600" y2="340" stroke="#818cf8" stroke-width="5" stroke-dasharray="12 8" />
+        <line x1="600" y1="340" x2="980" y2="340" stroke="#34d399" stroke-width="5" stroke-dasharray="12 8" />
+      </svg>
+      <div id="s1-n0" class="s1-node lit" style="left:90px;top:265px;"><div class="s1-nt">CLIENTE</div><div class="s1-ip">192.168.1.10</div></div>
+      <div id="s1-n1" class="s1-node" style="left:350px;top:65px;border-color:#fbbf24;"><div class="s1-nt">DNS</div><div class="s1-ip">1.1.1.1</div></div>
+      <div id="s1-n2" class="s1-node" style="left:490px;top:265px;border-color:#a78bfa;"><div class="s1-nt">ROUTER</div><div class="s1-ip">10.0.0.1</div></div>
+      <div id="s1-n3" class="s1-node" style="left:870px;top:265px;border-color:#34d399;"><div class="s1-nt">SERVIDOR</div><div class="s1-ip">93.184.216.34</div></div>
+      <div id="s1-pkt"></div>
+    </div>
+    <div class="s1-bot">
+      <span>TTL: 64 · PROTOCOLO: IPv4 / TCP</span>
+      <span>TRAZADO DETERMINISTA EN VIVO</span>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 26.84;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tDns = /* @SYNC: "servidor de nombres" */ 17.31;
+    const tRtr = /* @SYNC: "enrutador central" */ 20.81;
+    const tSrv = /* @SYNC: "servidor final" */ 22.65;
+
+    const pkt = q("#s1-pkt"), hop = q("#s1-hop");
+    const ns = [0,1,2,3].map((i) => q(`#s1-n${i}`));
+    const pos = { x: 278, y: 248 };
+    function up() { pkt.style.left = `${pos.x.toFixed(1)}px`; pkt.style.top = `${pos.y.toFixed(1)}px`; }
+    up();
+
+    tl.to(pos, { x: 332, y: 204, duration: 1.6, ease: "power2.inOut", onUpdate: up, onComplete: () => { ns[1].classList.add("lit"); hop.textContent = "salto activo: DNS RESUELTO ✓"; } }, tDns);
+    tl.to(pos, { x: 332, y: 340, duration: 1.2, ease: "power2.inOut", onUpdate: up }, tDns + 2.0);
+    tl.to(pos, { x: 472, y: 340, duration: 1.4, ease: "power2.inOut", onUpdate: up, onComplete: () => { ns[2].classList.add("lit"); hop.textContent = "salto activo: ROUTER CENTRAL"; } }, tRtr);
+    tl.to(pos, { x: 850, y: 340, duration: 1.6, ease: "power2.inOut", onUpdate: up, onComplete: () => { ns[3].classList.add("lit"); hop.textContent = "salto activo: SERVIDOR FINAL ✓"; } }, tSrv);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_01_topology_packet"] = tl;
+  </script>
+</template>

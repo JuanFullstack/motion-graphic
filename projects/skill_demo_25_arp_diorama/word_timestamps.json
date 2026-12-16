@@ -1,0 +1,3692 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_edificio",
+      "startSec": 0.15,
+      "sceneDurationSec": 32.95,
+      "audioDurationSec": 32.4,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.02,
+          "text": "Un edificio y dos redes separadas.",
+          "words": [
+            {
+              "word": "Un",
+              "start": 0.0,
+              "end": 0.5
+            },
+            {
+              "word": "edificio",
+              "start": 0.5,
+              "end": 1.2
+            },
+            {
+              "word": "y",
+              "start": 1.2,
+              "end": 1.62
+            },
+            {
+              "word": "dos",
+              "start": 1.62,
+              "end": 1.94
+            },
+            {
+              "word": "redes",
+              "start": 1.94,
+              "end": 2.24
+            },
+            {
+              "word": "separadas.",
+              "start": 2.24,
+              "end": 3.02
+            }
+          ]
+        },
+        {
+          "start": 3.72,
+          "end": 7.1,
+          "text": "Imagina una empresa entera dentro de este edificio,",
+          "words": [
+            {
+              "word": "Imagina",
+              "start": 3.72,
+              "end": 4.4
+            },
+            {
+              "word": "una",
+              "start": 4.4,
+              "end": 4.64
+            },
+            {
+              "word": "empresa",
+              "start": 4.64,
+              "end": 5.0
+            },
+            {
+              "word": "entera",
+              "start": 5.0,
+              "end": 5.64
+            },
+            {
+              "word": "dentro",
+              "start": 5.64,
+              "end": 5.98
+            },
+            {
+              "word": "de",
+              "start": 5.98,
+              "end": 6.18
+            },
+            {
+              "word": "este",
+              "start": 6.18,
+              "end": 6.42
+            },
+            {
+              "word": "edificio,",
+              "start": 6.42,
+              "end": 7.1
+            }
+          ]
+        },
+        {
+          "start": 7.8,
+          "end": 10.52,
+          "text": "aunque ambos equipos trabajan bajo el mismo techo,",
+          "words": [
+            {
+              "word": "aunque",
+              "start": 7.8,
+              "end": 8.1
+            },
+            {
+              "word": "ambos",
+              "start": 8.1,
+              "end": 8.42
+            },
+            {
+              "word": "equipos",
+              "start": 8.42,
+              "end": 8.98
+            },
+            {
+              "word": "trabajan",
+              "start": 8.98,
+              "end": 9.44
+            },
+            {
+              "word": "bajo",
+              "start": 9.44,
+              "end": 9.68
+            },
+            {
+              "word": "el",
+              "start": 9.68,
+              "end": 9.82
+            },
+            {
+              "word": "mismo",
+              "start": 9.82,
+              "end": 10.14
+            },
+            {
+              "word": "techo,",
+              "start": 10.14,
+              "end": 10.52
+            }
+          ]
+        },
+        {
+          "start": 11.1,
+          "end": 13.72,
+          "text": "viven en pisos y subredes distintas.",
+          "words": [
+            {
+              "word": "viven",
+              "start": 11.1,
+              "end": 11.36
+            },
+            {
+              "word": "en",
+              "start": 11.36,
+              "end": 11.52
+            },
+            {
+              "word": "pisos",
+              "start": 11.52,
+              "end": 12.0
+            },
+            {
+              "word": "y",
+              "start": 12.0,
+              "end": 12.34
+            },
+            {
+              "word": "subredes",
+              "start": 12.34,
+              "end": 12.98
+            },
+            {
+              "word": "distintas.",
+              "start": 12.98,
+              "end": 13.72
+            }
+          ]
+        },
+        {
+          "start": 14.44,
+          "end": 18.26,
+          "text": "En el primer piso, trabaja BIT en el sector ventas.",
+          "words": [
+            {
+              "word": "En",
+              "start": 14.44,
+              "end": 15.12
+            },
+            {
+              "word": "el",
+              "start": 15.12,
+              "end": 15.24
+            },
+            {
+              "word": "primer",
+              "start": 15.24,
+              "end": 15.52
+            },
+            {
+              "word": "piso,",
+              "start": 15.52,
+              "end": 15.92
+            },
+            {
+              "word": "trabaja",
+              "start": 16.18,
+              "end": 16.52
+            },
+            {
+              "word": "BIT",
+              "start": 16.52,
+              "end": 16.82
+            },
+            {
+              "word": "en",
+              "start": 16.82,
+              "end": 17.34
+            },
+            {
+              "word": "el",
+              "start": 17.34,
+              "end": 17.48
+            },
+            {
+              "word": "sector",
+              "start": 17.48,
+              "end": 17.74
+            },
+            {
+              "word": "ventas.",
+              "start": 17.74,
+              "end": 18.26
+            }
+          ]
+        },
+        {
+          "start": 19.02,
+          "end": 22.32,
+          "text": "En el segundo piso, trabaja BIT en ingeniería.",
+          "words": [
+            {
+              "word": "En",
+              "start": 19.02,
+              "end": 19.28
+            },
+            {
+              "word": "el",
+              "start": 19.28,
+              "end": 19.42
+            },
+            {
+              "word": "segundo",
+              "start": 19.42,
+              "end": 19.72
+            },
+            {
+              "word": "piso,",
+              "start": 19.72,
+              "end": 20.2
+            },
+            {
+              "word": "trabaja",
+              "start": 20.56,
+              "end": 20.88
+            },
+            {
+              "word": "BIT",
+              "start": 20.88,
+              "end": 21.18
+            },
+            {
+              "word": "en",
+              "start": 21.18,
+              "end": 21.64
+            },
+            {
+              "word": "ingeniería.",
+              "start": 21.64,
+              "end": 22.32
+            }
+          ]
+        },
+        {
+          "start": 23.42,
+          "end": 27.66,
+          "text": "Al abrir la fachada, vemos que entre los dos pisos hay un router,",
+          "words": [
+            {
+              "word": "Al",
+              "start": 23.42,
+              "end": 23.68
+            },
+            {
+              "word": "abrir",
+              "start": 23.68,
+              "end": 23.96
+            },
+            {
+              "word": "la",
+              "start": 23.96,
+              "end": 24.22
+            },
+            {
+              "word": "fachada,",
+              "start": 24.22,
+              "end": 24.64
+            },
+            {
+              "word": "vemos",
+              "start": 25.14,
+              "end": 25.3
+            },
+            {
+              "word": "que",
+              "start": 25.3,
+              "end": 25.56
+            },
+            {
+              "word": "entre",
+              "start": 25.56,
+              "end": 25.82
+            },
+            {
+              "word": "los",
+              "start": 25.82,
+              "end": 26.06
+            },
+            {
+              "word": "dos",
+              "start": 26.06,
+              "end": 26.28
+            },
+            {
+              "word": "pisos",
+              "start": 26.28,
+              "end": 26.74
+            },
+            {
+              "word": "hay",
+              "start": 26.74,
+              "end": 27.12
+            },
+            {
+              "word": "un",
+              "start": 27.12,
+              "end": 27.3
+            },
+            {
+              "word": "router,",
+              "start": 27.3,
+              "end": 27.66
+            }
+          ]
+        },
+        {
+          "start": 27.66,
+          "end": 32.08,
+          "text": "el equipo que separa y conecta estas dos redes internas.",
+          "words": [
+            {
+              "word": "el",
+              "start": 27.66,
+              "end": 28.46
+            },
+            {
+              "word": "equipo",
+              "start": 28.46,
+              "end": 28.72
+            },
+            {
+              "word": "que",
+              "start": 28.72,
+              "end": 28.96
+            },
+            {
+              "word": "separa",
+              "start": 28.96,
+              "end": 29.48
+            },
+            {
+              "word": "y",
+              "start": 29.48,
+              "end": 29.82
+            },
+            {
+              "word": "conecta",
+              "start": 29.82,
+              "end": 30.42
+            },
+            {
+              "word": "estas",
+              "start": 30.42,
+              "end": 30.7
+            },
+            {
+              "word": "dos",
+              "start": 30.7,
+              "end": 31.04
+            },
+            {
+              "word": "redes",
+              "start": 31.04,
+              "end": 31.4
+            },
+            {
+              "word": "internas.",
+              "start": 31.4,
+              "end": 32.08
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Un",
+          "start": 0.0,
+          "end": 0.5
+        },
+        {
+          "word": "edificio",
+          "start": 0.5,
+          "end": 1.2
+        },
+        {
+          "word": "y",
+          "start": 1.2,
+          "end": 1.62
+        },
+        {
+          "word": "dos",
+          "start": 1.62,
+          "end": 1.94
+        },
+        {
+          "word": "redes",
+          "start": 1.94,
+          "end": 2.24
+        },
+        {
+          "word": "separadas.",
+          "start": 2.24,
+          "end": 3.02
+        },
+        {
+          "word": "Imagina",
+          "start": 3.72,
+          "end": 4.4
+        },
+        {
+          "word": "una",
+          "start": 4.4,
+          "end": 4.64
+        },
+        {
+          "word": "empresa",
+          "start": 4.64,
+          "end": 5.0
+        },
+        {
+          "word": "entera",
+          "start": 5.0,
+          "end": 5.64
+        },
+        {
+          "word": "dentro",
+          "start": 5.64,
+          "end": 5.98
+        },
+        {
+          "word": "de",
+          "start": 5.98,
+          "end": 6.18
+        },
+        {
+          "word": "este",
+          "start": 6.18,
+          "end": 6.42
+        },
+        {
+          "word": "edificio,",
+          "start": 6.42,
+          "end": 7.1
+        },
+        {
+          "word": "aunque",
+          "start": 7.8,
+          "end": 8.1
+        },
+        {
+          "word": "ambos",
+          "start": 8.1,
+          "end": 8.42
+        },
+        {
+          "word": "equipos",
+          "start": 8.42,
+          "end": 8.98
+        },
+        {
+          "word": "trabajan",
+          "start": 8.98,
+          "end": 9.44
+        },
+        {
+          "word": "bajo",
+          "start": 9.44,
+          "end": 9.68
+        },
+        {
+          "word": "el",
+          "start": 9.68,
+          "end": 9.82
+        },
+        {
+          "word": "mismo",
+          "start": 9.82,
+          "end": 10.14
+        },
+        {
+          "word": "techo,",
+          "start": 10.14,
+          "end": 10.52
+        },
+        {
+          "word": "viven",
+          "start": 11.1,
+          "end": 11.36
+        },
+        {
+          "word": "en",
+          "start": 11.36,
+          "end": 11.52
+        },
+        {
+          "word": "pisos",
+          "start": 11.52,
+          "end": 12.0
+        },
+        {
+          "word": "y",
+          "start": 12.0,
+          "end": 12.34
+        },
+        {
+          "word": "subredes",
+          "start": 12.34,
+          "end": 12.98
+        },
+        {
+          "word": "distintas.",
+          "start": 12.98,
+          "end": 13.72
+        },
+        {
+          "word": "En",
+          "start": 14.44,
+          "end": 15.12
+        },
+        {
+          "word": "el",
+          "start": 15.12,
+          "end": 15.24
+        },
+        {
+          "word": "primer",
+          "start": 15.24,
+          "end": 15.52
+        },
+        {
+          "word": "piso,",
+          "start": 15.52,
+          "end": 15.92
+        },
+        {
+          "word": "trabaja",
+          "start": 16.18,
+          "end": 16.52
+        },
+        {
+          "word": "BIT",
+          "start": 16.52,
+          "end": 16.82
+        },
+        {
+          "word": "en",
+          "start": 16.82,
+          "end": 17.34
+        },
+        {
+          "word": "el",
+          "start": 17.34,
+          "end": 17.48
+        },
+        {
+          "word": "sector",
+          "start": 17.48,
+          "end": 17.74
+        },
+        {
+          "word": "ventas.",
+          "start": 17.74,
+          "end": 18.26
+        },
+        {
+          "word": "En",
+          "start": 19.02,
+          "end": 19.28
+        },
+        {
+          "word": "el",
+          "start": 19.28,
+          "end": 19.42
+        },
+        {
+          "word": "segundo",
+          "start": 19.42,
+          "end": 19.72
+        },
+        {
+          "word": "piso,",
+          "start": 19.72,
+          "end": 20.2
+        },
+        {
+          "word": "trabaja",
+          "start": 20.56,
+          "end": 20.88
+        },
+        {
+          "word": "BIT",
+          "start": 20.88,
+          "end": 21.18
+        },
+        {
+          "word": "en",
+          "start": 21.18,
+          "end": 21.64
+        },
+        {
+          "word": "ingeniería.",
+          "start": 21.64,
+          "end": 22.32
+        },
+        {
+          "word": "Al",
+          "start": 23.42,
+          "end": 23.68
+        },
+        {
+          "word": "abrir",
+          "start": 23.68,
+          "end": 23.96
+        },
+        {
+          "word": "la",
+          "start": 23.96,
+          "end": 24.22
+        },
+        {
+          "word": "fachada,",
+          "start": 24.22,
+          "end": 24.64
+        },
+        {
+          "word": "vemos",
+          "start": 25.14,
+          "end": 25.3
+        },
+        {
+          "word": "que",
+          "start": 25.3,
+          "end": 25.56
+        },
+        {
+          "word": "entre",
+          "start": 25.56,
+          "end": 25.82
+        },
+        {
+          "word": "los",
+          "start": 25.82,
+          "end": 26.06
+        },
+        {
+          "word": "dos",
+          "start": 26.06,
+          "end": 26.28
+        },
+        {
+          "word": "pisos",
+          "start": 26.28,
+          "end": 26.74
+        },
+        {
+          "word": "hay",
+          "start": 26.74,
+          "end": 27.12
+        },
+        {
+          "word": "un",
+          "start": 27.12,
+          "end": 27.3
+        },
+        {
+          "word": "router,",
+          "start": 27.3,
+          "end": 27.66
+        },
+        {
+          "word": "el",
+          "start": 27.66,
+          "end": 28.46
+        },
+        {
+          "word": "equipo",
+          "start": 28.46,
+          "end": 28.72
+        },
+        {
+          "word": "que",
+          "start": 28.72,
+          "end": 28.96
+        },
+        {
+          "word": "separa",
+          "start": 28.96,
+          "end": 29.48
+        },
+        {
+          "word": "y",
+          "start": 29.48,
+          "end": 29.82
+        },
+        {
+          "word": "conecta",
+          "start": 29.82,
+          "end": 30.42
+        },
+        {
+          "word": "estas",
+          "start": 30.42,
+          "end": 30.7
+        },
+        {
+          "word": "dos",
+          "start": 30.7,
+          "end": 31.04
+        },
+        {
+          "word": "redes",
+          "start": 31.04,
+          "end": 31.4
+        },
+        {
+          "word": "internas.",
+          "start": 31.4,
+          "end": 32.08
+        }
+      ]
+    },
+    {
+      "id": "scene_02_grito_gateway",
+      "startSec": 33.1,
+      "sceneDurationSec": 39.43,
+      "audioDurationSec": 38.88,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.88,
+          "text": "¿Por qué el grito no cruza y aparece el portero?",
+          "words": [
+            {
+              "word": "¿Por",
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "word": "qué",
+              "start": 0.4,
+              "end": 0.62
+            },
+            {
+              "word": "el",
+              "start": 0.62,
+              "end": 0.84
+            },
+            {
+              "word": "grito",
+              "start": 0.84,
+              "end": 1.18
+            },
+            {
+              "word": "no",
+              "start": 1.18,
+              "end": 1.56
+            },
+            {
+              "word": "cruza",
+              "start": 1.56,
+              "end": 2.06
+            },
+            {
+              "word": "y",
+              "start": 2.06,
+              "end": 2.52
+            },
+            {
+              "word": "aparece",
+              "start": 2.52,
+              "end": 2.92
+            },
+            {
+              "word": "el",
+              "start": 2.92,
+              "end": 3.24
+            },
+            {
+              "word": "portero?",
+              "start": 3.24,
+              "end": 3.88
+            }
+          ]
+        },
+        {
+          "start": 4.84,
+          "end": 8.86,
+          "text": "Bit quiere mandarle un archivo a byte usando su dirección IP.",
+          "words": [
+            {
+              "word": "Bit",
+              "start": 4.84,
+              "end": 5.1
+            },
+            {
+              "word": "quiere",
+              "start": 5.1,
+              "end": 5.52
+            },
+            {
+              "word": "mandarle",
+              "start": 5.52,
+              "end": 6.04
+            },
+            {
+              "word": "un",
+              "start": 6.04,
+              "end": 6.28
+            },
+            {
+              "word": "archivo",
+              "start": 6.28,
+              "end": 6.7
+            },
+            {
+              "word": "a",
+              "start": 6.7,
+              "end": 6.86
+            },
+            {
+              "word": "byte",
+              "start": 6.86,
+              "end": 7.12
+            },
+            {
+              "word": "usando",
+              "start": 7.12,
+              "end": 7.72
+            },
+            {
+              "word": "su",
+              "start": 7.72,
+              "end": 8.02
+            },
+            {
+              "word": "dirección",
+              "start": 8.02,
+              "end": 8.46
+            },
+            {
+              "word": "IP.",
+              "start": 8.46,
+              "end": 8.86
+            }
+          ]
+        },
+        {
+          "start": 9.7,
+          "end": 17.5,
+          "text": "Primero busca su dirección Mac, que es como el documento físico de la tarjeta de red usando el protocolo ARP.",
+          "words": [
+            {
+              "word": "Primero",
+              "start": 9.7,
+              "end": 10.2
+            },
+            {
+              "word": "busca",
+              "start": 10.2,
+              "end": 10.78
+            },
+            {
+              "word": "su",
+              "start": 10.78,
+              "end": 10.98
+            },
+            {
+              "word": "dirección",
+              "start": 10.98,
+              "end": 11.38
+            },
+            {
+              "word": "Mac,",
+              "start": 11.38,
+              "end": 11.7
+            },
+            {
+              "word": "que",
+              "start": 11.98,
+              "end": 12.18
+            },
+            {
+              "word": "es",
+              "start": 12.18,
+              "end": 12.38
+            },
+            {
+              "word": "como",
+              "start": 12.38,
+              "end": 12.6
+            },
+            {
+              "word": "el",
+              "start": 12.6,
+              "end": 12.8
+            },
+            {
+              "word": "documento",
+              "start": 12.8,
+              "end": 13.5
+            },
+            {
+              "word": "físico",
+              "start": 13.5,
+              "end": 14.02
+            },
+            {
+              "word": "de",
+              "start": 14.02,
+              "end": 14.14
+            },
+            {
+              "word": "la",
+              "start": 14.14,
+              "end": 14.26
+            },
+            {
+              "word": "tarjeta",
+              "start": 14.26,
+              "end": 14.72
+            },
+            {
+              "word": "de",
+              "start": 14.72,
+              "end": 14.84
+            },
+            {
+              "word": "red",
+              "start": 14.84,
+              "end": 15.04
+            },
+            {
+              "word": "usando",
+              "start": 15.04,
+              "end": 15.62
+            },
+            {
+              "word": "el",
+              "start": 15.62,
+              "end": 15.88
+            },
+            {
+              "word": "protocolo",
+              "start": 15.88,
+              "end": 16.72
+            },
+            {
+              "word": "ARP.",
+              "start": 16.72,
+              "end": 17.5
+            }
+          ]
+        },
+        {
+          "start": 18.22,
+          "end": 26.72,
+          "text": "Pero al gritar su pregunta por la red, el router bloquea ese mensaje, porque el ARP nunca cruza de una subred a otra.",
+          "words": [
+            {
+              "word": "Pero",
+              "start": 18.22,
+              "end": 18.56
+            },
+            {
+              "word": "al",
+              "start": 18.56,
+              "end": 18.94
+            },
+            {
+              "word": "gritar",
+              "start": 18.94,
+              "end": 19.3
+            },
+            {
+              "word": "su",
+              "start": 19.3,
+              "end": 19.5
+            },
+            {
+              "word": "pregunta",
+              "start": 19.5,
+              "end": 19.88
+            },
+            {
+              "word": "por",
+              "start": 19.88,
+              "end": 20.14
+            },
+            {
+              "word": "la",
+              "start": 20.14,
+              "end": 20.28
+            },
+            {
+              "word": "red,",
+              "start": 20.28,
+              "end": 20.52
+            },
+            {
+              "word": "el",
+              "start": 20.86,
+              "end": 20.98
+            },
+            {
+              "word": "router",
+              "start": 20.98,
+              "end": 21.3
+            },
+            {
+              "word": "bloquea",
+              "start": 21.3,
+              "end": 21.94
+            },
+            {
+              "word": "ese",
+              "start": 21.94,
+              "end": 22.16
+            },
+            {
+              "word": "mensaje,",
+              "start": 22.16,
+              "end": 22.66
+            },
+            {
+              "word": "porque",
+              "start": 22.92,
+              "end": 23.28
+            },
+            {
+              "word": "el",
+              "start": 23.28,
+              "end": 23.52
+            },
+            {
+              "word": "ARP",
+              "start": 23.52,
+              "end": 24.12
+            },
+            {
+              "word": "nunca",
+              "start": 24.12,
+              "end": 24.68
+            },
+            {
+              "word": "cruza",
+              "start": 24.68,
+              "end": 25.32
+            },
+            {
+              "word": "de",
+              "start": 25.32,
+              "end": 25.46
+            },
+            {
+              "word": "una",
+              "start": 25.46,
+              "end": 25.66
+            },
+            {
+              "word": "subred",
+              "start": 25.66,
+              "end": 26.04
+            },
+            {
+              "word": "a",
+              "start": 26.04,
+              "end": 26.44
+            },
+            {
+              "word": "otra.",
+              "start": 26.44,
+              "end": 26.72
+            }
+          ]
+        },
+        {
+          "start": 27.58,
+          "end": 34.82,
+          "text": "Como Bitbec byte está fuera de su piso, le pregunta la dirección Mac al router, que actúa como el portero de salida.",
+          "words": [
+            {
+              "word": "Como",
+              "start": 27.58,
+              "end": 27.88
+            },
+            {
+              "word": "Bitbec",
+              "start": 27.88,
+              "end": 28.4
+            },
+            {
+              "word": "byte",
+              "start": 28.4,
+              "end": 28.8
+            },
+            {
+              "word": "está",
+              "start": 28.8,
+              "end": 29.24
+            },
+            {
+              "word": "fuera",
+              "start": 29.24,
+              "end": 29.56
+            },
+            {
+              "word": "de",
+              "start": 29.56,
+              "end": 29.74
+            },
+            {
+              "word": "su",
+              "start": 29.74,
+              "end": 29.86
+            },
+            {
+              "word": "piso,",
+              "start": 29.86,
+              "end": 30.16
+            },
+            {
+              "word": "le",
+              "start": 30.58,
+              "end": 30.64
+            },
+            {
+              "word": "pregunta",
+              "start": 30.64,
+              "end": 30.96
+            },
+            {
+              "word": "la",
+              "start": 30.96,
+              "end": 31.22
+            },
+            {
+              "word": "dirección",
+              "start": 31.22,
+              "end": 31.64
+            },
+            {
+              "word": "Mac",
+              "start": 31.64,
+              "end": 31.92
+            },
+            {
+              "word": "al",
+              "start": 31.92,
+              "end": 32.3
+            },
+            {
+              "word": "router,",
+              "start": 32.3,
+              "end": 32.58
+            },
+            {
+              "word": "que",
+              "start": 32.98,
+              "end": 33.06
+            },
+            {
+              "word": "actúa",
+              "start": 33.06,
+              "end": 33.38
+            },
+            {
+              "word": "como",
+              "start": 33.38,
+              "end": 33.66
+            },
+            {
+              "word": "el",
+              "start": 33.66,
+              "end": 33.8
+            },
+            {
+              "word": "portero",
+              "start": 33.8,
+              "end": 34.32
+            },
+            {
+              "word": "de",
+              "start": 34.32,
+              "end": 34.42
+            },
+            {
+              "word": "salida.",
+              "start": 34.42,
+              "end": 34.82
+            }
+          ]
+        },
+        {
+          "start": 35.34,
+          "end": 38.38,
+          "text": "Y el router le responde su Mac de puerta de enlace.",
+          "words": [
+            {
+              "word": "Y",
+              "start": 35.34,
+              "end": 35.48
+            },
+            {
+              "word": "el",
+              "start": 35.48,
+              "end": 35.6
+            },
+            {
+              "word": "router",
+              "start": 35.6,
+              "end": 35.88
+            },
+            {
+              "word": "le",
+              "start": 35.88,
+              "end": 36.26
+            },
+            {
+              "word": "responde",
+              "start": 36.26,
+              "end": 36.8
+            },
+            {
+              "word": "su",
+              "start": 36.8,
+              "end": 36.96
+            },
+            {
+              "word": "Mac",
+              "start": 36.96,
+              "end": 37.26
+            },
+            {
+              "word": "de",
+              "start": 37.26,
+              "end": 37.54
+            },
+            {
+              "word": "puerta",
+              "start": 37.54,
+              "end": 37.88
+            },
+            {
+              "word": "de",
+              "start": 37.88,
+              "end": 38.12
+            },
+            {
+              "word": "enlace.",
+              "start": 38.12,
+              "end": 38.38
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "¿Por",
+          "start": 0.0,
+          "end": 0.4
+        },
+        {
+          "word": "qué",
+          "start": 0.4,
+          "end": 0.62
+        },
+        {
+          "word": "el",
+          "start": 0.62,
+          "end": 0.84
+        },
+        {
+          "word": "grito",
+          "start": 0.84,
+          "end": 1.18
+        },
+        {
+          "word": "no",
+          "start": 1.18,
+          "end": 1.56
+        },
+        {
+          "word": "cruza",
+          "start": 1.56,
+          "end": 2.06
+        },
+        {
+          "word": "y",
+          "start": 2.06,
+          "end": 2.52
+        },
+        {
+          "word": "aparece",
+          "start": 2.52,
+          "end": 2.92
+        },
+        {
+          "word": "el",
+          "start": 2.92,
+          "end": 3.24
+        },
+        {
+          "word": "portero?",
+          "start": 3.24,
+          "end": 3.88
+        },
+        {
+          "word": "Bit",
+          "start": 4.84,
+          "end": 5.1
+        },
+        {
+          "word": "quiere",
+          "start": 5.1,
+          "end": 5.52
+        },
+        {
+          "word": "mandarle",
+          "start": 5.52,
+          "end": 6.04
+        },
+        {
+          "word": "un",
+          "start": 6.04,
+          "end": 6.28
+        },
+        {
+          "word": "archivo",
+          "start": 6.28,
+          "end": 6.7
+        },
+        {
+          "word": "a",
+          "start": 6.7,
+          "end": 6.86
+        },
+        {
+          "word": "byte",
+          "start": 6.86,
+          "end": 7.12
+        },
+        {
+          "word": "usando",
+          "start": 7.12,
+          "end": 7.72
+        },
+        {
+          "word": "su",
+          "start": 7.72,
+          "end": 8.02
+        },
+        {
+          "word": "dirección",
+          "start": 8.02,
+          "end": 8.46
+        },
+        {
+          "word": "IP.",
+          "start": 8.46,
+          "end": 8.86
+        },
+        {
+          "word": "Primero",
+          "start": 9.7,
+          "end": 10.2
+        },
+        {
+          "word": "busca",
+          "start": 10.2,
+          "end": 10.78
+        },
+        {
+          "word": "su",
+          "start": 10.78,
+          "end": 10.98
+        },
+        {
+          "word": "dirección",
+          "start": 10.98,
+          "end": 11.38
+        },
+        {
+          "word": "Mac,",
+          "start": 11.38,
+          "end": 11.7
+        },
+        {
+          "word": "que",
+          "start": 11.98,
+          "end": 12.18
+        },
+        {
+          "word": "es",
+          "start": 12.18,
+          "end": 12.38
+        },
+        {
+          "word": "como",
+          "start": 12.38,
+          "end": 12.6
+        },
+        {
+          "word": "el",
+          "start": 12.6,
+          "end": 12.8
+        },
+        {
+          "word": "documento",
+          "start": 12.8,
+          "end": 13.5
+        },
+        {
+          "word": "físico",
+          "start": 13.5,
+          "end": 14.02
+        },
+        {
+          "word": "de",
+          "start": 14.02,
+          "end": 14.14
+        },
+        {
+          "word": "la",
+          "start": 14.14,
+          "end": 14.26
+        },
+        {
+          "word": "tarjeta",
+          "start": 14.26,
+          "end": 14.72
+        },
+        {
+          "word": "de",
+          "start": 14.72,
+          "end": 14.84
+        },
+        {
+          "word": "red",
+          "start": 14.84,
+          "end": 15.04
+        },
+        {
+          "word": "usando",
+          "start": 15.04,
+          "end": 15.62
+        },
+        {
+          "word": "el",
+          "start": 15.62,
+          "end": 15.88
+        },
+        {
+          "word": "protocolo",
+          "start": 15.88,
+          "end": 16.72
+        },
+        {
+          "word": "ARP.",
+          "start": 16.72,
+          "end": 17.5
+        },
+        {
+          "word": "Pero",
+          "start": 18.22,
+          "end": 18.56
+        },
+        {
+          "word": "al",
+          "start": 18.56,
+          "end": 18.94
+        },
+        {
+          "word": "gritar",
+          "start": 18.94,
+          "end": 19.3
+        },
+        {
+          "word": "su",
+          "start": 19.3,
+          "end": 19.5
+        },
+        {
+          "word": "pregunta",
+          "start": 19.5,
+          "end": 19.88
+        },
+        {
+          "word": "por",
+          "start": 19.88,
+          "end": 20.14
+        },
+        {
+          "word": "la",
+          "start": 20.14,
+          "end": 20.28
+        },
+        {
+          "word": "red,",
+          "start": 20.28,
+          "end": 20.52
+        },
+        {
+          "word": "el",
+          "start": 20.86,
+          "end": 20.98
+        },
+        {
+          "word": "router",
+          "start": 20.98,
+          "end": 21.3
+        },
+        {
+          "word": "bloquea",
+          "start": 21.3,
+          "end": 21.94
+        },
+        {
+          "word": "ese",
+          "start": 21.94,
+          "end": 22.16
+        },
+        {
+          "word": "mensaje,",
+          "start": 22.16,
+          "end": 22.66
+        },
+        {
+          "word": "porque",
+          "start": 22.92,
+          "end": 23.28
+        },
+        {
+          "word": "el",
+          "start": 23.28,
+          "end": 23.52
+        },
+        {
+          "word": "ARP",
+          "start": 23.52,
+          "end": 24.12
+        },
+        {
+          "word": "nunca",
+          "start": 24.12,
+          "end": 24.68
+        },
+        {
+          "word": "cruza",
+          "start": 24.68,
+          "end": 25.32
+        },
+        {
+          "word": "de",
+          "start": 25.32,
+          "end": 25.46
+        },
+        {
+          "word": "una",
+          "start": 25.46,
+          "end": 25.66
+        },
+        {
+          "word": "subred",
+          "start": 25.66,
+          "end": 26.04
+        },
+        {
+          "word": "a",
+          "start": 26.04,
+          "end": 26.44
+        },
+        {
+          "word": "otra.",
+          "start": 26.44,
+          "end": 26.72
+        },
+        {
+          "word": "Como",
+          "start": 27.58,
+          "end": 27.88
+        },
+        {
+          "word": "Bitbec",
+          "start": 27.88,
+          "end": 28.4
+        },
+        {
+          "word": "byte",
+          "start": 28.4,
+          "end": 28.8
+        },
+        {
+          "word": "está",
+          "start": 28.8,
+          "end": 29.24
+        },
+        {
+          "word": "fuera",
+          "start": 29.24,
+          "end": 29.56
+        },
+        {
+          "word": "de",
+          "start": 29.56,
+          "end": 29.74
+        },
+        {
+          "word": "su",
+          "start": 29.74,
+          "end": 29.86
+        },
+        {
+          "word": "piso,",
+          "start": 29.86,
+          "end": 30.16
+        },
+        {
+          "word": "le",
+          "start": 30.58,
+          "end": 30.64
+        },
+        {
+          "word": "pregunta",
+          "start": 30.64,
+          "end": 30.96
+        },
+        {
+          "word": "la",
+          "start": 30.96,
+          "end": 31.22
+        },
+        {
+          "word": "dirección",
+          "start": 31.22,
+          "end": 31.64
+        },
+        {
+          "word": "Mac",
+          "start": 31.64,
+          "end": 31.92
+        },
+        {
+          "word": "al",
+          "start": 31.92,
+          "end": 32.3
+        },
+        {
+          "word": "router,",
+          "start": 32.3,
+          "end": 32.58
+        },
+        {
+          "word": "que",
+          "start": 32.98,
+          "end": 33.06
+        },
+        {
+          "word": "actúa",
+          "start": 33.06,
+          "end": 33.38
+        },
+        {
+          "word": "como",
+          "start": 33.38,
+          "end": 33.66
+        },
+        {
+          "word": "el",
+          "start": 33.66,
+          "end": 33.8
+        },
+        {
+          "word": "portero",
+          "start": 33.8,
+          "end": 34.32
+        },
+        {
+          "word": "de",
+          "start": 34.32,
+          "end": 34.42
+        },
+        {
+          "word": "salida.",
+          "start": 34.42,
+          "end": 34.82
+        },
+        {
+          "word": "Y",
+          "start": 35.34,
+          "end": 35.48
+        },
+        {
+          "word": "el",
+          "start": 35.48,
+          "end": 35.6
+        },
+        {
+          "word": "router",
+          "start": 35.6,
+          "end": 35.88
+        },
+        {
+          "word": "le",
+          "start": 35.88,
+          "end": 36.26
+        },
+        {
+          "word": "responde",
+          "start": 36.26,
+          "end": 36.8
+        },
+        {
+          "word": "su",
+          "start": 36.8,
+          "end": 36.96
+        },
+        {
+          "word": "Mac",
+          "start": 36.96,
+          "end": 37.26
+        },
+        {
+          "word": "de",
+          "start": 37.26,
+          "end": 37.54
+        },
+        {
+          "word": "puerta",
+          "start": 37.54,
+          "end": 37.88
+        },
+        {
+          "word": "de",
+          "start": 37.88,
+          "end": 38.12
+        },
+        {
+          "word": "enlace.",
+          "start": 38.12,
+          "end": 38.38
+        }
+      ]
+    },
+    {
+      "id": "scene_03_sobre_router",
+      "startSec": 72.53,
+      "sceneDurationSec": 37.15,
+      "audioDurationSec": 36.6,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.2,
+          "text": "El sobre viaja y cambia solo la etiqueta física.",
+          "words": [
+            {
+              "word": "El",
+              "start": 0.0,
+              "end": 0.38
+            },
+            {
+              "word": "sobre",
+              "start": 0.38,
+              "end": 0.76
+            },
+            {
+              "word": "viaja",
+              "start": 0.76,
+              "end": 1.28
+            },
+            {
+              "word": "y",
+              "start": 1.28,
+              "end": 1.54
+            },
+            {
+              "word": "cambia",
+              "start": 1.54,
+              "end": 1.96
+            },
+            {
+              "word": "solo",
+              "start": 1.96,
+              "end": 2.24
+            },
+            {
+              "word": "la",
+              "start": 2.24,
+              "end": 2.48
+            },
+            {
+              "word": "etiqueta",
+              "start": 2.48,
+              "end": 2.86
+            },
+            {
+              "word": "física.",
+              "start": 2.86,
+              "end": 3.2
+            }
+          ]
+        },
+        {
+          "start": 3.82,
+          "end": 5.94,
+          "text": "Ahora, beat arma su paquete.",
+          "words": [
+            {
+              "word": "Ahora,",
+              "start": 3.82,
+              "end": 4.24
+            },
+            {
+              "word": "beat",
+              "start": 4.68,
+              "end": 4.8
+            },
+            {
+              "word": "arma",
+              "start": 4.8,
+              "end": 5.36
+            },
+            {
+              "word": "su",
+              "start": 5.36,
+              "end": 5.56
+            },
+            {
+              "word": "paquete.",
+              "start": 5.56,
+              "end": 5.94
+            }
+          ]
+        },
+        {
+          "start": 6.66,
+          "end": 10.96,
+          "text": "A dentro, escríbe la dirección y pede destino final, que es la de byte.",
+          "words": [
+            {
+              "word": "A",
+              "start": 6.66,
+              "end": 6.8
+            },
+            {
+              "word": "dentro,",
+              "start": 6.8,
+              "end": 7.1
+            },
+            {
+              "word": "escríbe",
+              "start": 7.42,
+              "end": 7.8
+            },
+            {
+              "word": "la",
+              "start": 7.8,
+              "end": 7.92
+            },
+            {
+              "word": "dirección",
+              "start": 7.92,
+              "end": 8.3
+            },
+            {
+              "word": "y",
+              "start": 8.3,
+              "end": 8.64
+            },
+            {
+              "word": "pede",
+              "start": 8.64,
+              "end": 8.98
+            },
+            {
+              "word": "destino",
+              "start": 8.98,
+              "end": 9.36
+            },
+            {
+              "word": "final,",
+              "start": 9.36,
+              "end": 9.74
+            },
+            {
+              "word": "que",
+              "start": 9.98,
+              "end": 10.2
+            },
+            {
+              "word": "es",
+              "start": 10.2,
+              "end": 10.44
+            },
+            {
+              "word": "la",
+              "start": 10.44,
+              "end": 10.64
+            },
+            {
+              "word": "de",
+              "start": 10.64,
+              "end": 10.76
+            },
+            {
+              "word": "byte.",
+              "start": 10.76,
+              "end": 10.96
+            }
+          ]
+        },
+        {
+          "start": 11.66,
+          "end": 15.78,
+          "text": "Pero afuera, en la etiqueta Mac, anota la dirección física del router",
+          "words": [
+            {
+              "word": "Pero",
+              "start": 11.66,
+              "end": 11.92
+            },
+            {
+              "word": "afuera,",
+              "start": 11.92,
+              "end": 12.36
+            },
+            {
+              "word": "en",
+              "start": 12.64,
+              "end": 12.72
+            },
+            {
+              "word": "la",
+              "start": 12.72,
+              "end": 12.82
+            },
+            {
+              "word": "etiqueta",
+              "start": 12.82,
+              "end": 13.2
+            },
+            {
+              "word": "Mac,",
+              "start": 13.2,
+              "end": 13.52
+            },
+            {
+              "word": "anota",
+              "start": 13.88,
+              "end": 14.16
+            },
+            {
+              "word": "la",
+              "start": 14.16,
+              "end": 14.32
+            },
+            {
+              "word": "dirección",
+              "start": 14.32,
+              "end": 14.72
+            },
+            {
+              "word": "física",
+              "start": 14.72,
+              "end": 15.18
+            },
+            {
+              "word": "del",
+              "start": 15.18,
+              "end": 15.46
+            },
+            {
+              "word": "router",
+              "start": 15.46,
+              "end": 15.78
+            }
+          ]
+        },
+        {
+          "start": 15.78,
+          "end": 19.32,
+          "text": "para que el paquete pueda llegar hasta la puerta del piso 1.",
+          "words": [
+            {
+              "word": "para",
+              "start": 15.78,
+              "end": 16.36
+            },
+            {
+              "word": "que",
+              "start": 16.36,
+              "end": 16.5
+            },
+            {
+              "word": "el",
+              "start": 16.5,
+              "end": 16.6
+            },
+            {
+              "word": "paquete",
+              "start": 16.6,
+              "end": 16.94
+            },
+            {
+              "word": "pueda",
+              "start": 16.94,
+              "end": 17.24
+            },
+            {
+              "word": "llegar",
+              "start": 17.24,
+              "end": 17.56
+            },
+            {
+              "word": "hasta",
+              "start": 17.56,
+              "end": 17.98
+            },
+            {
+              "word": "la",
+              "start": 17.98,
+              "end": 18.14
+            },
+            {
+              "word": "puerta",
+              "start": 18.14,
+              "end": 18.44
+            },
+            {
+              "word": "del",
+              "start": 18.44,
+              "end": 18.76
+            },
+            {
+              "word": "piso",
+              "start": 18.76,
+              "end": 19.06
+            },
+            {
+              "word": "1.",
+              "start": 19.06,
+              "end": 19.32
+            }
+          ]
+        },
+        {
+          "start": 20.08,
+          "end": 23.26,
+          "text": "Cuando el sobre entra al router, ocurre la magia.",
+          "words": [
+            {
+              "word": "Cuando",
+              "start": 20.08,
+              "end": 20.4
+            },
+            {
+              "word": "el",
+              "start": 20.4,
+              "end": 20.56
+            },
+            {
+              "word": "sobre",
+              "start": 20.56,
+              "end": 20.84
+            },
+            {
+              "word": "entra",
+              "start": 20.84,
+              "end": 21.26
+            },
+            {
+              "word": "al",
+              "start": 21.26,
+              "end": 21.48
+            },
+            {
+              "word": "router,",
+              "start": 21.48,
+              "end": 21.8
+            },
+            {
+              "word": "ocurre",
+              "start": 22.26,
+              "end": 22.78
+            },
+            {
+              "word": "la",
+              "start": 22.78,
+              "end": 22.9
+            },
+            {
+              "word": "magia.",
+              "start": 22.9,
+              "end": 23.26
+            }
+          ]
+        },
+        {
+          "start": 23.8,
+          "end": 27.68,
+          "text": "El router lee la IP final, despega la etiqueta Mac vieja",
+          "words": [
+            {
+              "word": "El",
+              "start": 23.8,
+              "end": 24.04
+            },
+            {
+              "word": "router",
+              "start": 24.04,
+              "end": 24.36
+            },
+            {
+              "word": "lee",
+              "start": 24.36,
+              "end": 24.8
+            },
+            {
+              "word": "la",
+              "start": 24.8,
+              "end": 24.98
+            },
+            {
+              "word": "IP",
+              "start": 24.98,
+              "end": 25.14
+            },
+            {
+              "word": "final,",
+              "start": 25.14,
+              "end": 25.52
+            },
+            {
+              "word": "despega",
+              "start": 26.14,
+              "end": 26.54
+            },
+            {
+              "word": "la",
+              "start": 26.54,
+              "end": 26.72
+            },
+            {
+              "word": "etiqueta",
+              "start": 26.72,
+              "end": 27.1
+            },
+            {
+              "word": "Mac",
+              "start": 27.1,
+              "end": 27.32
+            },
+            {
+              "word": "vieja",
+              "start": 27.32,
+              "end": 27.68
+            }
+          ]
+        },
+        {
+          "start": 27.68,
+          "end": 32.64,
+          "text": "y pega una nueva etiqueta con su puerto de salida y el destino en el piso 2.",
+          "words": [
+            {
+              "word": "y",
+              "start": 27.68,
+              "end": 28.16
+            },
+            {
+              "word": "pega",
+              "start": 28.16,
+              "end": 28.4
+            },
+            {
+              "word": "una",
+              "start": 28.4,
+              "end": 28.66
+            },
+            {
+              "word": "nueva",
+              "start": 28.66,
+              "end": 29.02
+            },
+            {
+              "word": "etiqueta",
+              "start": 29.02,
+              "end": 29.56
+            },
+            {
+              "word": "con",
+              "start": 29.56,
+              "end": 29.78
+            },
+            {
+              "word": "su",
+              "start": 29.78,
+              "end": 29.96
+            },
+            {
+              "word": "puerto",
+              "start": 29.96,
+              "end": 30.32
+            },
+            {
+              "word": "de",
+              "start": 30.32,
+              "end": 30.46
+            },
+            {
+              "word": "salida",
+              "start": 30.46,
+              "end": 30.84
+            },
+            {
+              "word": "y",
+              "start": 30.84,
+              "end": 31.2
+            },
+            {
+              "word": "el",
+              "start": 31.2,
+              "end": 31.32
+            },
+            {
+              "word": "destino",
+              "start": 31.32,
+              "end": 31.78
+            },
+            {
+              "word": "en",
+              "start": 31.78,
+              "end": 32.02
+            },
+            {
+              "word": "el",
+              "start": 32.02,
+              "end": 32.18
+            },
+            {
+              "word": "piso",
+              "start": 32.18,
+              "end": 32.48
+            },
+            {
+              "word": "2.",
+              "start": 32.48,
+              "end": 32.64
+            }
+          ]
+        },
+        {
+          "start": 33.3,
+          "end": 36.28,
+          "text": "La IP de punta a punta queda intacta.",
+          "words": [
+            {
+              "word": "La",
+              "start": 33.3,
+              "end": 33.64
+            },
+            {
+              "word": "IP",
+              "start": 33.64,
+              "end": 33.92
+            },
+            {
+              "word": "de",
+              "start": 33.92,
+              "end": 34.1
+            },
+            {
+              "word": "punta",
+              "start": 34.1,
+              "end": 34.52
+            },
+            {
+              "word": "a",
+              "start": 34.52,
+              "end": 34.64
+            },
+            {
+              "word": "punta",
+              "start": 34.64,
+              "end": 34.98
+            },
+            {
+              "word": "queda",
+              "start": 34.98,
+              "end": 35.48
+            },
+            {
+              "word": "intacta.",
+              "start": 35.48,
+              "end": 36.28
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "El",
+          "start": 0.0,
+          "end": 0.38
+        },
+        {
+          "word": "sobre",
+          "start": 0.38,
+          "end": 0.76
+        },
+        {
+          "word": "viaja",
+          "start": 0.76,
+          "end": 1.28
+        },
+        {
+          "word": "y",
+          "start": 1.28,
+          "end": 1.54
+        },
+        {
+          "word": "cambia",
+          "start": 1.54,
+          "end": 1.96
+        },
+        {
+          "word": "solo",
+          "start": 1.96,
+          "end": 2.24
+        },
+        {
+          "word": "la",
+          "start": 2.24,
+          "end": 2.48
+        },
+        {
+          "word": "etiqueta",
+          "start": 2.48,
+          "end": 2.86
+        },
+        {
+          "word": "física.",
+          "start": 2.86,
+          "end": 3.2
+        },
+        {
+          "word": "Ahora,",
+          "start": 3.82,
+          "end": 4.24
+        },
+        {
+          "word": "beat",
+          "start": 4.68,
+          "end": 4.8
+        },
+        {
+          "word": "arma",
+          "start": 4.8,
+          "end": 5.36
+        },
+        {
+          "word": "su",
+          "start": 5.36,
+          "end": 5.56
+        },
+        {
+          "word": "paquete.",
+          "start": 5.56,
+          "end": 5.94
+        },
+        {
+          "word": "A",
+          "start": 6.66,
+          "end": 6.8
+        },
+        {
+          "word": "dentro,",
+          "start": 6.8,
+          "end": 7.1
+        },
+        {
+          "word": "escríbe",
+          "start": 7.42,
+          "end": 7.8
+        },
+        {
+          "word": "la",
+          "start": 7.8,
+          "end": 7.92
+        },
+        {
+          "word": "dirección",
+          "start": 7.92,
+          "end": 8.3
+        },
+        {
+          "word": "y",
+          "start": 8.3,
+          "end": 8.64
+        },
+        {
+          "word": "pede",
+          "start": 8.64,
+          "end": 8.98
+        },
+        {
+          "word": "destino",
+          "start": 8.98,
+          "end": 9.36
+        },
+        {
+          "word": "final,",
+          "start": 9.36,
+          "end": 9.74
+        },
+        {
+          "word": "que",
+          "start": 9.98,
+          "end": 10.2
+        },
+        {
+          "word": "es",
+          "start": 10.2,
+          "end": 10.44
+        },
+        {
+          "word": "la",
+          "start": 10.44,
+          "end": 10.64
+        },
+        {
+          "word": "de",
+          "start": 10.64,
+          "end": 10.76
+        },
+        {
+          "word": "byte.",
+          "start": 10.76,
+          "end": 10.96
+        },
+        {
+          "word": "Pero",
+          "start": 11.66,
+          "end": 11.92
+        },
+        {
+          "word": "afuera,",
+          "start": 11.92,
+          "end": 12.36
+        },
+        {
+          "word": "en",
+          "start": 12.64,
+          "end": 12.72
+        },
+        {
+          "word": "la",
+          "start": 12.72,
+          "end": 12.82
+        },
+        {
+          "word": "etiqueta",
+          "start": 12.82,
+          "end": 13.2
+        },
+        {
+          "word": "Mac,",
+          "start": 13.2,
+          "end": 13.52
+        },
+        {
+          "word": "anota",
+          "start": 13.88,
+          "end": 14.16
+        },
+        {
+          "word": "la",
+          "start": 14.16,
+          "end": 14.32
+        },
+        {
+          "word": "dirección",
+          "start": 14.32,
+          "end": 14.72
+        },
+        {
+          "word": "física",
+          "start": 14.72,
+          "end": 15.18
+        },
+        {
+          "word": "del",
+          "start": 15.18,
+          "end": 15.46
+        },
+        {
+          "word": "router",
+          "start": 15.46,
+          "end": 15.78
+        },
+        {
+          "word": "para",
+          "start": 15.78,
+          "end": 16.36
+        },
+        {
+          "word": "que",
+          "start": 16.36,
+          "end": 16.5
+        },
+        {
+          "word": "el",
+          "start": 16.5,
+          "end": 16.6
+        },
+        {
+          "word": "paquete",
+          "start": 16.6,
+          "end": 16.94
+        },
+        {
+          "word": "pueda",
+          "start": 16.94,
+          "end": 17.24
+        },
+        {
+          "word": "llegar",
+          "start": 17.24,
+          "end": 17.56
+        },
+        {
+          "word": "hasta",
+          "start": 17.56,
+          "end": 17.98
+        },
+        {
+          "word": "la",
+          "start": 17.98,
+          "end": 18.14
+        },
+        {
+          "word": "puerta",
+          "start": 18.14,
+          "end": 18.44
+        },
+        {
+          "word": "del",
+          "start": 18.44,
+          "end": 18.76
+        },
+        {
+          "word": "piso",
+          "start": 18.76,
+          "end": 19.06
+        },
+        {
+          "word": "1.",
+          "start": 19.06,
+          "end": 19.32
+        },
+        {
+          "word": "Cuando",
+          "start": 20.08,
+          "end": 20.4
+        },
+        {
+          "word": "el",
+          "start": 20.4,
+          "end": 20.56
+        },
+        {
+          "word": "sobre",
+          "start": 20.56,
+          "end": 20.84
+        },
+        {
+          "word": "entra",
+          "start": 20.84,
+          "end": 21.26
+        },
+        {
+          "word": "al",
+          "start": 21.26,
+          "end": 21.48
+        },
+        {
+          "word": "router,",
+          "start": 21.48,
+          "end": 21.8
+        },
+        {
+          "word": "ocurre",
+          "start": 22.26,
+          "end": 22.78
+        },
+        {
+          "word": "la",
+          "start": 22.78,
+          "end": 22.9
+        },
+        {
+          "word": "magia.",
+          "start": 22.9,
+          "end": 23.26
+        },
+        {
+          "word": "El",
+          "start": 23.8,
+          "end": 24.04
+        },
+        {
+          "word": "router",
+          "start": 24.04,
+          "end": 24.36
+        },
+        {
+          "word": "lee",
+          "start": 24.36,
+          "end": 24.8
+        },
+        {
+          "word": "la",
+          "start": 24.8,
+          "end": 24.98
+        },
+        {
+          "word": "IP",
+          "start": 24.98,
+          "end": 25.14
+        },
+        {
+          "word": "final,",
+          "start": 25.14,
+          "end": 25.52
+        },
+        {
+          "word": "despega",
+          "start": 26.14,
+          "end": 26.54
+        },
+        {
+          "word": "la",
+          "start": 26.54,
+          "end": 26.72
+        },
+        {
+          "word": "etiqueta",
+          "start": 26.72,
+          "end": 27.1
+        },
+        {
+          "word": "Mac",
+          "start": 27.1,
+          "end": 27.32
+        },
+        {
+          "word": "vieja",
+          "start": 27.32,
+          "end": 27.68
+        },
+        {
+          "word": "y",
+          "start": 27.68,
+          "end": 28.16
+        },
+        {
+          "word": "pega",
+          "start": 28.16,
+          "end": 28.4
+        },
+        {
+          "word": "una",
+          "start": 28.4,
+          "end": 28.66
+        },
+        {
+          "word": "nueva",
+          "start": 28.66,
+          "end": 29.02
+        },
+        {
+          "word": "etiqueta",
+          "start": 29.02,
+          "end": 29.56
+        },
+        {
+          "word": "con",
+          "start": 29.56,
+          "end": 29.78
+        },
+        {
+          "word": "su",
+          "start": 29.78,
+          "end": 29.96
+        },
+        {
+          "word": "puerto",
+          "start": 29.96,
+          "end": 30.32
+        },
+        {
+          "word": "de",
+          "start": 30.32,
+          "end": 30.46
+        },
+        {
+          "word": "salida",
+          "start": 30.46,
+          "end": 30.84
+        },
+        {
+          "word": "y",
+          "start": 30.84,
+          "end": 31.2
+        },
+        {
+          "word": "el",
+          "start": 31.2,
+          "end": 31.32
+        },
+        {
+          "word": "destino",
+          "start": 31.32,
+          "end": 31.78
+        },
+        {
+          "word": "en",
+          "start": 31.78,
+          "end": 32.02
+        },
+        {
+          "word": "el",
+          "start": 32.02,
+          "end": 32.18
+        },
+        {
+          "word": "piso",
+          "start": 32.18,
+          "end": 32.48
+        },
+        {
+          "word": "2.",
+          "start": 32.48,
+          "end": 32.64
+        },
+        {
+          "word": "La",
+          "start": 33.3,
+          "end": 33.64
+        },
+        {
+          "word": "IP",
+          "start": 33.64,
+          "end": 33.92
+        },
+        {
+          "word": "de",
+          "start": 33.92,
+          "end": 34.1
+        },
+        {
+          "word": "punta",
+          "start": 34.1,
+          "end": 34.52
+        },
+        {
+          "word": "a",
+          "start": 34.52,
+          "end": 34.64
+        },
+        {
+          "word": "punta",
+          "start": 34.64,
+          "end": 34.98
+        },
+        {
+          "word": "queda",
+          "start": 34.98,
+          "end": 35.48
+        },
+        {
+          "word": "intacta.",
+          "start": 35.48,
+          "end": 36.28
+        }
+      ]
+    },
+    {
+      "id": "scene_04_entrega_final",
+      "startSec": 109.68,
+      "sceneDurationSec": 39.63,
+      "audioDurationSec": 39.08,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.36,
+          "text": "ARP en el Piso 2 y regla de oro.",
+          "words": [
+            {
+              "word": "ARP",
+              "start": 0.0,
+              "end": 0.98
+            },
+            {
+              "word": "en",
+              "start": 0.98,
+              "end": 1.18
+            },
+            {
+              "word": "el",
+              "start": 1.18,
+              "end": 1.32
+            },
+            {
+              "word": "Piso",
+              "start": 1.32,
+              "end": 1.62
+            },
+            {
+              "word": "2",
+              "start": 1.62,
+              "end": 1.92
+            },
+            {
+              "word": "y",
+              "start": 1.92,
+              "end": 2.48
+            },
+            {
+              "word": "regla",
+              "start": 2.48,
+              "end": 2.98
+            },
+            {
+              "word": "de",
+              "start": 2.98,
+              "end": 3.16
+            },
+            {
+              "word": "oro.",
+              "start": 3.16,
+              "end": 3.36
+            }
+          ]
+        },
+        {
+          "start": 5.38,
+          "end": 9.8,
+          "text": "Ya en el segundo piso, el router no conoce la Mac Física de Bight,",
+          "words": [
+            {
+              "word": "Ya",
+              "start": 5.38,
+              "end": 5.74
+            },
+            {
+              "word": "en",
+              "start": 5.74,
+              "end": 5.9
+            },
+            {
+              "word": "el",
+              "start": 5.9,
+              "end": 6.02
+            },
+            {
+              "word": "segundo",
+              "start": 6.02,
+              "end": 6.3
+            },
+            {
+              "word": "piso,",
+              "start": 6.3,
+              "end": 6.78
+            },
+            {
+              "word": "el",
+              "start": 7.2,
+              "end": 7.34
+            },
+            {
+              "word": "router",
+              "start": 7.34,
+              "end": 7.64
+            },
+            {
+              "word": "no",
+              "start": 7.64,
+              "end": 8.02
+            },
+            {
+              "word": "conoce",
+              "start": 8.02,
+              "end": 8.54
+            },
+            {
+              "word": "la",
+              "start": 8.54,
+              "end": 8.68
+            },
+            {
+              "word": "Mac",
+              "start": 8.68,
+              "end": 8.9
+            },
+            {
+              "word": "Física",
+              "start": 8.9,
+              "end": 9.46
+            },
+            {
+              "word": "de",
+              "start": 9.46,
+              "end": 9.6
+            },
+            {
+              "word": "Bight,",
+              "start": 9.6,
+              "end": 9.8
+            }
+          ]
+        },
+        {
+          "start": 10.32,
+          "end": 14.82,
+          "text": "así que lanza una nueva pregunta ARP dentro de esa subred.",
+          "words": [
+            {
+              "word": "así",
+              "start": 10.32,
+              "end": 10.56
+            },
+            {
+              "word": "que",
+              "start": 10.56,
+              "end": 10.74
+            },
+            {
+              "word": "lanza",
+              "start": 10.74,
+              "end": 11.18
+            },
+            {
+              "word": "una",
+              "start": 11.18,
+              "end": 11.42
+            },
+            {
+              "word": "nueva",
+              "start": 11.42,
+              "end": 11.8
+            },
+            {
+              "word": "pregunta",
+              "start": 11.8,
+              "end": 12.2
+            },
+            {
+              "word": "ARP",
+              "start": 12.2,
+              "end": 13.2
+            },
+            {
+              "word": "dentro",
+              "start": 13.2,
+              "end": 13.9
+            },
+            {
+              "word": "de",
+              "start": 13.9,
+              "end": 14.14
+            },
+            {
+              "word": "esa",
+              "start": 14.14,
+              "end": 14.4
+            },
+            {
+              "word": "subred.",
+              "start": 14.4,
+              "end": 14.82
+            }
+          ]
+        },
+        {
+          "start": 16.81,
+          "end": 20.59,
+          "text": "Bight levanta la mano, responde con su dirección Mac",
+          "words": [
+            {
+              "word": "Bight",
+              "start": 16.81,
+              "end": 17.45
+            },
+            {
+              "word": "levanta",
+              "start": 17.45,
+              "end": 18.07
+            },
+            {
+              "word": "la",
+              "start": 18.07,
+              "end": 18.17
+            },
+            {
+              "word": "mano,",
+              "start": 18.17,
+              "end": 18.47
+            },
+            {
+              "word": "responde",
+              "start": 18.93,
+              "end": 19.53
+            },
+            {
+              "word": "con",
+              "start": 19.53,
+              "end": 19.67
+            },
+            {
+              "word": "su",
+              "start": 19.67,
+              "end": 19.85
+            },
+            {
+              "word": "dirección",
+              "start": 19.85,
+              "end": 20.23
+            },
+            {
+              "word": "Mac",
+              "start": 20.23,
+              "end": 20.59
+            }
+          ]
+        },
+        {
+          "start": 20.59,
+          "end": 24.03,
+          "text": "y el paquete finalmente llega a su escritorio.",
+          "words": [
+            {
+              "word": "y",
+              "start": 20.59,
+              "end": 21.11
+            },
+            {
+              "word": "el",
+              "start": 21.11,
+              "end": 21.25
+            },
+            {
+              "word": "paquete",
+              "start": 21.25,
+              "end": 21.71
+            },
+            {
+              "word": "finalmente",
+              "start": 21.71,
+              "end": 22.47
+            },
+            {
+              "word": "llega",
+              "start": 22.47,
+              "end": 23.17
+            },
+            {
+              "word": "a",
+              "start": 23.17,
+              "end": 23.31
+            },
+            {
+              "word": "su",
+              "start": 23.31,
+              "end": 23.39
+            },
+            {
+              "word": "escritorio.",
+              "start": 23.39,
+              "end": 24.03
+            }
+          ]
+        },
+        {
+          "start": 26.01,
+          "end": 28.35,
+          "text": "Recordas siempre esta regla de oro.",
+          "words": [
+            {
+              "word": "Recordas",
+              "start": 26.01,
+              "end": 26.63
+            },
+            {
+              "word": "siempre",
+              "start": 26.63,
+              "end": 27.13
+            },
+            {
+              "word": "esta",
+              "start": 27.13,
+              "end": 27.53
+            },
+            {
+              "word": "regla",
+              "start": 27.53,
+              "end": 27.97
+            },
+            {
+              "word": "de",
+              "start": 27.97,
+              "end": 28.13
+            },
+            {
+              "word": "oro.",
+              "start": 28.13,
+              "end": 28.35
+            }
+          ]
+        },
+        {
+          "start": 28.93,
+          "end": 32.75,
+          "text": "Las direcciones IP viajan de punta a punta sin cambiar,",
+          "words": [
+            {
+              "word": "Las",
+              "start": 28.93,
+              "end": 29.23
+            },
+            {
+              "word": "direcciones",
+              "start": 29.23,
+              "end": 29.61
+            },
+            {
+              "word": "IP",
+              "start": 29.61,
+              "end": 30.07
+            },
+            {
+              "word": "viajan",
+              "start": 30.07,
+              "end": 30.83
+            },
+            {
+              "word": "de",
+              "start": 30.83,
+              "end": 31.03
+            },
+            {
+              "word": "punta",
+              "start": 31.03,
+              "end": 31.55
+            },
+            {
+              "word": "a",
+              "start": 31.55,
+              "end": 31.63
+            },
+            {
+              "word": "punta",
+              "start": 31.63,
+              "end": 32.05
+            },
+            {
+              "word": "sin",
+              "start": 32.05,
+              "end": 32.33
+            },
+            {
+              "word": "cambiar,",
+              "start": 32.33,
+              "end": 32.75
+            }
+          ]
+        },
+        {
+          "start": 32.75,
+          "end": 38.67,
+          "text": "mientras que las direcciones Mac cambian en cada salto gracias al protocolo ARP.",
+          "words": [
+            {
+              "word": "mientras",
+              "start": 32.75,
+              "end": 33.61
+            },
+            {
+              "word": "que",
+              "start": 33.61,
+              "end": 33.83
+            },
+            {
+              "word": "las",
+              "start": 33.83,
+              "end": 33.99
+            },
+            {
+              "word": "direcciones",
+              "start": 33.99,
+              "end": 34.37
+            },
+            {
+              "word": "Mac",
+              "start": 34.37,
+              "end": 34.71
+            },
+            {
+              "word": "cambian",
+              "start": 34.71,
+              "end": 35.51
+            },
+            {
+              "word": "en",
+              "start": 35.51,
+              "end": 35.65
+            },
+            {
+              "word": "cada",
+              "start": 35.65,
+              "end": 36.03
+            },
+            {
+              "word": "salto",
+              "start": 36.03,
+              "end": 36.53
+            },
+            {
+              "word": "gracias",
+              "start": 36.53,
+              "end": 37.03
+            },
+            {
+              "word": "al",
+              "start": 37.03,
+              "end": 37.25
+            },
+            {
+              "word": "protocolo",
+              "start": 37.25,
+              "end": 38.03
+            },
+            {
+              "word": "ARP.",
+              "start": 38.03,
+              "end": 38.67
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "ARP",
+          "start": 0.0,
+          "end": 0.98
+        },
+        {
+          "word": "en",
+          "start": 0.98,
+          "end": 1.18
+        },
+        {
+          "word": "el",
+          "start": 1.18,
+          "end": 1.32
+        },
+        {
+          "word": "Piso",
+          "start": 1.32,
+          "end": 1.62
+        },
+        {
+          "word": "2",
+          "start": 1.62,
+          "end": 1.92
+        },
+        {
+          "word": "y",
+          "start": 1.92,
+          "end": 2.48
+        },
+        {
+          "word": "regla",
+          "start": 2.48,
+          "end": 2.98
+        },
+        {
+          "word": "de",
+          "start": 2.98,
+          "end": 3.16
+        },
+        {
+          "word": "oro.",
+          "start": 3.16,
+          "end": 3.36
+        },
+        {
+          "word": "Ya",
+          "start": 5.38,
+          "end": 5.74
+        },
+        {
+          "word": "en",
+          "start": 5.74,
+          "end": 5.9
+        },
+        {
+          "word": "el",
+          "start": 5.9,
+          "end": 6.02
+        },
+        {
+          "word": "segundo",
+          "start": 6.02,
+          "end": 6.3
+        },
+        {
+          "word": "piso,",
+          "start": 6.3,
+          "end": 6.78
+        },
+        {
+          "word": "el",
+          "start": 7.2,
+          "end": 7.34
+        },
+        {
+          "word": "router",
+          "start": 7.34,
+          "end": 7.64
+        },
+        {
+          "word": "no",
+          "start": 7.64,
+          "end": 8.02
+        },
+        {
+          "word": "conoce",
+          "start": 8.02,
+          "end": 8.54
+        },
+        {
+          "word": "la",
+          "start": 8.54,
+          "end": 8.68
+        },
+        {
+          "word": "Mac",
+          "start": 8.68,
+          "end": 8.9
+        },
+        {
+          "word": "Física",
+          "start": 8.9,
+          "end": 9.46
+        },
+        {
+          "word": "de",
+          "start": 9.46,
+          "end": 9.6
+        },
+        {
+          "word": "Bight,",
+          "start": 9.6,
+          "end": 9.8
+        },
+        {
+          "word": "así",
+          "start": 10.32,
+          "end": 10.56
+        },
+        {
+          "word": "que",
+          "start": 10.56,
+          "end": 10.74
+        },
+        {
+          "word": "lanza",
+          "start": 10.74,
+          "end": 11.18
+        },
+        {
+          "word": "una",
+          "start": 11.18,
+          "end": 11.42
+        },
+        {
+          "word": "nueva",
+          "start": 11.42,
+          "end": 11.8
+        },
+        {
+          "word": "pregunta",
+          "start": 11.8,
+          "end": 12.2
+        },
+        {
+          "word": "ARP",
+          "start": 12.2,
+          "end": 13.2
+        },
+        {
+          "word": "dentro",
+          "start": 13.2,
+          "end": 13.9
+        },
+        {
+          "word": "de",
+          "start": 13.9,
+          "end": 14.14
+        },
+        {
+          "word": "esa",
+          "start": 14.14,
+          "end": 14.4
+        },
+        {
+          "word": "subred.",
+          "start": 14.4,
+          "end": 14.82
+        },
+        {
+          "word": "Bight",
+          "start": 16.81,
+          "end": 17.45
+        },
+        {
+          "word": "levanta",
+          "start": 17.45,
+          "end": 18.07
+        },
+        {
+          "word": "la",
+          "start": 18.07,
+          "end": 18.17
+        },
+        {
+          "word": "mano,",
+          "start": 18.17,
+          "end": 18.47
+        },
+        {
+          "word": "responde",
+          "start": 18.93,
+          "end": 19.53
+        },
+        {
+          "word": "con",
+          "start": 19.53,
+          "end": 19.67
+        },
+        {
+          "word": "su",
+          "start": 19.67,
+          "end": 19.85
+        },
+        {
+          "word": "dirección",
+          "start": 19.85,
+          "end": 20.23
+        },
+        {
+          "word": "Mac",
+          "start": 20.23,
+          "end": 20.59
+        },
+        {
+          "word": "y",
+          "start": 20.59,
+          "end": 21.11
+        },
+        {
+          "word": "el",
+          "start": 21.11,
+          "end": 21.25
+        },
+        {
+          "word": "paquete",
+          "start": 21.25,
+          "end": 21.71
+        },
+        {
+          "word": "finalmente",
+          "start": 21.71,
+          "end": 22.47
+        },
+        {
+          "word": "llega",
+          "start": 22.47,
+          "end": 23.17
+        },
+        {
+          "word": "a",
+          "start": 23.17,
+          "end": 23.31
+        },
+        {
+          "word": "su",
+          "start": 23.31,
+          "end": 23.39
+        },
+        {
+          "word": "escritorio.",
+          "start": 23.39,
+          "end": 24.03
+        },
+        {
+          "word": "Recordas",
+          "start": 26.01,
+          "end": 26.63
+        },
+        {
+          "word": "siempre",
+          "start": 26.63,
+          "end": 27.13
+        },
+        {
+          "word": "esta",
+          "start": 27.13,
+          "end": 27.53
+        },
+        {
+          "word": "regla",
+          "start": 27.53,
+          "end": 27.97
+        },
+        {
+          "word": "de",
+          "start": 27.97,
+          "end": 28.13
+        },
+        {
+          "word": "oro.",
+          "start": 28.13,
+          "end": 28.35
+        },
+        {
+          "word": "Las",
+          "start": 28.93,
+          "end": 29.23
+        },
+        {
+          "word": "direcciones",
+          "start": 29.23,
+          "end": 29.61
+        },
+        {
+          "word": "IP",
+          "start": 29.61,
+          "end": 30.07
+        },
+        {
+          "word": "viajan",
+          "start": 30.07,
+          "end": 30.83
+        },
+        {
+          "word": "de",
+          "start": 30.83,
+          "end": 31.03
+        },
+        {
+          "word": "punta",
+          "start": 31.03,
+          "end": 31.55
+        },
+        {
+          "word": "a",
+          "start": 31.55,
+          "end": 31.63
+        },
+        {
+          "word": "punta",
+          "start": 31.63,
+          "end": 32.05
+        },
+        {
+          "word": "sin",
+          "start": 32.05,
+          "end": 32.33
+        },
+        {
+          "word": "cambiar,",
+          "start": 32.33,
+          "end": 32.75
+        },
+        {
+          "word": "mientras",
+          "start": 32.75,
+          "end": 33.61
+        },
+        {
+          "word": "que",
+          "start": 33.61,
+          "end": 33.83
+        },
+        {
+          "word": "las",
+          "start": 33.83,
+          "end": 33.99
+        },
+        {
+          "word": "direcciones",
+          "start": 33.99,
+          "end": 34.37
+        },
+        {
+          "word": "Mac",
+          "start": 34.37,
+          "end": 34.71
+        },
+        {
+          "word": "cambian",
+          "start": 34.71,
+          "end": 35.51
+        },
+        {
+          "word": "en",
+          "start": 35.51,
+          "end": 35.65
+        },
+        {
+          "word": "cada",
+          "start": 35.65,
+          "end": 36.03
+        },
+        {
+          "word": "salto",
+          "start": 36.03,
+          "end": 36.53
+        },
+        {
+          "word": "gracias",
+          "start": 36.53,
+          "end": 37.03
+        },
+        {
+          "word": "al",
+          "start": 37.03,
+          "end": 37.25
+        },
+        {
+          "word": "protocolo",
+          "start": 37.25,
+          "end": 38.03
+        },
+        {
+          "word": "ARP.",
+          "start": 38.03,
+          "end": 38.67
+        }
+      ]
+    }
+  ]
+}

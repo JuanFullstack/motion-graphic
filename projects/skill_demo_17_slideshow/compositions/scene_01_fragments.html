@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s1-deck {
+      position:absolute; top:96px; left:74px; right:74px; bottom:34px; border-radius:26px;
+      background:rgba(15,23,42,0.94); border:2px solid rgba(129,140,248,0.4); padding:34px 44px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s1-h { font-family:"Archivo Black",sans-serif; font-size:38px; color:#ffffff; }
+    #root .s1-frag {
+      padding:20px 26px; border-radius:16px; background:#020617; border-left:6px solid #38bdf8;
+      font-size:24px; font-weight:700; color:#e2e8f0; display:flex; justify-content:space-between;
+    }
+    #root .s1-frag span { font-family:"Space Mono",monospace; font-size:19px; color:#34d399; }
+  </style>
+  <div id="root" data-composition-id="scene_01_fragments" data-width="1280" data-height="720" data-duration="25.56">
+    <div class="s1-top">
+      <span style="color:#7dd3fc;font-weight:700;">17 · SLIDESHOW · hyperframes present</span>
+      <span id="s1-fc" style="color:#fbbf24;">fragmento: 1 / 3</span>
+    </div>
+    <div id="s1-deck">
+      <div class="s1-h">Revelado Progresivo por Fragmentos</div>
+      <div id="s1-f1" class="s1-frag">01 · Captura de requisitos en tiempo real<span>PASO 1 ✓</span></div>
+      <div id="s1-f2" class="s1-frag" style="border-left-color:#a78bfa;">02 · Validación automática de componentes<span>PASO 2 ✓</span></div>
+      <div id="s1-f3" class="s1-frag" style="border-left-color:#34d399;">03 · Despliegue seguro en producción<span>PASO 3 ✓</span></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 25.56;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tList = /* @SYNC: "fragmentos aparecen" */ 13.23;
+    const tKey  = /* @SYNC: "punto clave" */ 17.33;
+    const tOne  = /* @SYNC: "una sola idea" */ 20.63;
+
+    const f2 = q("#s1-f2"), f3 = q("#s1-f3"), fc = q("#s1-fc");
+    gsap.set([f2, f3], { autoAlpha: 0, x: -30 });
+    tl.fromTo(f2, { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: "expo.out", immediateRender: false, onStart: () => { fc.textContent = "fragmento: 2 / 3"; } }, tKey);
+    tl.fromTo(f3, { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: "expo.out", immediateRender: false, onStart: () => { fc.textContent = "fragmento: 3 / 3 ✓"; } }, tOne);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_01_fragments"] = tl;
+  </script>
+</template>

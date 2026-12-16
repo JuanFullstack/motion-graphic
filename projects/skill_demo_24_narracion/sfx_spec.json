@@ -1,0 +1,14 @@
+{
+  "sounds": [
+    {
+      "name": "word_tick",
+      "want": "a crisp high soft tap",
+      "lufs": -17
+    },
+    {
+      "name": "sync_done",
+      "want": "a soft success shutter sound",
+      "lufs": -15
+    }
+  ]
+}

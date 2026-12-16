@@ -1,0 +1,20 @@
+=== scene_01_video_to_deck (dur=25.84s) ===
+  [  0.00s ->   3.62s] Transformación directa de video a presentación interactiva.
+  [  4.08s ->  10.26s] Esta habilidad es ideal para aprovechar un video ya animado y exponerlo en vivo sin depender del narrador.
+  [ 10.82s ->  17.26s] Mira cómo las 13 escenas de la línea de tiempo se compactan y se convierten en un más o web interactivo portátil.
+  [ 17.92s ->  21.28s] Cada bloque mantiene sus gráficos vectoriales y animaciones suaves,
+  [ 21.70s ->  25.48s] pero ahora espera tu clic o la tecla de flecha para avanzar a tu ritmo.
+
+=== scene_02_live_navigation (dur=24.36s) ===
+  [  0.11s ->   3.45s] Navigación fluida al clic para exponer en vivo.
+  [  3.97s ->   8.75s] Durante una clase o defensa frente a un jurado, nunca querés que la pantalla avance
+  [  8.75s ->  10.59s] sola mientras respondes preguntas.
+  [ 11.27s ->  14.31s] Observa el puntero haciendo clic sobre las flechas inferiores.
+  [ 14.91s ->  20.47s] Cada lámina entra con física fluida y los puntos indicadores muestran donde estás parado,
+  [ 20.83s ->  23.89s] funcionando en cualquier navegador sin instalar nada.
+
+=== scene_03_pptx_export (dur=19.84s) ===
+  [  0.00s ->   2.82s] Exportación paralela a láminas editables.
+  [  3.32s ->   7.76s] Y cuando necesitas compartir el material por correo o subirlo a presentaciones de Google,
+  [  8.28s ->  12.82s] la habilidad compila la misma estructura en láminas editables listas para descargar.
+  [ 13.40s ->  19.28s] Mira cómo se arman las cuatro miniaturas limpias con títulos claros y gráficos nítidos en segundos.

@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s2-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(251,191,36,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s2-list {
+      position:absolute; top:104px; left:64px; right:64px; bottom:36px;
+      display:flex; flex-direction:column; justify-content:space-between; gap:20px;
+    }
+    #root .s2-row {
+      flex:1; border-radius:20px; background:rgba(15,23,42,0.94); border:2px solid rgba(148,163,184,0.3);
+      padding:22px 34px; display:grid; grid-template-columns:1fr 90px 1.4fr; align-items:center; gap:16px;
+    }
+    #root .s2-raw { font-family:"Space Mono",monospace; font-size:28px; color:#fda4af; text-decoration:line-through; }
+    #root .s2-arr { font-family:"Archivo Black",sans-serif; font-size:34px; color:#fbbf24; text-align:center; }
+    #root .s2-ok { font-family:"Archivo Black",sans-serif; font-size:28px; color:#6ee7b7; }
+  </style>
+  <div id="root" data-composition-id="scene_02_phonetic_clean" data-width="1280" data-height="720" data-duration="22.89">
+    <div class="s2-top">
+      <span style="color:#fbbf24;font-weight:700;">PROTOCOLO FONÉTICO 100% ESPAÑOL (3 CASOS)</span>
+      <span style="color:#34d399;">VOZ NATURAL SIN TRABAS</span>
+    </div>
+    <div id="s2-list">
+      <div id="s2-r0" class="s2-row"><div class="s2-raw">CSS / SVG</div><div class="s2-arr">→</div><div class="s2-ok">ce ese ese y ese ve ge</div></div>
+      <div id="s2-r1" class="s2-row"><div class="s2-raw">24 FPS · 100%</div><div class="s2-arr">→</div><div class="s2-ok">veinticuatro cuadros · cien por ciento</div></div>
+      <div id="s2-r2" class="s2-row"><div class="s2-raw">TCP / DNS</div><div class="s2-arr">→</div><div class="s2-ok">te ce pe y de ene ese</div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 22.89;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tProt = /* @SYNC: "fonética española" */ 12.58;
+    const tSim  = /* @SYNC: "símbolos técnicos" */ 16.62;
+    const tFlu  = /* @SYNC: "naturalidad al oído" */ 19.92;
+
+    const rs = [0,1,2].map((i) => q(`#s2-r${i}`));
+    gsap.set([rs[1], rs[2]], { autoAlpha: 0, x: -24 });
+    tl.to(rs[1], { autoAlpha: 1, x: 0, duration: 0.6, ease: "expo.out" }, tSim);
+    tl.to(rs[2], { autoAlpha: 1, x: 0, duration: 0.6, ease: "expo.out" }, tFlu - 1.2);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_02_phonetic_clean"] = tl;
+  </script>
+</template>

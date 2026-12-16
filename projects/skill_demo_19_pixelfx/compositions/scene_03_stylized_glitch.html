@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#060813; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s3-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.9); border:1px solid rgba(236,72,153,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px; z-index:10;
+    }
+    #root #s3-cv { position:absolute; inset:0; width:1280px; height:720px; }
+    #root #s3-title {
+      position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+      font-family:"Archivo Black",sans-serif; font-size:82px; color:#ffffff; z-index:8;
+      text-shadow:0 0 36px rgba(56,189,248,0.65);
+    }
+  </style>
+  <div id="root" data-composition-id="scene_03_stylized_glitch" data-width="1280" data-height="720" data-duration="19.77">
+    <div class="s3-top">
+      <span style="color:#f472b6;font-weight:700;">BOKEH + DESTELLOS + PULSOS CROMÁTICOS</span>
+      <span style="color:#34d399;">100% SEEK-SAFE ✓</span>
+    </div>
+    <canvas id="s3-cv" width="1280" height="720"></canvas>
+    <div id="s3-title">PIXELFX LIVE</div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 19.77;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tBok  = /* @SYNC: "círculos bokeh" */ 6.98;
+    const tPul  = /* @SYNC: "pulsos cromáticos" */ 10.36;
+    const tGlow = /* @SYNC: "título se ilumina" */ 15.70;
+
+    const ctx = q("#s3-cv").getContext("2d");
+    const title = q("#s3-title");
+    const drv = { t: 0 };
+    function render(t) {
+      ctx.clearRect(0, 0, 1280, 720);
+      const colors = ["rgba(56,189,248,0.22)","rgba(167,139,250,0.22)","rgba(236,72,153,0.2)","rgba(52,211,153,0.2)"];
+      for (let i = 0; i < 24; i++) {
+        const x = ((i * 113 + t * (18 + (i % 4) * 9)) % 1380) - 50;
+        const y = 100 + ((i * 67) % 520) + Math.sin(t * 1.5 + i) * 28;
+        const r = 28 + (i % 5) * 18;
+        ctx.fillStyle = colors[i % 4];
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      }
+      const gl = Math.abs(Math.sin(t * 2.5)) > 0.94 ? 6 : 0;
+      title.style.textShadow = gl > 0
+        ? `${gl}px 0 #ec4899, ${-gl}px 0 #38bdf8`
+        : "0 0 38px rgba(56,189,248,0.75)";
+    }
+    render(0);
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => render(drv.t) }, 0);
+    window.__timelines["scene_03_stylized_glitch"] = tl;
+  </script>
+</template>

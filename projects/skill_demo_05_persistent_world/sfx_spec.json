@@ -1,0 +1,44 @@
+{
+  "outputDir": "projects/skill_demo_05_persistent_world/assets/sfx",
+  "sounds": [
+    {
+      "name": "cam_glide",
+      "description": "Smooth cinematic low-pass air glide for altitude transition Mundo to Region",
+      "duration": 0.42,
+      "type": "whoosh",
+      "startFreq": 180,
+      "endFreq": 520
+    },
+    {
+      "name": "focus_lock",
+      "description": "Crisp optical lens lock tick when entering Detalle altitude",
+      "duration": 0.09,
+      "type": "click",
+      "frequency": 1320,
+      "decay": 0.05
+    },
+    {
+      "name": "whoosh_cut",
+      "description": "Clean air transition between scenes",
+      "duration": 0.28,
+      "type": "whoosh",
+      "startFreq": 480,
+      "endFreq": 170
+    },
+    {
+      "name": "loop_unlock",
+      "description": "Bright crystalline harmonic unlock chord when spatial open loop resolves",
+      "duration": 0.62,
+      "type": "chime",
+      "frequencies": [440, 554.37, 659.25, 880]
+    },
+    {
+      "name": "safe_snap",
+      "description": "Clean UI magnetic snap when subtitle enters vertical safe zone",
+      "duration": 0.14,
+      "type": "pop",
+      "startFreq": 460,
+      "endFreq": 920
+    }
+  ]
+}

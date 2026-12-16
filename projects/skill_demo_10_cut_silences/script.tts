@@ -1,0 +1,14 @@
+<!-- SCENE:scene_01_silence_wave -->
+### Recorte automático de silencios muertos en vivo
+
+Esta habilidad es ideal para editar videos hablados en cámara sin pasar horas buscando pausas a mano. Mirá la forma de onda arriba en pantalla. Las zonas verdes tienen voz útil, pero entre frases aparecen huecos rojos de aire muerto que frenan el ritmo. Al pasar el cabezal de corte, cada silencio sobrante se marca, se elimina con precisión y los bloques útiles se juntan automáticamente en una pista compacta y ágil.
+
+<!-- SCENE:scene_02_stutter_detect -->
+### Detección inteligente de tartamudeos y retomas
+
+Limpiar pausas no alcanza cuando alguien se traba al hablar o repite una frase dos veces. Por eso, el detector analiza la transcripción palabra por palabra para ubicar arranques en falso. Observá los subtítulos en vivo. Cuando aparece una repetición o muletilla dudosa, se tacha en rojo y se resalta la toma buena, dejando solo las palabras claras sin perder el hilo.
+
+<!-- SCENE:scene_03_compact_export -->
+### Lista de cortes exacta y video final fluido
+
+Antes de tocar el archivo original, el sistema genera una lista de edición editable y reajusta cada subtítulo al nuevo tiempo. Mirá la barra comparativa abajo. Una grabación lenta de cuarenta segundos se comprime a veintiocho segundos fluidos sin cortes bruscos, lista para publicar o sumar animaciones encima.

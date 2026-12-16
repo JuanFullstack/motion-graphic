@@ -1,0 +1,2114 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_size_pitch",
+      "startSec": 0.15,
+      "sceneDurationSec": 32.61,
+      "audioDurationSec": 32.16,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.28,
+          "text": "El tamaño del objeto define su tono acústico.",
+          "words": [
+            {
+              "word": "El",
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "word": "tamaño",
+              "start": 0.4,
+              "end": 0.9
+            },
+            {
+              "word": "del",
+              "start": 0.9,
+              "end": 1.1
+            },
+            {
+              "word": "objeto",
+              "start": 1.1,
+              "end": 1.46
+            },
+            {
+              "word": "define",
+              "start": 1.46,
+              "end": 2.08
+            },
+            {
+              "word": "su",
+              "start": 2.08,
+              "end": 2.42
+            },
+            {
+              "word": "tono",
+              "start": 2.42,
+              "end": 2.74
+            },
+            {
+              "word": "acústico.",
+              "start": 2.74,
+              "end": 3.28
+            }
+          ]
+        },
+        {
+          "start": 3.7,
+          "end": 9.92,
+          "text": "Esta habilidad es ideal para que cada movimiento suene creíble sin buscar efectos sueltos asiegas.",
+          "words": [
+            {
+              "word": "Esta",
+              "start": 3.7,
+              "end": 4.2
+            },
+            {
+              "word": "habilidad",
+              "start": 4.2,
+              "end": 4.68
+            },
+            {
+              "word": "es",
+              "start": 4.68,
+              "end": 5.0
+            },
+            {
+              "word": "ideal",
+              "start": 5.0,
+              "end": 5.46
+            },
+            {
+              "word": "para",
+              "start": 5.46,
+              "end": 5.76
+            },
+            {
+              "word": "que",
+              "start": 5.76,
+              "end": 5.94
+            },
+            {
+              "word": "cada",
+              "start": 5.94,
+              "end": 6.3
+            },
+            {
+              "word": "movimiento",
+              "start": 6.3,
+              "end": 6.7
+            },
+            {
+              "word": "suene",
+              "start": 6.7,
+              "end": 7.28
+            },
+            {
+              "word": "creíble",
+              "start": 7.28,
+              "end": 7.86
+            },
+            {
+              "word": "sin",
+              "start": 7.86,
+              "end": 8.1
+            },
+            {
+              "word": "buscar",
+              "start": 8.1,
+              "end": 8.48
+            },
+            {
+              "word": "efectos",
+              "start": 8.48,
+              "end": 9.06
+            },
+            {
+              "word": "sueltos",
+              "start": 9.06,
+              "end": 9.46
+            },
+            {
+              "word": "asiegas.",
+              "start": 9.46,
+              "end": 9.92
+            }
+          ]
+        },
+        {
+          "start": 10.72,
+          "end": 16.64,
+          "text": "En el mundo físico, un botón diminuto vibra agudo y un pan el pesado retumba grave.",
+          "words": [
+            {
+              "word": "En",
+              "start": 10.72,
+              "end": 10.92
+            },
+            {
+              "word": "el",
+              "start": 10.92,
+              "end": 11.06
+            },
+            {
+              "word": "mundo",
+              "start": 11.06,
+              "end": 11.24
+            },
+            {
+              "word": "físico,",
+              "start": 11.24,
+              "end": 11.8
+            },
+            {
+              "word": "un",
+              "start": 12.12,
+              "end": 12.24
+            },
+            {
+              "word": "botón",
+              "start": 12.24,
+              "end": 12.56
+            },
+            {
+              "word": "diminuto",
+              "start": 12.56,
+              "end": 13.14
+            },
+            {
+              "word": "vibra",
+              "start": 13.14,
+              "end": 13.6
+            },
+            {
+              "word": "agudo",
+              "start": 13.6,
+              "end": 13.96
+            },
+            {
+              "word": "y",
+              "start": 13.96,
+              "end": 14.6
+            },
+            {
+              "word": "un",
+              "start": 14.6,
+              "end": 14.74
+            },
+            {
+              "word": "pan",
+              "start": 14.74,
+              "end": 14.92
+            },
+            {
+              "word": "el",
+              "start": 14.92,
+              "end": 15.12
+            },
+            {
+              "word": "pesado",
+              "start": 15.12,
+              "end": 15.6
+            },
+            {
+              "word": "retumba",
+              "start": 15.6,
+              "end": 16.2
+            },
+            {
+              "word": "grave.",
+              "start": 16.2,
+              "end": 16.64
+            }
+          ]
+        },
+        {
+          "start": 17.32,
+          "end": 20.36,
+          "text": "Mirar las tres piezas cayendo en vivo sobre el escenario.",
+          "words": [
+            {
+              "word": "Mirar",
+              "start": 17.32,
+              "end": 17.7
+            },
+            {
+              "word": "las",
+              "start": 17.7,
+              "end": 17.88
+            },
+            {
+              "word": "tres",
+              "start": 17.88,
+              "end": 18.14
+            },
+            {
+              "word": "piezas",
+              "start": 18.14,
+              "end": 18.56
+            },
+            {
+              "word": "cayendo",
+              "start": 18.56,
+              "end": 19.04
+            },
+            {
+              "word": "en",
+              "start": 19.04,
+              "end": 19.24
+            },
+            {
+              "word": "vivo",
+              "start": 19.24,
+              "end": 19.5
+            },
+            {
+              "word": "sobre",
+              "start": 19.5,
+              "end": 19.8
+            },
+            {
+              "word": "el",
+              "start": 19.8,
+              "end": 19.98
+            },
+            {
+              "word": "escenario.",
+              "start": 19.98,
+              "end": 20.36
+            }
+          ]
+        },
+        {
+          "start": 21.12,
+          "end": 24.88,
+          "text": "A la terrizar, la cápsula pequeña dispara una onda aguda.",
+          "words": [
+            {
+              "word": "A",
+              "start": 21.12,
+              "end": 21.32
+            },
+            {
+              "word": "la",
+              "start": 21.32,
+              "end": 21.42
+            },
+            {
+              "word": "terrizar,",
+              "start": 21.42,
+              "end": 21.96
+            },
+            {
+              "word": "la",
+              "start": 22.32,
+              "end": 22.38
+            },
+            {
+              "word": "cápsula",
+              "start": 22.38,
+              "end": 22.78
+            },
+            {
+              "word": "pequeña",
+              "start": 22.78,
+              "end": 23.28
+            },
+            {
+              "word": "dispara",
+              "start": 23.28,
+              "end": 23.9
+            },
+            {
+              "word": "una",
+              "start": 23.9,
+              "end": 24.14
+            },
+            {
+              "word": "onda",
+              "start": 24.14,
+              "end": 24.42
+            },
+            {
+              "word": "aguda.",
+              "start": 24.42,
+              "end": 24.88
+            }
+          ]
+        },
+        {
+          "start": 25.58,
+          "end": 27.74,
+          "text": "La tarjeta mediana suena equilibrada",
+          "words": [
+            {
+              "word": "La",
+              "start": 25.58,
+              "end": 25.8
+            },
+            {
+              "word": "tarjeta",
+              "start": 25.8,
+              "end": 26.28
+            },
+            {
+              "word": "mediana",
+              "start": 26.28,
+              "end": 26.6
+            },
+            {
+              "word": "suena",
+              "start": 26.6,
+              "end": 27.12
+            },
+            {
+              "word": "equilibrada",
+              "start": 27.12,
+              "end": 27.74
+            }
+          ]
+        },
+        {
+          "start": 27.74,
+          "end": 31.76,
+          "text": "y el bloque grande genera una onda grave y profunda.",
+          "words": [
+            {
+              "word": "y",
+              "start": 27.74,
+              "end": 28.54
+            },
+            {
+              "word": "el",
+              "start": 28.54,
+              "end": 28.7
+            },
+            {
+              "word": "bloque",
+              "start": 28.7,
+              "end": 28.96
+            },
+            {
+              "word": "grande",
+              "start": 28.96,
+              "end": 29.4
+            },
+            {
+              "word": "genera",
+              "start": 29.4,
+              "end": 30.04
+            },
+            {
+              "word": "una",
+              "start": 30.04,
+              "end": 30.28
+            },
+            {
+              "word": "onda",
+              "start": 30.28,
+              "end": 30.58
+            },
+            {
+              "word": "grave",
+              "start": 30.58,
+              "end": 30.98
+            },
+            {
+              "word": "y",
+              "start": 30.98,
+              "end": 31.26
+            },
+            {
+              "word": "profunda.",
+              "start": 31.26,
+              "end": 31.76
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "El",
+          "start": 0.0,
+          "end": 0.4
+        },
+        {
+          "word": "tamaño",
+          "start": 0.4,
+          "end": 0.9
+        },
+        {
+          "word": "del",
+          "start": 0.9,
+          "end": 1.1
+        },
+        {
+          "word": "objeto",
+          "start": 1.1,
+          "end": 1.46
+        },
+        {
+          "word": "define",
+          "start": 1.46,
+          "end": 2.08
+        },
+        {
+          "word": "su",
+          "start": 2.08,
+          "end": 2.42
+        },
+        {
+          "word": "tono",
+          "start": 2.42,
+          "end": 2.74
+        },
+        {
+          "word": "acústico.",
+          "start": 2.74,
+          "end": 3.28
+        },
+        {
+          "word": "Esta",
+          "start": 3.7,
+          "end": 4.2
+        },
+        {
+          "word": "habilidad",
+          "start": 4.2,
+          "end": 4.68
+        },
+        {
+          "word": "es",
+          "start": 4.68,
+          "end": 5.0
+        },
+        {
+          "word": "ideal",
+          "start": 5.0,
+          "end": 5.46
+        },
+        {
+          "word": "para",
+          "start": 5.46,
+          "end": 5.76
+        },
+        {
+          "word": "que",
+          "start": 5.76,
+          "end": 5.94
+        },
+        {
+          "word": "cada",
+          "start": 5.94,
+          "end": 6.3
+        },
+        {
+          "word": "movimiento",
+          "start": 6.3,
+          "end": 6.7
+        },
+        {
+          "word": "suene",
+          "start": 6.7,
+          "end": 7.28
+        },
+        {
+          "word": "creíble",
+          "start": 7.28,
+          "end": 7.86
+        },
+        {
+          "word": "sin",
+          "start": 7.86,
+          "end": 8.1
+        },
+        {
+          "word": "buscar",
+          "start": 8.1,
+          "end": 8.48
+        },
+        {
+          "word": "efectos",
+          "start": 8.48,
+          "end": 9.06
+        },
+        {
+          "word": "sueltos",
+          "start": 9.06,
+          "end": 9.46
+        },
+        {
+          "word": "asiegas.",
+          "start": 9.46,
+          "end": 9.92
+        },
+        {
+          "word": "En",
+          "start": 10.72,
+          "end": 10.92
+        },
+        {
+          "word": "el",
+          "start": 10.92,
+          "end": 11.06
+        },
+        {
+          "word": "mundo",
+          "start": 11.06,
+          "end": 11.24
+        },
+        {
+          "word": "físico,",
+          "start": 11.24,
+          "end": 11.8
+        },
+        {
+          "word": "un",
+          "start": 12.12,
+          "end": 12.24
+        },
+        {
+          "word": "botón",
+          "start": 12.24,
+          "end": 12.56
+        },
+        {
+          "word": "diminuto",
+          "start": 12.56,
+          "end": 13.14
+        },
+        {
+          "word": "vibra",
+          "start": 13.14,
+          "end": 13.6
+        },
+        {
+          "word": "agudo",
+          "start": 13.6,
+          "end": 13.96
+        },
+        {
+          "word": "y",
+          "start": 13.96,
+          "end": 14.6
+        },
+        {
+          "word": "un",
+          "start": 14.6,
+          "end": 14.74
+        },
+        {
+          "word": "pan",
+          "start": 14.74,
+          "end": 14.92
+        },
+        {
+          "word": "el",
+          "start": 14.92,
+          "end": 15.12
+        },
+        {
+          "word": "pesado",
+          "start": 15.12,
+          "end": 15.6
+        },
+        {
+          "word": "retumba",
+          "start": 15.6,
+          "end": 16.2
+        },
+        {
+          "word": "grave.",
+          "start": 16.2,
+          "end": 16.64
+        },
+        {
+          "word": "Mirar",
+          "start": 17.32,
+          "end": 17.7
+        },
+        {
+          "word": "las",
+          "start": 17.7,
+          "end": 17.88
+        },
+        {
+          "word": "tres",
+          "start": 17.88,
+          "end": 18.14
+        },
+        {
+          "word": "piezas",
+          "start": 18.14,
+          "end": 18.56
+        },
+        {
+          "word": "cayendo",
+          "start": 18.56,
+          "end": 19.04
+        },
+        {
+          "word": "en",
+          "start": 19.04,
+          "end": 19.24
+        },
+        {
+          "word": "vivo",
+          "start": 19.24,
+          "end": 19.5
+        },
+        {
+          "word": "sobre",
+          "start": 19.5,
+          "end": 19.8
+        },
+        {
+          "word": "el",
+          "start": 19.8,
+          "end": 19.98
+        },
+        {
+          "word": "escenario.",
+          "start": 19.98,
+          "end": 20.36
+        },
+        {
+          "word": "A",
+          "start": 21.12,
+          "end": 21.32
+        },
+        {
+          "word": "la",
+          "start": 21.32,
+          "end": 21.42
+        },
+        {
+          "word": "terrizar,",
+          "start": 21.42,
+          "end": 21.96
+        },
+        {
+          "word": "la",
+          "start": 22.32,
+          "end": 22.38
+        },
+        {
+          "word": "cápsula",
+          "start": 22.38,
+          "end": 22.78
+        },
+        {
+          "word": "pequeña",
+          "start": 22.78,
+          "end": 23.28
+        },
+        {
+          "word": "dispara",
+          "start": 23.28,
+          "end": 23.9
+        },
+        {
+          "word": "una",
+          "start": 23.9,
+          "end": 24.14
+        },
+        {
+          "word": "onda",
+          "start": 24.14,
+          "end": 24.42
+        },
+        {
+          "word": "aguda.",
+          "start": 24.42,
+          "end": 24.88
+        },
+        {
+          "word": "La",
+          "start": 25.58,
+          "end": 25.8
+        },
+        {
+          "word": "tarjeta",
+          "start": 25.8,
+          "end": 26.28
+        },
+        {
+          "word": "mediana",
+          "start": 26.28,
+          "end": 26.6
+        },
+        {
+          "word": "suena",
+          "start": 26.6,
+          "end": 27.12
+        },
+        {
+          "word": "equilibrada",
+          "start": 27.12,
+          "end": 27.74
+        },
+        {
+          "word": "y",
+          "start": 27.74,
+          "end": 28.54
+        },
+        {
+          "word": "el",
+          "start": 28.54,
+          "end": 28.7
+        },
+        {
+          "word": "bloque",
+          "start": 28.7,
+          "end": 28.96
+        },
+        {
+          "word": "grande",
+          "start": 28.96,
+          "end": 29.4
+        },
+        {
+          "word": "genera",
+          "start": 29.4,
+          "end": 30.04
+        },
+        {
+          "word": "una",
+          "start": 30.04,
+          "end": 30.28
+        },
+        {
+          "word": "onda",
+          "start": 30.28,
+          "end": 30.58
+        },
+        {
+          "word": "grave",
+          "start": 30.58,
+          "end": 30.98
+        },
+        {
+          "word": "y",
+          "start": 30.98,
+          "end": 31.26
+        },
+        {
+          "word": "profunda.",
+          "start": 31.26,
+          "end": 31.76
+        }
+      ]
+    },
+    {
+      "id": "scene_02_stereo_pan",
+      "startSec": 32.76,
+      "sceneDurationSec": 26.21,
+      "audioDurationSec": 25.76,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 6.86,
+          "text": "Posición horizontal, convertida en paneo o estéreo, pero el tamaño es solo la mitad de la física acústica.",
+          "words": [
+            {
+              "word": "Posición",
+              "start": 0.0,
+              "end": 0.74
+            },
+            {
+              "word": "horizontal,",
+              "start": 0.74,
+              "end": 1.36
+            },
+            {
+              "word": "convertida",
+              "start": 1.8,
+              "end": 2.44
+            },
+            {
+              "word": "en",
+              "start": 2.44,
+              "end": 2.6
+            },
+            {
+              "word": "paneo",
+              "start": 2.6,
+              "end": 3.08
+            },
+            {
+              "word": "o",
+              "start": 3.08,
+              "end": 3.16
+            },
+            {
+              "word": "estéreo,",
+              "start": 3.16,
+              "end": 3.66
+            },
+            {
+              "word": "pero",
+              "start": 3.9,
+              "end": 4.28
+            },
+            {
+              "word": "el",
+              "start": 4.28,
+              "end": 4.4
+            },
+            {
+              "word": "tamaño",
+              "start": 4.4,
+              "end": 4.72
+            },
+            {
+              "word": "es",
+              "start": 4.72,
+              "end": 4.86
+            },
+            {
+              "word": "solo",
+              "start": 4.86,
+              "end": 5.08
+            },
+            {
+              "word": "la",
+              "start": 5.08,
+              "end": 5.28
+            },
+            {
+              "word": "mitad",
+              "start": 5.28,
+              "end": 5.6
+            },
+            {
+              "word": "de",
+              "start": 5.6,
+              "end": 5.82
+            },
+            {
+              "word": "la",
+              "start": 5.82,
+              "end": 5.94
+            },
+            {
+              "word": "física",
+              "start": 5.94,
+              "end": 6.2
+            },
+            {
+              "word": "acústica.",
+              "start": 6.2,
+              "end": 6.86
+            }
+          ]
+        },
+        {
+          "start": 7.3,
+          "end": 11.62,
+          "text": "También leemos la coordenada horizontal de cada elemento en cada cuadro.",
+          "words": [
+            {
+              "word": "También",
+              "start": 7.3,
+              "end": 7.7
+            },
+            {
+              "word": "leemos",
+              "start": 7.7,
+              "end": 8.26
+            },
+            {
+              "word": "la",
+              "start": 8.26,
+              "end": 8.46
+            },
+            {
+              "word": "coordenada",
+              "start": 8.46,
+              "end": 9.08
+            },
+            {
+              "word": "horizontal",
+              "start": 9.08,
+              "end": 9.56
+            },
+            {
+              "word": "de",
+              "start": 9.56,
+              "end": 9.84
+            },
+            {
+              "word": "cada",
+              "start": 9.84,
+              "end": 10.18
+            },
+            {
+              "word": "elemento",
+              "start": 10.18,
+              "end": 10.5
+            },
+            {
+              "word": "en",
+              "start": 10.5,
+              "end": 10.86
+            },
+            {
+              "word": "cada",
+              "start": 10.86,
+              "end": 11.2
+            },
+            {
+              "word": "cuadro.",
+              "start": 11.2,
+              "end": 11.62
+            }
+          ]
+        },
+        {
+          "start": 12.02,
+          "end": 16.96,
+          "text": "Observa cómo este discoluminoso viaja desde el borde izquierdo, hasta el derecho.",
+          "words": [
+            {
+              "word": "Observa",
+              "start": 12.02,
+              "end": 12.52
+            },
+            {
+              "word": "cómo",
+              "start": 12.52,
+              "end": 12.82
+            },
+            {
+              "word": "este",
+              "start": 12.82,
+              "end": 13.14
+            },
+            {
+              "word": "discoluminoso",
+              "start": 13.14,
+              "end": 14.02
+            },
+            {
+              "word": "viaja",
+              "start": 14.02,
+              "end": 14.56
+            },
+            {
+              "word": "desde",
+              "start": 14.56,
+              "end": 14.8
+            },
+            {
+              "word": "el",
+              "start": 14.8,
+              "end": 15.02
+            },
+            {
+              "word": "borde",
+              "start": 15.02,
+              "end": 15.26
+            },
+            {
+              "word": "izquierdo,",
+              "start": 15.26,
+              "end": 15.8
+            },
+            {
+              "word": "hasta",
+              "start": 16.22,
+              "end": 16.52
+            },
+            {
+              "word": "el",
+              "start": 16.52,
+              "end": 16.64
+            },
+            {
+              "word": "derecho.",
+              "start": 16.64,
+              "end": 16.96
+            }
+          ]
+        },
+        {
+          "start": 17.5,
+          "end": 25.36,
+          "text": "Mientras cruza la pantalla, los medidores estéreo de izquierda y derecha siguen su recorrido al instante para ubicar la acción en el oído.",
+          "words": [
+            {
+              "word": "Mientras",
+              "start": 17.5,
+              "end": 17.84
+            },
+            {
+              "word": "cruza",
+              "start": 17.84,
+              "end": 18.32
+            },
+            {
+              "word": "la",
+              "start": 18.32,
+              "end": 18.44
+            },
+            {
+              "word": "pantalla,",
+              "start": 18.44,
+              "end": 18.8
+            },
+            {
+              "word": "los",
+              "start": 19.2,
+              "end": 19.28
+            },
+            {
+              "word": "medidores",
+              "start": 19.28,
+              "end": 19.72
+            },
+            {
+              "word": "estéreo",
+              "start": 19.72,
+              "end": 20.28
+            },
+            {
+              "word": "de",
+              "start": 20.28,
+              "end": 20.4
+            },
+            {
+              "word": "izquierda",
+              "start": 20.4,
+              "end": 20.94
+            },
+            {
+              "word": "y",
+              "start": 20.94,
+              "end": 21.06
+            },
+            {
+              "word": "derecha",
+              "start": 21.06,
+              "end": 21.44
+            },
+            {
+              "word": "siguen",
+              "start": 21.44,
+              "end": 21.92
+            },
+            {
+              "word": "su",
+              "start": 21.92,
+              "end": 22.12
+            },
+            {
+              "word": "recorrido",
+              "start": 22.12,
+              "end": 22.64
+            },
+            {
+              "word": "al",
+              "start": 22.64,
+              "end": 22.8
+            },
+            {
+              "word": "instante",
+              "start": 22.8,
+              "end": 23.4
+            },
+            {
+              "word": "para",
+              "start": 23.4,
+              "end": 23.66
+            },
+            {
+              "word": "ubicar",
+              "start": 23.66,
+              "end": 24.12
+            },
+            {
+              "word": "la",
+              "start": 24.12,
+              "end": 24.38
+            },
+            {
+              "word": "acción",
+              "start": 24.38,
+              "end": 24.72
+            },
+            {
+              "word": "en",
+              "start": 24.72,
+              "end": 24.92
+            },
+            {
+              "word": "el",
+              "start": 24.92,
+              "end": 25.02
+            },
+            {
+              "word": "oído.",
+              "start": 25.02,
+              "end": 25.36
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Posición",
+          "start": 0.0,
+          "end": 0.74
+        },
+        {
+          "word": "horizontal,",
+          "start": 0.74,
+          "end": 1.36
+        },
+        {
+          "word": "convertida",
+          "start": 1.8,
+          "end": 2.44
+        },
+        {
+          "word": "en",
+          "start": 2.44,
+          "end": 2.6
+        },
+        {
+          "word": "paneo",
+          "start": 2.6,
+          "end": 3.08
+        },
+        {
+          "word": "o",
+          "start": 3.08,
+          "end": 3.16
+        },
+        {
+          "word": "estéreo,",
+          "start": 3.16,
+          "end": 3.66
+        },
+        {
+          "word": "pero",
+          "start": 3.9,
+          "end": 4.28
+        },
+        {
+          "word": "el",
+          "start": 4.28,
+          "end": 4.4
+        },
+        {
+          "word": "tamaño",
+          "start": 4.4,
+          "end": 4.72
+        },
+        {
+          "word": "es",
+          "start": 4.72,
+          "end": 4.86
+        },
+        {
+          "word": "solo",
+          "start": 4.86,
+          "end": 5.08
+        },
+        {
+          "word": "la",
+          "start": 5.08,
+          "end": 5.28
+        },
+        {
+          "word": "mitad",
+          "start": 5.28,
+          "end": 5.6
+        },
+        {
+          "word": "de",
+          "start": 5.6,
+          "end": 5.82
+        },
+        {
+          "word": "la",
+          "start": 5.82,
+          "end": 5.94
+        },
+        {
+          "word": "física",
+          "start": 5.94,
+          "end": 6.2
+        },
+        {
+          "word": "acústica.",
+          "start": 6.2,
+          "end": 6.86
+        },
+        {
+          "word": "También",
+          "start": 7.3,
+          "end": 7.7
+        },
+        {
+          "word": "leemos",
+          "start": 7.7,
+          "end": 8.26
+        },
+        {
+          "word": "la",
+          "start": 8.26,
+          "end": 8.46
+        },
+        {
+          "word": "coordenada",
+          "start": 8.46,
+          "end": 9.08
+        },
+        {
+          "word": "horizontal",
+          "start": 9.08,
+          "end": 9.56
+        },
+        {
+          "word": "de",
+          "start": 9.56,
+          "end": 9.84
+        },
+        {
+          "word": "cada",
+          "start": 9.84,
+          "end": 10.18
+        },
+        {
+          "word": "elemento",
+          "start": 10.18,
+          "end": 10.5
+        },
+        {
+          "word": "en",
+          "start": 10.5,
+          "end": 10.86
+        },
+        {
+          "word": "cada",
+          "start": 10.86,
+          "end": 11.2
+        },
+        {
+          "word": "cuadro.",
+          "start": 11.2,
+          "end": 11.62
+        },
+        {
+          "word": "Observa",
+          "start": 12.02,
+          "end": 12.52
+        },
+        {
+          "word": "cómo",
+          "start": 12.52,
+          "end": 12.82
+        },
+        {
+          "word": "este",
+          "start": 12.82,
+          "end": 13.14
+        },
+        {
+          "word": "discoluminoso",
+          "start": 13.14,
+          "end": 14.02
+        },
+        {
+          "word": "viaja",
+          "start": 14.02,
+          "end": 14.56
+        },
+        {
+          "word": "desde",
+          "start": 14.56,
+          "end": 14.8
+        },
+        {
+          "word": "el",
+          "start": 14.8,
+          "end": 15.02
+        },
+        {
+          "word": "borde",
+          "start": 15.02,
+          "end": 15.26
+        },
+        {
+          "word": "izquierdo,",
+          "start": 15.26,
+          "end": 15.8
+        },
+        {
+          "word": "hasta",
+          "start": 16.22,
+          "end": 16.52
+        },
+        {
+          "word": "el",
+          "start": 16.52,
+          "end": 16.64
+        },
+        {
+          "word": "derecho.",
+          "start": 16.64,
+          "end": 16.96
+        },
+        {
+          "word": "Mientras",
+          "start": 17.5,
+          "end": 17.84
+        },
+        {
+          "word": "cruza",
+          "start": 17.84,
+          "end": 18.32
+        },
+        {
+          "word": "la",
+          "start": 18.32,
+          "end": 18.44
+        },
+        {
+          "word": "pantalla,",
+          "start": 18.44,
+          "end": 18.8
+        },
+        {
+          "word": "los",
+          "start": 19.2,
+          "end": 19.28
+        },
+        {
+          "word": "medidores",
+          "start": 19.28,
+          "end": 19.72
+        },
+        {
+          "word": "estéreo",
+          "start": 19.72,
+          "end": 20.28
+        },
+        {
+          "word": "de",
+          "start": 20.28,
+          "end": 20.4
+        },
+        {
+          "word": "izquierda",
+          "start": 20.4,
+          "end": 20.94
+        },
+        {
+          "word": "y",
+          "start": 20.94,
+          "end": 21.06
+        },
+        {
+          "word": "derecha",
+          "start": 21.06,
+          "end": 21.44
+        },
+        {
+          "word": "siguen",
+          "start": 21.44,
+          "end": 21.92
+        },
+        {
+          "word": "su",
+          "start": 21.92,
+          "end": 22.12
+        },
+        {
+          "word": "recorrido",
+          "start": 22.12,
+          "end": 22.64
+        },
+        {
+          "word": "al",
+          "start": 22.64,
+          "end": 22.8
+        },
+        {
+          "word": "instante",
+          "start": 22.8,
+          "end": 23.4
+        },
+        {
+          "word": "para",
+          "start": 23.4,
+          "end": 23.66
+        },
+        {
+          "word": "ubicar",
+          "start": 23.66,
+          "end": 24.12
+        },
+        {
+          "word": "la",
+          "start": 24.12,
+          "end": 24.38
+        },
+        {
+          "word": "acción",
+          "start": 24.38,
+          "end": 24.72
+        },
+        {
+          "word": "en",
+          "start": 24.72,
+          "end": 24.92
+        },
+        {
+          "word": "el",
+          "start": 24.92,
+          "end": 25.02
+        },
+        {
+          "word": "oído.",
+          "start": 25.02,
+          "end": 25.36
+        }
+      ]
+    },
+    {
+      "id": "scene_03_sound_family",
+      "startSec": 58.97,
+      "sceneDurationSec": 27.89,
+      "audioDurationSec": 27.44,
+      "phrases": [
+        {
+          "start": 0.11,
+          "end": 3.21,
+          "text": "Una familia coherente de seis sonidos de interfaz.",
+          "words": [
+            {
+              "word": "Una",
+              "start": 0.11,
+              "end": 0.51
+            },
+            {
+              "word": "familia",
+              "start": 0.51,
+              "end": 0.97
+            },
+            {
+              "word": "coherente",
+              "start": 0.97,
+              "end": 1.57
+            },
+            {
+              "word": "de",
+              "start": 1.57,
+              "end": 1.77
+            },
+            {
+              "word": "seis",
+              "start": 1.77,
+              "end": 2.13
+            },
+            {
+              "word": "sonidos",
+              "start": 2.13,
+              "end": 2.53
+            },
+            {
+              "word": "de",
+              "start": 2.53,
+              "end": 2.75
+            },
+            {
+              "word": "interfaz.",
+              "start": 2.75,
+              "end": 3.21
+            }
+          ]
+        },
+        {
+          "start": 3.73,
+          "end": 8.11,
+          "text": "Cuando un producto necesita sonidos de botones, alertas y cierres,",
+          "words": [
+            {
+              "word": "Cuando",
+              "start": 3.73,
+              "end": 4.03
+            },
+            {
+              "word": "un",
+              "start": 4.03,
+              "end": 4.19
+            },
+            {
+              "word": "producto",
+              "start": 4.19,
+              "end": 4.49
+            },
+            {
+              "word": "necesita",
+              "start": 4.49,
+              "end": 4.99
+            },
+            {
+              "word": "sonidos",
+              "start": 4.99,
+              "end": 5.57
+            },
+            {
+              "word": "de",
+              "start": 5.57,
+              "end": 5.75
+            },
+            {
+              "word": "botones,",
+              "start": 5.75,
+              "end": 6.33
+            },
+            {
+              "word": "alertas",
+              "start": 6.75,
+              "end": 7.29
+            },
+            {
+              "word": "y",
+              "start": 7.29,
+              "end": 7.61
+            },
+            {
+              "word": "cierres,",
+              "start": 7.61,
+              "end": 8.11
+            }
+          ]
+        },
+        {
+          "start": 8.49,
+          "end": 11.17,
+          "text": "mezclar archivos distintos rompe la identidad.",
+          "words": [
+            {
+              "word": "mezclar",
+              "start": 8.49,
+              "end": 8.79
+            },
+            {
+              "word": "archivos",
+              "start": 8.79,
+              "end": 9.19
+            },
+            {
+              "word": "distintos",
+              "start": 9.19,
+              "end": 9.59
+            },
+            {
+              "word": "rompe",
+              "start": 9.59,
+              "end": 10.45
+            },
+            {
+              "word": "la",
+              "start": 10.45,
+              "end": 10.59
+            },
+            {
+              "word": "identidad.",
+              "start": 10.59,
+              "end": 11.17
+            }
+          ]
+        },
+        {
+          "start": 11.61,
+          "end": 17.27,
+          "text": "Por eso la hoja de familia genera seis roles completos compartiendo el mismo timbre base.",
+          "words": [
+            {
+              "word": "Por",
+              "start": 11.61,
+              "end": 11.89
+            },
+            {
+              "word": "eso",
+              "start": 11.89,
+              "end": 12.15
+            },
+            {
+              "word": "la",
+              "start": 12.15,
+              "end": 12.49
+            },
+            {
+              "word": "hoja",
+              "start": 12.49,
+              "end": 12.73
+            },
+            {
+              "word": "de",
+              "start": 12.73,
+              "end": 12.85
+            },
+            {
+              "word": "familia",
+              "start": 12.85,
+              "end": 13.15
+            },
+            {
+              "word": "genera",
+              "start": 13.15,
+              "end": 13.75
+            },
+            {
+              "word": "seis",
+              "start": 13.75,
+              "end": 14.11
+            },
+            {
+              "word": "roles",
+              "start": 14.11,
+              "end": 14.45
+            },
+            {
+              "word": "completos",
+              "start": 14.45,
+              "end": 15.23
+            },
+            {
+              "word": "compartiendo",
+              "start": 15.23,
+              "end": 15.91
+            },
+            {
+              "word": "el",
+              "start": 15.91,
+              "end": 16.13
+            },
+            {
+              "word": "mismo",
+              "start": 16.13,
+              "end": 16.55
+            },
+            {
+              "word": "timbre",
+              "start": 16.55,
+              "end": 16.97
+            },
+            {
+              "word": "base.",
+              "start": 16.97,
+              "end": 17.27
+            }
+          ]
+        },
+        {
+          "start": 17.87,
+          "end": 23.47,
+          "text": "Mirá como el disparador recorre toque, interruptor, apertura y éxito en vivo,",
+          "words": [
+            {
+              "word": "Mirá",
+              "start": 17.87,
+              "end": 18.21
+            },
+            {
+              "word": "como",
+              "start": 18.21,
+              "end": 18.47
+            },
+            {
+              "word": "el",
+              "start": 18.47,
+              "end": 18.63
+            },
+            {
+              "word": "disparador",
+              "start": 18.63,
+              "end": 19.15
+            },
+            {
+              "word": "recorre",
+              "start": 19.15,
+              "end": 19.69
+            },
+            {
+              "word": "toque,",
+              "start": 19.69,
+              "end": 20.19
+            },
+            {
+              "word": "interruptor,",
+              "start": 20.51,
+              "end": 21.21
+            },
+            {
+              "word": "apertura",
+              "start": 21.53,
+              "end": 22.07
+            },
+            {
+              "word": "y",
+              "start": 22.07,
+              "end": 22.41
+            },
+            {
+              "word": "éxito",
+              "start": 22.41,
+              "end": 22.91
+            },
+            {
+              "word": "en",
+              "start": 22.91,
+              "end": 23.13
+            },
+            {
+              "word": "vivo,",
+              "start": 23.13,
+              "end": 23.47
+            }
+          ]
+        },
+        {
+          "start": 23.91,
+          "end": 27.09,
+          "text": "dibujando cada envolvente acústica con volumen parejo.",
+          "words": [
+            {
+              "word": "dibujando",
+              "start": 23.91,
+              "end": 24.39
+            },
+            {
+              "word": "cada",
+              "start": 24.39,
+              "end": 24.79
+            },
+            {
+              "word": "envolvente",
+              "start": 24.79,
+              "end": 25.35
+            },
+            {
+              "word": "acústica",
+              "start": 25.35,
+              "end": 25.95
+            },
+            {
+              "word": "con",
+              "start": 25.95,
+              "end": 26.23
+            },
+            {
+              "word": "volumen",
+              "start": 26.23,
+              "end": 26.61
+            },
+            {
+              "word": "parejo.",
+              "start": 26.61,
+              "end": 27.09
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Una",
+          "start": 0.11,
+          "end": 0.51
+        },
+        {
+          "word": "familia",
+          "start": 0.51,
+          "end": 0.97
+        },
+        {
+          "word": "coherente",
+          "start": 0.97,
+          "end": 1.57
+        },
+        {
+          "word": "de",
+          "start": 1.57,
+          "end": 1.77
+        },
+        {
+          "word": "seis",
+          "start": 1.77,
+          "end": 2.13
+        },
+        {
+          "word": "sonidos",
+          "start": 2.13,
+          "end": 2.53
+        },
+        {
+          "word": "de",
+          "start": 2.53,
+          "end": 2.75
+        },
+        {
+          "word": "interfaz.",
+          "start": 2.75,
+          "end": 3.21
+        },
+        {
+          "word": "Cuando",
+          "start": 3.73,
+          "end": 4.03
+        },
+        {
+          "word": "un",
+          "start": 4.03,
+          "end": 4.19
+        },
+        {
+          "word": "producto",
+          "start": 4.19,
+          "end": 4.49
+        },
+        {
+          "word": "necesita",
+          "start": 4.49,
+          "end": 4.99
+        },
+        {
+          "word": "sonidos",
+          "start": 4.99,
+          "end": 5.57
+        },
+        {
+          "word": "de",
+          "start": 5.57,
+          "end": 5.75
+        },
+        {
+          "word": "botones,",
+          "start": 5.75,
+          "end": 6.33
+        },
+        {
+          "word": "alertas",
+          "start": 6.75,
+          "end": 7.29
+        },
+        {
+          "word": "y",
+          "start": 7.29,
+          "end": 7.61
+        },
+        {
+          "word": "cierres,",
+          "start": 7.61,
+          "end": 8.11
+        },
+        {
+          "word": "mezclar",
+          "start": 8.49,
+          "end": 8.79
+        },
+        {
+          "word": "archivos",
+          "start": 8.79,
+          "end": 9.19
+        },
+        {
+          "word": "distintos",
+          "start": 9.19,
+          "end": 9.59
+        },
+        {
+          "word": "rompe",
+          "start": 9.59,
+          "end": 10.45
+        },
+        {
+          "word": "la",
+          "start": 10.45,
+          "end": 10.59
+        },
+        {
+          "word": "identidad.",
+          "start": 10.59,
+          "end": 11.17
+        },
+        {
+          "word": "Por",
+          "start": 11.61,
+          "end": 11.89
+        },
+        {
+          "word": "eso",
+          "start": 11.89,
+          "end": 12.15
+        },
+        {
+          "word": "la",
+          "start": 12.15,
+          "end": 12.49
+        },
+        {
+          "word": "hoja",
+          "start": 12.49,
+          "end": 12.73
+        },
+        {
+          "word": "de",
+          "start": 12.73,
+          "end": 12.85
+        },
+        {
+          "word": "familia",
+          "start": 12.85,
+          "end": 13.15
+        },
+        {
+          "word": "genera",
+          "start": 13.15,
+          "end": 13.75
+        },
+        {
+          "word": "seis",
+          "start": 13.75,
+          "end": 14.11
+        },
+        {
+          "word": "roles",
+          "start": 14.11,
+          "end": 14.45
+        },
+        {
+          "word": "completos",
+          "start": 14.45,
+          "end": 15.23
+        },
+        {
+          "word": "compartiendo",
+          "start": 15.23,
+          "end": 15.91
+        },
+        {
+          "word": "el",
+          "start": 15.91,
+          "end": 16.13
+        },
+        {
+          "word": "mismo",
+          "start": 16.13,
+          "end": 16.55
+        },
+        {
+          "word": "timbre",
+          "start": 16.55,
+          "end": 16.97
+        },
+        {
+          "word": "base.",
+          "start": 16.97,
+          "end": 17.27
+        },
+        {
+          "word": "Mirá",
+          "start": 17.87,
+          "end": 18.21
+        },
+        {
+          "word": "como",
+          "start": 18.21,
+          "end": 18.47
+        },
+        {
+          "word": "el",
+          "start": 18.47,
+          "end": 18.63
+        },
+        {
+          "word": "disparador",
+          "start": 18.63,
+          "end": 19.15
+        },
+        {
+          "word": "recorre",
+          "start": 19.15,
+          "end": 19.69
+        },
+        {
+          "word": "toque,",
+          "start": 19.69,
+          "end": 20.19
+        },
+        {
+          "word": "interruptor,",
+          "start": 20.51,
+          "end": 21.21
+        },
+        {
+          "word": "apertura",
+          "start": 21.53,
+          "end": 22.07
+        },
+        {
+          "word": "y",
+          "start": 22.07,
+          "end": 22.41
+        },
+        {
+          "word": "éxito",
+          "start": 22.41,
+          "end": 22.91
+        },
+        {
+          "word": "en",
+          "start": 22.91,
+          "end": 23.13
+        },
+        {
+          "word": "vivo,",
+          "start": 23.13,
+          "end": 23.47
+        },
+        {
+          "word": "dibujando",
+          "start": 23.91,
+          "end": 24.39
+        },
+        {
+          "word": "cada",
+          "start": 24.39,
+          "end": 24.79
+        },
+        {
+          "word": "envolvente",
+          "start": 24.79,
+          "end": 25.35
+        },
+        {
+          "word": "acústica",
+          "start": 25.35,
+          "end": 25.95
+        },
+        {
+          "word": "con",
+          "start": 25.95,
+          "end": 26.23
+        },
+        {
+          "word": "volumen",
+          "start": 26.23,
+          "end": 26.61
+        },
+        {
+          "word": "parejo.",
+          "start": 26.61,
+          "end": 27.09
+        }
+      ]
+    }
+  ]
+}

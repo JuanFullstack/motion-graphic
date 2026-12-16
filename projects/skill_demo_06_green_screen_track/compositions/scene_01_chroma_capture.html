@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070b14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(34,197,94,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px; z-index:20;
+    }
+    #root #s1-stage { position:absolute; inset:80px 44px 74px 44px; display:flex; align-items:center; justify-content:center; perspective:1100px; }
+    #root #s1-device {
+      width:520px; height:320px; border-radius:30px; background:#1e293b; border:8px solid #475569;
+      padding:18px; position:relative; box-shadow:0 36px 80px rgba(0,0,0,0.7);
+      transform-style:preserve-3d;
+    }
+    #root #s1-green {
+      width:100%; height:100%; border-radius:18px; background:#00ff00;
+      display:flex; align-items:center; justify-content:center; position:relative;
+    }
+    #root .s1-chroma-lbl {
+      font-family:"Space Mono",monospace; font-size:24px; font-weight:700; color:#052e16;
+      background:rgba(255,255,255,0.78); padding:8px 18px; border-radius:10px;
+    }
+    #root .s1-corner {
+      position:absolute; width:34px; height:34px; border:4px solid #facc15;
+      border-radius:6px; box-shadow:0 0 18px rgba(250,204,21,0.8); pointer-events:none;
+    }
+    #root #s1-c0 { top:-14px; left:-14px; }
+    #root #s1-c1 { top:-14px; right:-14px; }
+    #root #s1-c2 { bottom:-14px; right:-14px; }
+    #root #s1-c3 { bottom:-14px; left:-14px; }
+    #root .s1-bot {
+      position:absolute; bottom:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(250,204,21,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px; color:#fde047;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_01_chroma_capture" data-width="1280" data-height="720" data-duration="27.76">
+    <div class="s1-top">
+      <span style="color:#4ade80;font-weight:700;">06 · GREEN-SCREEN-UI-TRACK · screen_track.py</span>
+      <span id="s1-tel" style="color:#38bdf8;">rotY: 0.0° · rotX: 0.0°</span>
+    </div>
+    <div id="s1-stage">
+      <div id="s1-device">
+        <div id="s1-green">
+          <div class="s1-chroma-lbl">#00FF00 CHROMA</div>
+          <div id="s1-c0" class="s1-corner"></div>
+          <div id="s1-c1" class="s1-corner"></div>
+          <div id="s1-c2" class="s1-corner"></div>
+          <div id="s1-c3" class="s1-corner"></div>
+        </div>
+      </div>
+    </div>
+    <div class="s1-bot">
+      <span id="s1-coords">P0:(398,218) · P1:(882,218) · P2:(882,502) · P3:(398,502)</span>
+      <span>LOCK 4 ESQUINAS</span>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 27.76;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tGreen = /* @SYNC: "verde puro" */ 13.23;
+    const tMiras = /* @SYNC: "cuatro miras" */ 18.77;
+    const tCoord = /* @SYNC: "coordenadas exactas" */ 23.85;
+
+    const dev = q("#s1-device");
+    const tel = q("#s1-tel");
+    const coords = q("#s1-coords");
+    const corners = [q("#s1-c0"), q("#s1-c1"), q("#s1-c2"), q("#s1-c3")];
+
+    const drv = { t: 0 };
+    function render(t) {
+      const rx = 14 * Math.sin(t * 0.72);
+      const ry = 22 * Math.cos(t * 0.55);
+      const tx = 44 * Math.sin(t * 0.45);
+      const ty = 18 * Math.cos(t * 0.65);
+      dev.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+      tel.textContent = `rotY: ${ry.toFixed(1)}° · rotX: ${rx.toFixed(1)}°`;
+      const showC = t >= tMiras - 0.5 ? 1 : (t >= tGreen ? 0.4 : 0.2);
+      const sc = t >= tCoord ? 1 + 0.08 * Math.sin(t * 6) : 1;
+      corners.forEach((c) => { c.style.opacity = showC; c.style.transform = `scale(${sc.toFixed(3)})`; });
+      const x0 = Math.round(398 + tx - ry * 2.1), y0 = Math.round(218 + ty - rx * 1.5);
+      const x1 = Math.round(882 + tx + ry * 2.1), y1 = Math.round(218 + ty + rx * 1.5);
+      coords.textContent = `P0:(${x0},${y0}) · P1:(${x1},${y1}) · P2:(${x1},${y1+284}) · P3:(${x0},${y0+284})`;
+    }
+    render(0);
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => render(drv.t) }, 0);
+    window.__timelines["scene_01_chroma_capture"] = tl;
+  </script>
+</template>

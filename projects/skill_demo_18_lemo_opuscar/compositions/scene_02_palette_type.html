@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s2-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(167,139,250,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s2-swatches {
+      position:absolute; top:110px; left:64px; right:64px; height:240px;
+      display:grid; grid-template-columns:repeat(5,1fr); gap:20px;
+    }
+    #root .s2-sw {
+      border-radius:22px; border:3px solid rgba(255,255,255,0.22); padding:20px;
+      display:flex; flex-direction:column; justify-content:flex-end;
+      font-family:"Space Mono",monospace; font-size:20px; font-weight:700;
+    }
+    #root #s2-type-card {
+      position:absolute; top:384px; left:64px; right:64px; bottom:34px; border-radius:24px;
+      background:rgba(15,23,42,0.94); border:2px solid #38bdf8; padding:30px 40px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_02_palette_type" data-width="1280" data-height="720" data-duration="19.65">
+    <div class="s2-top">
+      <span style="color:#c4b5fd;font-weight:700;">TOKENS DE PALETA + JERARQUÍA TIPOGRÁFICA</span>
+      <span id="s2-ct" style="color:#34d399;">contraste: 12.4:1 ✓</span>
+    </div>
+    <div id="s2-swatches">
+      <div id="s2-c0" class="s2-sw">BG</div>
+      <div id="s2-c1" class="s2-sw">SURFACE</div>
+      <div id="s2-c2" class="s2-sw">PRIMARY</div>
+      <div id="s2-c3" class="s2-sw">ACCENT</div>
+      <div id="s2-c4" class="s2-sw">INK</div>
+    </div>
+    <div id="s2-type-card">
+      <div id="s2-head" style="font-family:'Archivo Black',sans-serif;font-size:48px;">Titular Cinematográfico</div>
+      <div style="font-size:22px;color:#cbd5e1;">Contraste automático validado para lectura móvil y escritorio.</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 19.65;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tSw  = /* @SYNC: "cinco muestras" */ 11.84;
+    const tWt  = /* @SYNC: "peso del titular" */ 13.86;
+    const tCon = /* @SYNC: "contraste nítido" */ 16.68;
+
+    const sets = [
+      ["#070a14","#1e293b","#38bdf8","#34d399","#f8fafc"],
+      ["#18181b","#27272a","#f59e0b","#ef4444","#fafafa"],
+      ["#0f172a","#312e81","#818cf8","#ec4899","#f8fafc"]
+    ];
+    const sws = [0,1,2,3,4].map((i) => q(`#s2-c${i}`));
+    const head = q("#s2-head");
+    function setPal(k) {
+      sets[k].forEach((hex, i) => {
+        sws[i].style.background = hex;
+        sws[i].style.color = i === 4 ? "#0f172a" : "#ffffff";
+        sws[i].textContent = hex;
+      });
+      head.style.color = sets[k][2];
+    }
+    setPal(0);
+    tl.call(() => setPal(1), null, tSw);
+    tl.call(() => setPal(2), null, tWt);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_02_palette_type"] = tl;
+  </script>
+</template>

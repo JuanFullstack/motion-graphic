@@ -1,0 +1,135 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #dbeafe;
+    }
+    #gl_stage {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+    }
+    .chapter-tag {
+      position: absolute;
+      top: 32px;
+      left: 56px;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.88);
+      border: 3px solid #111827;
+      border-radius: 12px;
+      padding: 8px 18px;
+      box-shadow: 4px 4px 0 #111827;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_03_sobre_router" data-start="0" data-duration="37.15" data-width="1280" data-height="720">
+    <div id="gl_stage" data-layout-allow-overflow></div>
+    <div class="chapter-tag" id="tag_s3">3 · CAMBIO DE ETIQUETA MAC EN EL ROUTER</div>
+  </div>
+
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="compositions/lib/toon.js"></script>
+  <script src="compositions/lib/character.js"></script>
+  <script src="compositions/lib/props.js"></script>
+  <script src="compositions/lib/camera_path.js"></script>
+  <script src="compositions/lib/diorama_world.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const root = document.querySelector('[data-composition-id="scene_03_sobre_router"]');
+      if (!root || !window.THREE) return;
+      const DUR = 37.15;
+      const C = window.CharLib;
+      const Cam = window.CamLib;
+      const DW = window.DioramaWorld;
+
+      const stage = root.querySelector("#gl_stage");
+      let ctx3d = null;
+      let W = null;
+
+      Cam.setupSceneRenderer(stage, (obj) => {
+        ctx3d = obj;
+        W = DW.buildWorld(obj.scene);
+        W.facade.visible = false;
+        W.envelope.visible = true;
+      });
+
+      const camKeys = [
+        { t: 0.0, pos: [-0.2, 2.0, 5.4], look: [-0.1, 1.45, 0.8] },
+        { t: 15.0, pos: [1.0, 2.0, 5.2], look: [1.0, 1.45, 0.8] },
+        { t: 21.0, pos: [2.3, 1.95, 4.3], look: [2.3, 1.45, 0.9] },
+        { t: 36.5, pos: [2.3, 2.1, 4.8], look: [2.3, 1.55, 0.8] }
+      ];
+
+      function renderAt(t) {
+        if (!ctx3d || !W) return;
+        Cam.evalCamera(ctx3d.camera, camKeys, t);
+        DW.applyIdleLife(W.bit, t, 0.4);
+        DW.applyIdleLife(W.byte, t, 1.5);
+        C.setExpression(W.bit, "happy");
+
+        // Aparece sobre grande frente a Bit (3.8s -> 12s), luego viaja al Router (12s -> 19.3s)
+        const env = W.envelope;
+        const macPlate = env.userData.macPlate;
+        const appear = Cam.smoothstep(3.5, 4.4, t);
+        env.scale.setScalar(0.01 + appear * 1.15);
+
+        const travel = Cam.smoothstep(12.0, 19.2, t);
+        const envX = Cam.lerp(-0.15, 2.35, travel);
+        const envY = 1.48 + Math.sin(travel * Math.PI) * 0.45 + Math.sin(t * 2.2) * 0.03;
+        env.position.set(envX, envY, 0.95);
+        env.rotation.y = Math.sin(t * 1.4) * 0.08;
+
+        // 23.8s -> 32.6s: Despega etiqueta MAC vieja y pega etiqueta MAC nueva (R1:22 -> BB:BB)
+        if (t < 27.6) {
+          env.userData.setMacLabel("MAC: AA -> R1:11", "#fbbf24");
+          const peel = Cam.smoothstep(23.8, 27.2, t);
+          macPlate.position.set(0, 0.15 + peel * 0.9, 0.13 + peel * 0.4);
+          macPlate.rotation.z = peel * 0.45;
+          macPlate.visible = peel < 0.95;
+        } else {
+          env.userData.setMacLabel("MAC: R1:22 -> BB:BB", "#4ade80");
+          const stick = Cam.smoothstep(27.7, 30.8, t);
+          macPlate.visible = true;
+          macPlate.position.set(0, Cam.lerp(1.1, 0.15, stick), Cam.lerp(0.6, 0.13, stick));
+          macPlate.rotation.z = (1 - stick) * -0.25;
+        }
+
+        // Cable vertical brilla subiendo al Piso 2 al final
+        W.cableMat.color.setHex(t > 32.0 ? 0x4ade80 : 0x38bdf8);
+
+        ctx3d.renderer.render(ctx3d.scene, ctx3d.camera);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        root.querySelector("#tag_s3"),
+        { y: -12, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: 0.45, ease: "power2.out", immediateRender: false },
+        0.15
+      );
+      tl.to(
+        { p: 0 },
+        {
+          p: DUR,
+          duration: DUR,
+          ease: "none",
+          onUpdate: function () {
+            renderAt(tl.time());
+          }
+        },
+        0
+      );
+
+      renderAt(0);
+      window.__timelines["scene_03_sobre_router"] = tl;
+    })();
+  </script>
+</template>

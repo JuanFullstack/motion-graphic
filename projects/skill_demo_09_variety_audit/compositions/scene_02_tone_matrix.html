@@ -1,0 +1,72 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s2-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(129,140,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s2-matrix {
+      position:absolute; top:94px; left:64px; right:64px; bottom:34px;
+      display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:24px;
+    }
+    #root .s2-q {
+      border-radius:22px; background:rgba(15,23,42,0.92); border:2px solid rgba(148,163,184,0.28);
+      padding:26px 30px; display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s2-q.on { border-color:#38bdf8; background:rgba(56,189,248,0.14); }
+    #root .s2-qt { font-family:"Archivo Black",sans-serif; font-size:32px; }
+    #root .s2-qd { font-size:21px; color:#cbd5e1; }
+    #root .s2-qc { font-family:"Space Mono",monospace; font-size:19px; color:#34d399; }
+    #root #s2-reticle {
+      position:absolute; width:74px; height:74px; margin-left:-37px; margin-top:-37px;
+      border-radius:999px; border:4px solid #fbbf24; box-shadow:0 0 28px rgba(251,191,36,0.75);
+      pointer-events:none; z-index:15;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_02_tone_matrix" data-width="1280" data-height="720" data-duration="23.97">
+    <div class="s2-top">
+      <span style="color:#a5b4fc;font-weight:700;">TONE MATRIX · ENERGÍA × FORMALIDAD</span>
+      <span id="s2-cur" style="color:#fbbf24;">cuadrante: ACADÉMICO SERENO</span>
+    </div>
+    <div id="s2-matrix">
+      <div id="s2-q0" class="s2-q on"><div class="s2-qt">Académico Sereno</div><div class="s2-qd">Formalidad alta · Energía moderada</div><div class="s2-qc">ease: power2.out · pausas 3.0s</div></div>
+      <div id="s2-q1" class="s2-q"><div class="s2-qt">Editorial Tech</div><div class="s2-qd">Formalidad alta · Energía alta</div><div class="s2-qc">ease: expo.out · cortes precisos</div></div>
+      <div id="s2-q2" class="s2-q"><div class="s2-qt">Explicativo Cercano</div><div class="s2-qd">Formalidad media · Energía fluida</div><div class="s2-qc">ease: power3.inOut · cámara 2D</div></div>
+      <div id="s2-q3" class="s2-q"><div class="s2-qt">Lanzamiento Viral</div><div class="s2-qd">Formalidad libre · Energía máxima</div><div class="s2-qc">ease: back.out · resortes elásticos</div></div>
+    </div>
+    <div id="s2-reticle"></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 23.97;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tMira  = /* @SYNC: "mira se desplaza" */ 11.36;
+    const tAcad  = /* @SYNC: "proyectos académicos" */ 15.00;
+    const tProd  = /* @SYNC: "lanzamientos de producto" */ 19.02;
+
+    const qs = [0,1,2,3].map((i) => q(`#s2-q${i}`));
+    const names = ["ACADÉMICO SERENO","EDITORIAL TECH","EXPLICATIVO CERCANO","LANZAMIENTO VIRAL"];
+    const ret = q("#s2-reticle");
+    const cur = q("#s2-cur");
+
+    const pos = { x: 340, y: 230 };
+    function update() {
+      ret.style.left = `${pos.x.toFixed(1)}px`;
+      ret.style.top = `${pos.y.toFixed(1)}px`;
+      const idx = (pos.y > 390 ? 2 : 0) + (pos.x > 640 ? 1 : 0);
+      qs.forEach((el, i) => { el.className = i === idx ? "s2-q on" : "s2-q"; });
+      cur.textContent = `cuadrante: ${names[idx]}`;
+    }
+    update();
+
+    tl.to(pos, { x: 940, y: 230, duration: 1.8, ease: "power3.inOut", onUpdate: update }, tMira);
+    tl.to(pos, { x: 340, y: 230, duration: 1.8, ease: "power3.inOut", onUpdate: update }, tAcad);
+    tl.to(pos, { x: 940, y: 540, duration: 1.8, ease: "back.out(1.4)", onUpdate: update }, tProd);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_02_tone_matrix"] = tl;
+  </script>
+</template>

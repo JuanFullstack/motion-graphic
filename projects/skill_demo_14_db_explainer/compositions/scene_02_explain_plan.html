@@ -1,0 +1,57 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s2-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s2-box {
+      position:absolute; top:96px; left:54px; right:54px; bottom:32px; border-radius:24px;
+      background:rgba(15,23,42,0.92); border:2px solid rgba(148,163,184,0.3); padding:34px 40px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s2-plan { display:flex; flex-direction:column; gap:12px; }
+    #root .s2-ph { display:flex; justify-content:space-between; font-family:"Archivo Black",sans-serif; font-size:26px; }
+    #root .s2-bar-bg { height:76px; border-radius:16px; background:#020617; padding:10px; overflow:hidden; }
+    #root .s2-fill { height:100%; border-radius:10px; transform-origin:left center; display:flex; align-items:center; padding-left:18px; font-family:"Space Mono",monospace; font-size:21px; font-weight:700; color:#ffffff; }
+    #root #s2-seq { background:linear-gradient(90deg,#be123c,#fb7185); width:100%; }
+    #root #s2-idx { background:linear-gradient(90deg,#059669,#34d399); width:14%; }
+  </style>
+  <div id="root" data-composition-id="scene_02_explain_plan" data-width="1280" data-height="720" data-duration="34.45">
+    <div class="s2-top">
+      <span style="color:#7dd3fc;font-weight:700;">EXPLAIN ANALYZE · SEQ SCAN vs INDEX SCAN</span>
+      <span style="color:#34d399;">98× MÁS RÁPIDO</span>
+    </div>
+    <div id="s2-box">
+      <div class="s2-plan">
+        <div class="s2-ph"><span style="color:#fda4af;">✕ Seq Scan (100.000 filas leídas)</span><span style="color:#fda4af;">184.5 ms</span></div>
+        <div class="s2-bar-bg"><div id="s2-seq" class="s2-fill">cost=0.00..2480.00 · Full Table Scan</div></div>
+      </div>
+      <div class="s2-plan">
+        <div class="s2-ph"><span style="color:#6ee7b7;">✓ Index Scan usando B+ Tree</span><span style="color:#6ee7b7;">1.9 ms</span></div>
+        <div class="s2-bar-bg"><div id="s2-idx" class="s2-fill">1.9 ms ✓</div></div>
+      </div>
+      <div style="padding:16px 22px;border-radius:14px;background:#020617;border:1px solid #34d399;font-family:'Space Mono',monospace;font-size:20px;color:#6ee7b7;text-align:center;">
+        Buffers: shared hit=4 · Filas descartadas: 0 · Óptimo ✓
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 34.45;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tSeq = /* @SYNC: "barrido secuencial" */ 19.33;
+    const tIdx = /* @SYNC: "recorrido por índice" */ 26.60;
+    const tZer = /* @SYNC: "casi a cero" */ 29.90;
+
+    gsap.set([q("#s2-seq"), q("#s2-idx")], { scaleX: 0.05 });
+    tl.to(q("#s2-seq"), { scaleX: 1, duration: 2.2, ease: "power2.inOut" }, tSeq);
+    tl.to(q("#s2-idx"), { scaleX: 1, duration: 0.6, ease: "expo.out" }, tIdx);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_02_explain_plan"] = tl;
+  </script>
+</template>

@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s1-split { position:absolute; top:94px; left:44px; right:44px; bottom:30px; display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    #root .s1-col {
+      border-radius:24px; background:rgba(15,23,42,0.92); border:2px solid #fb7185; padding:26px 30px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s1-col.ok { border-color:#34d399; }
+    #root .s1-h { font-family:"Space Mono",monospace; font-size:20px; font-weight:700; color:#fda4af; }
+    #root .s1-col.ok .s1-h { color:#6ee7b7; }
+    #root .s1-blk { padding:16px 20px; border-radius:14px; background:#020617; font-size:21px; color:#cbd5e1; line-height:1.4; }
+    #root .s1-bridge { font-family:"Space Mono",monospace; font-size:19px; color:#34d399; text-align:center; font-weight:700; }
+  </style>
+  <div id="root" data-composition-id="scene_01_broken_vs_connected" data-width="1280" data-height="720" data-duration="29.92">
+    <div class="s1-top">
+      <span style="color:#7dd3fc;font-weight:700;">24 · CREACION-CONECTORES + NARRACION_TTS</span>
+      <span style="color:#34d399;">CERO PREMISAS FANTASMA</span>
+    </div>
+    <div id="s1-split">
+      <div class="s1-col">
+        <div class="s1-h">✕ GUION ROTO (DATOS SUELTOS)</div>
+        <div class="s1-blk">• Hola! Bienvenidos.<br>• TCP/IP 100% rápido.<br>• Ver tabla 3.</div>
+        <div class="s1-blk" style="border:2px dashed #fb7185;color:#fda4af;">Sin contexto, sin puentes causales y siglas crudas.</div>
+      </div>
+      <div class="s1-col ok">
+        <div class="s1-h">✓ GUION CONECTADO (PROSA FLUIDA)</div>
+        <div id="s1-g1" class="s1-blk" style="border-left:5px solid #38bdf8;">1. Contexto: qué problema resolvemos hoy.</div>
+        <div id="s1-b1" class="s1-bridge">↓ POR ESO ↓</div>
+        <div id="s1-g2" class="s1-blk" style="border-left:5px solid #a78bfa;">2. Analogía clara + rescate de términos.</div>
+        <div id="s1-b2" class="s1-bridge">↓ ASÍ LOGRAMOS ↓</div>
+        <div id="s1-g3" class="s1-blk" style="border-left:5px solid #34d399;">3. Solución concreta unida a la escena.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 29.92;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tBad = /* @SYNC: "guion roto" */ 14.90;
+    const tCon = /* @SYNC: "puentes causales" */ 24.28;
+    const tSol = /* @SYNC: "solución" */ 27.12;
+
+    gsap.set([q("#s1-b1"), q("#s1-g2"), q("#s1-b2"), q("#s1-g3")], { autoAlpha: 0, y: 14 });
+    tl.to([q("#s1-b1"), q("#s1-g2")], { autoAlpha: 1, y: 0, stagger: 0.3, duration: 0.55 }, tCon);
+    tl.to([q("#s1-b2"), q("#s1-g3")], { autoAlpha: 1, y: 0, stagger: 0.3, duration: 0.55 }, tSol);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_01_broken_vs_connected"] = tl;
+  </script>
+</template>

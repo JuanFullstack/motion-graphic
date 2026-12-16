@@ -1,0 +1,14 @@
+<!-- SCENE:scene_01_size_pitch -->
+### El tamaño del objeto define su tono acústico
+
+Esta habilidad es ideal para que cada movimiento suene creíble sin buscar efectos sueltos a ciegas. En el mundo físico, un botón diminuto vibra agudo y un panel pesado retumba grave. Mirá las tres piezas cayendo en vivo sobre el escenario. Al aterrizar la cápsula pequeña dispara una onda aguda; la tarjeta mediana suena equilibrada; y el bloque grande genera una onda grave y profunda.
+
+<!-- SCENE:scene_02_stereo_pan -->
+### Posición horizontal convertida en paneo estéreo
+
+Pero el tamaño es solo la mitad de la física acústica. También leemos la coordenada horizontal de cada elemento en cada cuadro. Observá cómo este disco luminoso viaja desde el borde izquierdo hasta el derecho. Mientras cruza la pantalla, los medidores estéreo de izquierda y derecha siguen su recorrido al instante para ubicar la acción en el oído.
+
+<!-- SCENE:scene_03_sound_family -->
+### Una familia coherente de seis sonidos de interfaz
+
+Cuando un producto necesita sonidos de botones, alertas y cierres, mezclar archivos distintos rompe la identidad. Por eso, la hoja de familia genera seis roles completos compartiendo el mismo timbre base. Mirá cómo el disparador recorre toque, interruptor, apertura y éxito en vivo, dibujando cada envolvente acústica con volumen parejo.

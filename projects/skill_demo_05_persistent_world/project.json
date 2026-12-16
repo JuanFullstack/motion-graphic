@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_05_persistent_world",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 105,
+  "title": "05 · Persistent World Storytelling (3 Altitudes + 9:16)",
+  "subtitle": "Habilidad: persistent-world-storytelling · Mundo continuo, spotlight, open loops y zonas seguras 9:16",
+  "category": "Bloque A · Visual y Cámara",
+  "description": "Esta habilidad es ideal para contar historias visuales largas o verticales sobre un único mapa continuo, viajando por tres altitudes de cámara con foco spotlight, lazos abiertos y zonas seguras nueve dieciséis.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano como locutor de tecnología moderno: ritmo ágil, vibrante, entusiasta y directo, marcando énfasis natural en cada cambio de altitud visual",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/skill_demo_05_persistent_world/index.html",
+  "ttsPath": "projects/skill_demo_05_persistent_world/script.tts",
+  "renderPath": "renders/skill_demo_05_persistent_world.mp4"
+}

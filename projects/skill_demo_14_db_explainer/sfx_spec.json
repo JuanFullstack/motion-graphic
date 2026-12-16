@@ -1,0 +1,14 @@
+{
+  "sounds": [
+    {
+      "name": "node_split",
+      "want": "a soft short swoosh",
+      "lufs": -16
+    },
+    {
+      "name": "db_commit",
+      "want": "a soft success shutter sound",
+      "lufs": -15
+    }
+  ]
+}

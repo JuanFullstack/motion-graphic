@@ -1,0 +1,14 @@
+<!-- SCENE:scene_01_fft_bands -->
+### Espectro de dieciséis bandas cuadro por cuadro
+
+Esta habilidad es ideal para que gráficos, luces y tipografía latan al compás real de una pista musical. El extractor analiza el audio y calcula dieciséis bandas de efe efe te más la energía global en cada cuadro exacto. Mirá en vivo cómo las columnas izquierdas responden a los graves del bombo mientras las derechas vibran con los platillos agudos, todo determinista al exportar.
+
+<!-- SCENE:scene_02_beatgrid_cuts -->
+### Cortes exactos sobre la grilla musical
+
+Cuando un video corta fuera del golpe musical, pierde impacto al instante. Por eso, la grilla de pulsos por minuto calcula la marca exacta de cada compás. Observá el cabezal amarillo cruzando la línea de tiempo a ciento veintiocho golpes por minuto. Cada vez que toca un pulso fuerte, el bloque visual cambia de estado con precisión matemática.
+
+<!-- SCENE:scene_03_sync_climax -->
+### Visualizador completo sincronizado al pulso
+
+Finalmente, al unir frecuencias con la grilla de cortes obtenemos una pieza viva que respira con la música. Mirá cómo el anillo central se expande con cada grave, el suelo de barras reacciona al instante y el contador de compases avanza sin perder un solo cuadro, listo para lanzamientos dinámicos.

@@ -1,0 +1,1890 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_video_to_deck",
+      "startSec": 0.15,
+      "sceneDurationSec": 26.29,
+      "audioDurationSec": 25.84,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 3.62,
+          "text": "Transformación directa de video a presentación interactiva.",
+          "words": [
+            {
+              "word": "Transformación",
+              "start": 0.0,
+              "end": 1.0
+            },
+            {
+              "word": "directa",
+              "start": 1.0,
+              "end": 1.54
+            },
+            {
+              "word": "de",
+              "start": 1.54,
+              "end": 1.66
+            },
+            {
+              "word": "video",
+              "start": 1.66,
+              "end": 1.96
+            },
+            {
+              "word": "a",
+              "start": 1.96,
+              "end": 2.32
+            },
+            {
+              "word": "presentación",
+              "start": 2.32,
+              "end": 2.96
+            },
+            {
+              "word": "interactiva.",
+              "start": 2.96,
+              "end": 3.62
+            }
+          ]
+        },
+        {
+          "start": 4.08,
+          "end": 10.26,
+          "text": "Esta habilidad es ideal para aprovechar un video ya animado y exponerlo en vivo sin depender del narrador.",
+          "words": [
+            {
+              "word": "Esta",
+              "start": 4.08,
+              "end": 4.5
+            },
+            {
+              "word": "habilidad",
+              "start": 4.5,
+              "end": 4.9
+            },
+            {
+              "word": "es",
+              "start": 4.9,
+              "end": 5.1
+            },
+            {
+              "word": "ideal",
+              "start": 5.1,
+              "end": 5.52
+            },
+            {
+              "word": "para",
+              "start": 5.52,
+              "end": 5.82
+            },
+            {
+              "word": "aprovechar",
+              "start": 5.82,
+              "end": 6.26
+            },
+            {
+              "word": "un",
+              "start": 6.26,
+              "end": 6.42
+            },
+            {
+              "word": "video",
+              "start": 6.42,
+              "end": 6.66
+            },
+            {
+              "word": "ya",
+              "start": 6.66,
+              "end": 7.0
+            },
+            {
+              "word": "animado",
+              "start": 7.0,
+              "end": 7.46
+            },
+            {
+              "word": "y",
+              "start": 7.46,
+              "end": 7.8
+            },
+            {
+              "word": "exponerlo",
+              "start": 7.8,
+              "end": 8.42
+            },
+            {
+              "word": "en",
+              "start": 8.42,
+              "end": 8.56
+            },
+            {
+              "word": "vivo",
+              "start": 8.56,
+              "end": 8.76
+            },
+            {
+              "word": "sin",
+              "start": 8.76,
+              "end": 9.12
+            },
+            {
+              "word": "depender",
+              "start": 9.12,
+              "end": 9.54
+            },
+            {
+              "word": "del",
+              "start": 9.54,
+              "end": 9.8
+            },
+            {
+              "word": "narrador.",
+              "start": 9.8,
+              "end": 10.26
+            }
+          ]
+        },
+        {
+          "start": 10.82,
+          "end": 17.26,
+          "text": "Mira cómo las 13 escenas de la línea de tiempo se compactan y se convierten en un más o web interactivo portátil.",
+          "words": [
+            {
+              "word": "Mira",
+              "start": 10.82,
+              "end": 11.1
+            },
+            {
+              "word": "cómo",
+              "start": 11.1,
+              "end": 11.38
+            },
+            {
+              "word": "las",
+              "start": 11.38,
+              "end": 11.56
+            },
+            {
+              "word": "13",
+              "start": 11.56,
+              "end": 11.92
+            },
+            {
+              "word": "escenas",
+              "start": 11.92,
+              "end": 12.32
+            },
+            {
+              "word": "de",
+              "start": 12.32,
+              "end": 12.46
+            },
+            {
+              "word": "la",
+              "start": 12.46,
+              "end": 12.58
+            },
+            {
+              "word": "línea",
+              "start": 12.58,
+              "end": 12.76
+            },
+            {
+              "word": "de",
+              "start": 12.76,
+              "end": 12.94
+            },
+            {
+              "word": "tiempo",
+              "start": 12.94,
+              "end": 13.26
+            },
+            {
+              "word": "se",
+              "start": 13.26,
+              "end": 13.56
+            },
+            {
+              "word": "compactan",
+              "start": 13.56,
+              "end": 14.2
+            },
+            {
+              "word": "y",
+              "start": 14.2,
+              "end": 14.42
+            },
+            {
+              "word": "se",
+              "start": 14.42,
+              "end": 14.54
+            },
+            {
+              "word": "convierten",
+              "start": 14.54,
+              "end": 15.02
+            },
+            {
+              "word": "en",
+              "start": 15.02,
+              "end": 15.24
+            },
+            {
+              "word": "un",
+              "start": 15.24,
+              "end": 15.36
+            },
+            {
+              "word": "más",
+              "start": 15.36,
+              "end": 15.64
+            },
+            {
+              "word": "o",
+              "start": 15.64,
+              "end": 15.82
+            },
+            {
+              "word": "web",
+              "start": 15.82,
+              "end": 16.0
+            },
+            {
+              "word": "interactivo",
+              "start": 16.0,
+              "end": 16.66
+            },
+            {
+              "word": "portátil.",
+              "start": 16.66,
+              "end": 17.26
+            }
+          ]
+        },
+        {
+          "start": 17.92,
+          "end": 21.28,
+          "text": "Cada bloque mantiene sus gráficos vectoriales y animaciones suaves,",
+          "words": [
+            {
+              "word": "Cada",
+              "start": 17.92,
+              "end": 18.28
+            },
+            {
+              "word": "bloque",
+              "start": 18.28,
+              "end": 18.52
+            },
+            {
+              "word": "mantiene",
+              "start": 18.52,
+              "end": 18.96
+            },
+            {
+              "word": "sus",
+              "start": 18.96,
+              "end": 19.18
+            },
+            {
+              "word": "gráficos",
+              "start": 19.18,
+              "end": 19.66
+            },
+            {
+              "word": "vectoriales",
+              "start": 19.66,
+              "end": 20.34
+            },
+            {
+              "word": "y",
+              "start": 20.34,
+              "end": 20.44
+            },
+            {
+              "word": "animaciones",
+              "start": 20.44,
+              "end": 20.9
+            },
+            {
+              "word": "suaves,",
+              "start": 20.9,
+              "end": 21.28
+            }
+          ]
+        },
+        {
+          "start": 21.7,
+          "end": 25.48,
+          "text": "pero ahora espera tu clic o la tecla de flecha para avanzar a tu ritmo.",
+          "words": [
+            {
+              "word": "pero",
+              "start": 21.7,
+              "end": 21.82
+            },
+            {
+              "word": "ahora",
+              "start": 21.82,
+              "end": 22.08
+            },
+            {
+              "word": "espera",
+              "start": 22.08,
+              "end": 22.5
+            },
+            {
+              "word": "tu",
+              "start": 22.5,
+              "end": 22.76
+            },
+            {
+              "word": "clic",
+              "start": 22.76,
+              "end": 23.06
+            },
+            {
+              "word": "o",
+              "start": 23.06,
+              "end": 23.32
+            },
+            {
+              "word": "la",
+              "start": 23.32,
+              "end": 23.46
+            },
+            {
+              "word": "tecla",
+              "start": 23.46,
+              "end": 23.74
+            },
+            {
+              "word": "de",
+              "start": 23.74,
+              "end": 23.9
+            },
+            {
+              "word": "flecha",
+              "start": 23.9,
+              "end": 24.24
+            },
+            {
+              "word": "para",
+              "start": 24.24,
+              "end": 24.48
+            },
+            {
+              "word": "avanzar",
+              "start": 24.48,
+              "end": 24.94
+            },
+            {
+              "word": "a",
+              "start": 24.94,
+              "end": 25.02
+            },
+            {
+              "word": "tu",
+              "start": 25.02,
+              "end": 25.16
+            },
+            {
+              "word": "ritmo.",
+              "start": 25.16,
+              "end": 25.48
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Transformación",
+          "start": 0.0,
+          "end": 1.0
+        },
+        {
+          "word": "directa",
+          "start": 1.0,
+          "end": 1.54
+        },
+        {
+          "word": "de",
+          "start": 1.54,
+          "end": 1.66
+        },
+        {
+          "word": "video",
+          "start": 1.66,
+          "end": 1.96
+        },
+        {
+          "word": "a",
+          "start": 1.96,
+          "end": 2.32
+        },
+        {
+          "word": "presentación",
+          "start": 2.32,
+          "end": 2.96
+        },
+        {
+          "word": "interactiva.",
+          "start": 2.96,
+          "end": 3.62
+        },
+        {
+          "word": "Esta",
+          "start": 4.08,
+          "end": 4.5
+        },
+        {
+          "word": "habilidad",
+          "start": 4.5,
+          "end": 4.9
+        },
+        {
+          "word": "es",
+          "start": 4.9,
+          "end": 5.1
+        },
+        {
+          "word": "ideal",
+          "start": 5.1,
+          "end": 5.52
+        },
+        {
+          "word": "para",
+          "start": 5.52,
+          "end": 5.82
+        },
+        {
+          "word": "aprovechar",
+          "start": 5.82,
+          "end": 6.26
+        },
+        {
+          "word": "un",
+          "start": 6.26,
+          "end": 6.42
+        },
+        {
+          "word": "video",
+          "start": 6.42,
+          "end": 6.66
+        },
+        {
+          "word": "ya",
+          "start": 6.66,
+          "end": 7.0
+        },
+        {
+          "word": "animado",
+          "start": 7.0,
+          "end": 7.46
+        },
+        {
+          "word": "y",
+          "start": 7.46,
+          "end": 7.8
+        },
+        {
+          "word": "exponerlo",
+          "start": 7.8,
+          "end": 8.42
+        },
+        {
+          "word": "en",
+          "start": 8.42,
+          "end": 8.56
+        },
+        {
+          "word": "vivo",
+          "start": 8.56,
+          "end": 8.76
+        },
+        {
+          "word": "sin",
+          "start": 8.76,
+          "end": 9.12
+        },
+        {
+          "word": "depender",
+          "start": 9.12,
+          "end": 9.54
+        },
+        {
+          "word": "del",
+          "start": 9.54,
+          "end": 9.8
+        },
+        {
+          "word": "narrador.",
+          "start": 9.8,
+          "end": 10.26
+        },
+        {
+          "word": "Mira",
+          "start": 10.82,
+          "end": 11.1
+        },
+        {
+          "word": "cómo",
+          "start": 11.1,
+          "end": 11.38
+        },
+        {
+          "word": "las",
+          "start": 11.38,
+          "end": 11.56
+        },
+        {
+          "word": "13",
+          "start": 11.56,
+          "end": 11.92
+        },
+        {
+          "word": "escenas",
+          "start": 11.92,
+          "end": 12.32
+        },
+        {
+          "word": "de",
+          "start": 12.32,
+          "end": 12.46
+        },
+        {
+          "word": "la",
+          "start": 12.46,
+          "end": 12.58
+        },
+        {
+          "word": "línea",
+          "start": 12.58,
+          "end": 12.76
+        },
+        {
+          "word": "de",
+          "start": 12.76,
+          "end": 12.94
+        },
+        {
+          "word": "tiempo",
+          "start": 12.94,
+          "end": 13.26
+        },
+        {
+          "word": "se",
+          "start": 13.26,
+          "end": 13.56
+        },
+        {
+          "word": "compactan",
+          "start": 13.56,
+          "end": 14.2
+        },
+        {
+          "word": "y",
+          "start": 14.2,
+          "end": 14.42
+        },
+        {
+          "word": "se",
+          "start": 14.42,
+          "end": 14.54
+        },
+        {
+          "word": "convierten",
+          "start": 14.54,
+          "end": 15.02
+        },
+        {
+          "word": "en",
+          "start": 15.02,
+          "end": 15.24
+        },
+        {
+          "word": "un",
+          "start": 15.24,
+          "end": 15.36
+        },
+        {
+          "word": "más",
+          "start": 15.36,
+          "end": 15.64
+        },
+        {
+          "word": "o",
+          "start": 15.64,
+          "end": 15.82
+        },
+        {
+          "word": "web",
+          "start": 15.82,
+          "end": 16.0
+        },
+        {
+          "word": "interactivo",
+          "start": 16.0,
+          "end": 16.66
+        },
+        {
+          "word": "portátil.",
+          "start": 16.66,
+          "end": 17.26
+        },
+        {
+          "word": "Cada",
+          "start": 17.92,
+          "end": 18.28
+        },
+        {
+          "word": "bloque",
+          "start": 18.28,
+          "end": 18.52
+        },
+        {
+          "word": "mantiene",
+          "start": 18.52,
+          "end": 18.96
+        },
+        {
+          "word": "sus",
+          "start": 18.96,
+          "end": 19.18
+        },
+        {
+          "word": "gráficos",
+          "start": 19.18,
+          "end": 19.66
+        },
+        {
+          "word": "vectoriales",
+          "start": 19.66,
+          "end": 20.34
+        },
+        {
+          "word": "y",
+          "start": 20.34,
+          "end": 20.44
+        },
+        {
+          "word": "animaciones",
+          "start": 20.44,
+          "end": 20.9
+        },
+        {
+          "word": "suaves,",
+          "start": 20.9,
+          "end": 21.28
+        },
+        {
+          "word": "pero",
+          "start": 21.7,
+          "end": 21.82
+        },
+        {
+          "word": "ahora",
+          "start": 21.82,
+          "end": 22.08
+        },
+        {
+          "word": "espera",
+          "start": 22.08,
+          "end": 22.5
+        },
+        {
+          "word": "tu",
+          "start": 22.5,
+          "end": 22.76
+        },
+        {
+          "word": "clic",
+          "start": 22.76,
+          "end": 23.06
+        },
+        {
+          "word": "o",
+          "start": 23.06,
+          "end": 23.32
+        },
+        {
+          "word": "la",
+          "start": 23.32,
+          "end": 23.46
+        },
+        {
+          "word": "tecla",
+          "start": 23.46,
+          "end": 23.74
+        },
+        {
+          "word": "de",
+          "start": 23.74,
+          "end": 23.9
+        },
+        {
+          "word": "flecha",
+          "start": 23.9,
+          "end": 24.24
+        },
+        {
+          "word": "para",
+          "start": 24.24,
+          "end": 24.48
+        },
+        {
+          "word": "avanzar",
+          "start": 24.48,
+          "end": 24.94
+        },
+        {
+          "word": "a",
+          "start": 24.94,
+          "end": 25.02
+        },
+        {
+          "word": "tu",
+          "start": 25.02,
+          "end": 25.16
+        },
+        {
+          "word": "ritmo.",
+          "start": 25.16,
+          "end": 25.48
+        }
+      ]
+    },
+    {
+      "id": "scene_02_live_navigation",
+      "startSec": 26.44,
+      "sceneDurationSec": 24.81,
+      "audioDurationSec": 24.36,
+      "phrases": [
+        {
+          "start": 0.11,
+          "end": 3.45,
+          "text": "Navigación fluida al clic para exponer en vivo.",
+          "words": [
+            {
+              "word": "Navigación",
+              "start": 0.11,
+              "end": 1.17
+            },
+            {
+              "word": "fluida",
+              "start": 1.17,
+              "end": 1.65
+            },
+            {
+              "word": "al",
+              "start": 1.65,
+              "end": 1.83
+            },
+            {
+              "word": "clic",
+              "start": 1.83,
+              "end": 2.07
+            },
+            {
+              "word": "para",
+              "start": 2.07,
+              "end": 2.53
+            },
+            {
+              "word": "exponer",
+              "start": 2.53,
+              "end": 3.05
+            },
+            {
+              "word": "en",
+              "start": 3.05,
+              "end": 3.19
+            },
+            {
+              "word": "vivo.",
+              "start": 3.19,
+              "end": 3.45
+            }
+          ]
+        },
+        {
+          "start": 3.97,
+          "end": 8.75,
+          "text": "Durante una clase o defensa frente a un jurado, nunca querés que la pantalla avance",
+          "words": [
+            {
+              "word": "Durante",
+              "start": 3.97,
+              "end": 4.39
+            },
+            {
+              "word": "una",
+              "start": 4.39,
+              "end": 4.65
+            },
+            {
+              "word": "clase",
+              "start": 4.65,
+              "end": 4.99
+            },
+            {
+              "word": "o",
+              "start": 4.99,
+              "end": 5.25
+            },
+            {
+              "word": "defensa",
+              "start": 5.25,
+              "end": 5.71
+            },
+            {
+              "word": "frente",
+              "start": 5.71,
+              "end": 5.95
+            },
+            {
+              "word": "a",
+              "start": 5.95,
+              "end": 6.11
+            },
+            {
+              "word": "un",
+              "start": 6.11,
+              "end": 6.19
+            },
+            {
+              "word": "jurado,",
+              "start": 6.19,
+              "end": 6.57
+            },
+            {
+              "word": "nunca",
+              "start": 7.07,
+              "end": 7.29
+            },
+            {
+              "word": "querés",
+              "start": 7.29,
+              "end": 7.73
+            },
+            {
+              "word": "que",
+              "start": 7.73,
+              "end": 7.85
+            },
+            {
+              "word": "la",
+              "start": 7.85,
+              "end": 7.97
+            },
+            {
+              "word": "pantalla",
+              "start": 7.97,
+              "end": 8.25
+            },
+            {
+              "word": "avance",
+              "start": 8.25,
+              "end": 8.75
+            }
+          ]
+        },
+        {
+          "start": 8.75,
+          "end": 10.59,
+          "text": "sola mientras respondes preguntas.",
+          "words": [
+            {
+              "word": "sola",
+              "start": 8.75,
+              "end": 9.09
+            },
+            {
+              "word": "mientras",
+              "start": 9.09,
+              "end": 9.51
+            },
+            {
+              "word": "respondes",
+              "start": 9.51,
+              "end": 10.11
+            },
+            {
+              "word": "preguntas.",
+              "start": 10.11,
+              "end": 10.59
+            }
+          ]
+        },
+        {
+          "start": 11.27,
+          "end": 14.31,
+          "text": "Observa el puntero haciendo clic sobre las flechas inferiores.",
+          "words": [
+            {
+              "word": "Observa",
+              "start": 11.27,
+              "end": 11.81
+            },
+            {
+              "word": "el",
+              "start": 11.81,
+              "end": 11.91
+            },
+            {
+              "word": "puntero",
+              "start": 11.91,
+              "end": 12.35
+            },
+            {
+              "word": "haciendo",
+              "start": 12.35,
+              "end": 12.59
+            },
+            {
+              "word": "clic",
+              "start": 12.59,
+              "end": 12.91
+            },
+            {
+              "word": "sobre",
+              "start": 12.91,
+              "end": 13.23
+            },
+            {
+              "word": "las",
+              "start": 13.23,
+              "end": 13.43
+            },
+            {
+              "word": "flechas",
+              "start": 13.43,
+              "end": 13.73
+            },
+            {
+              "word": "inferiores.",
+              "start": 13.73,
+              "end": 14.31
+            }
+          ]
+        },
+        {
+          "start": 14.91,
+          "end": 20.47,
+          "text": "Cada lámina entra con física fluida y los puntos indicadores muestran donde estás parado,",
+          "words": [
+            {
+              "word": "Cada",
+              "start": 14.91,
+              "end": 15.25
+            },
+            {
+              "word": "lámina",
+              "start": 15.25,
+              "end": 15.73
+            },
+            {
+              "word": "entra",
+              "start": 15.73,
+              "end": 15.99
+            },
+            {
+              "word": "con",
+              "start": 15.99,
+              "end": 16.21
+            },
+            {
+              "word": "física",
+              "start": 16.21,
+              "end": 16.53
+            },
+            {
+              "word": "fluida",
+              "start": 16.53,
+              "end": 17.21
+            },
+            {
+              "word": "y",
+              "start": 17.21,
+              "end": 17.61
+            },
+            {
+              "word": "los",
+              "start": 17.61,
+              "end": 17.77
+            },
+            {
+              "word": "puntos",
+              "start": 17.77,
+              "end": 18.07
+            },
+            {
+              "word": "indicadores",
+              "start": 18.07,
+              "end": 18.65
+            },
+            {
+              "word": "muestran",
+              "start": 18.65,
+              "end": 19.35
+            },
+            {
+              "word": "donde",
+              "start": 19.35,
+              "end": 19.65
+            },
+            {
+              "word": "estás",
+              "start": 19.65,
+              "end": 20.03
+            },
+            {
+              "word": "parado,",
+              "start": 20.03,
+              "end": 20.47
+            }
+          ]
+        },
+        {
+          "start": 20.83,
+          "end": 23.89,
+          "text": "funcionando en cualquier navegador sin instalar nada.",
+          "words": [
+            {
+              "word": "funcionando",
+              "start": 20.83,
+              "end": 21.43
+            },
+            {
+              "word": "en",
+              "start": 21.43,
+              "end": 21.57
+            },
+            {
+              "word": "cualquier",
+              "start": 21.57,
+              "end": 22.01
+            },
+            {
+              "word": "navegador",
+              "start": 22.01,
+              "end": 22.61
+            },
+            {
+              "word": "sin",
+              "start": 22.61,
+              "end": 22.91
+            },
+            {
+              "word": "instalar",
+              "start": 22.91,
+              "end": 23.39
+            },
+            {
+              "word": "nada.",
+              "start": 23.39,
+              "end": 23.89
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Navigación",
+          "start": 0.11,
+          "end": 1.17
+        },
+        {
+          "word": "fluida",
+          "start": 1.17,
+          "end": 1.65
+        },
+        {
+          "word": "al",
+          "start": 1.65,
+          "end": 1.83
+        },
+        {
+          "word": "clic",
+          "start": 1.83,
+          "end": 2.07
+        },
+        {
+          "word": "para",
+          "start": 2.07,
+          "end": 2.53
+        },
+        {
+          "word": "exponer",
+          "start": 2.53,
+          "end": 3.05
+        },
+        {
+          "word": "en",
+          "start": 3.05,
+          "end": 3.19
+        },
+        {
+          "word": "vivo.",
+          "start": 3.19,
+          "end": 3.45
+        },
+        {
+          "word": "Durante",
+          "start": 3.97,
+          "end": 4.39
+        },
+        {
+          "word": "una",
+          "start": 4.39,
+          "end": 4.65
+        },
+        {
+          "word": "clase",
+          "start": 4.65,
+          "end": 4.99
+        },
+        {
+          "word": "o",
+          "start": 4.99,
+          "end": 5.25
+        },
+        {
+          "word": "defensa",
+          "start": 5.25,
+          "end": 5.71
+        },
+        {
+          "word": "frente",
+          "start": 5.71,
+          "end": 5.95
+        },
+        {
+          "word": "a",
+          "start": 5.95,
+          "end": 6.11
+        },
+        {
+          "word": "un",
+          "start": 6.11,
+          "end": 6.19
+        },
+        {
+          "word": "jurado,",
+          "start": 6.19,
+          "end": 6.57
+        },
+        {
+          "word": "nunca",
+          "start": 7.07,
+          "end": 7.29
+        },
+        {
+          "word": "querés",
+          "start": 7.29,
+          "end": 7.73
+        },
+        {
+          "word": "que",
+          "start": 7.73,
+          "end": 7.85
+        },
+        {
+          "word": "la",
+          "start": 7.85,
+          "end": 7.97
+        },
+        {
+          "word": "pantalla",
+          "start": 7.97,
+          "end": 8.25
+        },
+        {
+          "word": "avance",
+          "start": 8.25,
+          "end": 8.75
+        },
+        {
+          "word": "sola",
+          "start": 8.75,
+          "end": 9.09
+        },
+        {
+          "word": "mientras",
+          "start": 9.09,
+          "end": 9.51
+        },
+        {
+          "word": "respondes",
+          "start": 9.51,
+          "end": 10.11
+        },
+        {
+          "word": "preguntas.",
+          "start": 10.11,
+          "end": 10.59
+        },
+        {
+          "word": "Observa",
+          "start": 11.27,
+          "end": 11.81
+        },
+        {
+          "word": "el",
+          "start": 11.81,
+          "end": 11.91
+        },
+        {
+          "word": "puntero",
+          "start": 11.91,
+          "end": 12.35
+        },
+        {
+          "word": "haciendo",
+          "start": 12.35,
+          "end": 12.59
+        },
+        {
+          "word": "clic",
+          "start": 12.59,
+          "end": 12.91
+        },
+        {
+          "word": "sobre",
+          "start": 12.91,
+          "end": 13.23
+        },
+        {
+          "word": "las",
+          "start": 13.23,
+          "end": 13.43
+        },
+        {
+          "word": "flechas",
+          "start": 13.43,
+          "end": 13.73
+        },
+        {
+          "word": "inferiores.",
+          "start": 13.73,
+          "end": 14.31
+        },
+        {
+          "word": "Cada",
+          "start": 14.91,
+          "end": 15.25
+        },
+        {
+          "word": "lámina",
+          "start": 15.25,
+          "end": 15.73
+        },
+        {
+          "word": "entra",
+          "start": 15.73,
+          "end": 15.99
+        },
+        {
+          "word": "con",
+          "start": 15.99,
+          "end": 16.21
+        },
+        {
+          "word": "física",
+          "start": 16.21,
+          "end": 16.53
+        },
+        {
+          "word": "fluida",
+          "start": 16.53,
+          "end": 17.21
+        },
+        {
+          "word": "y",
+          "start": 17.21,
+          "end": 17.61
+        },
+        {
+          "word": "los",
+          "start": 17.61,
+          "end": 17.77
+        },
+        {
+          "word": "puntos",
+          "start": 17.77,
+          "end": 18.07
+        },
+        {
+          "word": "indicadores",
+          "start": 18.07,
+          "end": 18.65
+        },
+        {
+          "word": "muestran",
+          "start": 18.65,
+          "end": 19.35
+        },
+        {
+          "word": "donde",
+          "start": 19.35,
+          "end": 19.65
+        },
+        {
+          "word": "estás",
+          "start": 19.65,
+          "end": 20.03
+        },
+        {
+          "word": "parado,",
+          "start": 20.03,
+          "end": 20.47
+        },
+        {
+          "word": "funcionando",
+          "start": 20.83,
+          "end": 21.43
+        },
+        {
+          "word": "en",
+          "start": 21.43,
+          "end": 21.57
+        },
+        {
+          "word": "cualquier",
+          "start": 21.57,
+          "end": 22.01
+        },
+        {
+          "word": "navegador",
+          "start": 22.01,
+          "end": 22.61
+        },
+        {
+          "word": "sin",
+          "start": 22.61,
+          "end": 22.91
+        },
+        {
+          "word": "instalar",
+          "start": 22.91,
+          "end": 23.39
+        },
+        {
+          "word": "nada.",
+          "start": 23.39,
+          "end": 23.89
+        }
+      ]
+    },
+    {
+      "id": "scene_03_pptx_export",
+      "startSec": 51.25,
+      "sceneDurationSec": 20.29,
+      "audioDurationSec": 19.84,
+      "phrases": [
+        {
+          "start": 0.0,
+          "end": 2.82,
+          "text": "Exportación paralela a láminas editables.",
+          "words": [
+            {
+              "word": "Exportación",
+              "start": 0.0,
+              "end": 1.0
+            },
+            {
+              "word": "paralela",
+              "start": 1.0,
+              "end": 1.48
+            },
+            {
+              "word": "a",
+              "start": 1.48,
+              "end": 1.8
+            },
+            {
+              "word": "láminas",
+              "start": 1.8,
+              "end": 2.3
+            },
+            {
+              "word": "editables.",
+              "start": 2.3,
+              "end": 2.82
+            }
+          ]
+        },
+        {
+          "start": 3.32,
+          "end": 7.76,
+          "text": "Y cuando necesitas compartir el material por correo o subirlo a presentaciones de Google,",
+          "words": [
+            {
+              "word": "Y",
+              "start": 3.32,
+              "end": 3.54
+            },
+            {
+              "word": "cuando",
+              "start": 3.54,
+              "end": 3.74
+            },
+            {
+              "word": "necesitas",
+              "start": 3.74,
+              "end": 4.3
+            },
+            {
+              "word": "compartir",
+              "start": 4.3,
+              "end": 4.76
+            },
+            {
+              "word": "el",
+              "start": 4.76,
+              "end": 4.98
+            },
+            {
+              "word": "material",
+              "start": 4.98,
+              "end": 5.32
+            },
+            {
+              "word": "por",
+              "start": 5.32,
+              "end": 5.54
+            },
+            {
+              "word": "correo",
+              "start": 5.54,
+              "end": 5.96
+            },
+            {
+              "word": "o",
+              "start": 5.96,
+              "end": 6.22
+            },
+            {
+              "word": "subirlo",
+              "start": 6.22,
+              "end": 6.68
+            },
+            {
+              "word": "a",
+              "start": 6.68,
+              "end": 6.74
+            },
+            {
+              "word": "presentaciones",
+              "start": 6.74,
+              "end": 7.26
+            },
+            {
+              "word": "de",
+              "start": 7.26,
+              "end": 7.52
+            },
+            {
+              "word": "Google,",
+              "start": 7.52,
+              "end": 7.76
+            }
+          ]
+        },
+        {
+          "start": 8.28,
+          "end": 12.82,
+          "text": "la habilidad compila la misma estructura en láminas editables listas para descargar.",
+          "words": [
+            {
+              "word": "la",
+              "start": 8.28,
+              "end": 8.3
+            },
+            {
+              "word": "habilidad",
+              "start": 8.3,
+              "end": 8.8
+            },
+            {
+              "word": "compila",
+              "start": 8.8,
+              "end": 9.42
+            },
+            {
+              "word": "la",
+              "start": 9.42,
+              "end": 9.58
+            },
+            {
+              "word": "misma",
+              "start": 9.58,
+              "end": 9.9
+            },
+            {
+              "word": "estructura",
+              "start": 9.9,
+              "end": 10.46
+            },
+            {
+              "word": "en",
+              "start": 10.46,
+              "end": 10.6
+            },
+            {
+              "word": "láminas",
+              "start": 10.6,
+              "end": 11.08
+            },
+            {
+              "word": "editables",
+              "start": 11.08,
+              "end": 11.56
+            },
+            {
+              "word": "listas",
+              "start": 11.56,
+              "end": 12.2
+            },
+            {
+              "word": "para",
+              "start": 12.2,
+              "end": 12.38
+            },
+            {
+              "word": "descargar.",
+              "start": 12.38,
+              "end": 12.82
+            }
+          ]
+        },
+        {
+          "start": 13.4,
+          "end": 19.28,
+          "text": "Mira cómo se arman las cuatro miniaturas limpias con títulos claros y gráficos nítidos en segundos.",
+          "words": [
+            {
+              "word": "Mira",
+              "start": 13.4,
+              "end": 13.7
+            },
+            {
+              "word": "cómo",
+              "start": 13.7,
+              "end": 14.02
+            },
+            {
+              "word": "se",
+              "start": 14.02,
+              "end": 14.22
+            },
+            {
+              "word": "arman",
+              "start": 14.22,
+              "end": 14.5
+            },
+            {
+              "word": "las",
+              "start": 14.5,
+              "end": 14.64
+            },
+            {
+              "word": "cuatro",
+              "start": 14.64,
+              "end": 15.02
+            },
+            {
+              "word": "miniaturas",
+              "start": 15.02,
+              "end": 15.62
+            },
+            {
+              "word": "limpias",
+              "start": 15.62,
+              "end": 16.14
+            },
+            {
+              "word": "con",
+              "start": 16.14,
+              "end": 16.44
+            },
+            {
+              "word": "títulos",
+              "start": 16.44,
+              "end": 16.82
+            },
+            {
+              "word": "claros",
+              "start": 16.82,
+              "end": 17.3
+            },
+            {
+              "word": "y",
+              "start": 17.3,
+              "end": 17.52
+            },
+            {
+              "word": "gráficos",
+              "start": 17.52,
+              "end": 18.06
+            },
+            {
+              "word": "nítidos",
+              "start": 18.06,
+              "end": 18.46
+            },
+            {
+              "word": "en",
+              "start": 18.46,
+              "end": 18.8
+            },
+            {
+              "word": "segundos.",
+              "start": 18.8,
+              "end": 19.28
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "Exportación",
+          "start": 0.0,
+          "end": 1.0
+        },
+        {
+          "word": "paralela",
+          "start": 1.0,
+          "end": 1.48
+        },
+        {
+          "word": "a",
+          "start": 1.48,
+          "end": 1.8
+        },
+        {
+          "word": "láminas",
+          "start": 1.8,
+          "end": 2.3
+        },
+        {
+          "word": "editables.",
+          "start": 2.3,
+          "end": 2.82
+        },
+        {
+          "word": "Y",
+          "start": 3.32,
+          "end": 3.54
+        },
+        {
+          "word": "cuando",
+          "start": 3.54,
+          "end": 3.74
+        },
+        {
+          "word": "necesitas",
+          "start": 3.74,
+          "end": 4.3
+        },
+        {
+          "word": "compartir",
+          "start": 4.3,
+          "end": 4.76
+        },
+        {
+          "word": "el",
+          "start": 4.76,
+          "end": 4.98
+        },
+        {
+          "word": "material",
+          "start": 4.98,
+          "end": 5.32
+        },
+        {
+          "word": "por",
+          "start": 5.32,
+          "end": 5.54
+        },
+        {
+          "word": "correo",
+          "start": 5.54,
+          "end": 5.96
+        },
+        {
+          "word": "o",
+          "start": 5.96,
+          "end": 6.22
+        },
+        {
+          "word": "subirlo",
+          "start": 6.22,
+          "end": 6.68
+        },
+        {
+          "word": "a",
+          "start": 6.68,
+          "end": 6.74
+        },
+        {
+          "word": "presentaciones",
+          "start": 6.74,
+          "end": 7.26
+        },
+        {
+          "word": "de",
+          "start": 7.26,
+          "end": 7.52
+        },
+        {
+          "word": "Google,",
+          "start": 7.52,
+          "end": 7.76
+        },
+        {
+          "word": "la",
+          "start": 8.28,
+          "end": 8.3
+        },
+        {
+          "word": "habilidad",
+          "start": 8.3,
+          "end": 8.8
+        },
+        {
+          "word": "compila",
+          "start": 8.8,
+          "end": 9.42
+        },
+        {
+          "word": "la",
+          "start": 9.42,
+          "end": 9.58
+        },
+        {
+          "word": "misma",
+          "start": 9.58,
+          "end": 9.9
+        },
+        {
+          "word": "estructura",
+          "start": 9.9,
+          "end": 10.46
+        },
+        {
+          "word": "en",
+          "start": 10.46,
+          "end": 10.6
+        },
+        {
+          "word": "láminas",
+          "start": 10.6,
+          "end": 11.08
+        },
+        {
+          "word": "editables",
+          "start": 11.08,
+          "end": 11.56
+        },
+        {
+          "word": "listas",
+          "start": 11.56,
+          "end": 12.2
+        },
+        {
+          "word": "para",
+          "start": 12.2,
+          "end": 12.38
+        },
+        {
+          "word": "descargar.",
+          "start": 12.38,
+          "end": 12.82
+        },
+        {
+          "word": "Mira",
+          "start": 13.4,
+          "end": 13.7
+        },
+        {
+          "word": "cómo",
+          "start": 13.7,
+          "end": 14.02
+        },
+        {
+          "word": "se",
+          "start": 14.02,
+          "end": 14.22
+        },
+        {
+          "word": "arman",
+          "start": 14.22,
+          "end": 14.5
+        },
+        {
+          "word": "las",
+          "start": 14.5,
+          "end": 14.64
+        },
+        {
+          "word": "cuatro",
+          "start": 14.64,
+          "end": 15.02
+        },
+        {
+          "word": "miniaturas",
+          "start": 15.02,
+          "end": 15.62
+        },
+        {
+          "word": "limpias",
+          "start": 15.62,
+          "end": 16.14
+        },
+        {
+          "word": "con",
+          "start": 16.14,
+          "end": 16.44
+        },
+        {
+          "word": "títulos",
+          "start": 16.44,
+          "end": 16.82
+        },
+        {
+          "word": "claros",
+          "start": 16.82,
+          "end": 17.3
+        },
+        {
+          "word": "y",
+          "start": 17.3,
+          "end": 17.52
+        },
+        {
+          "word": "gráficos",
+          "start": 17.52,
+          "end": 18.06
+        },
+        {
+          "word": "nítidos",
+          "start": 18.06,
+          "end": 18.46
+        },
+        {
+          "word": "en",
+          "start": 18.46,
+          "end": 18.8
+        },
+        {
+          "word": "segundos.",
+          "start": 18.8,
+          "end": 19.28
+        }
+      ]
+    }
+  ]
+}

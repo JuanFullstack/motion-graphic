@@ -1,0 +1,83 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px; z-index:20;
+    }
+    #root #s1-frame {
+      position:absolute; top:90px; left:64px; right:64px; bottom:30px; border-radius:22px;
+      background:#020617; border:2px dashed rgba(148,163,184,0.35);
+      display:flex; align-items:center; justify-content:center;
+    }
+    #root #s1-card {
+      width:340px; height:170px; border-radius:22px; background:#1e293b; border:3px solid #fb7185;
+      padding:30px; display:flex; flex-direction:column; justify-content:space-between;
+      box-shadow:0 24px 60px rgba(0,0,0,0.6);
+    }
+    #root #s1-title { font-family:"Archivo Black",sans-serif; font-size:22px; color:#94a3b8; }
+    #root #s1-body { font-size:19px; color:#64748b; line-height:1.4; }
+    #root #s1-pills { display:flex; gap:14px; flex-wrap:wrap; }
+    #root .s1-p { padding:8px 16px; border-radius:10px; font-family:"Space Mono",monospace; font-size:19px; background:rgba(244,63,94,0.2); color:#fda4af; }
+    #root .s1-p.ok { background:rgba(16,185,129,0.22); color:#6ee7b7; }
+  </style>
+  <div id="root" data-composition-id="scene_01_fix_amateur" data-width="1280" data-height="720" data-duration="28.32">
+    <div class="s1-top">
+      <span style="color:#7dd3fc;font-weight:700;">11 · MOTION-QA-CHECKLIST · LLENADO 75–88%</span>
+      <span id="s1-fill-tel" style="color:#fda4af;">llenado lienzo: 18% ✕</span>
+    </div>
+    <div id="s1-frame">
+      <div id="s1-card">
+        <div id="s1-title">Tarjeta Flotante Diminuta</div>
+        <div id="s1-body">Texto apagado con bajo contraste y exceso de espacio muerto alrededor.</div>
+        <div id="s1-pills">
+          <span id="s1-p1" class="s1-p">Llenado: 18%</span>
+          <span id="s1-p2" class="s1-p">Contraste: 2.1:1</span>
+          <span id="s1-p3" class="s1-p">QA: FALLO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 28.32;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tTiny = /* @SYNC: "tarjeta flotando" */ 11.39;
+    const tFix  = /* @SYNC: "control de calidad" */ 16.91;
+    const tCont = /* @SYNC: "contraste supera" */ 24.51;
+
+    const card = q("#s1-card"), title = q("#s1-title"), body = q("#s1-body"), tel = q("#s1-fill-tel");
+    const p1 = q("#s1-p1"), p2 = q("#s1-p2"), p3 = q("#s1-p3");
+
+    const st = { p: 0 };
+    function render() {
+      const k = st.p;
+      card.style.width = `${(340 + 660 * k).toFixed(1)}px`;
+      card.style.height = `${(170 + 310 * k).toFixed(1)}px`;
+      card.style.borderColor = k > 0.5 ? "#34d399" : "#fb7185";
+      title.style.fontSize = `${(22 + 24 * k).toFixed(1)}px`;
+      title.style.color = k > 0.5 ? "#ffffff" : "#94a3b8";
+      body.style.fontSize = `${(19 + 8 * k).toFixed(1)}px`;
+      body.style.color = k > 0.5 ? "#e2e8f0" : "#64748b";
+      const fillPct = Math.round(18 + 64 * k);
+      tel.textContent = k > 0.7 ? `llenado lienzo: ${fillPct}% ✓` : `llenado lienzo: ${fillPct}% ✕`;
+      tel.style.color = k > 0.7 ? "#34d399" : "#fda4af";
+      p1.textContent = `Llenado: ${fillPct}%`;
+      p2.textContent = `Contraste: ${(2.1 + 9.4 * k).toFixed(1)}:1`;
+      p3.textContent = k > 0.7 ? "QA: APROBADO ✓" : "QA: FALLO";
+      [p1, p2, p3].forEach((el) => { el.className = k > 0.7 ? "s1-p ok" : "s1-p"; });
+      if (k > 0.7) {
+        title.textContent = "Composición Balanceada al 82%";
+        body.textContent = "Jerarquía clara, tipografía grande y contraste superior a 4.5:1.";
+      }
+    }
+    render();
+    tl.to(st, { p: 1, duration: 2.0, ease: "power3.inOut", onUpdate: render }, tFix);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_01_fix_amateur"] = tl;
+  </script>
+</template>

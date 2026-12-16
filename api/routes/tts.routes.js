@@ -6,6 +6,11 @@ const {
     NATURAL_VOICES,
     DEFAULT_ACTING_STYLE,
     ACTING_STYLE_PRESETS,
+    DEFAULT_TTS_BUCKET,
+    TTS_BUCKET_CATEGORIES,
+    TTS_BUCKETS,
+    getBucketQuotaStatus,
+    getExtendedVoicesCatalog,
     getOrGenerateNaturalTts,
     getNaturalCacheStatus,
     purgeNaturalDocCache
@@ -43,8 +48,34 @@ router.get('/api/tts/natural/voices', (_req, res) => {
         voices: NATURAL_VOICES,
         defaultVoice: 'Charon',
         defaultStyle: DEFAULT_ACTING_STYLE,
-        presets: ACTING_STYLE_PRESETS
+        presets: ACTING_STYLE_PRESETS,
+        defaultBucket: DEFAULT_TTS_BUCKET,
+        bucketCategories: TTS_BUCKET_CATEGORIES,
+        buckets: Object.values(TTS_BUCKETS).map(b => ({
+            id: b.id,
+            category: b.category,
+            label: b.label,
+            shortLabel: b.shortLabel,
+            supportsExtendedVoices: b.supportsExtendedVoices
+        }))
     });
+});
+
+// GET /api/tts/natural/voices/38 - Catálogo extendido 3.8 (cacheado 7 días en disco)
+router.get('/api/tts/natural/voices/38', async (req, res) => {
+    try {
+        const lang = String(req.query?.lang || 'es');
+        const refresh = req.query?.refresh === '1' || req.query?.refresh === 'true';
+        const catalog = await getExtendedVoicesCatalog({ forceRefresh: refresh, lang });
+        return res.json(catalog);
+    } catch (err) {
+        return res.status(500).json({ error: err?.message || String(err) });
+    }
+});
+
+// GET /api/tts/natural/buckets - Estado en vivo de cada bolsa y sus keys (RPM/RPD)
+router.get('/api/tts/natural/buckets', (_req, res) => {
+    return res.json(getBucketQuotaStatus());
 });
 
 // POST /api/tts/natural
@@ -53,6 +84,8 @@ router.post('/api/tts/natural', async (req, res) => {
         text,
         voice = 'Charon',
         style = DEFAULT_ACTING_STYLE,
+        bucket,
+        ttsBucket,
         docSlug = 'doc',
         sectionIndex = 0,
         forceRegenerate = false,
@@ -68,6 +101,7 @@ router.post('/api/tts/natural', async (req, res) => {
             text: String(text),
             voice: String(voice || 'Charon'),
             style: String(style || DEFAULT_ACTING_STYLE),
+            bucket: bucket || ttsBucket || DEFAULT_TTS_BUCKET,
             docSlug: String(docSlug || 'doc'),
             sectionIndex,
             forceRegenerate: Boolean(forceRegenerate),
@@ -80,6 +114,9 @@ router.post('/api/tts/natural', async (req, res) => {
         res.setHeader('X-TTS-Cache', result.cacheHit ? 'HIT' : 'MISS');
         res.setHeader('X-TTS-Source', result.cacheSource || 'local');
         res.setHeader('X-TTS-Model', result.usedModel);
+        res.setHeader('X-TTS-Bucket', result.usedBucket || DEFAULT_TTS_BUCKET);
+        res.setHeader('X-TTS-Category', result.usedCategory || 'viejas');
+        res.setHeader('X-TTS-Bucket-AutoUpgraded', result.bucketAutoUpgraded ? '1' : '0');
         res.setHeader('X-TTS-Key', result.usedKeyId);
         res.setHeader('X-TTS-Style-Applied', result.styleApplied ? '1' : '0');
         res.setHeader('X-TTS-Pruned', String(result.prunedOld));
@@ -109,13 +146,14 @@ router.post('/api/tts/natural', async (req, res) => {
 
 // GET /api/tts/natural/status
 router.get('/api/tts/natural/status', async (req, res) => {
-    const { docSlug, voice = 'Charon', totalSections = 1 } = req.query || {};
+    const { docSlug, voice = 'Charon', bucket, ttsBucket, totalSections = 1 } = req.query || {};
     if (!docSlug) {
         return res.json({ isCached: false, hasAnyCache: false, cachedCount: 0, totalRequired: 1, cachedIndices: [], durationsMs: {} });
     }
     const status = await getNaturalCacheStatus({
         docSlug: String(docSlug),
         voice: String(voice),
+        bucket: bucket || ttsBucket || DEFAULT_TTS_BUCKET,
         totalSections: Number(totalSections) || 1
     });
     return res.json(status);
@@ -123,7 +161,7 @@ router.get('/api/tts/natural/status', async (req, res) => {
 
 // POST /api/tts/natural/status
 router.post('/api/tts/natural/status', async (req, res) => {
-    const { docSlug, voice = 'Charon', style = DEFAULT_ACTING_STYLE, texts = [] } = req.body || {};
+    const { docSlug, voice = 'Charon', style = DEFAULT_ACTING_STYLE, bucket, ttsBucket, texts = [] } = req.body || {};
     if (!docSlug) {
         return res.json({ isCached: false, hasAnyCache: false, cachedCount: 0, totalRequired: 1, cachedIndices: [], durationsMs: {} });
     }
@@ -131,6 +169,7 @@ router.post('/api/tts/natural/status', async (req, res) => {
         docSlug: String(docSlug),
         voice: String(voice),
         style: String(style || DEFAULT_ACTING_STYLE),
+        bucket: bucket || ttsBucket || DEFAULT_TTS_BUCKET,
         texts: Array.isArray(texts) ? texts : []
     });
     return res.json(status);
@@ -139,9 +178,9 @@ router.post('/api/tts/natural/status', async (req, res) => {
 // DELETE /api/tts/natural/cache
 router.delete('/api/tts/natural/cache', (req, res) => {
     const payload = { ...(req.query || {}), ...(req.body || {}) };
-    const { docSlug, voice, sectionIndex } = payload;
+    const { docSlug, voice, sectionIndex, bucket, ttsBucket } = payload;
     if (!docSlug) return res.status(400).json({ error: 'docSlug is required' });
-    const deleted = purgeNaturalDocCache({ docSlug, voice, sectionIndex });
+    const deleted = purgeNaturalDocCache({ docSlug, voice, sectionIndex, bucket: bucket || ttsBucket });
     return res.json({ success: true, deleted });
 });
 
@@ -229,6 +268,8 @@ router.post('/api/tts/natural/project-timeline', async (req, res) => {
             scriptFile,
             voice = 'Charon',
             style = DEFAULT_ACTING_STYLE,
+            bucket,
+            ttsBucket,
             fps = 30,
             tailPauseSec = 0.45,
             introPadSec = 0.2,
@@ -266,6 +307,7 @@ router.post('/api/tts/natural/project-timeline', async (req, res) => {
             rawText: String(textContent),
             voice: String(voice || projMeta?.voice || 'Charon'),
             style: String(style || DEFAULT_ACTING_STYLE),
+            bucket: bucket || ttsBucket || projMeta?.ttsBucket || DEFAULT_TTS_BUCKET,
             fps: Number(fps || projMeta?.fps) || 30,
             tailPauseSec: tailPauseSec !== undefined ? Number(tailPauseSec) : (projMeta?.tailPauseSec ?? 0.45),
             introPadSec: introPadSec !== undefined ? Number(introPadSec) : (projMeta?.introPadSec ?? 0.2),
@@ -322,6 +364,8 @@ router.post('/api/video/render', async (req, res) => {
             scriptFile,
             voice = 'Charon',
             style = DEFAULT_ACTING_STYLE,
+            bucket,
+            ttsBucket,
             fps = 30,
             quality = 'looks',
             outputName
@@ -354,6 +398,7 @@ router.post('/api/video/render', async (req, res) => {
                 rawText: String(textContent),
                 voice: voice || projMeta?.voice || 'Charon',
                 style,
+                bucket: bucket || ttsBucket || projMeta?.ttsBucket || DEFAULT_TTS_BUCKET,
                 fps: Number(fps || projMeta?.fps) || 30,
                 tailPauseSec: projMeta?.tailPauseSec ?? 0.45,
                 introPadSec: projMeta?.introPadSec ?? 0.2,

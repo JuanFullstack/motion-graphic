@@ -1,0 +1,95 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070b14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s2-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s2-plot { position:absolute; top:88px; left:44px; width:1192px; height:530px; border-radius:22px; background:#0b1326; border:2px solid rgba(148,163,184,0.3); }
+    #root .s2-bot {
+      position:absolute; bottom:18px; left:44px; right:44px; padding:10px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(52,211,153,0.4);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_02_live_plot" data-width="1280" data-height="720" data-duration="25.81">
+    <div class="s2-top">
+      <span style="color:#7dd3fc;font-weight:700;">GRÁFICA EN VIVO · f(x) = 0.25x² − 1 y RECTA TANGENTE</span>
+      <span id="s2-slope" style="color:#fbbf24;">x = -3.0 · f'(x) = -1.50</span>
+    </div>
+    <canvas id="s2-plot" width="1192" height="530"></canvas>
+    <div class="s2-bot">
+      <span style="color:#38bdf8;">Curva azul: f(x)</span>
+      <span style="color:#f87171;">Punto rojo: posición actual</span>
+      <span style="color:#34d399;">Recta verde: derivada f'(x)</span>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 25.81;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tPar = /* @SYNC: "parábola trazándose" */ 9.00;
+    const tTan = /* @SYNC: "recta tangente" */ 16.62;
+    const tAlg = /* @SYNC: "álgebra y geometría" */ 22.78;
+
+    const canvas = q("#s2-plot");
+    const ctx = canvas.getContext("2d");
+    const slopeEl = q("#s2-slope");
+
+    const drv = { t: 0 };
+    function render(t) {
+      const W = 1192, H = 530, ox = W / 2, oy = 380, sx = 110, sy = 75;
+      ctx.clearRect(0, 0, W, H);
+      // Grid
+      ctx.strokeStyle = "rgba(148,163,184,0.14)";
+      ctx.lineWidth = 1;
+      for (let gx = -5; gx <= 5; gx++) {
+        ctx.beginPath(); ctx.moveTo(ox + gx * sx, 0); ctx.lineTo(ox + gx * sx, H); ctx.stroke();
+      }
+      for (let gy = -2; gy <= 5; gy++) {
+        ctx.beginPath(); ctx.moveTo(0, oy - gy * sy); ctx.lineTo(W, oy - gy * sy); ctx.stroke();
+      }
+      // Axes
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(W, oy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, H); ctx.stroke();
+
+      // Draw parabola progressively
+      const maxFrac = Math.min(1, 0.25 + t / 6.0);
+      const xEnd = -4.2 + 8.4 * maxFrac;
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 5;
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const x = -4.2 + (xEnd + 4.2) * (i / 120);
+        const y = 0.25 * x * x - 1;
+        const px = ox + x * sx, py = oy - y * sy;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Moving point + tangent line
+      const pxVal = -3.4 + 6.8 * (0.5 - 0.5 * Math.cos(Math.min(1, t / (dur - 2)) * Math.PI));
+      const pyVal = 0.25 * pxVal * pxVal - 1;
+      const m = 0.5 * pxVal;
+      const tx1 = pxVal - 1.8, ty1 = pyVal - 1.8 * m;
+      const tx2 = pxVal + 1.8, ty2 = pyVal + 1.8 * m;
+      ctx.strokeStyle = "#34d399"; ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(ox + tx1 * sx, oy - ty1 * sy);
+      ctx.lineTo(ox + tx2 * sx, oy - ty2 * sy);
+      ctx.stroke();
+
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath();
+      ctx.arc(ox + pxVal * sx, oy - pyVal * sy, 11, 0, Math.PI * 2);
+      ctx.fill();
+      slopeEl.textContent = `x = ${pxVal.toFixed(2)} · f'(x) = ${m.toFixed(2)}`;
+    }
+    render(0);
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => render(drv.t) }, 0);
+    window.__timelines["scene_02_live_plot"] = tl;
+  </script>
+</template>

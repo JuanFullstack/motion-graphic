@@ -1,0 +1,14 @@
+{
+  "sounds": [
+    {
+      "name": "fx_whoosh",
+      "want": "a soft short swoosh",
+      "lufs": -17
+    },
+    {
+      "name": "fx_spark",
+      "want": "a crisp high soft tap",
+      "lufs": -16
+    }
+  ]
+}

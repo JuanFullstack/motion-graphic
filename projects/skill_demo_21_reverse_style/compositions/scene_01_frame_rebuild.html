@@ -1,0 +1,62 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px; z-index:20;
+    }
+    #root #s1-box {
+      position:absolute; top:94px; left:64px; right:64px; bottom:34px; border-radius:24px;
+      overflow:hidden; border:3px solid #334155; display:flex;
+    }
+    #root .s1-pane { position:relative; height:100%; overflow:hidden; padding:34px 36px; display:flex; flex-direction:column; justify-content:space-between; }
+    #root #s1-orig { background:linear-gradient(135deg,#1e293b,#0f172a); width:50%; flex-shrink:0; }
+    #root #s1-edit { background:#020617; flex:1; min-width:0; }
+    #root .s1-layer { padding:18px 24px; border-radius:14px; border:2px dashed #38bdf8; background:rgba(56,189,248,0.12); font-family:"Space Mono",monospace; font-size:21px; }
+    #root #s1-bar { position:absolute; top:0; bottom:0; width:4px; background:#fbbf24; box-shadow:0 0 18px #fbbf24; left:50%; z-index:10; }
+  </style>
+  <div id="root" data-composition-id="scene_01_frame_rebuild" data-width="1280" data-height="720" data-duration="27.08">
+    <div class="s1-top">
+      <span style="color:#7dd3fc;font-weight:700;">21 · REVERSE-ANY-VIDEO · DESARMADO EN CAPAS</span>
+      <span id="s1-pct" style="color:#fbbf24;">reconstruido: 50%</span>
+    </div>
+    <div id="s1-box">
+      <div id="s1-orig" class="s1-pane">
+        <div style="font-family:'Space Mono',monospace;font-size:20px;color:#94a3b8;">ORIGINAL (.MP4)</div>
+        <div style="font-family:'Archivo Black',sans-serif;font-size:46px;line-height:1.1;">Crecimiento 3×</div>
+        <div style="font-size:22px;color:#cbd5e1;">Píxeles planos cerrados.</div>
+      </div>
+      <div id="s1-edit" class="s1-pane">
+        <div class="s1-layer" style="border-color:#34d399;color:#6ee7b7;">CAPA 01 · FONDO SVG PARAMÉTRICO</div>
+        <div class="s1-layer" style="border-color:#38bdf8;color:#7dd3fc;">CAPA 02 · TIPOGRAFÍA EDITABLE ("Crecimiento 3×")</div>
+        <div class="s1-layer" style="border-color:#a78bfa;color:#c4b5fd;">CAPA 03 · TIMELINE GSAP DETERMINISTA (24 FPS)</div>
+      </div>
+      <div id="s1-bar"></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 27.08;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tBar  = /* @SYNC: "línea amarilla" */ 12.55;
+    const tEdit = /* @SYNC: "capas limpias" */ 20.51;
+    const tLib  = /* @SYNC: "total libertad" */ 23.81;
+
+    const orig = q("#s1-orig"), bar = q("#s1-bar"), pct = q("#s1-pct");
+    const st = { x: 52 };
+    function render() {
+      orig.style.width = `${st.x.toFixed(1)}%`;
+      bar.style.left = `${st.x.toFixed(1)}%`;
+      pct.textContent = `reconstruido: ${Math.round(100 - st.x)}%`;
+    }
+    render();
+    tl.to(st, { x: 30, duration: 3.4, ease: "power2.inOut", onUpdate: render }, tBar);
+    tl.to(st, { x: 42, duration: 2.2, ease: "power2.inOut", onUpdate: render }, tLib);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_01_frame_rebuild"] = tl;
+  </script>
+</template>

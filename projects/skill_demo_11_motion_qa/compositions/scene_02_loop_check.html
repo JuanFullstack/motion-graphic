@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s2-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(167,139,250,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s2-stage {
+      position:absolute; top:96px; left:64px; right:64px; bottom:34px;
+      display:grid; grid-template-columns:1.1fr 1fr; gap:28px;
+    }
+    #root .s2-box {
+      border-radius:24px; background:rgba(15,23,42,0.92); border:2px solid rgba(129,140,248,0.4);
+      padding:28px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+    }
+    #root #s2-orbit { width:340px; height:340px; }
+    #root .s2-delta-big { font-family:"Archivo Black",sans-serif; font-size:74px; color:#34d399; line-height:1; }
+    #root .s2-row { width:100%; padding:14px 18px; border-radius:14px; background:#020617; display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:20px; }
+  </style>
+  <div id="root" data-composition-id="scene_02_loop_check" data-width="1280" data-height="720" data-duration="25.49">
+    <div class="s2-top">
+      <span style="color:#c4b5fd;font-weight:700;">loop_check.py · VERIFICACIÓN DE SEAM (CUADRO 0 vs N)</span>
+      <span id="s2-status" style="color:#34d399;">delta: 0.00% · LOOP PERFECTO</span>
+    </div>
+    <div id="s2-stage">
+      <div class="s2-box">
+        <div style="font-family:'Space Mono',monospace;font-size:20px;color:#7dd3fc;">ÓRBITA CÍCLICA EN VIVO</div>
+        <svg id="s2-orbit" viewBox="0 0 340 340">
+          <circle cx="170" cy="170" r="120" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="6" stroke-dasharray="10 8" />
+          <circle cx="170" cy="50" r="10" fill="#fbbf24" />
+          <circle id="s2-sat" cx="170" cy="50" r="20" fill="#38bdf8" />
+        </svg>
+        <div style="font-family:'Space Mono',monospace;font-size:19px;color:#cbd5e1;">punto dorado = costura frame 0 / frame N</div>
+      </div>
+      <div class="s2-box">
+        <div style="font-family:'Space Mono',monospace;font-size:20px;color:#6ee7b7;">DIFERENCIA PÍXEL A PÍXEL</div>
+        <div id="s2-delta" class="s2-delta-big">0.00%</div>
+        <div class="s2-row"><span>Frame 0:</span><span style="color:#38bdf8;">θ = 0.0°</span></div>
+        <div class="s2-row"><span>Frame N:</span><span id="s2-end-ang" style="color:#34d399;">θ = 360.0°</span></div>
+        <div class="s2-row"><span>Veredicto:</span><span id="s2-ver" style="color:#34d399;">SIN SALTOS ✓</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 25.49;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tDesf = /* @SYNC: "desfase mínimo" */ 7.04;
+    const tComp = /* @SYNC: "compara el cuadro" */ 14.20;
+    const tZero = /* @SYNC: "cero absoluto" */ 20.82;
+
+    const sat = q("#s2-sat"), delta = q("#s2-delta"), ver = q("#s2-ver"), endAng = q("#s2-end-ang"), stEl = q("#s2-status");
+    const drv = { t: 0 };
+    function render(t) {
+      const ang = (t * 1.6) % (Math.PI * 2);
+      sat.setAttribute("cx", (170 + 120 * Math.sin(ang)).toFixed(1));
+      sat.setAttribute("cy", (170 - 120 * Math.cos(ang)).toFixed(1));
+      const fixed = t >= tZero - 0.6;
+      const err = fixed ? 0 : Math.max(0, 14.2 * (1 - Math.max(0, (t - tComp) / Math.max(1, tZero - tComp))));
+      delta.textContent = `${err.toFixed(2)}%`;
+      delta.style.color = err < 0.2 ? "#34d399" : "#fb7185";
+      endAng.textContent = err < 0.2 ? "θ = 360.0°" : "θ = 318.5°";
+      ver.textContent = err < 0.2 ? "SIN SALTOS ✓" : "SALTO DETECTADO ✕";
+      ver.style.color = err < 0.2 ? "#34d399" : "#fb7185";
+      stEl.textContent = `delta: ${err.toFixed(2)}% · ${err < 0.2 ? "LOOP PERFECTO" : "CORRIGIENDO..."}`;
+    }
+    render(0);
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => render(drv.t) }, 0);
+    window.__timelines["scene_02_loop_check"] = tl;
+  </script>
+</template>

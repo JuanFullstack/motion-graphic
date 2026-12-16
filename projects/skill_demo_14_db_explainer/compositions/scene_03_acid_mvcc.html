@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s3-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(52,211,153,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s3-grid {
+      position:absolute; top:96px; left:54px; right:54px; bottom:32px; border-radius:24px;
+      background:rgba(15,23,42,0.92); border:2px solid rgba(129,140,248,0.4); padding:30px 38px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s3-lane { display:grid; grid-template-columns:190px 1fr; gap:20px; align-items:center; }
+    #root .s3-tx { font-family:"Archivo Black",sans-serif; font-size:26px; color:#38bdf8; }
+    #root .s3-rail { position:relative; height:120px; border-radius:16px; background:#020617; display:flex; align-items:center; padding:0 24px; gap:24px; }
+    #root .s3-ev { padding:14px 22px; border-radius:14px; font-family:"Space Mono",monospace; font-size:20px; font-weight:700; }
+    #root .ev-read { background:rgba(56,189,248,0.22); border:2px solid #38bdf8; color:#e0f2fe; }
+    #root .ev-write { background:rgba(167,139,250,0.22); border:2px solid #a78bfa; color:#ede9fe; }
+    #root .ev-ok { background:rgba(16,185,129,0.25); border:2px solid #34d399; color:#6ee7b7; }
+  </style>
+  <div id="root" data-composition-id="scene_03_acid_mvcc" data-width="1280" data-height="720" data-duration="24.65">
+    <div class="s3-top">
+      <span style="color:#6ee7b7;font-weight:700;">ACID + MVCC · SNAPSHOT ISOLATION SIN BLOQUEOS</span>
+      <span style="color:#fbbf24;">0 LOCKS DE LECTURA</span>
+    </div>
+    <div id="s3-grid">
+      <div class="s3-lane">
+        <div class="s3-tx">TX 01 (Lectura)</div>
+        <div class="s3-rail">
+          <div id="s3-t1a" class="s3-ev ev-read">BEGIN (snap v1)</div>
+          <div id="s3-t1b" class="s3-ev ev-read">SELECT → Saldo $100 (v1)</div>
+          <div id="s3-t1c" class="s3-ev ev-ok">CONSISTENTE ✓</div>
+        </div>
+      </div>
+      <div class="s3-lane">
+        <div class="s3-tx" style="color:#c4b5fd;">TX 02 (Escritura)</div>
+        <div class="s3-rail">
+          <div id="s3-t2a" class="s3-ev ev-write">UPDATE → Crea v2 ($250)</div>
+          <div id="s3-t2b" class="s3-ev ev-ok">COMMIT v2 ✓</div>
+        </div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:20px;color:#cbd5e1;text-align:center;">
+        Lectores nunca bloquean escritores · Escritores nunca bloquean lectores
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 24.65;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tTx2 = /* @SYNC: "transacción dos" */ 13.12;
+    const tTx1 = /* @SYNC: "transacción uno" */ 16.74;
+    const tIso = /* @SYNC: "aislamiento total" */ 21.26;
+
+    gsap.set([q("#s3-t1b"), q("#s3-t1c"), q("#s3-t2a"), q("#s3-t2b")], { autoAlpha: 0, x: -16 });
+    tl.fromTo(q("#s3-t2a"), { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, duration: 0.6, immediateRender: false }, tTx2);
+    tl.fromTo(q("#s3-t1b"), { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, duration: 0.6, immediateRender: false }, tTx1);
+    tl.fromTo(q("#s3-t2b"), { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, duration: 0.55, immediateRender: false }, tIso - 0.6);
+    tl.fromTo(q("#s3-t1c"), { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, duration: 0.55, immediateRender: false }, tIso);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_03_acid_mvcc"] = tl;
+  </script>
+</template>

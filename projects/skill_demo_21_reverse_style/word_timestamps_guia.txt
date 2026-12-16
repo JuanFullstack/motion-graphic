@@ -1,0 +1,19 @@
+=== scene_01_frame_rebuild (dur=26.48s) ===
+  [  0.00s ->   3.78s] Reconstrucción en capas editables desde un video real.
+  [  4.18s ->  11.36s] Esta habilidad es ideal para tomar un video que te gustó y reconstruirlo como proyecto editable cuadro por cuadro.
+  [ 11.90s ->  14.10s] Mirar la línea amarilla varriendo la pantalla.
+  [ 14.78s ->  26.08s] A la izquierda corre el video original cerrado, pero al cruzar hacia la derecha se desarma en capas limpias de fondo, vectores y tipografía que podés modificar con total libertad.
+
+=== scene_02_parity_check (dur=19.08s) ===
+  [  0.00s ->   2.98s] Verificación de fidelidad cuadro contra cuadro
+  [  2.98s ->   6.80s] Para asegurar que la copia respete el ritmo y la estética del original
+  [  6.80s ->  10.78s] el comparador mide la similitud visual en cada instante clave
+  [ 10.78s ->  15.20s] Observa cómo el indicador de fidelidad sube hasta 99%
+  [ 15.20s ->  18.60s] mientras el cabezal recorre los cuadros clave sin desfasajes
+
+=== scene_03_style_templates (dur=26.04s) ===
+  [  0.00s ->   5.36s] Muestreo de estilo para crear episodios nuevos, una vez dominada la receta visual,
+  [  5.74s ->  10.24s] el muestreo de estilo permite aplicar formatos probados a cualquier tema nuevo.
+  [ 10.68s ->  14.86s] Mirá como el mismo concepto cambia en vivo entre explicativo financiero,
+  [ 15.26s ->  18.64s] colache editorial y ciencia animada con un solo ajuste.
+  [ 19.10s ->  25.64s] De este modo, escalas tu producción semanal manteniendo siempre la misma calidad cinematográfica en cada entrega.

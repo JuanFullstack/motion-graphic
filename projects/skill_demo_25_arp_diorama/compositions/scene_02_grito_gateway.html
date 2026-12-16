@@ -1,0 +1,149 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #dbeafe;
+    }
+    #gl_stage {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+    }
+    .chapter-tag {
+      position: absolute;
+      top: 32px;
+      left: 56px;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.88);
+      border: 3px solid #111827;
+      border-radius: 12px;
+      padding: 8px 18px;
+      box-shadow: 4px 4px 0 #111827;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_02_grito_gateway" data-start="0" data-duration="39.43" data-width="1280" data-height="720">
+    <div id="gl_stage" data-layout-allow-overflow></div>
+    <div class="chapter-tag" id="tag_s2">2 · PISO 1: ARP NO CRUZA EL ROUTER</div>
+  </div>
+
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="compositions/lib/toon.js"></script>
+  <script src="compositions/lib/character.js"></script>
+  <script src="compositions/lib/props.js"></script>
+  <script src="compositions/lib/camera_path.js"></script>
+  <script src="compositions/lib/diorama_world.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const root = document.querySelector('[data-composition-id="scene_02_grito_gateway"]');
+      if (!root || !window.THREE) return;
+      const DUR = 39.43;
+      const C = window.CharLib;
+      const Cam = window.CamLib;
+      const DW = window.DioramaWorld;
+
+      const stage = root.querySelector("#gl_stage");
+      let ctx3d = null;
+      let W = null;
+
+      Cam.setupSceneRenderer(stage, (obj) => {
+        ctx3d = obj;
+        W = DW.buildWorld(obj.scene);
+        W.facade.visible = false;
+      });
+
+      const camKeys = [
+        { t: 0.0, pos: [-2.4, 2.3, 8.8], look: [-0.4, 1.5, 0] },
+        { t: 17.5, pos: [-0.8, 2.5, 9.6], look: [0.3, 1.8, 0] },
+        { t: 27.0, pos: [0.4, 2.1, 8.4], look: [0.6, 1.4, 0] },
+        { t: 38.5, pos: [0.8, 2.0, 8.0], look: [0.8, 1.3, 0] }
+      ];
+
+      function renderAt(t) {
+        if (!ctx3d || !W) return;
+        Cam.evalCamera(ctx3d.camera, camKeys, t);
+        DW.applyIdleLife(W.bit, t, 0.2);
+        DW.applyIdleLife(W.byte, t, 1.4);
+
+        const bitRig = W.bit.userData.rig;
+
+        // 18.2s - 25.0s: Bit grita ARP Broadcast y choca contra el router (X roja)
+        const shoutOn = t >= 18.0 && t <= 22.8;
+        const blockedOn = t >= 20.8 && t <= 26.5;
+
+        if (shoutOn) {
+          C.setExpression(W.bit, "shout");
+          const p = (t - 18.0) % 1.4;
+          W.waveRing.visible = true;
+          W.waveRing.scale.setScalar(0.6 + p * 2.5);
+          W.waveMat.opacity = Math.max(0, 0.9 - p * 0.65);
+          bitRig.armL.rotation.z = -2.1;
+          bitRig.armR.rotation.z = 2.1;
+        } else {
+          W.waveRing.visible = false;
+          bitRig.armL.rotation.z = 0;
+        }
+
+        if (blockedOn) {
+          W.blockGroup.visible = true;
+          W.blockGroup.scale.setScalar(1 + Math.sin(t * 10) * 0.08);
+          if (!shoutOn) C.setExpression(W.bit, "wow");
+        } else {
+          W.blockGroup.visible = false;
+        }
+
+        // 27.5s - 38.5s: Bit gira hacia el Router (Gateway) y recibe su MAC
+        const askGw = Cam.smoothstep(27.4, 28.4, t);
+        W.bit.rotation.y = askGw * 0.75;
+        if (t > 27.5 && t < 35.0) {
+          bitRig.armR.rotation.z = 1.65;
+          C.setExpression(W.bit, "normal");
+        } else if (t >= 35.0) {
+          bitRig.armR.rotation.z = 0.6;
+          C.setExpression(W.bit, "happy");
+        }
+
+        // Respuesta verde del Router a partir de 35.3s
+        W.replyBadge.visible = t >= 35.2;
+        if (W.replyBadge.visible) {
+          const bounce = Cam.smoothstep(35.2, 35.8, t);
+          W.replyBadge.scale.setScalar(bounce);
+          W.replyBadge.position.x = Cam.lerp(2.1, 0.4, Cam.smoothstep(35.5, 37.2, t));
+        }
+
+        ctx3d.renderer.render(ctx3d.scene, ctx3d.camera);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        root.querySelector("#tag_s2"),
+        { y: -12, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: 0.45, ease: "power2.out", immediateRender: false },
+        0.15
+      );
+      tl.to(
+        { p: 0 },
+        {
+          p: DUR,
+          duration: DUR,
+          ease: "none",
+          onUpdate: function () {
+            renderAt(tl.time());
+          }
+        },
+        0
+      );
+
+      renderAt(0);
+      window.__timelines["scene_02_grito_gateway"] = tl;
+    })();
+  </script>
+</template>

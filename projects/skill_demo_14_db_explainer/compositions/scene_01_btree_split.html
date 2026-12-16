@@ -1,0 +1,80 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(56,189,248,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s1-tree { position:absolute; inset:90px 44px 30px 44px; border-radius:24px; background:rgba(15,23,42,0.92); border:2px solid rgba(129,140,248,0.4); }
+    #root .s1-node {
+      position:absolute; display:flex; gap:8px; padding:14px 18px; border-radius:16px;
+      background:#0b1326; border:3px solid #38bdf8; box-shadow:0 18px 40px rgba(0,0,0,0.5);
+    }
+    #root .s1-key {
+      width:74px; height:64px; border-radius:12px; background:#1e293b; border:2px solid #64748b;
+      display:flex; align-items:center; justify-content:center; font-family:"Archivo Black",sans-serif; font-size:28px; color:#f8fafc;
+    }
+    #root .s1-key.new { background:rgba(244,63,94,0.3); border-color:#fb7185; color:#fecdd3; }
+    #root .s1-key.prom { background:rgba(16,185,129,0.28); border-color:#34d399; color:#6ee7b7; }
+    #root #s1-root-node { left:50%; top:76px; transform:translateX(-50%); border-color:#34d399; }
+    #root #s1-leaf-l { left:210px; top:330px; }
+    #root #s1-leaf-r { left:650px; top:330px; border-color:#a78bfa; }
+    #root #s1-ins-pill {
+      position:absolute; left:50%; top:210px; transform:translateX(-50%);
+      padding:10px 24px; border-radius:999px; background:rgba(244,63,94,0.22); border:2px solid #fb7185;
+      font-family:"Space Mono",monospace; font-size:21px; font-weight:700; color:#fda4af;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_01_btree_split" data-width="1280" data-height="720" data-duration="26.52">
+    <div class="s1-top">
+      <span style="color:#7dd3fc;font-weight:700;">14 · DB-EXPLAINER · DIVISIÓN DE ÁRBOL B+ EN VIVO</span>
+      <span id="s1-st" style="color:#fbbf24;">hoja llena (orden 3)</span>
+    </div>
+    <div id="s1-tree">
+      <svg id="s1-edges" style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1192 600">
+        <line x1="596" y1="168" x2="360" y2="330" stroke="#34d399" stroke-width="5" />
+        <line x1="596" y1="168" x2="800" y2="330" stroke="#a78bfa" stroke-width="5" />
+        <line x1="510" y1="378" x2="650" y2="378" stroke="#38bdf8" stroke-width="5" stroke-dasharray="10 6" />
+      </svg>
+      <div id="s1-root-node" class="s1-node"><div class="s1-key prom">30</div></div>
+      <div id="s1-ins-pill">INSERTAR CLAVE 45 → OVERFLOW!</div>
+      <div id="s1-leaf-l" class="s1-node">
+        <div class="s1-key">10</div>
+        <div class="s1-key">20</div>
+        <div id="s1-k30" class="s1-key">30</div>
+      </div>
+      <div id="s1-leaf-r" class="s1-node">
+        <div class="s1-key prom">30</div>
+        <div class="s1-key new">45</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 26.52;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tIns   = /* @SYNC: "clave" */ 14.48;
+    const tSplit = /* @SYNC: "divide limpiamente" */ 19.19;
+    const tProm  = /* @SYNC: "sube a la raíz" */ 22.51;
+
+    const rootN = q("#s1-root-node"), leafL = q("#s1-leaf-l"), leafR = q("#s1-leaf-r");
+    const edges = q("#s1-edges"), pill = q("#s1-ins-pill"), k30 = q("#s1-k30"), st = q("#s1-st");
+
+    gsap.set([rootN, leafR, edges, pill], { autoAlpha: 0 });
+    gsap.set(leafL, { x: 220 });
+
+    tl.fromTo(pill, { autoAlpha: 0, y: -20 }, { autoAlpha: 1, y: 0, duration: 0.5, immediateRender: false, onStart: () => { st.textContent = "OVERFLOW: 4 claves en hoja"; leafL.style.borderColor = "#fb7185"; } }, tIns);
+    tl.to(leafL, { x: 0, duration: 1.0, ease: "power3.inOut", onStart: () => { leafL.style.borderColor = "#38bdf8"; st.textContent = "SPLIT: dividiendo hoja en 2"; } }, tSplit);
+    tl.to(k30, { autoAlpha: 0, width: 0, padding: 0, duration: 0.5 }, tSplit);
+    tl.fromTo(leafR, { autoAlpha: 0, x: -120 }, { autoAlpha: 1, x: 0, duration: 1.0, ease: "power3.inOut", immediateRender: false }, tSplit);
+    tl.to(pill, { autoAlpha: 0, duration: 0.35 }, tSplit + 0.5);
+    tl.fromTo(rootN, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: "back.out(1.4)", immediateRender: false, onStart: () => { st.textContent = "BALANCEADO ✓ clave 30 promovida"; } }, tProm);
+    tl.fromTo(edges, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, immediateRender: false }, tProm + 0.3);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_01_btree_split"] = tl;
+  </script>
+</template>

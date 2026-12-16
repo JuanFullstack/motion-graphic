@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s3-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(52,211,153,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s3-box {
+      position:absolute; top:104px; left:64px; right:64px; bottom:36px; border-radius:26px;
+      background:rgba(15,23,42,0.94); border:2px solid #34d399; padding:36px 44px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s3-words { display:flex; flex-wrap:wrap; gap:14px; }
+    #root .s3-w {
+      padding:12px 22px; border-radius:14px; background:#020617; border:2px solid #334155;
+      font-family:"Archivo Black",sans-serif; font-size:30px; color:#94a3b8;
+    }
+    #root .s3-w.on { background:rgba(251,191,36,0.22); border-color:#fbbf24; color:#fde047; transform:scale(1.06); }
+    #root #s3-beat {
+      padding:22px 30px; border-radius:18px; background:linear-gradient(90deg,#047857,#0369a1);
+      font-family:"Space Mono",monospace; font-size:22px; font-weight:700; color:#ffffff; text-align:center;
+    }
+  </style>
+  <div id="root" data-composition-id="scene_03_whisper_karaoke" data-width="1280" data-height="720" data-duration="20.69">
+    <div class="s3-top">
+      <span style="color:#6ee7b7;font-weight:700;">FASTER-WHISPER · TIMESTAMPS PALABRA POR PALABRA</span>
+      <span id="s3-ms" style="color:#fbbf24;">@SYNC activo: 0.00s</span>
+    </div>
+    <div id="s3-box">
+      <div class="s3-words">
+        <span id="s3-w0" class="s3-w on">Cada</span>
+        <span id="s3-w1" class="s3-w">palabra</span>
+        <span id="s3-w2" class="s3-w">dispara</span>
+        <span id="s3-w3" class="s3-w">al</span>
+        <span id="s3-w4" class="s3-w">milisegundo</span>
+        <span id="s3-w5" class="s3-w">su</span>
+        <span id="s3-w6" class="s3-w">evento</span>
+        <span id="s3-w7" class="s3-w">visual.</span>
+      </div>
+      <div id="s3-beat">@SYNC("milisegundo") → BEAT DISPARADO CON 0 ms DE ERROR ✓</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 20.69;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tWh  = /* @SYNC: "marcas exactas" */ 9.81;
+    const tDor = /* @SYNC: "iluminada en dorado" */ 12.41;
+    const tSyn = /* @SYNC: "sincronía perfecta" */ 17.13;
+
+    const ws = [0,1,2,3,4,5,6,7].map((i) => q(`#s3-w${i}`));
+    const ms = q("#s3-ms"), beat = q("#s3-beat");
+    const drv = { t: 0 };
+    tl.to(drv, { t: dur, duration: dur, ease: "none", onUpdate: () => {
+      const idx = Math.floor((drv.t * 0.75) % 8);
+      ws.forEach((w, i) => { w.className = i === idx ? "s3-w on" : "s3-w"; });
+      ms.textContent = `@SYNC activo: ${drv.t.toFixed(2)}s`;
+      beat.style.transform = idx === 4 ? "scale(1.03)" : "scale(1.0)";
+    } }, 0);
+    window.__timelines["scene_03_whisper_karaoke"] = tl;
+  </script>
+</template>

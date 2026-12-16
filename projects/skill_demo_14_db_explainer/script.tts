@@ -1,0 +1,14 @@
+<!-- SCENE:scene_01_btree_split -->
+### División en vivo de un árbol be más al insertar
+
+Esta habilidad es ideal para explicar bases de datos avanzadas donde las estructuras internas cambian con cada consulta. Mirá esta hoja de un árbol be más con espacio lleno. Cuando insertamos la clave cuarenta y cinco, el nodo se desborda en rojo. Al instante, la hoja se divide limpiamente en dos mitades ordenadas y la clave central sube a la raíz, manteniendo el árbol balanceado y veloz.
+
+<!-- SCENE:scene_02_explain_plan -->
+### Comparativa de planes de ejecución en tiempo real
+
+Cuando una consulta tarda demasiado, el plan de ejecución revela el verdadero cuello de botella. Observá las dos barras compitiendo en pantalla. Arriba, el barrido secuencial lee cien mil filas completas disparando el costo. Abajo, el recorrido por índice salta directo a las filas buscadas en apenas dos milisegundos, reduciendo el trabajo casi a cero.
+
+<!-- SCENE:scene_03_acid_mvcc -->
+### Transacciones concurrentes y versiones aisladas
+
+Finalmente, el control multiversión permite que varios usuarios lean y escriban sin bloquearse mutuamente. Mirá las dos líneas paralelas. Mientras la transacción dos actualiza el saldo creando una versión nueva, la transacción uno sigue leyendo su fotografía consistente anterior, garantizando aislamiento total hasta confirmar el cambio.

@@ -1,0 +1,21 @@
+{
+  "slug": "skill_demo_20_registry",
+  "section": "skills",
+  "isSkillDemo": true,
+  "order": 120,
+  "title": "20 · HyperFrames Registry (~450 Bloques Listos)",
+  "subtitle": "Habilidad: hyperframes-registry · Ensamble en vivo de títulos, subtítulos, gráficos y código editable",
+  "category": "Bloque H · Ecosistema y Portabilidad",
+  "description": "Esta habilidad es ideal para ensamblar videos en minutos instalando bloques listos de títulos, subtítulos, transiciones y gráficos como código editable.",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "voice": "Puck",
+  "style": "Lee en español neutro latinoamericano como locutor de tecnología moderno: ritmo ágil, vibrante, entusiasta y muy claro, marcando pausas breves entre cada demostración visual",
+  "mode": "tts",
+  "introPadSec": 0.15,
+  "tailPauseSec": 0.45,
+  "compositionPath": "projects/skill_demo_20_registry/index.html",
+  "ttsPath": "projects/skill_demo_20_registry/script.tts",
+  "renderPath": "renders/skill_demo_20_registry.mp4"
+}

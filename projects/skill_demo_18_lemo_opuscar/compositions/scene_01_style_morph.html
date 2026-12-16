@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#f8fafc; color:#0f172a; font-family:"Inter",sans-serif; }
+    #root #s1-bg { position:absolute; inset:0; }
+    #root .s1-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); color:#f8fafc; display:flex; justify-content:space-between;
+      font-family:"Space Mono",monospace; font-size:19px; z-index:10;
+    }
+    #root #s1-hero {
+      position:absolute; top:104px; left:94px; right:94px; bottom:44px; border-radius:26px;
+      padding:42px 50px; display:flex; flex-direction:column; justify-content:space-between;
+      box-shadow:0 28px 70px rgba(0,0,0,0.35); z-index:5;
+    }
+    #root #s1-k { font-family:"Space Mono",monospace; font-size:21px; font-weight:700; }
+    #root #s1-t { font-family:"Archivo Black",sans-serif; font-size:56px; line-height:1.05; }
+    #root #s1-bars { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; height:150px; align-items:end; }
+    #root .s1-b { border-radius:12px 12px 4px 4px; }
+  </style>
+  <div id="root" data-composition-id="scene_01_style_morph" data-width="1280" data-height="720" data-duration="29.68">
+    <div id="s1-bg"></div>
+    <div class="s1-top">
+      <span style="color:#7dd3fc;font-weight:700;">18 · LEMO-OPUSCAR · 99 ESTILOS EN VIVO</span>
+      <span id="s1-name" style="color:#fbbf24;">ESTILO 01 · SWISS EDITORIAL</span>
+    </div>
+    <div id="s1-hero">
+      <div id="s1-k">MISMA ESCENA · DIRECCIÓN DE ARTE DINÁMICA</div>
+      <div id="s1-t">Lanzamiento Global v5</div>
+      <div id="s1-bars">
+        <div id="s1-b0" class="s1-b" style="height:55%"></div>
+        <div id="s1-b1" class="s1-b" style="height:82%"></div>
+        <div id="s1-b2" class="s1-b" style="height:68%"></div>
+        <div id="s1-b3" class="s1-b" style="height:96%"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 29.68;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tSwiss  = /* @SYNC: "editorial suizo" */ 20.82;
+    const tNeon   = /* @SYNC: "neón futurista" */ 22.80;
+    const tNoir   = /* @SYNC: "cine negro" */ 24.60;
+    const tPastel = /* @SYNC: "pastel minimalista" */ 26.64;
+
+    const bg = q("#s1-bg"), hero = q("#s1-hero"), kEl = q("#s1-k"), tEl = q("#s1-t"), nm = q("#s1-name");
+    const bs = [0,1,2,3].map((i) => q(`#s1-b${i}`));
+
+    const styles = [
+      { name:"ESTILO 01 · SWISS EDITORIAL", bg:"#f1f5f9", card:"#ffffff", fg:"#0f172a", acc:"#dc2626", border:"#0f172a", r:"6px" },
+      { name:"ESTILO 24 · CYBER NEON", bg:"#050714", card:"#0f172a", fg:"#f8fafc", acc:"#22d3ee", border:"#a855f7", r:"26px" },
+      { name:"ESTILO 58 · NOIR CINEMA", bg:"#09090b", card:"#18181b", fg:"#fafafa", acc:"#f59e0b", border:"#52525b", r:"12px" },
+      { name:"ESTILO 83 · SOFT PASTEL", bg:"#fdf2f8", card:"#ffffff", fg:"#1e1b4b", acc:"#ec4899", border:"#f9a8d4", r:"32px" }
+    ];
+    function applyStyle(i) {
+      const s = styles[i];
+      nm.textContent = s.name;
+      bg.style.background = s.bg;
+      hero.style.background = s.card;
+      hero.style.color = s.fg;
+      hero.style.border = `4px solid ${s.border}`;
+      hero.style.borderRadius = s.r;
+      kEl.style.color = s.acc;
+      bs.forEach((b) => { b.style.background = s.acc; });
+    }
+    applyStyle(0);
+    tl.call(() => applyStyle(0), null, tSwiss);
+    tl.call(() => applyStyle(1), null, tNeon);
+    tl.call(() => applyStyle(2), null, tNoir);
+    tl.call(() => applyStyle(3), null, tPastel);
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_01_style_morph"] = tl;
+  </script>
+</template>

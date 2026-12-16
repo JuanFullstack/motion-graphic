@@ -1,0 +1,78 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s3-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(52,211,153,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s3-panel {
+      position:absolute; top:96px; left:44px; right:44px; bottom:30px; border-radius:24px;
+      background:rgba(15,23,42,0.92); border:2px solid rgba(56,189,248,0.35); padding:30px 36px;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s3-row-lbl { font-family:"Space Mono",monospace; font-size:20px; color:#cbd5e1; margin-bottom:10px; }
+    #root .s3-strip { position:relative; height:120px; border-radius:16px; background:#020617; display:flex; gap:8px; padding:12px; overflow:hidden; }
+    #root .s3-blk {
+      border-radius:12px; display:flex; align-items:center; justify-content:center;
+      font-family:"Archivo Black",sans-serif; font-size:21px; color:#ffffff;
+    }
+    #root .s3-flat { flex:1; background:rgba(244,63,94,0.35); border:2px solid #fb7185; }
+    #root .s3-dyn { background:linear-gradient(135deg,#3730a3,#1d4ed8); border:2px solid #38bdf8; }
+    #root .s3-dyn.hi { background:linear-gradient(135deg,#065f46,#047857); border-color:#6ee7b7; }
+    #root #s3-head { position:absolute; top:0; bottom:0; width:4px; background:#fbbf24; box-shadow:0 0 18px #fbbf24; left:0; }
+  </style>
+  <div id="root" data-composition-id="scene_03_breakdown_rhythm" data-width="1280" data-height="720" data-duration="23.53">
+    <div class="s3-top">
+      <span style="color:#6ee7b7;font-weight:700;">breakdown.py · RITMO VARIABLE DE CORTES</span>
+      <span id="s3-pace" style="color:#fbbf24;">cadencia: orgánica ✓</span>
+    </div>
+    <div id="s3-panel">
+      <div>
+        <div class="s3-row-lbl" style="color:#fda4af;">✕ RITMO MECÁNICO (3.0s · 3.0s · 3.0s · 3.0s)</div>
+        <div class="s3-strip">
+          <div class="s3-blk s3-flat">3.0s</div>
+          <div class="s3-blk s3-flat">3.0s</div>
+          <div class="s3-blk s3-flat">3.0s</div>
+          <div class="s3-blk s3-flat">3.0s</div>
+        </div>
+      </div>
+      <div>
+        <div class="s3-row-lbl" style="color:#6ee7b7;">✓ RITMO VARIABLE (breakdown.py: impacto + respiro + clímax)</div>
+        <div class="s3-strip">
+          <div class="s3-blk s3-dyn" style="flex:1.2;">1.2s</div>
+          <div class="s3-blk s3-dyn hi" style="flex:3.2;">3.2s Explicación</div>
+          <div class="s3-blk s3-dyn" style="flex:0.9;">0.9s</div>
+          <div class="s3-blk s3-dyn" style="flex:1.1;">1.1s</div>
+          <div class="s3-blk s3-dyn hi" style="flex:2.8;">2.8s Cierre</div>
+          <div id="s3-head"></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:20px;color:#38bdf8;">
+        <span>DESVIACIÓN ESTÁNDAR DE CORTES: 0.94s (SALUDABLE)</span>
+        <span style="color:#34d399;">LISTO PARA PRODUCCIÓN ✓</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 23.53;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tRef   = /* @SYNC: "analizador de ritmo" */ 10.62;
+    const tFast  = /* @SYNC: "tomas rápidas" */ 15.08;
+    const tCad   = /* @SYNC: "cadencia viva" */ 20.08;
+
+    const head = q("#s3-head");
+    const pace = q("#s3-pace");
+    const drv = { p: 0 };
+    function render() {
+      head.style.left = `${(drv.p * 100).toFixed(2)}%`;
+      pace.textContent = drv.p < 0.14 ? "plano: 1.2s impacto" : drv.p < 0.48 ? "plano: 3.2s respiro" : drv.p < 0.70 ? "plano: 0.9s + 1.1s rápido" : "plano: 2.8s cierre";
+    }
+    render();
+    tl.to(drv, { p: 1, duration: dur - 1.5, ease: "none", onUpdate: render }, 0.5);
+    window.__timelines["scene_03_breakdown_rhythm"] = tl;
+  </script>
+</template>

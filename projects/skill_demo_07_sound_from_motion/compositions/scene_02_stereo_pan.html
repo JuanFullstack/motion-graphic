@@ -1,0 +1,93 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#070a14; color:#f8fafc; font-family:"Inter",sans-serif; }
+    #root .s2-top {
+      position:absolute; top:20px; left:44px; right:44px; padding:11px 22px; border-radius:14px;
+      background:rgba(15,23,42,0.92); border:1px solid rgba(167,139,250,0.45);
+      display:flex; justify-content:space-between; font-family:"Space Mono",monospace; font-size:19px;
+    }
+    #root #s2-rail {
+      position:absolute; top:140px; left:80px; right:80px; height:220px; border-radius:26px;
+      background:rgba(15,23,42,0.9); border:2px solid rgba(56,189,248,0.35); overflow:hidden;
+    }
+    #root .s2-center-line { position:absolute; top:0; bottom:0; left:50%; width:2px; background:rgba(148,163,184,0.3); }
+    #root #s2-puck {
+      position:absolute; top:60px; width:100px; height:100px; border-radius:999px;
+      background:radial-gradient(circle at 35% 35%, #7dd3fc, #4f46e5);
+      box-shadow:0 0 42px rgba(56,189,248,0.75);
+    }
+    #root #s2-meters {
+      position:absolute; top:400px; left:80px; right:80px; bottom:34px;
+      display:grid; grid-template-columns:1fr 1fr; gap:36px;
+    }
+    #root .s2-ch {
+      border-radius:22px; background:rgba(15,23,42,0.92); border:2px solid rgba(148,163,184,0.3);
+      padding:24px 30px; display:flex; flex-direction:column; justify-content:space-between;
+    }
+    #root .s2-ch-head { display:flex; justify-content:space-between; font-family:"Archivo Black",sans-serif; font-size:28px; }
+    #root .s2-vu-track { height:42px; border-radius:12px; background:#020617; overflow:hidden; padding:5px; }
+    #root .s2-vu-fill { height:100%; border-radius:8px; background:linear-gradient(90deg,#38bdf8,#34d399); transform-origin:left center; }
+    #root #s2-vu-r { background:linear-gradient(90deg,#a78bfa,#ec4899); }
+  </style>
+  <div id="root" data-composition-id="scene_02_stereo_pan" data-width="1280" data-height="720" data-duration="26.21">
+    <div class="s2-top">
+      <span style="color:#c4b5fd;font-weight:700;">PANEO ESTÉREO AUTOMÁTICO (X → L / R)</span>
+      <span id="s2-pan-val" style="color:#38bdf8;">pan: 0.00 (CENTRO)</span>
+    </div>
+    <div id="s2-rail">
+      <div class="s2-center-line"></div>
+      <div id="s2-puck"></div>
+    </div>
+    <div id="s2-meters">
+      <div class="s2-ch">
+        <div class="s2-ch-head"><span style="color:#38bdf8;">CANAL IZQUIERDO (L)</span><span id="s2-l-pct">50%</span></div>
+        <div class="s2-vu-track"><div id="s2-vu-l" class="s2-vu-fill"></div></div>
+        <div style="font-family:'Space Mono',monospace;font-size:19px;color:#cbd5e1;">pan = (x / 1280) * 2 - 1</div>
+      </div>
+      <div class="s2-ch">
+        <div class="s2-ch-head"><span style="color:#f472b6;">CANAL DERECHO (R)</span><span id="s2-r-pct">50%</span></div>
+        <div class="s2-vu-track"><div id="s2-vu-r" class="s2-vu-fill"></div></div>
+        <div style="font-family:'Space Mono',monospace;font-size:19px;color:#cbd5e1;">seguimiento en tiempo real</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const dur = 26.21;
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => document.querySelector(s);
+
+    const tCoord = /* @SYNC: "coordenada horizontal" */ 8.46;
+    const tEdge  = /* @SYNC: "borde izquierdo" */ 15.02;
+    const tVu    = /* @SYNC: "medidores estéreo" */ 19.28;
+
+    const puck = q("#s2-puck");
+    const vuL = q("#s2-vu-l"), vuR = q("#s2-vu-r");
+    const lPct = q("#s2-l-pct"), rPct = q("#s2-r-pct");
+    const panVal = q("#s2-pan-val");
+
+    const st = { pan: 0 };
+    function render() {
+      const px = 510 + st.pan * 450;
+      puck.style.left = `${px.toFixed(1)}px`;
+      const gL = Math.max(0.08, Math.min(1, (1 - st.pan) * 0.5 + 0.1));
+      const gR = Math.max(0.08, Math.min(1, (1 + st.pan) * 0.5 + 0.1));
+      vuL.style.transform = `scaleX(${gL.toFixed(3)})`;
+      vuR.style.transform = `scaleX(${gR.toFixed(3)})`;
+      lPct.textContent = `${Math.round(gL * 100)}%`;
+      rPct.textContent = `${Math.round(gR * 100)}%`;
+      const dir = st.pan < -0.15 ? "IZQUIERDA" : st.pan > 0.15 ? "DERECHA" : "CENTRO";
+      panVal.textContent = `pan: ${st.pan >= 0 ? "+" : ""}${st.pan.toFixed(2)} (${dir})`;
+    }
+    render();
+
+    tl.to(st, { pan: -0.65, duration: 2.2, ease: "power2.inOut", onUpdate: render }, 0.3);
+    tl.to(st, { pan: 0.65, duration: 2.6, ease: "power2.inOut", onUpdate: render }, tCoord);
+    tl.to(st, { pan: -0.92, duration: 2.4, ease: "power3.inOut", onUpdate: render }, tEdge);
+    tl.to(st, { pan: 0.92, duration: 3.0, ease: "power3.inOut", onUpdate: render }, tVu);
+    tl.to(st, { pan: 0.0, duration: 2.0, ease: "power2.out", onUpdate: render }, Math.min(dur - 2.4, tVu + 4.2));
+    tl.to({}, { duration: dur }, 0);
+
+    window.__timelines["scene_02_stereo_pan"] = tl;
+  </script>
+</template>

@@ -1,0 +1,14 @@
+<!-- SCENE:scene_01_chroma_capture -->
+### Rastreo de esquinas sobre pantalla verde
+
+Esta habilidad es ideal para insertar interfaces web reales dentro de teléfonos o monitores que se mueven en un video. Primero filmamos el dispositivo mostrando verde puro en su pantalla. Mirá cómo el teléfono gira e inclina su cuerpo mientras cuatro miras amarillas atrapan cada esquina cuadro por cuadro, guardando las coordenadas exactas de perspectiva en todo momento.
+
+<!-- SCENE:scene_02_matrix3d_lock -->
+### Proyección exacta con matriz tridimensional
+
+Con las cuatro esquinas medidas en cada cuadro, entra en acción la transformación de matriz tridimensional de ce ese ese. Observá cómo el fondo verde desaparece y nuestra interfaz animada se clava sobre el cristal inclinado. Mientras el dispositivo oscila, los gráficos se deforman en perspectiva exacta, igual que una calcomanía pegada al vidrio que nunca patina.
+
+<!-- SCENE:scene_03_edge_despill -->
+### Limpieza de bordes y reflejo realista
+
+Para que el montaje se vea cinematográfico, falta pulir el borde del marco. Mirá la línea divisoria barriendo la pantalla de izquierda a derecha. Del lado crudo queda un halo verdoso que delata el recorte. Del lado procesado, el filtro elimina el rebote verde y agrega un brillo diagonal suave sobre el vidrio, logrando una integración limpia.

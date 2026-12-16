@@ -1,0 +1,14 @@
+<!-- SCENE:scene_01_topology_packet -->
+### Topología viva con viaje real de paquetes
+
+Esta habilidad es ideal para explicar redes e infraestructura mostrando el tráfico en movimiento en lugar de diagramas mudos. Mirá la topología completa en pantalla. Cuando el cliente consulta un sitio, el paquete luminoso salta primero al servidor de nombres para resolver la dirección, cruza luego el enrutador central y alcanza el servidor final, iluminando cada salto en tiempo real.
+
+<!-- SCENE:scene_02_tcp_sequence -->
+### Secuencia de saludo en tres pasos animada
+
+Para explicar protocolos con precisión, la escena despliega un diagrama de secuencia vertical vivo entre cliente y servidor. Observá cómo baja la primera flecha de sincronización hacia la derecha, regresa la confirmación de respuesta y finalmente se cierra el tercer paso, encendiendo el canal verde de conexión establecida sin dejar dudas.
+
+<!-- SCENE:scene_03_cli_terminal -->
+### Consola de comandos resaltada línea por línea
+
+Finalmente, para conectar la teoría con la práctica real de administración, la habilidad anima una terminal con resaltado de sintaxis profesional. Mirá cómo se escribe el comando de consulta de nombres, aparece la respuesta exacta con su dirección y se resalta el tiempo de latencia final en milisegundos.

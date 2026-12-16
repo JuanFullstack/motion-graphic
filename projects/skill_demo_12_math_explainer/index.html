@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <title>12 · Math Explainer (Ecuaciones, Curvas y Trazos)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body, #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #070a14;
+        color: #f8fafc;
+        font-family: "Inter", system-ui, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="79.94" data-width="1280" data-height="720">
+      <div id="scene_01_color_equation" class="clip" data-composition-id="scene_01_color_equation" data-composition-src="compositions/scene_01_color_equation.html" data-start="0.00" data-duration="31.80" data-track-index="1" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+      <div id="scene_02_live_plot" class="clip" data-composition-id="scene_02_live_plot" data-composition-src="compositions/scene_02_live_plot.html" data-start="31.80" data-duration="25.81" data-track-index="1" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+      <div id="scene_03_rough_annotations" class="clip" data-composition-id="scene_03_rough_annotations" data-composition-src="compositions/scene_03_rough_annotations.html" data-start="57.61" data-duration="22.33" data-track-index="1" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+
+      <!-- TTS_AUDIO_TRACKS_START -->
+      <audio id="voice-01" class="clip" preload="none" src="assets/voice/voice_01.wav" data-start="0.15" data-duration="31.20" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-02" class="clip" preload="none" src="assets/voice/voice_02.wav" data-start="31.80" data-duration="25.36" data-volume="1" data-track-index="2"></audio>
+      <audio id="voice-03" class="clip" preload="none" src="assets/voice/voice_03.wav" data-start="57.61" data-duration="21.88" data-volume="1" data-track-index="2"></audio>
+      <!-- TTS_AUDIO_TRACKS_END -->
+      <!-- EARSHOT SFX (ducked bajo voz) -->
+      <audio id="sfx-12-1" class="clip" src="assets/sfx/chalk_step.wav" data-start="19.23" data-duration="0.12" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx-12-2" class="clip" src="assets/sfx/chalk_step.wav" data-start="24.87" data-duration="0.12" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx-12-3" class="clip" src="assets/sfx/math_ok.wav" data-start="76.17" data-duration="0.35" data-volume="0.48" data-track-index="3"></audio>
+    </div>
+
+    <!-- TTS_TIMELINE_DATA_START -->
+    <script id="tts-timeline-data">
+      window.__TTS_TIMELINE__ = {"docSlug":"skill_demo_12_math_explainer","fps":24,"totalDuration":79.94,"totalDurationSec":79.94,"scenes":[{"id":"scene_01_color_equation","title":"Despeje paso a paso con trazabilidad cromática","startSec":0.15,"endSec":31.8,"audioDurationSec":31.2,"sceneDurationSec":31.65},{"id":"scene_02_live_plot","title":"Gráfica sincronizada con la pendiente en vivo","startSec":31.8,"endSec":57.61,"audioDurationSec":25.36,"sceneDurationSec":25.81},{"id":"scene_03_rough_annotations","title":"Anotaciones a mano alzada sobre el resultado","startSec":57.61,"endSec":79.94,"audioDurationSec":21.88,"sceneDurationSec":22.33}]};
+    </script>
+    <!-- TTS_TIMELINE_DATA_END -->
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const rootEl = document.getElementById("root");
+      const totalDur = Math.max(1, parseFloat(rootEl.getAttribute("data-duration") || "73.00"));
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.to({}, { duration: totalDur }, 0);
+      window.__timelines["main"] = mainTl;
+
+      if (!window.__hyperframes) {
+        (async () => {
+          const hosts = Array.from(document.querySelectorAll("[data-composition-src]"));
+          const loaded = [];
+          for (const host of hosts) {
+            const src = host.getAttribute("data-composition-src");
+            const compId = host.getAttribute("data-composition-id");
+            const start = parseFloat(host.getAttribute("data-start") || "0");
+            const duration = parseFloat(host.getAttribute("data-duration") || "5");
+            host.style.position = "absolute";
+            host.style.inset = "0";
+            host.style.display = "none";
+            try {
+              const res = await fetch(src);
+              const html = await res.text();
+              const doc = new DOMParser().parseFromString(html, "text/html");
+              const tpl = doc.querySelector("template");
+              if (!tpl) continue;
+              const frag = tpl.content.cloneNode(true);
+              const styleEl = frag.querySelector("style");
+              if (styleEl) {
+                styleEl.textContent = styleEl.textContent.replace(/#root\b/g, `#${compId}`);
+                host.appendChild(styleEl);
+              }
+              const scriptEl = frag.querySelector("script");
+              if (scriptEl) scriptEl.remove();
+              const innerRoot = frag.querySelector("#root");
+              if (innerRoot) {
+                innerRoot.removeAttribute("id");
+                innerRoot.style.position = "absolute";
+                innerRoot.style.inset = "0";
+                host.appendChild(innerRoot);
+              }
+              if (scriptEl) {
+                const run = document.createElement("script");
+                run.textContent = `(function(){${scriptEl.textContent}})();`;
+                document.body.appendChild(run);
+              }
+              loaded.push({ host, compId, start, duration });
+            } catch (e) {
+              console.error("Error cargando sub-composición:", src, e);
+            }
+          }
+          const syncScenes = () => {
+            const t = mainTl.time();
+            for (const s of loaded) {
+              const active = t >= s.start && t < s.start + s.duration;
+              s.host.style.display = active ? "block" : "none";
+              const subTl = window.__timelines[s.compId];
+              if (active && subTl) {
+                subTl.time(Math.max(0, Math.min(s.duration, t - s.start)), false);
+              }
+            }
+          };
+          const driver = { t: 0 };
+          mainTl.to(driver, { t: totalDur, duration: totalDur, ease: "none", onUpdate: syncScenes }, 0);
+          const origTime = mainTl.time.bind(mainTl);
+          mainTl.time = function (...args) {
+            const res = origTime(...args);
+            if (args.length > 0) syncScenes();
+            return res;
+          };
+          const origSeek = mainTl.seek.bind(mainTl);
+          mainTl.seek = function (...args) {
+            const res = origSeek(...args);
+            syncScenes();
+            return res;
+          };
+          syncScenes();
+        })();
+      }
+    </script>
+  </body>
+</html>
