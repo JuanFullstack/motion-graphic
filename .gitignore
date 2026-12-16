@@ -21,6 +21,7 @@ projects/**/assets/**/*.wav
 projects/**/assets/**/*.mp3
 projects/**/assets/voice/
 projects/**/assets/sfx/
+projects/**/assets/.proxies/
 *.mp4
 *.mov
 *.wav
