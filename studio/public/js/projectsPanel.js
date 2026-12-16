@@ -166,6 +166,8 @@ export async function selectProject(slug) {
 
   const p = data.project;
   state.activeProject = p;
+  const nleBtn = document.getElementById('btnOpenNle');
+  if (nleBtn) nleBtn.href = `/editor/?project=${encodeURIComponent(p.slug)}`;
   state.docSlug = p.slug;
   state.voice = p.voice || 'Charon';
   state.ttsBucket = p.ttsBucket || (!isClassicVoiceId(state.voice) ? 'nuevas-auto' : (Shared.DEFAULT_GOOGLE_TTS_BUCKET || '3.1-flash'));

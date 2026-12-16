@@ -94,6 +94,27 @@ async function main() {
             }
         });
 
+        await checkEndpoint('Editor NLE UI HTML', '/editor/', html => {
+            if (!String(html).includes('MOTION GRAPHY NLE')) {
+                throw new Error('HTML /editor/ no contiene titulo esperado');
+            }
+        });
+
+        const asCat = await checkEndpoint('Puente Audio Studio', '/api/nle/audio-studio/catalog', data => {
+            if (typeof data?.available !== 'boolean') throw new Error('Catalogo Audio Studio invalido');
+        });
+
+        if (projList.projects.length > 0) {
+            const firstSlug = projList.projects[0].slug;
+            await checkEndpoint(`NLE Proyecto (${firstSlug})`, `/api/nle/projects/${encodeURIComponent(firstSlug)}`, data => {
+                if (!Array.isArray(data?.nle?.tracks)) throw new Error('Falta nle.tracks');
+            });
+            await checkEndpoint(`NLE Media (${firstSlug})`, `/api/nle/projects/${encodeURIComponent(firstSlug)}/media`, data => {
+                if (!Array.isArray(data?.media)) throw new Error('Falta array media');
+            });
+        }
+        console.log(`  [INFO] D:\\1\\AUDIO STUDIO detectado=${asCat.available} (masters=${asCat.masters?.length || 0}, beds=${asCat.beds?.length || 0}, sfx=${asCat.sfx?.length || 0})`);
+
         // Verificar carga directa de fachada geminiNaturalTtsService sin romper imports CLI
         const facade = require(path.join(ROOT_DIR, 'api', 'services', 'geminiNaturalTtsService.js'));
         const requiredExports = [

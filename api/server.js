@@ -46,6 +46,7 @@ app.use('/renders', express.static(path.join(ROOT_DIR, 'renders')));
 app.use('/projects', express.static(path.join(ROOT_DIR, 'projects')));
 app.use('/compositions', express.static(path.join(ROOT_DIR, 'compositions')));
 app.use('/assets', express.static(path.join(ROOT_DIR, 'assets')));
+app.use('/sounds', express.static(path.join(ROOT_DIR, 'sounds')));
 
 // Composicion principal HyperFrames para embeber en el Studio
 app.get('/composition', (_req, res) => {

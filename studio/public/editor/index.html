@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Motion Graphy NLE · Editor Multipista + Motion</title>
+    <link rel="stylesheet" href="/editor/editor.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="btn" href="/" title="Volver al Studio TTS / Canvas Vivo">← Studio</a>
+      <div class="brand"><span class="dot"></span><span>MOTION GRAPHY NLE</span></div>
+
+      <select id="projectSelect" style="width:220px;"></select>
+      <button id="btnNewProject" class="btn" title="Crear nuevo proyecto de video NLE">+ Nuevo</button>
+
+      <button id="btnUndo" class="btn" title="Deshacer (Ctrl+Z)" disabled>↶</button>
+      <button id="btnRedo" class="btn" title="Rehacer (Ctrl+Y)" disabled>↷</button>
+      <button id="btnSaveNle" class="btn btn-emerald" title="Guardar nle.json (Ctrl+S)">💾 Guardar</button>
+
+      <span id="statusText" style="font-size:11px; color:var(--muted); margin-left:6px; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Cargando...</span>
+
+      <a id="btnAudioStudioTop" class="btn" href="http://localhost:3200/player/" target="_blank" title="Abrir D:\1\AUDIO STUDIO para edición/mastering de audio avanzado">🎧 Audio Studio</a>
+      <select id="exportPreset" style="width:140px;" title="Resolución de exportación">
+        <option value="720p">720p · GPU Rápido</option>
+        <option value="1080p">1080p · Full HD</option>
+        <option value="4k">4K · Ultra HD</option>
+        <option value="alpha">WebM Canal Alfa</option>
+      </select>
+      <button id="btnExportNle" class="btn btn-primary">🎬 Exportar MP4</button>
+    </header>
+
+    <div class="editor-shell">
+      <div class="upper-deck">
+        <!-- Panel Izquierdo: Media Bin, Audio Studio, Títulos, Efectos y Transiciones -->
+        <aside class="panel">
+          <div class="tabs" id="leftTabs">
+            <button class="tab-btn active" data-tab="media">Media</button>
+            <button class="tab-btn" data-tab="audio">Audio Studio</button>
+            <button class="tab-btn" data-tab="fx">Efectos</button>
+            <button class="tab-btn" data-tab="trans">Transic.</button>
+          </div>
+          <div id="leftPanelBody" class="panel-body"></div>
+        </aside>
+
+        <!-- Visor Central + Gizmo + Transporte -->
+        <section class="panel">
+          <div class="panel-head">
+            <span id="viewportInfo">1280×720 · 24fps</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <label style="font-size:11px; display:flex; align-items:center; gap:4px; color:var(--muted);">
+                <input id="chkUseProxies" type="checkbox" checked /> Proxies rápidos
+              </label>
+              <a id="exportDownloadLink" href="#" target="_blank" style="display:none; font-size:11px; color:#6ee7b7; font-weight:700;">⬇ Ver Export</a>
+            </div>
+          </div>
+          <div class="viewport-stage" id="viewportStage">
+            <div class="comp-frame" id="compFrame">
+              <div id="compLayers"></div>
+              <div class="gizmo-overlay" id="gizmoOverlay"></div>
+            </div>
+          </div>
+          <div class="transport-bar">
+            <div style="display:flex; gap:5px; align-items:center;">
+              <button id="btnStart" class="btn" title="Ir al inicio">⏮</button>
+              <button id="btnPrevFrame" class="btn" title="Cuadro anterior (←)">◀|</button>
+              <button id="btnPlayPause" class="btn btn-emerald" title="Reproducir / Pausar (Espacio)">▶ Play</button>
+              <button id="btnNextFrame" class="btn" title="Cuadro siguiente (→)">|▶</button>
+            </div>
+            <span id="timecodeLabel" class="timecode">00:00:00:00 / 00:00:20:00</span>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <button id="btnAddTextQuick" class="btn btn-violet">+ Texto</button>
+              <button id="btnAddAdjQuick" class="btn">+ Capa Ajuste</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel Derecho: Inspector de Transform, Keyframes, Blur, Color y Acciones IA -->
+        <aside class="panel">
+          <div class="panel-head">
+            <span>Inspector de Clip</span>
+            <span id="inspectorClipType" style="font-size:10px; color:var(--muted);">Sin selección</span>
+          </div>
+          <div id="inspectorBody" class="panel-body"></div>
+        </aside>
+      </div>
+
+      <!-- Timeline Multipista Inferior -->
+      <section class="timeline-panel">
+        <div class="tl-toolbar">
+          <button id="btnSplit" class="btn" title="Cortar clip en el cabezal (C o Ctrl+K)">✂️ Cortar (C)</button>
+          <button id="btnDeleteClip" class="btn btn-danger" title="Eliminar clip (Supr)">🗑 Borrar</button>
+          <button id="btnRippleDelete" class="btn btn-danger" title="Borrar y cerrar hueco (Shift+Supr)">⇇ Ripple</button>
+          <button id="btnSnapToggle" class="btn active" title="Imán magnético en cortes y cabezal">🧲 Snap</button>
+          <span style="margin-left:auto; color:var(--muted);">Zoom:</span>
+          <input id="tlZoom" type="range" min="18" max="160" value="56" style="width:110px; accent-color:#38bdf8;" />
+          <span id="tlZoomLabel" style="font-family:monospace; color:#7dd3fc;">56 px/s</span>
+        </div>
+        <div class="tl-body">
+          <div id="tlHeaders" class="tl-headers"></div>
+          <div id="tlScroll" class="tl-scroll">
+            <div id="tlRuler" class="tl-ruler"></div>
+            <div id="tlTracks" class="tl-tracks"></div>
+            <div id="tlPlayhead" class="tl-playhead" style="left:0;"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <input id="fileUploadInput" type="file" multiple accept="video/*,image/*,audio/*" style="display:none;" />
+    <script type="module" src="/editor/js/main.js"></script>
+  </body>
+</html>
