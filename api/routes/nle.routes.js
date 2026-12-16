@@ -19,6 +19,8 @@ const {
     getAudioStudioCatalog,
     importFromAudioStudio
 } = require('../services/nle/audioStudioBridge');
+const { exportNleProject } = require('../services/nle/renderCompiler');
+const { executeNleAiAction } = require('../services/nle/aiActionsService');
 
 const router = express.Router();
 
@@ -134,6 +136,28 @@ router.post('/api/nle/projects/:slug/import-audio-studio', async (req, res) => {
         return res.json({ ok: true, item });
     } catch (err) {
         return res.status(400).json({ error: err?.message || String(err) });
+    }
+});
+
+// POST /api/nle/projects/:slug/export - Compila nle.json a MP4/WebM con FFmpeg GPU
+router.post('/api/nle/projects/:slug/export', async (req, res) => {
+    try {
+        const result = await exportNleProject(req.params.slug, req.body || {});
+        return res.json(result);
+    } catch (err) {
+        console.error('[nle/export error]', err);
+        return res.status(500).json({ error: err?.message || String(err) });
+    }
+});
+
+// POST /api/nle/projects/:slug/ai/:action - Acciones IA 1-clic (remove-bg, chroma-key, cut-silences, auto-subtitles)
+router.post('/api/nle/projects/:slug/ai/:action', async (req, res) => {
+    try {
+        const result = await executeNleAiAction(req.params.slug, req.params.action, req.body || {});
+        return res.json(result);
+    } catch (err) {
+        console.error('[nle/ai error]', err);
+        return res.status(500).json({ error: err?.message || String(err) });
     }
 });
 
