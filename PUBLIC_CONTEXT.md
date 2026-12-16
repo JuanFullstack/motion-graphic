@@ -2,6 +2,7 @@
 
 > **Propósito de este documento:** Permitir que cualquier chat externo (por ejemplo, **Gemini Web / Gems**, ChatGPT o Claude) entienda al 100% la arquitectura de `MOTION GRAPHY` y entregue el proyecto **listo para copiar, sintetizar audio y renderizar a MP4** con consumo mínimo de tokens en el agente local.
 > **Nota de seguridad:** Este archivo no contiene claves de API ni rutas privadas. El agente local se encarga de la síntesis TTS, recorte PNG de assets y renderizado final con HyperFrames + FFmpeg.
+> **Referencia de Audio Avanzado (`D:\1\AUDIO STUDIO`):** Para edición avanzada de audio (mastering `-16 LUFS`, cadenas `pedalboard`, audio espacial 3D, meditaciones, ajuste musical por compás o biblioteca maestra `assets/beds/` y `assets/sfx/`), utilizar el workspace dedicado **`D:\1\AUDIO STUDIO`** (`http://localhost:3200/player/`). En `MOTION GRAPHY` se mantiene solo la edición de audio necesaria para el montaje de video y el puente de importación desde `AUDIO STUDIO` (ver `docs/ARCHITECTURE.md`).
 
 ---
 
