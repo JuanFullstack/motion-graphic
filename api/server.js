@@ -2,7 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
-const ttsRoutes = require('./routes/tts.routes');
+const apiRoutes = require('./routes');
 const { getSharedTtsBrowserBundle } = require('./lib/loadSharedTts');
 const { resolveNaturalAudioCacheDir } = require('./services/geminiNaturalTtsService');
 const { loadGeminiKeyPool } = require('./services/geminiKeyPool');
@@ -26,8 +26,8 @@ app.get('/assets/tts-shared.js', (_req, res) => {
     }
 });
 
-// Rutas TTS, timeline y render
-app.use(ttsRoutes);
+// Rutas API modulares (TTS, proyectos, scripts, render y futuro NLE)
+app.use(apiRoutes);
 
 // Salud del servidor y keys disponibles (sin exponer secretos)
 app.get('/api/health', (_req, res) => {
