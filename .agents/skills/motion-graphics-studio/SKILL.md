@@ -54,7 +54,7 @@ Esta es la **guía orquestadora obligatoria** para producir cualquier video en `
 | **6** | `earshot` | `.agents/skills/earshot/SKILL.md` | Generar SFX locales en CPU (`earshot make --spec ... --format wav`) y colocarlos exactamente en `t_palabra - peak_s` con volumen ducked (`0.32–0.50` bajo voz). |
 | **7** | **QA Visual + Render** | `hyperframes-cli` | Correr `npx.cmd hyperframes check`, capturar `snapshot`, inspeccionar `contact-sheet.jpg`, corregir cualquier fallo y renderizar `renders/<slug>.mp4`. |
 | **8** | `video-to-presentation` | `.agents/skills/video-to-presentation/SKILL.md` | Transformar el proyecto en **Web Deck GSAP portátil** (`presentacion.html` + `.zip` sin Node) o **Google Slides / PowerPoint (`.pptx`)** sin narrador. |
-| **Especialidad** | `math-explainer` / `network-motion` / `db-explainer` / `diorama-3d-toon` / `notebook-doodle-2d` | `.agents/skills/<skill>/SKILL.md` | Activar según temática (Matemáticas, Redes, Posgrado en BD, Diorama 3D Toon con `shared/diorama-toon/` o **Notebook Doodle 2D en cuaderno sin 3D** con `shared/notebook-doodle/` + `scripts/prepare_notebook_project.js` + voz TTS + delegación `.rar`) para elegir patrones visuales deterministas. |
+| **Especialidad** | `math-explainer` / `network-motion` / `db-explainer` / `diorama-3d-toon` / `notebook-doodle-2d` / `reels-estetica-promo-tutorial` | `.agents/skills/<skill>/SKILL.md` | Activar según temática (Matemáticas, Redes, Posgrado en BD, Diorama 3D Toon con `shared/diorama-toon/`, **Notebook Doodle 2D** con `shared/notebook-doodle/` o **Reels de Estética/Servicios** — pauta 15s a 128 BPM y mini tutorial narrado `Aoede` + `faster-whisper` + `sidechaincompress`) para elegir patrones visuales deterministas. |
 
 ---
 

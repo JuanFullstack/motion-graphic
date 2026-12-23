@@ -29,7 +29,7 @@
     "echarts": "^6.1.0",
     "esbuild": "^0.28.2",
     "express": "^5.2.1",
-    "hyperframes": "^0.10.20",
+    "hyperframes": "^0.10.58",
     "katex": "^0.19.1",
     "lucide": "^1.88.0",
     "roughjs": "^4.6.6",

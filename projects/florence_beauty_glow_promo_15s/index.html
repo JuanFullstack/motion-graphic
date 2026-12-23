@@ -1,0 +1,100 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"brand","type":"string","label":"Marca","default":"FLORENCE BEAUTY"},
+    {"id":"cta","type":"string","label":"CTA","default":"RESERVÁ TU TURNO"},
+    {"id":"accent","type":"color","label":"Color acento","default":"#F3C87B"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1280" />
+    <title>Florence Beauty · Tratamiento Facial Completo (9:16 · 15s)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Mono:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --accent: #F3C87B;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: #0d0a0b;
+        color: #fff9f2;
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: #0d0a0b;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="720" data-height="1280">
+      <div
+        id="scene_01_promo"
+        class="clip"
+        data-composition-id="scene_01_promo"
+        data-composition-src="compositions/scene_01_promo.html"
+        data-start="0"
+        data-duration="15"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="720"
+        data-height="1280"
+      ></div>
+
+      <!-- SFX EARSHOT SINCRONIZADOS AL BEAT GRID DE 128 BPM (1 beat = 0.46875s) -->
+      <!-- Track 2: Hits / Whooshes / Impacts principales -->
+      <audio id="sfx-hook-hit" class="clip" src="assets/sfx/title_hit.wav" data-start="0.02" data-duration="0.51" data-volume="0.82" data-track-index="2"></audio>
+      <audio id="sfx-h2" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="0.88" data-duration="0.31" data-volume="0.65" data-track-index="2"></audio>
+      <audio id="sfx-h3" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="1.35" data-duration="0.31" data-volume="0.68" data-track-index="2"></audio>
+      <audio id="sfx-p1" class="clip" src="assets/sfx/card_thump.wav" data-start="1.86" data-duration="0.20" data-volume="0.72" data-track-index="2"></audio>
+      <audio id="sfx-p1b" class="clip" src="assets/sfx/ui_tick.wav" data-start="2.34" data-duration="0.07" data-volume="0.55" data-track-index="2"></audio>
+      <audio id="sfx-p1c" class="clip" src="assets/sfx/card_thump.wav" data-start="2.80" data-duration="0.20" data-volume="0.62" data-track-index="2"></audio>
+      <audio id="sfx-p1d" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="3.22" data-duration="0.31" data-volume="0.56" data-track-index="2"></audio>
+      <audio id="sfx-p2" class="clip" src="assets/sfx/shine_accent.wav" data-start="3.74" data-duration="0.36" data-volume="0.68" data-track-index="2"></audio>
+      <audio id="sfx-p2b" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="4.40" data-duration="0.31" data-volume="0.58" data-track-index="2"></audio>
+      <audio id="sfx-p2c" class="clip" src="assets/sfx/card_thump.wav" data-start="4.92" data-duration="0.20" data-volume="0.64" data-track-index="2"></audio>
+      <audio id="sfx-p3" class="clip" src="assets/sfx/title_hit.wav" data-start="5.60" data-duration="0.51" data-volume="0.75" data-track-index="2"></audio>
+      <audio id="sfx-drop" class="clip" src="assets/sfx/title_hit.wav" data-start="7.48" data-duration="0.51" data-volume="0.95" data-track-index="2"></audio>
+      <audio id="sfx-p4b" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="8.38" data-duration="0.31" data-volume="0.65" data-track-index="2"></audio>
+      <audio id="sfx-p5a" class="clip" src="assets/sfx/card_thump.wav" data-start="9.37" data-duration="0.20" data-volume="0.68" data-track-index="2"></audio>
+      <audio id="sfx-p5b" class="clip" src="assets/sfx/ui_tick.wav" data-start="9.84" data-duration="0.07" data-volume="0.68" data-track-index="2"></audio>
+      <audio id="sfx-p5c" class="clip" src="assets/sfx/ui_tick.wav" data-start="10.07" data-duration="0.07" data-volume="0.72" data-track-index="2"></audio>
+      <audio id="sfx-p5d" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="10.26" data-duration="0.31" data-volume="0.64" data-track-index="2"></audio>
+      <audio id="sfx-p6a" class="clip" src="assets/sfx/glitch_fx.wav" data-start="11.24" data-duration="0.31" data-volume="0.66" data-track-index="2"></audio>
+      <audio id="sfx-p6b" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="11.90" data-duration="0.31" data-volume="0.64" data-track-index="2"></audio>
+      <audio id="sfx-p6c" class="clip" src="assets/sfx/ui_tick.wav" data-start="12.30" data-duration="0.07" data-volume="0.60" data-track-index="2"></audio>
+      <audio id="sfx-p6d" class="clip" src="assets/sfx/ui_tick.wav" data-start="12.53" data-duration="0.07" data-volume="0.58" data-track-index="2"></audio>
+      <audio id="sfx-p7" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="12.83" data-duration="0.31" data-volume="0.60" data-track-index="2"></audio>
+      <audio id="sfx-payoff" class="clip" src="assets/sfx/logo_payoff.wav" data-start="13.34" data-duration="0.50" data-volume="0.92" data-track-index="2"></audio>
+      <audio id="sfx-shine" class="clip" src="assets/sfx/shine_accent.wav" data-start="13.95" data-duration="0.36" data-volume="0.72" data-track-index="2"></audio>
+
+      <!-- Track 3: Riser pre-drop (no se solapa con nada del track 3) -->
+      <audio id="sfx-riser" class="clip" src="assets/sfx/rise_build.wav" data-start="6.00" data-duration="1.50" data-volume="0.62" data-track-index="3"></audio>
+      <audio id="sfx-drop-glitch" class="clip" src="assets/sfx/glitch_fx.wav" data-start="7.52" data-duration="0.31" data-volume="0.45" data-track-index="3"></audio>
+
+      <!-- Track 4: Música principal Radiant Glamour (127.7 BPM · drop clavado en 7.500s) -->
+      <audio id="music-main" class="clip" src="assets/music/radiant_glamour_15s.wav" data-start="0" data-duration="15" data-volume="0.88" data-track-index="4"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.to({}, { duration: 15 }, 0);
+      window.__timelines["main"] = mainTl;
+    </script>
+  </body>
+</html>

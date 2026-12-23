@@ -1,0 +1,95 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"brand","type":"string","label":"Marca","default":"FLORENCE BEAUTY"},
+    {"id":"cta","type":"string","label":"CTA","default":"RESERVÁ TU TURNO"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1280" />
+    <title>Florence Beauty · Mini Tutorial Facial Paso a Paso (9:16)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Mono:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: #0d0a0b;
+        color: #fff9f2;
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: #0d0a0b;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="75.27" data-width="720" data-height="1280">
+      <div
+        id="scene_01_tutorial"
+        class="clip"
+        data-composition-id="scene_01_tutorial"
+        data-composition-src="compositions/scene_01_tutorial.html"
+        data-start="0"
+        data-duration="75.27"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="720"
+        data-height="1280"
+      ></div>
+
+      <!-- LOCUCIÓN FEMENINA CÁLIDA ARGENTINA (AOEDE · 74.22s) -->
+      <audio
+        id="voice-01"
+        class="clip"
+        src="assets/voice/voice_01.wav"
+        data-start="0.25"
+        data-duration="74.22"
+        data-volume="1"
+        data-track-index="2"
+      ></audio>
+
+      <!-- SFX SUTILES EARSHOT (siempre por debajo de la voz) -->
+      <audio id="sfx-intro" class="clip" src="assets/sfx/shine_accent.wav" data-start="0.18" data-duration="0.36" data-volume="0.28" data-track-index="3"></audio>
+      <audio id="sfx-s1" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="3.60" data-duration="0.31" data-volume="0.26" data-track-index="3"></audio>
+      <audio id="sfx-s2" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="12.10" data-duration="0.31" data-volume="0.26" data-track-index="3"></audio>
+      <audio id="sfx-s3" class="clip" src="assets/sfx/card_thump.wav" data-start="21.30" data-duration="0.20" data-volume="0.28" data-track-index="3"></audio>
+      <audio id="sfx-s3b" class="clip" src="assets/sfx/ui_tick.wav" data-start="23.50" data-duration="0.07" data-volume="0.24" data-track-index="3"></audio>
+      <audio id="sfx-s3c" class="clip" src="assets/sfx/ui_tick.wav" data-start="25.45" data-duration="0.07" data-volume="0.24" data-track-index="3"></audio>
+      <audio id="sfx-s4" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="29.40" data-duration="0.31" data-volume="0.26" data-track-index="3"></audio>
+      <audio id="sfx-led" class="clip" src="assets/sfx/title_hit.wav" data-start="35.48" data-duration="0.51" data-volume="0.24" data-track-index="3"></audio>
+      <audio id="sfx-mate" class="clip" src="assets/sfx/shine_accent.wav" data-start="44.75" data-duration="0.36" data-volume="0.30" data-track-index="3"></audio>
+      <audio id="sfx-exo" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="46.70" data-duration="0.31" data-volume="0.28" data-track-index="3"></audio>
+      <audio id="sfx-e1" class="clip" src="assets/sfx/ui_tick.wav" data-start="51.20" data-duration="0.07" data-volume="0.24" data-track-index="3"></audio>
+      <audio id="sfx-e2" class="clip" src="assets/sfx/ui_tick.wav" data-start="52.20" data-duration="0.07" data-volume="0.24" data-track-index="3"></audio>
+      <audio id="sfx-e3" class="clip" src="assets/sfx/ui_tick.wav" data-start="53.30" data-duration="0.07" data-volume="0.24" data-track-index="3"></audio>
+      <audio id="sfx-e4" class="clip" src="assets/sfx/ui_tick.wav" data-start="54.30" data-duration="0.07" data-volume="0.24" data-track-index="3"></audio>
+      <audio id="sfx-spf" class="clip" src="assets/sfx/whoosh_cut.wav" data-start="57.15" data-duration="0.31" data-volume="0.26" data-track-index="3"></audio>
+      <audio id="sfx-glow" class="clip" src="assets/sfx/shine_accent.wav" data-start="68.55" data-duration="0.36" data-volume="0.32" data-track-index="3"></audio>
+      <audio id="sfx-cta" class="clip" src="assets/sfx/logo_payoff.wav" data-start="72.32" data-duration="0.50" data-volume="0.38" data-track-index="3"></audio>
+
+      <!-- Música de fondo Flow Music: Glowing Radiance (ducked bajo la voz) -->
+      <audio id="music-bg" class="clip" src="assets/music/glowing_radiance_bg.wav" data-start="0" data-duration="75.27" data-volume="0.22" data-track-index="4"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.to({}, { duration: 75.27 }, 0);
+      window.__timelines["main"] = mainTl;
+    </script>
+  </body>
+</html>

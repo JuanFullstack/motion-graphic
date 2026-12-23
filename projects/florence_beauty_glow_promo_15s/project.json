@@ -1,0 +1,14 @@
+{
+  "slug": "florence_beauty_glow_promo_15s",
+  "order": -6,
+  "title": "Florence Beauty · Tratamiento Facial Completo (Reel 9:16 · 15s · 128 BPM)",
+  "category": "Publicidad · Estética",
+  "description": "Promo vertical 9:16 de 15 segundos exactos a 128 BPM usando los 20 videos reales: Limpieza Profunda, Dermaglós, Fototerapia LED Roja/Azul, Hollywood Peel Láser, Espátula Ultrasónica, Exosomas EXO ACTIVE, L'Oréal UV Defender FPS 50+ y resultado Glow final con texto dinámico, zoom punch, iris/whip wipes y SFX sincronizados.",
+  "width": 720,
+  "height": 1280,
+  "fps": 24,
+  "bpm": 128,
+  "mode": "promo",
+  "compositionPath": "projects/florence_beauty_glow_promo_15s/index.html",
+  "renderPath": "renders/florence_beauty_glow_promo_15s.mp4"
+}

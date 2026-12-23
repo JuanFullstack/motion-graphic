@@ -1,0 +1,19 @@
+=== scene_01_tutorial (dur=74.22s) ===
+  [  0.11s ->   3.09s] ¿Cómo hacer este tratamiento facial paso a paso?
+  [  3.63s ->   6.57s] Lo primero que hago siempre es limpiar la piel con gel suave.
+  [  7.01s ->  11.63s] Así quitamos impurezas y preparamos el rostro para que absorba mejor cada activo.
+  [ 12.09s ->  17.01s] Segundo, exfoliamos con esta crema de dermaglose, que también es un gel extrafinito.
+  [ 17.43s ->  20.65s] Ayuda renovar la textura sin raspar ni ritar la piel.
+  [ 21.31s ->  24.77s] Después, con la espátula ultrasonica, saco los puntos negros.
+  [ 25.13s ->  29.17s] Sus vibraciones limpian los poros en profundidad de manera suave y cómoda.
+  [ 29.17s ->  34.87s] Luego, hacemos una descongestión con gel de manzanilla, que calma y refresca al instante.
+  [ 35.45s ->  40.97s] Seguido, sumamos la cabina LED, una luz terapéutica que estimula colágeno y baja el enrojecimiento.
+  [ 41.53s ->  46.09s] Y mientras esperamos que la luz haga efecto, nos tomamos unos buenos mates para relajar un rato.
+  [ 46.71s ->  50.25s] De ahí, voy a aplicar con dermapen esta ampolla que ves en pantalla.
+  [ 50.79s ->  54.87s] Tiene exosomas, vitaminas, factores hidratantes y antioxidantes
+  [ 54.87s ->  57.13s] para regenerar y darle luz a la piel.
+  [ 57.13s ->  61.07s] Y al último, pero clave, se llamó todo con protector solar.
+  [ 61.51s ->  64.77s] Así, protegemos el rostro y cuidamos el resultado frente al sol.
+  [ 65.21s ->  66.63s] Mira cómo queda la piel.
+  [ 67.77s ->  71.63s] Luminosa, suave y súper fresca desde la primera sesión.
+  [ 72.13s ->  73.77s] Reserva tu turno en Florence Beauty.

@@ -1,0 +1,710 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0d0a0b;
+      color: #fff9f2;
+      font-family: "Inter", sans-serif;
+    }
+
+    #root .bg-base {
+      position: absolute;
+      inset: 0;
+      background: #0d0a0b;
+      z-index: 1;
+    }
+
+    #root .vwrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      transform-origin: center center;
+      will-change: transform, clip-path, opacity;
+    }
+    #root .vwrap video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 720px;
+      height: 1280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Soft atmospheric legibility scrims */
+    #root .scrim-top {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 720px;
+      height: 290px;
+      background: linear-gradient(180deg, rgba(13, 10, 11, 0.72) 0%, rgba(13, 10, 11, 0.28) 58%, rgba(13, 10, 11, 0) 100%);
+      z-index: 50;
+      pointer-events: none;
+    }
+    #root .scrim-bottom {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 720px;
+      height: 540px;
+      background: linear-gradient(0deg, rgba(13, 10, 11, 0.90) 0%, rgba(13, 10, 11, 0.56) 54%, rgba(13, 10, 11, 0) 100%);
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    /* Soft transition flash overlays */
+    #root .flash-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      z-index: 58;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    #root #fl-gold { background: radial-gradient(circle at 50% 48%, #fff1c7 0%, #f3c87b 55%, rgba(243,200,123,0) 100%); }
+    #root #fl-red { background: radial-gradient(circle at 50% 45%, #ff6b84 0%, #ff1e42 52%, rgba(255,30,66,0) 100%); }
+    #root #fl-blue { background: radial-gradient(circle at 50% 50%, #7de2ff 0%, #4875ff 55%, rgba(72,117,255,0) 100%); }
+    #root #fl-violet { background: radial-gradient(circle at 50% 48%, #d2a8ff 0%, #6b46ff 55%, rgba(107,70,255,0) 100%); }
+
+    /* Top persistent brand + step indicator (Reels safe zone) */
+    #root .top-meta {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      top: 108px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 80;
+      pointer-events: none;
+    }
+    #root .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(13, 10, 11, 0.58);
+      border: 1.5px solid rgba(243, 200, 123, 0.58);
+      backdrop-filter: blur(8px);
+      font-family: "Space Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #ffe6b3;
+    }
+    #root .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f3c87b;
+      box-shadow: 0 0 10px #f3c87b;
+    }
+    #root #step-chip {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(13, 10, 11, 0.62);
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      font-family: "Space Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #fff9f2;
+    }
+
+    /* Compact upper-left step header (below top meta, never covering face!) */
+    #root .step-card {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      top: 170px;
+      z-index: 84;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #root .step-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #f3c87b;
+      color: #16100b;
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.38);
+    }
+    #root .step-tag.red { background: #ff4567; color: #ffffff; }
+    #root .step-tag.blue { background: #4ac8ff; color: #091520; }
+    #root .step-tag.violet { background: #9b6eff; color: #ffffff; }
+    #root .step-tag.mate { background: #8be08a; color: #0e2010; }
+    #root .step-title {
+      margin-top: 8px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 40px;
+      line-height: 1.02;
+      letter-spacing: -0.5px;
+      color: #fff9f2;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.78);
+    }
+    #root .step-serif {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 46px;
+      color: #ffe6b3;
+      font-weight: 700;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.78);
+    }
+
+    /* Special MATE callout sticker + animated steam wisps */
+    #root #mate-pop {
+      position: absolute;
+      left: 50%;
+      top: 392px;
+      width: 380px;
+      margin-left: -190px;
+      text-align: center;
+      z-index: 86;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #root .mate-badge {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(14, 32, 16, 0.86);
+      border: 2px solid #8be08a;
+      color: #d8ffd8;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 26px;
+      letter-spacing: 1px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(139, 224, 138, 0.35);
+    }
+    #root .steam-row {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: 6px;
+    }
+
+    /* Ingredient pills stack for EXO ACTIVE step (floating cleanly left/bottom-above-subs) */
+    #root #exo-pills {
+      position: absolute;
+      left: 48px;
+      top: 292px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 86;
+      pointer-events: none;
+    }
+    #root .exo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(20, 14, 34, 0.84);
+      border: 1.5px solid #b894ff;
+      color: #f4eeff;
+      font-family: "Inter", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      opacity: 0;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48);
+    }
+    #root .exo-star { color: #ffe2a4; font-size: 20px; }
+
+    /* Intro hero overlay */
+    #root #intro-overlay {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      bottom: 356px;
+      text-align: center;
+      z-index: 88;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #root .intro-k {
+      display: inline-block;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: #f3c87b;
+      color: #16100b;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    #root .intro-h1 {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 56px;
+      line-height: 0.98;
+      color: #fff9f2;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.8);
+    }
+    #root .intro-sub {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 56px;
+      color: #ffe6b3;
+      line-height: 1.05;
+      text-shadow: 0 8px 26px rgba(0, 0, 0, 0.8);
+    }
+
+    /* End card overlay */
+    #root #end-card {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      bottom: 344px;
+      text-align: center;
+      z-index: 92;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #root .end-brand-top {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 56px;
+      font-weight: 700;
+      color: #ffe6b3;
+      line-height: 1;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.86);
+    }
+    #root .end-brand-bot {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 50px;
+      letter-spacing: 6px;
+      color: #ffffff;
+      line-height: 1.08;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.86);
+    }
+    #root .cta-wrap {
+      position: relative;
+      display: inline-block;
+      margin-top: 16px;
+      padding: 16px 36px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe2a1 0%, #f0b857 100%);
+      color: #16100b;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 25px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      box-shadow: 0 12px 32px rgba(243, 200, 123, 0.45), 0 4px 14px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+    #root .cta-shine {
+      position: absolute;
+      top: -20px;
+      left: -80px;
+      width: 60px;
+      height: 120px;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 100%);
+      transform: skewX(-22deg);
+    }
+
+    /* Clean Reels-safe subtitle pill bar */
+    #root .sub-box {
+      position: absolute;
+      left: 44px;
+      right: 44px;
+      bottom: 244px;
+      text-align: center;
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #root .sub-pill {
+      display: inline-block;
+      max-width: 624px;
+      padding: 12px 22px;
+      border-radius: 18px;
+      background: rgba(13, 10, 11, 0.78);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      font-family: "Inter", sans-serif;
+      font-size: 26px;
+      line-height: 1.28;
+      font-weight: 800;
+      color: #fff9f2;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+    #root .sub-pill .hi {
+      color: #ffe2a1;
+    }
+
+    /* Progress rail (Reels safe bottom edge) */
+    #root .prog-track {
+      position: absolute;
+      left: 52px;
+      right: 52px;
+      bottom: 214px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      z-index: 98;
+      overflow: hidden;
+    }
+    #root #prog-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #f3c87b 0%, #4ac8ff 36%, #ff4567 56%, #8be08a 66%, #9b6eff 78%, #f3c87b 100%);
+      transform-origin: left center;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_01_tutorial" data-width="720" data-height="1280">
+    <div class="bg-base" data-layout-ignore></div>
+
+    <!-- ================= 18 CLIPS REALES SINCRONIZADOS A LA VOZ ================= -->
+    <!-- INTRO (0.00 - 3.70s) -->
+    <div id="w-intro" class="vwrap" data-layout-allow-overflow style="z-index: 10;">
+      <video id="v-intro" class="clip" src="assets/clips/c20.mp4" data-hf-media-start-basis="local" data-start="0" data-duration="3.75" data-media-start="0" data-track-index="1" muted playsinline></video>
+    </div>
+
+    <!-- PASO 01: LIMPIEZA CON GEL (3.65 - 12.25s) -->
+    <div id="w-s1a" class="vwrap" data-layout-allow-overflow style="z-index: 11;">
+      <video id="v-s1a" class="clip" src="assets/clips/c01.mp4" data-hf-media-start-basis="local" data-start="3.65" data-duration="3.95" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+    <div id="w-s1b" class="vwrap" data-layout-allow-overflow style="z-index: 12;">
+      <video id="v-s1b" class="clip" src="assets/clips/c02.mp4" data-hf-media-start-basis="local" data-start="7.50" data-duration="4.75" data-media-start="0" data-track-index="1" muted playsinline></video>
+    </div>
+
+    <!-- PASO 02: EXFOLIACIÓN DERMAGLÓS (12.15 - 21.40s) -->
+    <div id="w-s2a" class="vwrap" data-layout-allow-overflow style="z-index: 13;">
+      <video id="v-s2a" class="clip" src="assets/clips/c03.mp4" data-hf-media-start-basis="local" data-start="12.15" data-duration="3.90" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+    <div id="w-s2b" class="vwrap" data-layout-allow-overflow style="z-index: 14;">
+      <video id="v-s2b" class="clip" src="assets/clips/c04.mp4" data-hf-media-start-basis="local" data-start="15.95" data-duration="5.45" data-media-start="0" data-track-index="1" muted playsinline></video>
+    </div>
+
+    <!-- PASO 03: ESPÁTULA ULTRASÓNICA PUNTOS NEGROS (21.30 - 29.55s) -->
+    <div id="w-s3a" class="vwrap" data-layout-allow-overflow style="z-index: 15;">
+      <video id="v-s3a" class="clip" src="assets/clips/c11.mp4" data-hf-media-start-basis="local" data-start="21.30" data-duration="2.30" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+    <div id="w-s3b" class="vwrap" data-layout-allow-overflow style="z-index: 16;">
+      <video id="v-s3b" class="clip" src="assets/clips/c12.mp4" data-hf-media-start-basis="local" data-start="23.50" data-duration="2.05" data-media-start="0" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="w-s3c" class="vwrap" data-layout-allow-overflow style="z-index: 17;">
+      <video id="v-s3c" class="clip" src="assets/clips/c13.mp4" data-hf-media-start-basis="local" data-start="25.45" data-duration="2.00" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+    <div id="w-s3d" class="vwrap" data-layout-allow-overflow style="z-index: 18;">
+      <video id="v-s3d" class="clip" src="assets/clips/c14.mp4" data-hf-media-start-basis="local" data-start="27.35" data-duration="2.20" data-media-start="0" data-track-index="1" muted playsinline></video>
+    </div>
+
+    <!-- PASO 04: DESCONGESTIÓN MANZANILLA + CABINA LED (29.45 - 41.70s) -->
+    <div id="w-s4a" class="vwrap" data-layout-allow-overflow style="z-index: 19;">
+      <video id="v-s4a" class="clip" src="assets/clips/c05.mp4" data-hf-media-start-basis="local" data-start="29.45" data-duration="3.70" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+    <div id="w-s4b" class="vwrap" data-layout-allow-overflow style="z-index: 20;">
+      <video id="v-s4b" class="clip" src="assets/clips/c06.mp4" data-hf-media-start-basis="local" data-start="33.05" data-duration="2.55" data-media-start="0" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="w-s4c" class="vwrap" data-layout-allow-overflow style="z-index: 21;">
+      <video id="v-s4c" class="clip" src="assets/clips/c07.mp4" data-hf-media-start-basis="local" data-start="35.50" data-duration="6.20" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+
+    <!-- PAUSA DE MATE EN CABINA LED AZUL (41.60 - 46.85s) -->
+    <div id="w-mate" class="vwrap" data-layout-allow-overflow style="z-index: 22;">
+      <video id="v-mate" class="clip" src="assets/clips/c08.mp4" data-hf-media-start-basis="local" data-start="41.60" data-duration="5.25" data-media-start="0" data-track-index="1" muted playsinline></video>
+    </div>
+
+    <!-- PASO 05: DERMAPEN + AMPOLLA EXO ACTIVE (46.75 - 57.30s) -->
+    <div id="w-s5a" class="vwrap" data-layout-allow-overflow style="z-index: 23;">
+      <video id="v-s5a" class="clip" src="assets/clips/c15.mp4" data-hf-media-start-basis="local" data-start="46.75" data-duration="7.95" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+    <div id="w-s5b" class="vwrap" data-layout-allow-overflow style="z-index: 24;">
+      <video id="v-s5b" class="clip" src="assets/clips/c15.mp4" data-hf-media-start-basis="local" data-start="54.60" data-duration="2.70" data-media-start="4.0" data-track-index="1" muted playsinline></video>
+    </div>
+
+    <!-- PASO 06: PROTECTOR SOLAR (57.20 - 65.40s) -->
+    <div id="w-s6a" class="vwrap" data-layout-allow-overflow style="z-index: 25;">
+      <video id="v-s6a" class="clip" src="assets/clips/c16.mp4" data-hf-media-start-basis="local" data-start="57.20" data-duration="2.40" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+    <div id="w-s6b" class="vwrap" data-layout-allow-overflow style="z-index: 26;">
+      <video id="v-s6b" class="clip" src="assets/clips/c17.mp4" data-hf-media-start-basis="local" data-start="59.50" data-duration="1.95" data-media-start="0" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="w-s6c" class="vwrap" data-layout-allow-overflow style="z-index: 27;">
+      <video id="v-s6c" class="clip" src="assets/clips/c18.mp4" data-hf-media-start-basis="local" data-start="61.35" data-duration="4.05" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+
+    <!-- RESULTADO GLOW FINAL (65.30 - 75.27s) -->
+    <div id="w-fin1" class="vwrap" data-layout-allow-overflow style="z-index: 28;">
+      <video id="v-fin1" class="clip" src="assets/clips/c19.mp4" data-hf-media-start-basis="local" data-start="65.30" data-duration="3.35" data-media-start="0.5" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="w-fin2" class="vwrap" data-layout-allow-overflow style="z-index: 29;">
+      <video id="v-fin2" class="clip" src="assets/clips/c20.mp4" data-hf-media-start-basis="local" data-start="68.55" data-duration="6.72" data-media-start="0.05" data-track-index="2" muted playsinline></video>
+    </div>
+
+    <!-- ================= OVERLAYS Y GRÁFICOS ================= -->
+    <div class="scrim-top" data-layout-ignore></div>
+    <div class="scrim-bottom" data-layout-ignore></div>
+    <div id="fl-gold" class="flash-layer" data-layout-ignore></div>
+    <div id="fl-red" class="flash-layer" data-layout-ignore></div>
+    <div id="fl-blue" class="flash-layer" data-layout-ignore></div>
+    <div id="fl-violet" class="flash-layer" data-layout-ignore></div>
+
+    <!-- Barra superior fija -->
+    <div class="top-meta" data-layout-ignore>
+      <div class="brand-pill"><span class="brand-dot"></span><span data-var-text="brand">FLORENCE BEAUTY</span></div>
+      <div id="step-chip">TUTORIAL</div>
+    </div>
+
+    <!-- Tarjeta INTRO -->
+    <div id="intro-overlay" data-layout-allow-overlap>
+      <span class="intro-k">MINI TUTORIAL</span>
+      <div class="intro-h1">TRATAMIENTO</div>
+      <div class="intro-sub">paso a paso</div>
+    </div>
+
+    <!-- Encabezados compactos por paso (parte superior, nunca tapan la cara ni productos) -->
+    <div id="hdr-1" class="step-card" data-layout-allow-overlap>
+      <span class="step-tag">Paso 1 · Limpieza</span>
+      <div class="step-title">Gel limpiador <span class="step-serif">suave</span></div>
+    </div>
+    <div id="hdr-2" class="step-card" data-layout-allow-overlap>
+      <span class="step-tag">Paso 2 · Exfoliación</span>
+      <div class="step-title">Dermaglós <span class="step-serif">extra finito</span></div>
+    </div>
+    <div id="hdr-3" class="step-card" data-layout-allow-overlap>
+      <span class="step-tag">Paso 3 · Extracción</span>
+      <div class="step-title">Espátula <span class="step-serif">ultrasónica</span></div>
+    </div>
+    <div id="hdr-4a" class="step-card" data-layout-allow-overlap>
+      <span class="step-tag">Paso 4 · Descongestión</span>
+      <div class="step-title">Gel de <span class="step-serif">manzanilla</span></div>
+    </div>
+    <div id="hdr-4b" class="step-card" data-layout-allow-overlap>
+      <span class="step-tag red">Paso 4 · Cabina LED</span>
+      <div class="step-title">Colágeno <span class="step-serif">&amp; calma</span></div>
+    </div>
+    <div id="hdr-mate" class="step-card" data-layout-allow-overlap>
+      <span class="step-tag mate">Momento Relax</span>
+      <div class="step-title">¡Pausa de <span class="step-serif">mate</span>!</div>
+    </div>
+    <div id="hdr-5" class="step-card" data-layout-allow-overlap>
+      <span class="step-tag violet">Paso 5 · Dermapen</span>
+      <div class="step-title">Ampolla <span class="step-serif">EXO Active</span></div>
+    </div>
+    <div id="hdr-6" class="step-card" data-layout-allow-overlap>
+      <span class="step-tag blue">Paso 6 · Cierre</span>
+      <div class="step-title">Protector <span class="step-serif">solar</span></div>
+    </div>
+
+    <!-- Sticker animado especial para el MATE -->
+    <div id="mate-pop" data-layout-allow-overlap>
+      <div class="steam-row">
+        <svg id="steam1" width="20" height="44" viewBox="0 0 20 44" fill="none"><path d="M10 42 C2 32 18 22 10 10 C6 4 10 2 10 2" stroke="#D8FFD8" stroke-width="3.5" stroke-linecap="round"/></svg>
+        <svg id="steam2" width="20" height="52" viewBox="0 0 20 52" fill="none"><path d="M10 50 C18 38 2 24 10 12 C14 6 10 2 10 2" stroke="#FFE6B3" stroke-width="3.5" stroke-linecap="round"/></svg>
+        <svg id="steam3" width="20" height="44" viewBox="0 0 20 44" fill="none"><path d="M10 42 C2 32 18 22 10 10 C6 4 10 2 10 2" stroke="#D8FFD8" stroke-width="3.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="mate-badge">UNOS BUENOS MATES</div>
+    </div>
+
+    <!-- 4 Pills de activos sincronizadas 1:1 en EXO ACTIVE -->
+    <div id="exo-pills" data-layout-allow-overlap>
+      <div id="ep-1" class="exo-pill"><span class="exo-star">✦</span> Exosomas</div>
+      <div id="ep-2" class="exo-pill"><span class="exo-star">✦</span> Vitaminas</div>
+      <div id="ep-3" class="exo-pill"><span class="exo-star">✦</span> Hidratantes</div>
+      <div id="ep-4" class="exo-pill"><span class="exo-star">✦</span> Antioxidantes</div>
+    </div>
+
+    <!-- End Card -->
+    <div id="end-card" data-layout-allow-overlap>
+      <div class="end-brand-top">Florence</div>
+      <div class="end-brand-bot">BEAUTY</div>
+      <div class="cta-wrap">
+        <span data-var-text="cta">RESERVÁ TU TURNO</span>
+        <div id="cta-shine" class="cta-shine"></div>
+      </div>
+    </div>
+
+    <!-- Subtítulos limpios frase por frase (sincronizados a Whisper + 0.25s) -->
+    <div id="sub-01" class="sub-box" data-layout-allow-overlap><span class="sub-pill">¿Cómo hacer este tratamiento <span class="hi">paso a paso</span>?</span></div>
+    <div id="sub-02" class="sub-box" data-layout-allow-overlap><span class="sub-pill">Lo primero siempre: limpiar la piel con <span class="hi">gel suave</span>.</span></div>
+    <div id="sub-03" class="sub-box" data-layout-allow-overlap><span class="sub-pill">Quitamos impurezas para absorber mejor cada <span class="hi">activo</span>.</span></div>
+    <div id="sub-04" class="sub-box" data-layout-allow-overlap><span class="sub-pill">Segundo, exfoliamos con crema <span class="hi">Dermaglós</span> extra finita.</span></div>
+    <div id="sub-05" class="sub-box" data-layout-allow-overlap><span class="sub-pill">Renueva la textura <span class="hi">sin raspar ni irritar</span>.</span></div>
+    <div id="sub-06" class="sub-box" data-layout-allow-overlap><span class="sub-pill">Con la <span class="hi">espátula ultrasónica</span>, saco puntos negros.</span></div>
+    <div id="sub-07" class="sub-box" data-layout-allow-overlap><span class="sub-pill">Sus vibraciones limpian los poros de forma <span class="hi">suave</span>.</span></div>
+    <div id="sub-08" class="sub-box" data-layout-allow-overlap><span class="sub-pill">Descongestión con <span class="hi">gel de manzanilla</span>: calma al instante.</span></div>
+    <div id="sub-09" class="sub-box" data-layout-allow-overlap><span class="sub-pill">Sumamos <span class="hi">cabina LED</span>: colágeno y menos rojez.</span></div>
+    <div id="sub-10" class="sub-box" data-layout-allow-overlap><span class="sub-pill">Mientras esperamos… ¡unos buenos <span class="hi">mates</span> para relajar!</span></div>
+    <div id="sub-11" class="sub-box" data-layout-allow-overlap><span class="sub-pill">Aplicamos con <span class="hi">dermapen</span> esta ampolla.</span></div>
+    <div id="sub-12" class="sub-box" data-layout-allow-overlap><span class="sub-pill"><span class="hi">Exosomas, vitaminas,</span> hidratantes y antioxidantes.</span></div>
+    <div id="sub-13" class="sub-box" data-layout-allow-overlap><span class="sub-pill">Regenera y le da <span class="hi">luz real</span> a la piel.</span></div>
+    <div id="sub-14" class="sub-box" data-layout-allow-overlap><span class="sub-pill">Y al último, clave: sellamos con <span class="hi">protector solar</span>.</span></div>
+    <div id="sub-15" class="sub-box" data-layout-allow-overlap><span class="sub-pill">Protegemos el rostro y cuidamos el resultado <span class="hi">del sol</span>.</span></div>
+    <div id="sub-16" class="sub-box" data-layout-allow-overlap><span class="sub-pill">Mirá cómo queda: <span class="hi">luminosa, suave y fresca</span>.</span></div>
+    <div id="sub-17" class="sub-box" data-layout-allow-overlap><span class="sub-pill">Reservá tu turno en <span class="hi">Florence Beauty</span>.</span></div>
+
+    <!-- Barra de progreso -->
+    <div class="prog-track" data-layout-ignore>
+      <div id="prog-fill"></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    function flash(id, t, peak = 0.62, dur = 0.28) {
+      tl.fromTo(id, { opacity: 0 }, { opacity: peak, duration: 0.05, ease: "power2.out", immediateRender: false }, t);
+      tl.fromTo(id, { opacity: peak }, { opacity: 0, duration: dur, ease: "power3.out", immediateRender: false }, t + 0.05);
+    }
+
+    function stepLabel(label, t) {
+      tl.call(() => {
+        const el = document.getElementById("step-chip");
+        if (el) el.textContent = label;
+      }, null, t);
+    }
+
+    function showCard(id, start, end) {
+      gsap.set(id, { opacity: 0 });
+      tl.fromTo(id, { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.30, ease: "expo.out", immediateRender: false }, start);
+      tl.fromTo(id, { opacity: 1, y: 0 }, { opacity: 0, y: -12, duration: 0.20, ease: "power2.in", immediateRender: false }, Math.max(start + 0.32, end - 0.20));
+    }
+
+    function showSub(id, start, end) {
+      gsap.set(id, { opacity: 0 });
+      tl.fromTo(id, { opacity: 0, y: 12, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "power3.out", immediateRender: false }, start);
+      tl.fromTo(id, { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: 0.14, ease: "power2.in", immediateRender: false }, Math.max(start + 0.22, end - 0.14));
+    }
+
+    // Progress bar across 75.27s
+    gsap.set("#prog-fill", { scaleX: 0 });
+    tl.fromTo("#prog-fill", { scaleX: 0 }, { scaleX: 1, duration: 75.27, ease: "none" }, 0);
+
+    // ================= INTRO (0.00 - 3.65s) =================
+    stepLabel("TUTORIAL", 0);
+    tl.fromTo("#w-intro", { scale: 1.18, y: -50 }, { scale: 1.08, y: -56, duration: 3.70, ease: "power1.out" }, 0);
+    flash("#fl-gold", 0.0, 0.55, 0.38);
+    gsap.set("#intro-overlay", { opacity: 0 });
+    tl.fromTo("#intro-overlay", { opacity: 0, y: 30, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.40, ease: "expo.out", immediateRender: false }, 0.12);
+    tl.fromTo("#intro-overlay", { opacity: 1 }, { opacity: 0, y: -18, duration: 0.24, ease: "power2.in", immediateRender: false }, 3.42);
+    showSub("#sub-01", 0.32, 3.55);
+
+    // ================= PASO 01: LIMPIEZA (3.65 - 12.15s) =================
+    stepLabel("PASO 1 / 6", 3.65);
+    tl.fromTo("#w-s1a", { clipPath: "circle(0% at 50% 50%)", scale: 1.12 }, { clipPath: "circle(100% at 50% 50%)", scale: 1.04, duration: 0.36, ease: "expo.out" }, 3.65);
+    tl.fromTo("#w-s1a", { scale: 1.04 }, { scale: 1.14, duration: 3.5, ease: "none", immediateRender: false }, 4.01);
+    tl.fromTo("#w-s1b", { x: 80, scale: 1.10 }, { x: 0, scale: 1.04, duration: 0.34, ease: "expo.out" }, 7.50);
+    tl.fromTo("#w-s1b", { scale: 1.04 }, { scale: 1.15, duration: 4.3, ease: "none", immediateRender: false }, 7.84);
+    flash("#fl-gold", 3.65, 0.42, 0.24);
+    showCard("#hdr-1", 3.75, 12.10);
+    showSub("#sub-02", 3.85, 7.05);
+    showSub("#sub-03", 7.22, 12.05);
+
+    // ================= PASO 02: EXFOLIACIÓN DERMAGLÓS (12.15 - 21.30s) =================
+    stepLabel("PASO 2 / 6", 12.15);
+    tl.fromTo("#w-s2a", { scale: 1.18, y: 10 }, { scale: 1.05, y: 0, duration: 0.38, ease: "back.out(1.2)" }, 12.15);
+    tl.fromTo("#w-s2a", { scale: 1.05 }, { scale: 1.14, duration: 3.4, ease: "none", immediateRender: false }, 12.53);
+    tl.fromTo("#w-s2b", { clipPath: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)", scale: 1.04 }, { clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", scale: 1.14, duration: 0.34, ease: "power4.out" }, 15.95);
+    tl.fromTo("#w-s2b", { scale: 1.14 }, { scale: 1.04, duration: 5.0, ease: "none", immediateRender: false }, 16.29);
+    flash("#fl-gold", 12.15, 0.45, 0.26);
+    showCard("#hdr-2", 12.25, 21.25);
+    showSub("#sub-04", 12.30, 17.35);
+    showSub("#sub-05", 17.60, 21.15);
+
+    // ================= PASO 03: ESPÁTULA ULTRASÓNICA (21.30 - 29.45s) =================
+    stepLabel("PASO 3 / 6", 21.30);
+    tl.fromTo("#w-s3a", { scale: 1.20, x: 40 }, { scale: 1.05, x: 0, duration: 0.30, ease: "expo.out" }, 21.30);
+    tl.fromTo("#w-s3b", { scale: 1.22, x: -30 }, { scale: 1.05, x: 0, duration: 0.28, ease: "expo.out" }, 23.50);
+    tl.fromTo("#w-s3c", { scale: 1.22, y: 24 }, { scale: 1.06, y: 0, duration: 0.28, ease: "expo.out" }, 25.45);
+    tl.fromTo("#w-s3d", { clipPath: "circle(0% at 50% 50%)", scale: 1.14 }, { clipPath: "circle(100% at 50% 50%)", scale: 1.04, duration: 0.32, ease: "expo.out" }, 27.35);
+    flash("#fl-gold", 21.30, 0.38, 0.22);
+    showCard("#hdr-3", 21.40, 29.40);
+    showSub("#sub-06", 21.50, 25.15);
+    showSub("#sub-07", 25.32, 29.32);
+
+    // ================= PASO 04: MANZANILLA + CABINA LED (29.45 - 41.60s) =================
+    stepLabel("PASO 4 / 6", 29.45);
+    tl.fromTo("#w-s4a", { scale: 1.16, y: -12 }, { scale: 1.04, y: 0, duration: 0.36, ease: "expo.out" }, 29.45);
+    tl.fromTo("#w-s4a", { scale: 1.04 }, { scale: 1.14, duration: 3.3, ease: "none", immediateRender: false }, 29.81);
+    tl.fromTo("#w-s4b", { x: -70, scale: 1.12 }, { x: 0, scale: 1.04, duration: 0.30, ease: "expo.out" }, 33.05);
+    showCard("#hdr-4a", 29.55, 35.48);
+    showSub("#sub-08", 29.55, 35.30);
+
+    // CABINA LED ROJA
+    tl.fromTo("#w-s4c", { scale: 1.24, y: 24 }, { scale: 1.04, y: 0, duration: 0.42, ease: "expo.out" }, 35.50);
+    tl.fromTo("#w-s4c", { scale: 1.04 }, { scale: 1.16, duration: 5.7, ease: "none", immediateRender: false }, 35.92);
+    flash("#fl-red", 35.50, 0.68, 0.34);
+    showCard("#hdr-4b", 35.60, 41.55);
+    showSub("#sub-09", 35.65, 41.40);
+
+    // ================= PAUSA DE MATE! (41.60 - 46.75s) =================
+    stepLabel("RELAX ☕", 41.60);
+    tl.fromTo("#w-mate", { scale: 1.20, y: 18 }, { scale: 1.03, y: 0, duration: 0.40, ease: "back.out(1.2)" }, 41.60);
+    tl.fromTo("#w-mate", { scale: 1.03 }, { scale: 1.12, duration: 4.8, ease: "none", immediateRender: false }, 42.00);
+    flash("#fl-blue", 41.60, 0.56, 0.30);
+    showCard("#hdr-mate", 41.70, 46.70);
+    showSub("#sub-10", 41.72, 46.60);
+
+    // Sticker especial "UNOS BUENOS MATES" justo en la palabra "mates" (44.80s!)
+    gsap.set("#mate-pop", { opacity: 0 });
+    tl.fromTo("#mate-pop", { opacity: 0, scale: 0.72, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: "back.out(1.6)", immediateRender: false }, 44.30);
+    tl.fromTo("#steam1", { y: 10, opacity: 0.3 }, { y: -12, opacity: 1, duration: 1.0, ease: "sine.inOut", immediateRender: false }, 44.40);
+    tl.fromTo("#steam2", { y: 14, opacity: 0.2 }, { y: -16, opacity: 1, duration: 1.1, ease: "sine.inOut", immediateRender: false }, 44.45);
+    tl.fromTo("#steam3", { y: 8, opacity: 0.3 }, { y: -12, opacity: 1, duration: 1.0, ease: "sine.inOut", immediateRender: false }, 44.50);
+    tl.fromTo("#mate-pop", { opacity: 1 }, { opacity: 0, scale: 0.9, duration: 0.22, ease: "power2.in", immediateRender: false }, 46.48);
+
+    // ================= PASO 05: DERMAPEN + EXO ACTIVE (46.75 - 57.20s) =================
+    stepLabel("PASO 5 / 6", 46.75);
+    tl.fromTo("#w-s5a", { scale: 1.18, y: -42 }, { scale: 1.09, y: -48, duration: 7.9, ease: "power1.out" }, 46.75);
+    tl.fromTo("#w-s5b", { scale: 1.28, y: -56 }, { scale: 1.14, y: -58, duration: 2.7, ease: "power2.out" }, 54.60);
+    flash("#fl-violet", 46.75, 0.62, 0.32);
+    showCard("#hdr-5", 46.85, 57.15);
+
+    // 4 Pills sincronizadas palabra por palabra!
+    const exoSchedule = [
+      ["#ep-1", 51.18],
+      ["#ep-2", 52.18],
+      ["#ep-3", 53.28],
+      ["#ep-4", 54.28]
+    ];
+    for (const [sel, t] of exoSchedule) {
+      gsap.set(sel, { opacity: 0 });
+      tl.fromTo(sel, { opacity: 0, x: -34, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 0.28, ease: "back.out(1.4)", immediateRender: false }, t);
+      tl.fromTo(sel, { opacity: 1 }, { opacity: 0, x: -20, duration: 0.20, ease: "power2.in", immediateRender: false }, 56.92);
+    }
+
+    showSub("#sub-11", 46.90, 50.85);
+    showSub("#sub-12", 50.98, 55.02);
+    showSub("#sub-13", 55.10, 57.18);
+
+    // ================= PASO 06: PROTECTOR SOLAR (57.20 - 65.30s) =================
+    stepLabel("PASO 6 / 6", 57.20);
+    tl.fromTo("#w-s6a", { scale: 1.20, y: -52, x: 40 }, { scale: 1.10, y: -54, x: 0, duration: 0.34, ease: "expo.out" }, 57.20);
+    tl.fromTo("#w-s6b", { scale: 1.18, y: -54 }, { scale: 1.10, y: -54, duration: 1.9, ease: "power1.out" }, 59.50);
+    tl.fromTo("#w-s6c", { scale: 1.16, y: -12 }, { scale: 1.04, y: 0, duration: 3.9, ease: "power1.out" }, 61.35);
+    flash("#fl-gold", 57.20, 0.48, 0.26);
+    showCard("#hdr-6", 57.30, 65.25);
+    showSub("#sub-14", 57.35, 61.55);
+    showSub("#sub-15", 61.72, 65.18);
+
+    // ================= RESULTADO GLOW & CTA (65.30 - 75.27s) =================
+    stepLabel("RESULTADO", 65.30);
+    tl.fromTo("#w-fin1", { scale: 1.16 }, { scale: 1.04, duration: 3.25, ease: "power1.out" }, 65.30);
+    tl.fromTo("#w-fin2", { scale: 1.26, y: -74 }, { scale: 1.16, y: -88, duration: 6.72, ease: "power1.out" }, 68.55);
+    flash("#fl-gold", 68.55, 0.72, 0.36);
+    showSub("#sub-16", 65.42, 71.88);
+    showSub("#sub-17", 72.18, 75.05);
+
+    gsap.set("#end-card", { opacity: 0 });
+    tl.fromTo("#end-card", { opacity: 0, y: 36, scale: 0.93 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.25)", immediateRender: false }, 72.15);
+    tl.fromTo("#cta-shine", { x: 0 }, { x: 460, duration: 0.65, ease: "power2.inOut", immediateRender: false }, 72.80);
+
+    tl.to({}, { duration: 0.01 }, 75.26);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene_01_tutorial"] = tl;
+  </script>
+</template>

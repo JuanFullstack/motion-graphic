@@ -1,0 +1,19 @@
+{
+  "slug": "florence_beauty_tutorial_916",
+  "order": -7,
+  "title": "Florence Beauty · Mini Tutorial Facial Paso a Paso (Voz Femenina · 9:16)",
+  "category": "Tutorial · Estética",
+  "description": "Mini tutorial vertical 9:16 narrado por voz femenina cálida (Aoede) con los pasos reales del tratamiento: limpieza con gel, exfoliación Dermaglós extra finito, extracción con espátula ultrasónica, descongestión con gel de manzanilla y cabina LED, momento mate, dermapen con ampolla EXO ACTIVE (exosomas, vitaminas y antioxidantes), protector solar y resultado glow.",
+  "width": 720,
+  "height": 1280,
+  "fps": 24,
+  "voice": "Aoede",
+  "ttsBucket": "3.1-flash",
+  "style": "Lee en español rioplatense natural de Argentina, con voz femenina cálida, cercana, simpática y ágil de tutorial real de estética en gabinete: ritmo natural, tono relajado y entusiasta, con una sonrisa sutil en la parte del mate.",
+  "mode": "tts",
+  "introPadSec": 0.25,
+  "tailPauseSec": 0.8,
+  "compositionPath": "projects/florence_beauty_tutorial_916/index.html",
+  "ttsPath": "projects/florence_beauty_tutorial_916/script.tts",
+  "renderPath": "renders/florence_beauty_tutorial_916.mp4"
+}

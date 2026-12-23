@@ -1,0 +1,2071 @@
+{
+  "model": "base",
+  "scenes": [
+    {
+      "id": "scene_01_tutorial",
+      "startSec": 0.25,
+      "sceneDurationSec": 75.02,
+      "audioDurationSec": 74.22,
+      "phrases": [
+        {
+          "start": 0.11,
+          "end": 3.09,
+          "text": "¿Cómo hacer este tratamiento facial paso a paso?",
+          "words": [
+            {
+              "word": "¿Cómo",
+              "start": 0.11,
+              "end": 0.57
+            },
+            {
+              "word": "hacer",
+              "start": 0.57,
+              "end": 0.85
+            },
+            {
+              "word": "este",
+              "start": 0.85,
+              "end": 1.11
+            },
+            {
+              "word": "tratamiento",
+              "start": 1.11,
+              "end": 1.53
+            },
+            {
+              "word": "facial",
+              "start": 1.53,
+              "end": 2.13
+            },
+            {
+              "word": "paso",
+              "start": 2.13,
+              "end": 2.67
+            },
+            {
+              "word": "a",
+              "start": 2.67,
+              "end": 2.79
+            },
+            {
+              "word": "paso?",
+              "start": 2.79,
+              "end": 3.09
+            }
+          ]
+        },
+        {
+          "start": 3.63,
+          "end": 6.57,
+          "text": "Lo primero que hago siempre es limpiar la piel con gel suave.",
+          "words": [
+            {
+              "word": "Lo",
+              "start": 3.63,
+              "end": 3.75
+            },
+            {
+              "word": "primero",
+              "start": 3.75,
+              "end": 3.97
+            },
+            {
+              "word": "que",
+              "start": 3.97,
+              "end": 4.21
+            },
+            {
+              "word": "hago",
+              "start": 4.21,
+              "end": 4.35
+            },
+            {
+              "word": "siempre",
+              "start": 4.35,
+              "end": 4.75
+            },
+            {
+              "word": "es",
+              "start": 4.75,
+              "end": 4.95
+            },
+            {
+              "word": "limpiar",
+              "start": 4.95,
+              "end": 5.31
+            },
+            {
+              "word": "la",
+              "start": 5.31,
+              "end": 5.53
+            },
+            {
+              "word": "piel",
+              "start": 5.53,
+              "end": 5.71
+            },
+            {
+              "word": "con",
+              "start": 5.71,
+              "end": 5.99
+            },
+            {
+              "word": "gel",
+              "start": 5.99,
+              "end": 6.21
+            },
+            {
+              "word": "suave.",
+              "start": 6.21,
+              "end": 6.57
+            }
+          ]
+        },
+        {
+          "start": 7.01,
+          "end": 11.63,
+          "text": "Así quitamos impurezas y preparamos el rostro para que absorba mejor cada activo.",
+          "words": [
+            {
+              "word": "Así",
+              "start": 7.01,
+              "end": 7.23
+            },
+            {
+              "word": "quitamos",
+              "start": 7.23,
+              "end": 7.57
+            },
+            {
+              "word": "impurezas",
+              "start": 7.57,
+              "end": 8.37
+            },
+            {
+              "word": "y",
+              "start": 8.37,
+              "end": 8.65
+            },
+            {
+              "word": "preparamos",
+              "start": 8.65,
+              "end": 9.11
+            },
+            {
+              "word": "el",
+              "start": 9.11,
+              "end": 9.35
+            },
+            {
+              "word": "rostro",
+              "start": 9.35,
+              "end": 9.67
+            },
+            {
+              "word": "para",
+              "start": 9.67,
+              "end": 9.85
+            },
+            {
+              "word": "que",
+              "start": 9.85,
+              "end": 10.01
+            },
+            {
+              "word": "absorba",
+              "start": 10.01,
+              "end": 10.37
+            },
+            {
+              "word": "mejor",
+              "start": 10.37,
+              "end": 10.71
+            },
+            {
+              "word": "cada",
+              "start": 10.71,
+              "end": 11.15
+            },
+            {
+              "word": "activo.",
+              "start": 11.15,
+              "end": 11.63
+            }
+          ]
+        },
+        {
+          "start": 12.09,
+          "end": 17.01,
+          "text": "Segundo, exfoliamos con esta crema de dermaglose, que también es un gel extrafinito.",
+          "words": [
+            {
+              "word": "Segundo,",
+              "start": 12.09,
+              "end": 12.59
+            },
+            {
+              "word": "exfoliamos",
+              "start": 12.87,
+              "end": 13.53
+            },
+            {
+              "word": "con",
+              "start": 13.53,
+              "end": 13.75
+            },
+            {
+              "word": "esta",
+              "start": 13.75,
+              "end": 14.01
+            },
+            {
+              "word": "crema",
+              "start": 14.01,
+              "end": 14.29
+            },
+            {
+              "word": "de",
+              "start": 14.29,
+              "end": 14.45
+            },
+            {
+              "word": "dermaglose,",
+              "start": 14.45,
+              "end": 15.09
+            },
+            {
+              "word": "que",
+              "start": 15.29,
+              "end": 15.45
+            },
+            {
+              "word": "también",
+              "start": 15.45,
+              "end": 15.71
+            },
+            {
+              "word": "es",
+              "start": 15.71,
+              "end": 15.93
+            },
+            {
+              "word": "un",
+              "start": 15.93,
+              "end": 16.05
+            },
+            {
+              "word": "gel",
+              "start": 16.05,
+              "end": 16.21
+            },
+            {
+              "word": "extrafinito.",
+              "start": 16.21,
+              "end": 17.01
+            }
+          ]
+        },
+        {
+          "start": 17.43,
+          "end": 20.65,
+          "text": "Ayuda renovar la textura sin raspar ni ritar la piel.",
+          "words": [
+            {
+              "word": "Ayuda",
+              "start": 17.43,
+              "end": 17.71
+            },
+            {
+              "word": "renovar",
+              "start": 17.71,
+              "end": 18.13
+            },
+            {
+              "word": "la",
+              "start": 18.13,
+              "end": 18.27
+            },
+            {
+              "word": "textura",
+              "start": 18.27,
+              "end": 18.79
+            },
+            {
+              "word": "sin",
+              "start": 18.79,
+              "end": 19.11
+            },
+            {
+              "word": "raspar",
+              "start": 19.11,
+              "end": 19.53
+            },
+            {
+              "word": "ni",
+              "start": 19.53,
+              "end": 19.87
+            },
+            {
+              "word": "ritar",
+              "start": 19.87,
+              "end": 20.21
+            },
+            {
+              "word": "la",
+              "start": 20.21,
+              "end": 20.43
+            },
+            {
+              "word": "piel.",
+              "start": 20.43,
+              "end": 20.65
+            }
+          ]
+        },
+        {
+          "start": 21.31,
+          "end": 24.77,
+          "text": "Después, con la espátula ultrasonica, saco los puntos negros.",
+          "words": [
+            {
+              "word": "Después,",
+              "start": 21.31,
+              "end": 21.55
+            },
+            {
+              "word": "con",
+              "start": 21.85,
+              "end": 21.95
+            },
+            {
+              "word": "la",
+              "start": 21.95,
+              "end": 22.09
+            },
+            {
+              "word": "espátula",
+              "start": 22.09,
+              "end": 22.45
+            },
+            {
+              "word": "ultrasonica,",
+              "start": 22.45,
+              "end": 23.15
+            },
+            {
+              "word": "saco",
+              "start": 23.55,
+              "end": 23.81
+            },
+            {
+              "word": "los",
+              "start": 23.81,
+              "end": 23.95
+            },
+            {
+              "word": "puntos",
+              "start": 23.95,
+              "end": 24.23
+            },
+            {
+              "word": "negros.",
+              "start": 24.23,
+              "end": 24.77
+            }
+          ]
+        },
+        {
+          "start": 25.13,
+          "end": 29.17,
+          "text": "Sus vibraciones limpian los poros en profundidad de manera suave y cómoda.",
+          "words": [
+            {
+              "word": "Sus",
+              "start": 25.13,
+              "end": 25.29
+            },
+            {
+              "word": "vibraciones",
+              "start": 25.29,
+              "end": 25.67
+            },
+            {
+              "word": "limpian",
+              "start": 25.67,
+              "end": 26.23
+            },
+            {
+              "word": "los",
+              "start": 26.23,
+              "end": 26.41
+            },
+            {
+              "word": "poros",
+              "start": 26.41,
+              "end": 26.71
+            },
+            {
+              "word": "en",
+              "start": 26.71,
+              "end": 26.83
+            },
+            {
+              "word": "profundidad",
+              "start": 26.83,
+              "end": 27.49
+            },
+            {
+              "word": "de",
+              "start": 27.49,
+              "end": 27.71
+            },
+            {
+              "word": "manera",
+              "start": 27.71,
+              "end": 27.93
+            },
+            {
+              "word": "suave",
+              "start": 27.93,
+              "end": 28.55
+            },
+            {
+              "word": "y",
+              "start": 28.55,
+              "end": 28.71
+            },
+            {
+              "word": "cómoda.",
+              "start": 28.71,
+              "end": 29.17
+            }
+          ]
+        },
+        {
+          "start": 29.17,
+          "end": 34.87,
+          "text": "Luego, hacemos una descongestión con gel de manzanilla, que calma y refresca al instante.",
+          "words": [
+            {
+              "word": "Luego,",
+              "start": 29.17,
+              "end": 29.85
+            },
+            {
+              "word": "hacemos",
+              "start": 30.13,
+              "end": 30.39
+            },
+            {
+              "word": "una",
+              "start": 30.39,
+              "end": 30.67
+            },
+            {
+              "word": "descongestión",
+              "start": 30.67,
+              "end": 31.55
+            },
+            {
+              "word": "con",
+              "start": 31.55,
+              "end": 31.77
+            },
+            {
+              "word": "gel",
+              "start": 31.77,
+              "end": 32.07
+            },
+            {
+              "word": "de",
+              "start": 32.07,
+              "end": 32.23
+            },
+            {
+              "word": "manzanilla,",
+              "start": 32.23,
+              "end": 32.79
+            },
+            {
+              "word": "que",
+              "start": 33.15,
+              "end": 33.23
+            },
+            {
+              "word": "calma",
+              "start": 33.23,
+              "end": 33.67
+            },
+            {
+              "word": "y",
+              "start": 33.67,
+              "end": 33.79
+            },
+            {
+              "word": "refresca",
+              "start": 33.79,
+              "end": 34.27
+            },
+            {
+              "word": "al",
+              "start": 34.27,
+              "end": 34.37
+            },
+            {
+              "word": "instante.",
+              "start": 34.37,
+              "end": 34.87
+            }
+          ]
+        },
+        {
+          "start": 35.45,
+          "end": 40.97,
+          "text": "Seguido, sumamos la cabina LED, una luz terapéutica que estimula colágeno y baja el enrojecimiento.",
+          "words": [
+            {
+              "word": "Seguido,",
+              "start": 35.45,
+              "end": 35.75
+            },
+            {
+              "word": "sumamos",
+              "start": 35.97,
+              "end": 36.23
+            },
+            {
+              "word": "la",
+              "start": 36.23,
+              "end": 36.41
+            },
+            {
+              "word": "cabina",
+              "start": 36.41,
+              "end": 36.73
+            },
+            {
+              "word": "LED,",
+              "start": 36.73,
+              "end": 36.95
+            },
+            {
+              "word": "una",
+              "start": 37.37,
+              "end": 37.51
+            },
+            {
+              "word": "luz",
+              "start": 37.51,
+              "end": 37.63
+            },
+            {
+              "word": "terapéutica",
+              "start": 37.63,
+              "end": 38.35
+            },
+            {
+              "word": "que",
+              "start": 38.35,
+              "end": 38.49
+            },
+            {
+              "word": "estimula",
+              "start": 38.49,
+              "end": 38.87
+            },
+            {
+              "word": "colágeno",
+              "start": 38.87,
+              "end": 39.71
+            },
+            {
+              "word": "y",
+              "start": 39.71,
+              "end": 39.91
+            },
+            {
+              "word": "baja",
+              "start": 39.91,
+              "end": 40.11
+            },
+            {
+              "word": "el",
+              "start": 40.11,
+              "end": 40.29
+            },
+            {
+              "word": "enrojecimiento.",
+              "start": 40.29,
+              "end": 40.97
+            }
+          ]
+        },
+        {
+          "start": 41.53,
+          "end": 46.09,
+          "text": "Y mientras esperamos que la luz haga efecto, nos tomamos unos buenos mates para relajar un rato.",
+          "words": [
+            {
+              "word": "Y",
+              "start": 41.53,
+              "end": 41.73
+            },
+            {
+              "word": "mientras",
+              "start": 41.73,
+              "end": 41.91
+            },
+            {
+              "word": "esperamos",
+              "start": 41.91,
+              "end": 42.37
+            },
+            {
+              "word": "que",
+              "start": 42.37,
+              "end": 42.51
+            },
+            {
+              "word": "la",
+              "start": 42.51,
+              "end": 42.61
+            },
+            {
+              "word": "luz",
+              "start": 42.61,
+              "end": 42.75
+            },
+            {
+              "word": "haga",
+              "start": 42.75,
+              "end": 42.93
+            },
+            {
+              "word": "efecto,",
+              "start": 42.93,
+              "end": 43.29
+            },
+            {
+              "word": "nos",
+              "start": 43.67,
+              "end": 43.73
+            },
+            {
+              "word": "tomamos",
+              "start": 43.73,
+              "end": 44.05
+            },
+            {
+              "word": "unos",
+              "start": 44.05,
+              "end": 44.25
+            },
+            {
+              "word": "buenos",
+              "start": 44.25,
+              "end": 44.55
+            },
+            {
+              "word": "mates",
+              "start": 44.55,
+              "end": 45.01
+            },
+            {
+              "word": "para",
+              "start": 45.01,
+              "end": 45.25
+            },
+            {
+              "word": "relajar",
+              "start": 45.25,
+              "end": 45.65
+            },
+            {
+              "word": "un",
+              "start": 45.65,
+              "end": 45.83
+            },
+            {
+              "word": "rato.",
+              "start": 45.83,
+              "end": 46.09
+            }
+          ]
+        },
+        {
+          "start": 46.71,
+          "end": 50.25,
+          "text": "De ahí, voy a aplicar con dermapen esta ampolla que ves en pantalla.",
+          "words": [
+            {
+              "word": "De",
+              "start": 46.71,
+              "end": 46.87
+            },
+            {
+              "word": "ahí,",
+              "start": 46.87,
+              "end": 47.03
+            },
+            {
+              "word": "voy",
+              "start": 47.23,
+              "end": 47.33
+            },
+            {
+              "word": "a",
+              "start": 47.33,
+              "end": 47.45
+            },
+            {
+              "word": "aplicar",
+              "start": 47.45,
+              "end": 47.81
+            },
+            {
+              "word": "con",
+              "start": 47.81,
+              "end": 48.01
+            },
+            {
+              "word": "dermapen",
+              "start": 48.01,
+              "end": 48.61
+            },
+            {
+              "word": "esta",
+              "start": 48.61,
+              "end": 49.05
+            },
+            {
+              "word": "ampolla",
+              "start": 49.05,
+              "end": 49.41
+            },
+            {
+              "word": "que",
+              "start": 49.41,
+              "end": 49.61
+            },
+            {
+              "word": "ves",
+              "start": 49.61,
+              "end": 49.71
+            },
+            {
+              "word": "en",
+              "start": 49.71,
+              "end": 49.89
+            },
+            {
+              "word": "pantalla.",
+              "start": 49.89,
+              "end": 50.25
+            }
+          ]
+        },
+        {
+          "start": 50.79,
+          "end": 54.87,
+          "text": "Tiene exosomas, vitaminas, factores hidratantes y antioxidantes",
+          "words": [
+            {
+              "word": "Tiene",
+              "start": 50.79,
+              "end": 50.97
+            },
+            {
+              "word": "exosomas,",
+              "start": 50.97,
+              "end": 51.67
+            },
+            {
+              "word": "vitaminas,",
+              "start": 51.97,
+              "end": 52.57
+            },
+            {
+              "word": "factores",
+              "start": 52.77,
+              "end": 53.07
+            },
+            {
+              "word": "hidratantes",
+              "start": 53.07,
+              "end": 53.81
+            },
+            {
+              "word": "y",
+              "start": 53.81,
+              "end": 54.07
+            },
+            {
+              "word": "antioxidantes",
+              "start": 54.07,
+              "end": 54.87
+            }
+          ]
+        },
+        {
+          "start": 54.87,
+          "end": 57.13,
+          "text": "para regenerar y darle luz a la piel.",
+          "words": [
+            {
+              "word": "para",
+              "start": 54.87,
+              "end": 55.29
+            },
+            {
+              "word": "regenerar",
+              "start": 55.29,
+              "end": 55.93
+            },
+            {
+              "word": "y",
+              "start": 55.93,
+              "end": 56.11
+            },
+            {
+              "word": "darle",
+              "start": 56.11,
+              "end": 56.35
+            },
+            {
+              "word": "luz",
+              "start": 56.35,
+              "end": 56.67
+            },
+            {
+              "word": "a",
+              "start": 56.67,
+              "end": 56.85
+            },
+            {
+              "word": "la",
+              "start": 56.85,
+              "end": 56.93
+            },
+            {
+              "word": "piel.",
+              "start": 56.93,
+              "end": 57.13
+            }
+          ]
+        },
+        {
+          "start": 57.13,
+          "end": 61.07,
+          "text": "Y al último, pero clave, se llamó todo con protector solar.",
+          "words": [
+            {
+              "word": "Y",
+              "start": 57.13,
+              "end": 57.79
+            },
+            {
+              "word": "al",
+              "start": 57.79,
+              "end": 57.87
+            },
+            {
+              "word": "último,",
+              "start": 57.87,
+              "end": 58.15
+            },
+            {
+              "word": "pero",
+              "start": 58.37,
+              "end": 58.57
+            },
+            {
+              "word": "clave,",
+              "start": 58.57,
+              "end": 58.97
+            },
+            {
+              "word": "se",
+              "start": 59.39,
+              "end": 59.39
+            },
+            {
+              "word": "llamó",
+              "start": 59.39,
+              "end": 59.67
+            },
+            {
+              "word": "todo",
+              "start": 59.67,
+              "end": 60.05
+            },
+            {
+              "word": "con",
+              "start": 60.05,
+              "end": 60.31
+            },
+            {
+              "word": "protector",
+              "start": 60.31,
+              "end": 60.65
+            },
+            {
+              "word": "solar.",
+              "start": 60.65,
+              "end": 61.07
+            }
+          ]
+        },
+        {
+          "start": 61.51,
+          "end": 64.77,
+          "text": "Así, protegemos el rostro y cuidamos el resultado frente al sol.",
+          "words": [
+            {
+              "word": "Así,",
+              "start": 61.51,
+              "end": 61.73
+            },
+            {
+              "word": "protegemos",
+              "start": 61.85,
+              "end": 62.21
+            },
+            {
+              "word": "el",
+              "start": 62.21,
+              "end": 62.43
+            },
+            {
+              "word": "rostro",
+              "start": 62.43,
+              "end": 62.89
+            },
+            {
+              "word": "y",
+              "start": 62.89,
+              "end": 63.05
+            },
+            {
+              "word": "cuidamos",
+              "start": 63.05,
+              "end": 63.49
+            },
+            {
+              "word": "el",
+              "start": 63.49,
+              "end": 63.69
+            },
+            {
+              "word": "resultado",
+              "start": 63.69,
+              "end": 64.09
+            },
+            {
+              "word": "frente",
+              "start": 64.09,
+              "end": 64.39
+            },
+            {
+              "word": "al",
+              "start": 64.39,
+              "end": 64.59
+            },
+            {
+              "word": "sol.",
+              "start": 64.59,
+              "end": 64.77
+            }
+          ]
+        },
+        {
+          "start": 65.21,
+          "end": 66.63,
+          "text": "Mira cómo queda la piel.",
+          "words": [
+            {
+              "word": "Mira",
+              "start": 65.21,
+              "end": 65.49
+            },
+            {
+              "word": "cómo",
+              "start": 65.49,
+              "end": 65.97
+            },
+            {
+              "word": "queda",
+              "start": 65.97,
+              "end": 66.27
+            },
+            {
+              "word": "la",
+              "start": 66.27,
+              "end": 66.41
+            },
+            {
+              "word": "piel.",
+              "start": 66.41,
+              "end": 66.63
+            }
+          ]
+        },
+        {
+          "start": 67.77,
+          "end": 71.63,
+          "text": "Luminosa, suave y súper fresca desde la primera sesión.",
+          "words": [
+            {
+              "word": "Luminosa,",
+              "start": 67.77,
+              "end": 68.39
+            },
+            {
+              "word": "suave",
+              "start": 68.69,
+              "end": 69.09
+            },
+            {
+              "word": "y",
+              "start": 69.09,
+              "end": 69.35
+            },
+            {
+              "word": "súper",
+              "start": 69.35,
+              "end": 69.81
+            },
+            {
+              "word": "fresca",
+              "start": 69.81,
+              "end": 70.33
+            },
+            {
+              "word": "desde",
+              "start": 70.33,
+              "end": 70.53
+            },
+            {
+              "word": "la",
+              "start": 70.53,
+              "end": 70.71
+            },
+            {
+              "word": "primera",
+              "start": 70.71,
+              "end": 71.01
+            },
+            {
+              "word": "sesión.",
+              "start": 71.01,
+              "end": 71.63
+            }
+          ]
+        },
+        {
+          "start": 72.13,
+          "end": 73.77,
+          "text": "Reserva tu turno en Florence Beauty.",
+          "words": [
+            {
+              "word": "Reserva",
+              "start": 72.13,
+              "end": 72.47
+            },
+            {
+              "word": "tu",
+              "start": 72.47,
+              "end": 72.61
+            },
+            {
+              "word": "turno",
+              "start": 72.61,
+              "end": 72.93
+            },
+            {
+              "word": "en",
+              "start": 72.93,
+              "end": 73.05
+            },
+            {
+              "word": "Florence",
+              "start": 73.05,
+              "end": 73.37
+            },
+            {
+              "word": "Beauty.",
+              "start": 73.37,
+              "end": 73.77
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "word": "¿Cómo",
+          "start": 0.11,
+          "end": 0.57
+        },
+        {
+          "word": "hacer",
+          "start": 0.57,
+          "end": 0.85
+        },
+        {
+          "word": "este",
+          "start": 0.85,
+          "end": 1.11
+        },
+        {
+          "word": "tratamiento",
+          "start": 1.11,
+          "end": 1.53
+        },
+        {
+          "word": "facial",
+          "start": 1.53,
+          "end": 2.13
+        },
+        {
+          "word": "paso",
+          "start": 2.13,
+          "end": 2.67
+        },
+        {
+          "word": "a",
+          "start": 2.67,
+          "end": 2.79
+        },
+        {
+          "word": "paso?",
+          "start": 2.79,
+          "end": 3.09
+        },
+        {
+          "word": "Lo",
+          "start": 3.63,
+          "end": 3.75
+        },
+        {
+          "word": "primero",
+          "start": 3.75,
+          "end": 3.97
+        },
+        {
+          "word": "que",
+          "start": 3.97,
+          "end": 4.21
+        },
+        {
+          "word": "hago",
+          "start": 4.21,
+          "end": 4.35
+        },
+        {
+          "word": "siempre",
+          "start": 4.35,
+          "end": 4.75
+        },
+        {
+          "word": "es",
+          "start": 4.75,
+          "end": 4.95
+        },
+        {
+          "word": "limpiar",
+          "start": 4.95,
+          "end": 5.31
+        },
+        {
+          "word": "la",
+          "start": 5.31,
+          "end": 5.53
+        },
+        {
+          "word": "piel",
+          "start": 5.53,
+          "end": 5.71
+        },
+        {
+          "word": "con",
+          "start": 5.71,
+          "end": 5.99
+        },
+        {
+          "word": "gel",
+          "start": 5.99,
+          "end": 6.21
+        },
+        {
+          "word": "suave.",
+          "start": 6.21,
+          "end": 6.57
+        },
+        {
+          "word": "Así",
+          "start": 7.01,
+          "end": 7.23
+        },
+        {
+          "word": "quitamos",
+          "start": 7.23,
+          "end": 7.57
+        },
+        {
+          "word": "impurezas",
+          "start": 7.57,
+          "end": 8.37
+        },
+        {
+          "word": "y",
+          "start": 8.37,
+          "end": 8.65
+        },
+        {
+          "word": "preparamos",
+          "start": 8.65,
+          "end": 9.11
+        },
+        {
+          "word": "el",
+          "start": 9.11,
+          "end": 9.35
+        },
+        {
+          "word": "rostro",
+          "start": 9.35,
+          "end": 9.67
+        },
+        {
+          "word": "para",
+          "start": 9.67,
+          "end": 9.85
+        },
+        {
+          "word": "que",
+          "start": 9.85,
+          "end": 10.01
+        },
+        {
+          "word": "absorba",
+          "start": 10.01,
+          "end": 10.37
+        },
+        {
+          "word": "mejor",
+          "start": 10.37,
+          "end": 10.71
+        },
+        {
+          "word": "cada",
+          "start": 10.71,
+          "end": 11.15
+        },
+        {
+          "word": "activo.",
+          "start": 11.15,
+          "end": 11.63
+        },
+        {
+          "word": "Segundo,",
+          "start": 12.09,
+          "end": 12.59
+        },
+        {
+          "word": "exfoliamos",
+          "start": 12.87,
+          "end": 13.53
+        },
+        {
+          "word": "con",
+          "start": 13.53,
+          "end": 13.75
+        },
+        {
+          "word": "esta",
+          "start": 13.75,
+          "end": 14.01
+        },
+        {
+          "word": "crema",
+          "start": 14.01,
+          "end": 14.29
+        },
+        {
+          "word": "de",
+          "start": 14.29,
+          "end": 14.45
+        },
+        {
+          "word": "dermaglose,",
+          "start": 14.45,
+          "end": 15.09
+        },
+        {
+          "word": "que",
+          "start": 15.29,
+          "end": 15.45
+        },
+        {
+          "word": "también",
+          "start": 15.45,
+          "end": 15.71
+        },
+        {
+          "word": "es",
+          "start": 15.71,
+          "end": 15.93
+        },
+        {
+          "word": "un",
+          "start": 15.93,
+          "end": 16.05
+        },
+        {
+          "word": "gel",
+          "start": 16.05,
+          "end": 16.21
+        },
+        {
+          "word": "extrafinito.",
+          "start": 16.21,
+          "end": 17.01
+        },
+        {
+          "word": "Ayuda",
+          "start": 17.43,
+          "end": 17.71
+        },
+        {
+          "word": "renovar",
+          "start": 17.71,
+          "end": 18.13
+        },
+        {
+          "word": "la",
+          "start": 18.13,
+          "end": 18.27
+        },
+        {
+          "word": "textura",
+          "start": 18.27,
+          "end": 18.79
+        },
+        {
+          "word": "sin",
+          "start": 18.79,
+          "end": 19.11
+        },
+        {
+          "word": "raspar",
+          "start": 19.11,
+          "end": 19.53
+        },
+        {
+          "word": "ni",
+          "start": 19.53,
+          "end": 19.87
+        },
+        {
+          "word": "ritar",
+          "start": 19.87,
+          "end": 20.21
+        },
+        {
+          "word": "la",
+          "start": 20.21,
+          "end": 20.43
+        },
+        {
+          "word": "piel.",
+          "start": 20.43,
+          "end": 20.65
+        },
+        {
+          "word": "Después,",
+          "start": 21.31,
+          "end": 21.55
+        },
+        {
+          "word": "con",
+          "start": 21.85,
+          "end": 21.95
+        },
+        {
+          "word": "la",
+          "start": 21.95,
+          "end": 22.09
+        },
+        {
+          "word": "espátula",
+          "start": 22.09,
+          "end": 22.45
+        },
+        {
+          "word": "ultrasonica,",
+          "start": 22.45,
+          "end": 23.15
+        },
+        {
+          "word": "saco",
+          "start": 23.55,
+          "end": 23.81
+        },
+        {
+          "word": "los",
+          "start": 23.81,
+          "end": 23.95
+        },
+        {
+          "word": "puntos",
+          "start": 23.95,
+          "end": 24.23
+        },
+        {
+          "word": "negros.",
+          "start": 24.23,
+          "end": 24.77
+        },
+        {
+          "word": "Sus",
+          "start": 25.13,
+          "end": 25.29
+        },
+        {
+          "word": "vibraciones",
+          "start": 25.29,
+          "end": 25.67
+        },
+        {
+          "word": "limpian",
+          "start": 25.67,
+          "end": 26.23
+        },
+        {
+          "word": "los",
+          "start": 26.23,
+          "end": 26.41
+        },
+        {
+          "word": "poros",
+          "start": 26.41,
+          "end": 26.71
+        },
+        {
+          "word": "en",
+          "start": 26.71,
+          "end": 26.83
+        },
+        {
+          "word": "profundidad",
+          "start": 26.83,
+          "end": 27.49
+        },
+        {
+          "word": "de",
+          "start": 27.49,
+          "end": 27.71
+        },
+        {
+          "word": "manera",
+          "start": 27.71,
+          "end": 27.93
+        },
+        {
+          "word": "suave",
+          "start": 27.93,
+          "end": 28.55
+        },
+        {
+          "word": "y",
+          "start": 28.55,
+          "end": 28.71
+        },
+        {
+          "word": "cómoda.",
+          "start": 28.71,
+          "end": 29.17
+        },
+        {
+          "word": "Luego,",
+          "start": 29.17,
+          "end": 29.85
+        },
+        {
+          "word": "hacemos",
+          "start": 30.13,
+          "end": 30.39
+        },
+        {
+          "word": "una",
+          "start": 30.39,
+          "end": 30.67
+        },
+        {
+          "word": "descongestión",
+          "start": 30.67,
+          "end": 31.55
+        },
+        {
+          "word": "con",
+          "start": 31.55,
+          "end": 31.77
+        },
+        {
+          "word": "gel",
+          "start": 31.77,
+          "end": 32.07
+        },
+        {
+          "word": "de",
+          "start": 32.07,
+          "end": 32.23
+        },
+        {
+          "word": "manzanilla,",
+          "start": 32.23,
+          "end": 32.79
+        },
+        {
+          "word": "que",
+          "start": 33.15,
+          "end": 33.23
+        },
+        {
+          "word": "calma",
+          "start": 33.23,
+          "end": 33.67
+        },
+        {
+          "word": "y",
+          "start": 33.67,
+          "end": 33.79
+        },
+        {
+          "word": "refresca",
+          "start": 33.79,
+          "end": 34.27
+        },
+        {
+          "word": "al",
+          "start": 34.27,
+          "end": 34.37
+        },
+        {
+          "word": "instante.",
+          "start": 34.37,
+          "end": 34.87
+        },
+        {
+          "word": "Seguido,",
+          "start": 35.45,
+          "end": 35.75
+        },
+        {
+          "word": "sumamos",
+          "start": 35.97,
+          "end": 36.23
+        },
+        {
+          "word": "la",
+          "start": 36.23,
+          "end": 36.41
+        },
+        {
+          "word": "cabina",
+          "start": 36.41,
+          "end": 36.73
+        },
+        {
+          "word": "LED,",
+          "start": 36.73,
+          "end": 36.95
+        },
+        {
+          "word": "una",
+          "start": 37.37,
+          "end": 37.51
+        },
+        {
+          "word": "luz",
+          "start": 37.51,
+          "end": 37.63
+        },
+        {
+          "word": "terapéutica",
+          "start": 37.63,
+          "end": 38.35
+        },
+        {
+          "word": "que",
+          "start": 38.35,
+          "end": 38.49
+        },
+        {
+          "word": "estimula",
+          "start": 38.49,
+          "end": 38.87
+        },
+        {
+          "word": "colágeno",
+          "start": 38.87,
+          "end": 39.71
+        },
+        {
+          "word": "y",
+          "start": 39.71,
+          "end": 39.91
+        },
+        {
+          "word": "baja",
+          "start": 39.91,
+          "end": 40.11
+        },
+        {
+          "word": "el",
+          "start": 40.11,
+          "end": 40.29
+        },
+        {
+          "word": "enrojecimiento.",
+          "start": 40.29,
+          "end": 40.97
+        },
+        {
+          "word": "Y",
+          "start": 41.53,
+          "end": 41.73
+        },
+        {
+          "word": "mientras",
+          "start": 41.73,
+          "end": 41.91
+        },
+        {
+          "word": "esperamos",
+          "start": 41.91,
+          "end": 42.37
+        },
+        {
+          "word": "que",
+          "start": 42.37,
+          "end": 42.51
+        },
+        {
+          "word": "la",
+          "start": 42.51,
+          "end": 42.61
+        },
+        {
+          "word": "luz",
+          "start": 42.61,
+          "end": 42.75
+        },
+        {
+          "word": "haga",
+          "start": 42.75,
+          "end": 42.93
+        },
+        {
+          "word": "efecto,",
+          "start": 42.93,
+          "end": 43.29
+        },
+        {
+          "word": "nos",
+          "start": 43.67,
+          "end": 43.73
+        },
+        {
+          "word": "tomamos",
+          "start": 43.73,
+          "end": 44.05
+        },
+        {
+          "word": "unos",
+          "start": 44.05,
+          "end": 44.25
+        },
+        {
+          "word": "buenos",
+          "start": 44.25,
+          "end": 44.55
+        },
+        {
+          "word": "mates",
+          "start": 44.55,
+          "end": 45.01
+        },
+        {
+          "word": "para",
+          "start": 45.01,
+          "end": 45.25
+        },
+        {
+          "word": "relajar",
+          "start": 45.25,
+          "end": 45.65
+        },
+        {
+          "word": "un",
+          "start": 45.65,
+          "end": 45.83
+        },
+        {
+          "word": "rato.",
+          "start": 45.83,
+          "end": 46.09
+        },
+        {
+          "word": "De",
+          "start": 46.71,
+          "end": 46.87
+        },
+        {
+          "word": "ahí,",
+          "start": 46.87,
+          "end": 47.03
+        },
+        {
+          "word": "voy",
+          "start": 47.23,
+          "end": 47.33
+        },
+        {
+          "word": "a",
+          "start": 47.33,
+          "end": 47.45
+        },
+        {
+          "word": "aplicar",
+          "start": 47.45,
+          "end": 47.81
+        },
+        {
+          "word": "con",
+          "start": 47.81,
+          "end": 48.01
+        },
+        {
+          "word": "dermapen",
+          "start": 48.01,
+          "end": 48.61
+        },
+        {
+          "word": "esta",
+          "start": 48.61,
+          "end": 49.05
+        },
+        {
+          "word": "ampolla",
+          "start": 49.05,
+          "end": 49.41
+        },
+        {
+          "word": "que",
+          "start": 49.41,
+          "end": 49.61
+        },
+        {
+          "word": "ves",
+          "start": 49.61,
+          "end": 49.71
+        },
+        {
+          "word": "en",
+          "start": 49.71,
+          "end": 49.89
+        },
+        {
+          "word": "pantalla.",
+          "start": 49.89,
+          "end": 50.25
+        },
+        {
+          "word": "Tiene",
+          "start": 50.79,
+          "end": 50.97
+        },
+        {
+          "word": "exosomas,",
+          "start": 50.97,
+          "end": 51.67
+        },
+        {
+          "word": "vitaminas,",
+          "start": 51.97,
+          "end": 52.57
+        },
+        {
+          "word": "factores",
+          "start": 52.77,
+          "end": 53.07
+        },
+        {
+          "word": "hidratantes",
+          "start": 53.07,
+          "end": 53.81
+        },
+        {
+          "word": "y",
+          "start": 53.81,
+          "end": 54.07
+        },
+        {
+          "word": "antioxidantes",
+          "start": 54.07,
+          "end": 54.87
+        },
+        {
+          "word": "para",
+          "start": 54.87,
+          "end": 55.29
+        },
+        {
+          "word": "regenerar",
+          "start": 55.29,
+          "end": 55.93
+        },
+        {
+          "word": "y",
+          "start": 55.93,
+          "end": 56.11
+        },
+        {
+          "word": "darle",
+          "start": 56.11,
+          "end": 56.35
+        },
+        {
+          "word": "luz",
+          "start": 56.35,
+          "end": 56.67
+        },
+        {
+          "word": "a",
+          "start": 56.67,
+          "end": 56.85
+        },
+        {
+          "word": "la",
+          "start": 56.85,
+          "end": 56.93
+        },
+        {
+          "word": "piel.",
+          "start": 56.93,
+          "end": 57.13
+        },
+        {
+          "word": "Y",
+          "start": 57.13,
+          "end": 57.79
+        },
+        {
+          "word": "al",
+          "start": 57.79,
+          "end": 57.87
+        },
+        {
+          "word": "último,",
+          "start": 57.87,
+          "end": 58.15
+        },
+        {
+          "word": "pero",
+          "start": 58.37,
+          "end": 58.57
+        },
+        {
+          "word": "clave,",
+          "start": 58.57,
+          "end": 58.97
+        },
+        {
+          "word": "se",
+          "start": 59.39,
+          "end": 59.39
+        },
+        {
+          "word": "llamó",
+          "start": 59.39,
+          "end": 59.67
+        },
+        {
+          "word": "todo",
+          "start": 59.67,
+          "end": 60.05
+        },
+        {
+          "word": "con",
+          "start": 60.05,
+          "end": 60.31
+        },
+        {
+          "word": "protector",
+          "start": 60.31,
+          "end": 60.65
+        },
+        {
+          "word": "solar.",
+          "start": 60.65,
+          "end": 61.07
+        },
+        {
+          "word": "Así,",
+          "start": 61.51,
+          "end": 61.73
+        },
+        {
+          "word": "protegemos",
+          "start": 61.85,
+          "end": 62.21
+        },
+        {
+          "word": "el",
+          "start": 62.21,
+          "end": 62.43
+        },
+        {
+          "word": "rostro",
+          "start": 62.43,
+          "end": 62.89
+        },
+        {
+          "word": "y",
+          "start": 62.89,
+          "end": 63.05
+        },
+        {
+          "word": "cuidamos",
+          "start": 63.05,
+          "end": 63.49
+        },
+        {
+          "word": "el",
+          "start": 63.49,
+          "end": 63.69
+        },
+        {
+          "word": "resultado",
+          "start": 63.69,
+          "end": 64.09
+        },
+        {
+          "word": "frente",
+          "start": 64.09,
+          "end": 64.39
+        },
+        {
+          "word": "al",
+          "start": 64.39,
+          "end": 64.59
+        },
+        {
+          "word": "sol.",
+          "start": 64.59,
+          "end": 64.77
+        },
+        {
+          "word": "Mira",
+          "start": 65.21,
+          "end": 65.49
+        },
+        {
+          "word": "cómo",
+          "start": 65.49,
+          "end": 65.97
+        },
+        {
+          "word": "queda",
+          "start": 65.97,
+          "end": 66.27
+        },
+        {
+          "word": "la",
+          "start": 66.27,
+          "end": 66.41
+        },
+        {
+          "word": "piel.",
+          "start": 66.41,
+          "end": 66.63
+        },
+        {
+          "word": "Luminosa,",
+          "start": 67.77,
+          "end": 68.39
+        },
+        {
+          "word": "suave",
+          "start": 68.69,
+          "end": 69.09
+        },
+        {
+          "word": "y",
+          "start": 69.09,
+          "end": 69.35
+        },
+        {
+          "word": "súper",
+          "start": 69.35,
+          "end": 69.81
+        },
+        {
+          "word": "fresca",
+          "start": 69.81,
+          "end": 70.33
+        },
+        {
+          "word": "desde",
+          "start": 70.33,
+          "end": 70.53
+        },
+        {
+          "word": "la",
+          "start": 70.53,
+          "end": 70.71
+        },
+        {
+          "word": "primera",
+          "start": 70.71,
+          "end": 71.01
+        },
+        {
+          "word": "sesión.",
+          "start": 71.01,
+          "end": 71.63
+        },
+        {
+          "word": "Reserva",
+          "start": 72.13,
+          "end": 72.47
+        },
+        {
+          "word": "tu",
+          "start": 72.47,
+          "end": 72.61
+        },
+        {
+          "word": "turno",
+          "start": 72.61,
+          "end": 72.93
+        },
+        {
+          "word": "en",
+          "start": 72.93,
+          "end": 73.05
+        },
+        {
+          "word": "Florence",
+          "start": 73.05,
+          "end": 73.37
+        },
+        {
+          "word": "Beauty.",
+          "start": 73.37,
+          "end": 73.77
+        }
+      ]
+    }
+  ]
+}

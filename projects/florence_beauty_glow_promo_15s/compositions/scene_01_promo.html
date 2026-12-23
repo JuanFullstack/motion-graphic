@@ -1,0 +1,790 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0d0a0b;
+      color: #fff9f2;
+      font-family: "Inter", sans-serif;
+    }
+
+    #root .bg-base {
+      position: absolute;
+      inset: 0;
+      background: #0d0a0b;
+      z-index: 1;
+    }
+
+    /* Untimed animated wrappers around timed <video class="clip"> tags */
+    #root .vwrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      transform-origin: center center;
+      will-change: transform, clip-path, opacity;
+    }
+
+    #root .vwrap video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 720px;
+      height: 1280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Atmospheric subtle legibility scrims (never flat full black!) */
+    #root .scrim-top {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 720px;
+      height: 290px;
+      background: linear-gradient(180deg, rgba(13, 10, 11, 0.72) 0%, rgba(13, 10, 11, 0.25) 58%, rgba(13, 10, 11, 0) 100%);
+      z-index: 50;
+      pointer-events: none;
+    }
+    #root .scrim-bottom {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 720px;
+      height: 640px;
+      background: linear-gradient(0deg, rgba(13, 10, 11, 0.88) 0%, rgba(13, 10, 11, 0.50) 56%, rgba(13, 10, 11, 0) 100%);
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    /* Flash & color-flood transition overlays */
+    #root .flash-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      z-index: 60;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    #root #flash-white { background: radial-gradient(circle at 50% 45%, #ffffff 0%, #fff2d6 45%, rgba(255,255,255,0) 100%); }
+    #root #flash-blue { background: radial-gradient(circle at 50% 45%, #7de2ff 0%, #5b4bff 55%, rgba(91,75,255,0) 100%); }
+    #root #flash-red { background: radial-gradient(circle at 50% 45%, #ff6b84 0%, #ff1e42 52%, rgba(255,30,66,0) 100%); }
+    #root #flash-gold { background: radial-gradient(circle at 50% 50%, #fff0c2 0%, #f3c87b 55%, rgba(243,200,123,0) 100%); }
+    #root #flash-violet { background: radial-gradient(circle at 50% 48%, #d2a8ff 0%, #6b46ff 55%, rgba(107,70,255,0) 100%); }
+
+    /* Dynamic diagonal speed-streak lines on whips */
+    #root #speed-lines {
+      position: absolute;
+      inset: 0;
+      z-index: 62;
+      opacity: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        -18deg,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 38px,
+        rgba(255, 240, 200, 0.24) 40px,
+        rgba(255, 255, 255, 0) 44px
+      );
+    }
+
+    /* Editorial viewfinder frame brackets (clean & ultra-light, inside action-safe) */
+    #root .hud-bracket {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      z-index: 70;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    #root .br-tl { left: 42px; top: 96px; border-top: 2.5px solid rgba(243, 200, 123, 0.9); border-left: 2.5px solid rgba(243, 200, 123, 0.9); }
+    #root .br-tr { right: 42px; top: 96px; border-top: 2.5px solid rgba(243, 200, 123, 0.9); border-right: 2.5px solid rgba(243, 200, 123, 0.9); }
+    #root .br-bl { left: 42px; bottom: 256px; border-bottom: 2.5px solid rgba(243, 200, 123, 0.9); border-left: 2.5px solid rgba(243, 200, 123, 0.9); }
+    #root .br-br { right: 42px; bottom: 256px; border-bottom: 2.5px solid rgba(243, 200, 123, 0.9); border-right: 2.5px solid rgba(243, 200, 123, 0.9); }
+
+    /* Subtle top brand micro-tag (kept inside title-safe) */
+    #root .top-meta {
+      position: absolute;
+      left: 60px;
+      right: 60px;
+      top: 118px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 80;
+      pointer-events: none;
+    }
+    #root .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(13, 10, 11, 0.56);
+      border: 1.5px solid rgba(243, 200, 123, 0.55);
+      backdrop-filter: blur(8px);
+      font-family: "Space Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #ffe6b3;
+    }
+    #root .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f3c87b;
+      box-shadow: 0 0 10px #f3c87b;
+    }
+    #root .step-counter {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(13, 10, 11, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-family: "Space Mono", monospace;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #fff9f2;
+    }
+
+    /* Kinetic Typography Stage */
+    #root .txt-block {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      z-index: 85;
+      pointer-events: none;
+      opacity: 0;
+    }
+    #root .txt-center {
+      top: 44%;
+      text-align: center;
+    }
+    #root .txt-lower {
+      bottom: 320px;
+      text-align: left;
+    }
+    #root .txt-lower-center {
+      bottom: 324px;
+      text-align: center;
+    }
+    #root .mask-line {
+      overflow: hidden;
+      display: block;
+    }
+    #root .k-kicker {
+      display: inline-block;
+      padding: 6px 15px;
+      margin-bottom: 10px;
+      border-radius: 999px;
+      background: rgba(243, 200, 123, 0.94);
+      color: #140f0c;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    #root .k-kicker.blue { background: rgba(74, 200, 255, 0.95); color: #09121a; }
+    #root .k-kicker.red { background: rgba(255, 51, 85, 0.95); color: #ffffff; }
+    #root .k-kicker.violet { background: rgba(154, 110, 255, 0.96); color: #ffffff; }
+    #root .k-kicker.gold { background: rgba(243, 200, 123, 0.96); color: #16100b; }
+
+    #root .k-hero {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 68px;
+      line-height: 0.96;
+      letter-spacing: -1.5px;
+      text-transform: uppercase;
+      color: #fff9f2;
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.72), 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+    #root .k-hero-xl {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 84px;
+      line-height: 0.92;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      color: #fff9f2;
+      text-shadow: 0 10px 36px rgba(0, 0, 0, 0.8), 0 0 28px rgba(74, 200, 255, 0.45);
+    }
+    #root .k-serif {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 76px;
+      line-height: 0.95;
+      color: #ffe2a4;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.75);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    #root .k-sub {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 18px;
+      border-radius: 12px;
+      background: rgba(13, 10, 11, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-family: "Inter", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff6e8;
+      letter-spacing: 0.4px;
+    }
+
+    /* End Card CTA */
+    #root #end-card {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      bottom: 316px;
+      text-align: center;
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #root .end-spark {
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    #root .end-brand-top {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 58px;
+      font-weight: 700;
+      color: #ffe6b3;
+      line-height: 1;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.85);
+    }
+    #root .end-brand-bot {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 54px;
+      letter-spacing: 6px;
+      color: #ffffff;
+      line-height: 1.08;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.85);
+    }
+    #root .end-tag {
+      margin-top: 10px;
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      letter-spacing: 1.5px;
+      color: #ffe8bd;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+    #root .cta-wrap {
+      position: relative;
+      display: inline-block;
+      margin-top: 22px;
+      padding: 18px 38px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe2a1 0%, #f0b857 100%);
+      color: #16100b;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 26px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      box-shadow: 0 12px 34px rgba(243, 200, 123, 0.45), 0 4px 14px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+    #root .cta-shine {
+      position: absolute;
+      top: -20px;
+      left: -80px;
+      width: 60px;
+      height: 120px;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 100%);
+      transform: skewX(-22deg);
+    }
+
+    /* Animated Beat Progress Rail */
+    #root .prog-track {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      bottom: 244px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      z-index: 98;
+      overflow: hidden;
+    }
+    #root #prog-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #4ac8ff 0%, #ff3355 38%, #a678ff 68%, #f3c87b 100%);
+      transform-origin: left center;
+    }
+
+    /* Accent corner burst SVG ring */
+    #root #pulse-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 340px;
+      height: 340px;
+      margin-left: -170px;
+      margin-top: -170px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.9);
+      opacity: 0;
+      z-index: 64;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_01_promo" data-width="720" data-height="1280">
+    <div class="bg-base" data-layout-ignore></div>
+
+    <!-- ================= 24 CLIP SLOTS USANDO LOS 20 VIDEOS REALES ================= -->
+    <!-- HOOK (Beats 0-4: 0.000 - 1.875s) -->
+    <div id="w-h1" class="vwrap" data-layout-allow-overflow style="z-index: 10;">
+      <video id="v-h1" class="clip" src="assets/clips/c09.mp4" data-start="0" data-duration="1.00" data-media-start="0" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="w-h2" class="vwrap" data-layout-allow-overflow style="z-index: 11;">
+      <video id="v-h2" class="clip" src="assets/clips/c07.mp4" data-start="0.938" data-duration="0.54" data-media-start="0.2" data-track-index="2" muted playsinline></video>
+    </div>
+    <div id="w-h3" class="vwrap" data-layout-allow-overflow style="z-index: 12;">
+      <video id="v-h3" class="clip" src="assets/clips/c20.mp4" data-start="1.406" data-duration="0.55" data-media-start="0.4" data-track-index="1" muted playsinline></video>
+    </div>
+
+    <!-- PASO 01: LIMPIEZA PROFUNDA (Beats 4-8: 1.875 - 3.750s) -->
+    <div id="w-p1a" class="vwrap" data-layout-allow-overflow style="z-index: 13;">
+      <video id="v-p1a" class="clip" src="assets/clips/c01.mp4" data-start="1.875" data-duration="0.54" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+    <div id="w-p1b" class="vwrap" data-layout-allow-overflow style="z-index: 14;">
+      <video id="v-p1b" class="clip" src="assets/clips/c02.mp4" data-start="2.344" data-duration="0.54" data-media-start="0" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="w-p1c" class="vwrap" data-layout-allow-overflow style="z-index: 15;">
+      <video id="v-p1c" class="clip" src="assets/clips/c03.mp4" data-start="2.813" data-duration="0.54" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+    <div id="w-p1d" class="vwrap" data-layout-allow-overflow style="z-index: 16;">
+      <video id="v-p1d" class="clip" src="assets/clips/c04.mp4" data-start="3.281" data-duration="0.55" data-media-start="0" data-track-index="1" muted playsinline></video>
+    </div>
+
+    <!-- PASO 02: ACTIVOS & MÁSCARAS (Beats 8-12: 3.750 - 5.625s) -->
+    <div id="w-p2a" class="vwrap" data-layout-allow-overflow style="z-index: 17;">
+      <video id="v-p2a" class="clip" src="assets/clips/c05.mp4" data-start="3.750" data-duration="0.78" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+    <div id="w-p2b" class="vwrap" data-layout-allow-overflow style="z-index: 18;">
+      <video id="v-p2b" class="clip" src="assets/clips/c06.mp4" data-start="4.453" data-duration="0.54" data-media-start="0" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="w-p2c" class="vwrap" data-layout-allow-overflow style="z-index: 19;">
+      <video id="v-p2c" class="clip" src="assets/clips/c08.mp4" data-start="4.922" data-duration="0.78" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+
+    <!-- PASO 03: FOTOTERAPIA LED (Beats 12-16: 5.625 - 7.500s) -->
+    <div id="w-p3a" class="vwrap" data-layout-allow-overflow style="z-index: 20;">
+      <video id="v-p3a" class="clip" src="assets/clips/c07.mp4" data-start="5.625" data-duration="1.01" data-media-start="0.55" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="w-p3b" class="vwrap" data-layout-allow-overflow style="z-index: 21;">
+      <video id="v-p3b" class="clip" src="assets/clips/c09.mp4" data-start="6.563" data-duration="0.99" data-media-start="1.10" data-track-index="2" muted playsinline></video>
+    </div>
+
+    <!-- PASO 04: HOLLYWOOD PEEL DROP! (Beats 16-20: 7.500 - 9.375s) -->
+    <div id="w-p4a" class="vwrap" data-layout-allow-overflow style="z-index: 22;">
+      <video id="v-p4a" class="clip" src="assets/clips/c09.mp4" data-start="7.500" data-duration="1.01" data-media-start="2.30" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="w-p4b" class="vwrap" data-layout-allow-overflow style="z-index: 23;">
+      <video id="v-p4b" class="clip" src="assets/clips/c10.mp4" data-start="8.438" data-duration="1.02" data-media-start="0.2" data-track-index="2" muted playsinline></video>
+    </div>
+
+    <!-- PASO 05: ESPÁTULA ULTRASÓNICA (Beats 20-24: 9.375 - 11.250s) -->
+    <div id="w-p5a" class="vwrap" data-layout-allow-overflow style="z-index: 24;">
+      <video id="v-p5a" class="clip" src="assets/clips/c11.mp4" data-start="9.375" data-duration="0.53" data-media-start="0" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="w-p5b" class="vwrap" data-layout-allow-overflow style="z-index: 25;">
+      <video id="v-p5b" class="clip" src="assets/clips/c12.mp4" data-start="9.844" data-duration="0.29" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+    <div id="w-p5c" class="vwrap" data-layout-allow-overflow style="z-index: 26;">
+      <video id="v-p5c" class="clip" src="assets/clips/c13.mp4" data-start="10.078" data-duration="0.30" data-media-start="0" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="w-p5d" class="vwrap" data-layout-allow-overflow style="z-index: 27;">
+      <video id="v-p5d" class="clip" src="assets/clips/c14.mp4" data-start="10.313" data-duration="1.01" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+
+    <!-- PASO 06: EXOSOMAS + UV DEFENDER FPS 50+ (Beats 24-28.5: 11.250 - 13.359s) -->
+    <div id="w-p6a" class="vwrap" data-layout-allow-overflow style="z-index: 28;">
+      <video id="v-p6a" class="clip" src="assets/clips/c15.mp4" data-start="11.250" data-duration="0.78" data-media-start="0" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="w-p6b" class="vwrap" data-layout-allow-overflow style="z-index: 29;">
+      <video id="v-p6b" class="clip" src="assets/clips/c16.mp4" data-start="11.953" data-duration="0.41" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+    <div id="w-p6c" class="vwrap" data-layout-allow-overflow style="z-index: 30;">
+      <video id="v-p6c" class="clip" src="assets/clips/c17.mp4" data-start="12.305" data-duration="0.29" data-media-start="0" data-track-index="1" muted playsinline></video>
+    </div>
+    <div id="w-p6d" class="vwrap" data-layout-allow-overflow style="z-index: 31;">
+      <video id="v-p6d" class="clip" src="assets/clips/c18.mp4" data-start="12.539" data-duration="0.42" data-media-start="0" data-track-index="2" muted playsinline></video>
+    </div>
+    <div id="w-p7a" class="vwrap" data-layout-allow-overflow style="z-index: 32;">
+      <video id="v-p7a" class="clip" src="assets/clips/c19.mp4" data-start="12.891" data-duration="0.54" data-media-start="0.1" data-track-index="1" muted playsinline></video>
+    </div>
+
+    <!-- PAYOFF GLOW + END CARD (Beats 28.5-32: 13.359 - 15.000s) -->
+    <div id="w-fin" class="vwrap" data-layout-allow-overflow style="z-index: 33;">
+      <video id="v-fin" class="clip" src="assets/clips/c20.mp4" data-start="13.359" data-duration="1.641" data-media-start="0.1" data-track-index="2" muted playsinline></video>
+    </div>
+
+    <!-- ================= CAPAS ATMOSFÉRICAS & TRANSICIONES ================= -->
+    <div class="scrim-top" data-layout-ignore></div>
+    <div class="scrim-bottom" data-layout-ignore></div>
+
+    <div id="flash-white" class="flash-layer" data-layout-ignore></div>
+    <div id="flash-blue" class="flash-layer" data-layout-ignore></div>
+    <div id="flash-red" class="flash-layer" data-layout-ignore></div>
+    <div id="flash-gold" class="flash-layer" data-layout-ignore></div>
+    <div id="flash-violet" class="flash-layer" data-layout-ignore></div>
+    <div id="speed-lines" data-layout-ignore></div>
+    <div id="pulse-ring" data-layout-ignore></div>
+
+    <!-- Esquinas editoriales -->
+    <div class="hud-bracket br-tl" data-layout-ignore></div>
+    <div class="hud-bracket br-tr" data-layout-ignore></div>
+    <div class="hud-bracket br-bl" data-layout-ignore></div>
+    <div class="hud-bracket br-br" data-layout-ignore></div>
+
+    <!-- Top meta -->
+    <div class="top-meta" data-layout-ignore>
+      <div class="brand-pill"><span class="brand-dot"></span><span data-var-text="brand">FLORENCE BEAUTY</span></div>
+      <div id="step-chip" class="step-counter">GLOW · 15S</div>
+    </div>
+
+    <!-- ================= TEXTOS DINÁMICOS (KINETIC TYPOGRAPHY) ================= -->
+    <!-- HOOK 1 -->
+    <div id="t-hook1" class="txt-block txt-lower-center" data-layout-allow-overlap>
+      <span class="mask-line"><span id="t-hook1-a" class="k-hero">¿LISTA PARA</span></span>
+      <span class="mask-line"><span id="t-hook1-b" class="k-serif">brillar?</span></span>
+    </div>
+
+    <!-- HOOK 2 -->
+    <div id="t-hook2" class="txt-block txt-center" data-layout-allow-overlap>
+      <span id="t-hook2-a" class="k-hero-xl">GLOW REAL</span>
+    </div>
+
+    <!-- HOOK 3 -->
+    <div id="t-hook3" class="txt-block txt-lower-center" data-layout-allow-overlap>
+      <span class="k-kicker gold">PROTOCOLO COMPLETO</span>
+      <span class="mask-line"><span class="k-serif" style="font-size: 76px;">¡radiante!</span></span>
+    </div>
+
+    <!-- PASO 01 -->
+    <div id="t-p1" class="txt-block txt-lower" data-layout-allow-overlap>
+      <span class="k-kicker gold">01 · LIMPIEZA</span>
+      <span class="mask-line"><span class="k-hero" style="font-size: 62px;">LIMPIEZA</span></span>
+      <span class="mask-line"><span class="k-hero" style="font-size: 62px; color: #ffe2a4;">PROFUNDA</span></span>
+      <span class="k-sub">Gel + Masaje + Dermaglós</span>
+    </div>
+
+    <!-- PASO 02 -->
+    <div id="t-p2" class="txt-block txt-lower" data-layout-allow-overlap>
+      <span class="k-kicker gold">02 · ACTIVOS</span>
+      <span class="mask-line"><span class="k-hero" style="font-size: 58px;">RENOVACIÓN</span></span>
+      <span class="mask-line"><span class="k-serif" style="font-size: 64px;">&amp; relax total</span></span>
+      <span class="k-sub">Máscaras · Gel</span>
+    </div>
+
+    <!-- PASO 03 -->
+    <div id="t-p3" class="txt-block txt-lower" data-layout-allow-overlap>
+      <span class="k-kicker red">03 · FOTOTERAPIA</span>
+      <span class="mask-line"><span class="k-hero" style="font-size: 64px;">LUZ LED</span></span>
+      <span class="mask-line"><span class="k-hero" style="font-size: 60px; color: #ff6b84;">ROJA &amp; AZUL</span></span>
+      <span class="k-sub">Colágeno + Calma</span>
+    </div>
+
+    <!-- PASO 04 (DROP!) -->
+    <div id="t-p4" class="txt-block txt-lower-center" data-layout-allow-overlap>
+      <span class="k-kicker blue">04 · LÁSER CARBÓN</span>
+      <span class="mask-line"><span id="t-p4-a" class="k-hero-xl" style="font-size: 70px;">HOLLYWOOD</span></span>
+      <span class="mask-line"><span id="t-p4-b" class="k-serif" style="font-size: 76px; color: #7de2ff;">peel</span></span>
+      <span class="k-sub">Efecto porcelana</span>
+    </div>
+
+    <!-- PASO 05 -->
+    <div id="t-p5" class="txt-block txt-lower" data-layout-allow-overlap>
+      <span class="k-kicker gold">05 · ULTRASONIDO</span>
+      <span class="mask-line"><span class="k-hero" style="font-size: 58px;">ESPÁTULA</span></span>
+      <span class="mask-line"><span class="k-hero" style="font-size: 54px; color: #ffe2a4;">ULTRASÓNICA</span></span>
+      <span class="k-sub">Limpieza sin irritar</span>
+    </div>
+
+    <!-- PASO 06a EXOSOMAS -->
+    <div id="t-p6a" class="txt-block txt-lower" style="bottom: 266px;" data-layout-allow-overlap>
+      <span class="k-kicker violet">06 · EXOSOMAS</span>
+      <span class="mask-line"><span class="k-hero" style="font-size: 50px;">EXO ACTIVE</span></span>
+      <span class="k-sub" style="font-size: 21px; padding: 6px 14px; margin-top: 8px;">Resveratrol · Péptidos</span>
+    </div>
+
+    <!-- PASO 06b UV DEFENDER -->
+    <div id="t-p6b" class="txt-block txt-lower" style="bottom: 266px;" data-layout-allow-overlap>
+      <span class="k-kicker blue">PROTECCIÓN</span>
+      <span class="mask-line"><span class="k-hero" style="font-size: 48px;">UV DEFENDER</span></span>
+      <span class="mask-line"><span class="k-hero" style="font-size: 48px; color: #ffe2a4;">FPS 50+</span></span>
+    </div>
+
+    <!-- END CARD / RESULTADO FINAL -->
+    <div id="end-card" style="bottom: 274px;" data-layout-allow-overlap>
+      <div class="end-spark" id="end-spark-svg" style="margin-bottom: 4px;">
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+          <path d="M32 4 L37.5 26.5 L60 32 L37.5 37.5 L32 60 L26.5 37.5 L4 32 L26.5 26.5 Z" fill="#FFE6B3"/>
+        </svg>
+      </div>
+      <div class="end-brand-top" style="font-size: 54px;">Florence</div>
+      <div class="end-brand-bot" style="font-size: 50px;">BEAUTY</div>
+      <div class="end-tag" style="margin-top: 8px;">Piel luminosa desde la 1ª sesión</div>
+      <div class="cta-wrap" style="margin-top: 16px; padding: 16px 36px;">
+        <span data-var-text="cta">RESERVÁ TU TURNO</span>
+        <div id="cta-shine" class="cta-shine"></div>
+      </div>
+    </div>
+
+    <!-- Barra de progreso sincronizada a 15s -->
+    <div class="prog-track" data-layout-ignore>
+      <div id="prog-fill"></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // ---------- Helper: transition flash ----------
+    function flash(id, t, peak = 0.78, dur = 0.24) {
+      tl.fromTo(id, { opacity: 0 }, { opacity: peak, duration: 0.04, ease: "power2.out", immediateRender: false }, t);
+      tl.fromTo(id, { opacity: peak }, { opacity: 0, duration: dur, ease: "power3.out", immediateRender: false }, t + 0.04);
+    }
+
+    function speedBurst(t, dur = 0.22) {
+      tl.fromTo("#speed-lines", { opacity: 0, x: -30 }, { opacity: 0.85, x: 0, duration: 0.05, ease: "power2.out", immediateRender: false }, t);
+      tl.fromTo("#speed-lines", { opacity: 0.85, x: 0 }, { opacity: 0, x: 40, duration: dur, ease: "power3.out", immediateRender: false }, t + 0.05);
+    }
+
+    function pulseRing(t, color = "rgba(255,255,255,0.92)", dur = 0.42) {
+      tl.fromTo(
+        "#pulse-ring",
+        { scale: 0.2, opacity: 0.95, borderColor: color },
+        { scale: 3.1, opacity: 0, duration: dur, ease: "expo.out", immediateRender: false },
+        t
+      );
+    }
+
+    function stepText(label, t) {
+      tl.call(() => {
+        const el = document.getElementById("step-chip");
+        if (el) el.textContent = label;
+      }, null, t);
+    }
+
+    function showTxt(id, start, end, fromVars = { y: 40, scale: 0.96 }, ease = "expo.out") {
+      gsap.set(id, { opacity: 0 });
+      tl.fromTo(
+        id,
+        Object.assign({ opacity: 0 }, fromVars),
+        { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, duration: 0.26, ease, immediateRender: false },
+        start
+      );
+      tl.fromTo(
+        id,
+        { opacity: 1, y: 0, scale: 1 },
+        { opacity: 0, y: -22, scale: 1.03, duration: 0.16, ease: "power2.in", immediateRender: false },
+        Math.max(start + 0.28, end - 0.16)
+      );
+    }
+
+    // ---------- Progress bar ----------
+    gsap.set("#prog-fill", { scaleX: 0 });
+    tl.fromTo("#prog-fill", { scaleX: 0 }, { scaleX: 1, duration: 15, ease: "none" }, 0);
+
+    // Subtle bracket snap on big drops
+    gsap.set(".hud-bracket", { scale: 1, opacity: 0.72 });
+
+    // ---------- HOOK (0.000 - 1.875s) ----------
+    stepText("GLOW · 15S", 0);
+    // h1: c09 laser blue crash zoom-out + micro shake
+    tl.fromTo("#w-h1", { scale: 1.44, x: 0, y: 0 }, { scale: 1.06, duration: 0.94, ease: "expo.out" }, 0);
+    tl.fromTo("#w-h1", { x: -12 }, { x: 10, duration: 0.05, ease: "none", immediateRender: false }, 0.06);
+    tl.fromTo("#w-h1", { x: 10 }, { x: -6, duration: 0.05, ease: "none", immediateRender: false }, 0.11);
+    tl.fromTo("#w-h1", { x: -6 }, { x: 0, duration: 0.08, ease: "power2.out", immediateRender: false }, 0.16);
+    flash("#flash-blue", 0.0, 0.72, 0.28);
+    pulseRing(0.02, "rgba(125,226,255,0.95)", 0.45);
+    showTxt("#t-hook1", 0.04, 0.94, { y: 60, scale: 1.18 }, "expo.out");
+
+    // h2: c07 LED RED whip-up
+    tl.fromTo("#w-h2", { y: 260, scale: 1.32 }, { y: 0, scale: 1.04, duration: 0.36, ease: "expo.out" }, 0.938);
+    flash("#flash-red", 0.938, 0.75, 0.22);
+    speedBurst(0.938, 0.2);
+    showTxt("#t-hook2", 0.94, 1.42, { scale: 1.5, y: -40 }, "expo.out");
+
+    // h3: c20 glow teaser whip-left
+    tl.fromTo("#w-h3", { x: 240, scale: 1.24 }, { x: 0, scale: 1.04, duration: 0.34, ease: "expo.out" }, 1.406);
+    flash("#flash-gold", 1.406, 0.65, 0.22);
+    speedBurst(1.406, 0.18);
+    showTxt("#t-hook3", 1.41, 1.90, { y: 36, scale: 0.94 }, "power4.out");
+
+    // ---------- PASO 01: LIMPIEZA (1.875 - 3.750s) ----------
+    stepText("01 / 06", 1.875);
+    // p1a: c01 iris wipe reveal
+    tl.fromTo(
+      "#w-p1a",
+      { clipPath: "circle(0% at 50% 50%)", scale: 1.16 },
+      { clipPath: "circle(100% at 50% 50%)", scale: 1.04, duration: 0.24, ease: "expo.out" },
+      1.875
+    );
+    tl.fromTo("#w-p1a", { scale: 1.04 }, { scale: 1.18, duration: 0.30, ease: "power1.in", immediateRender: false }, 2.115);
+
+    // p1b: c02 slide-left blade
+    tl.fromTo(
+      "#w-p1b",
+      { clipPath: "polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)", x: 60, scale: 1.14 },
+      { clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", x: -8, scale: 1.04, duration: 0.22, ease: "power4.out" },
+      2.344
+    );
+
+    // p1c: c03 Dermaglos pop scale bounce
+    tl.fromTo("#w-p1c", { scale: 1.34, rotation: -3 }, { scale: 1.03, rotation: 0, duration: 0.38, ease: "back.out(1.4)" }, 2.813);
+    flash("#flash-gold", 2.813, 0.38, 0.16);
+
+    // p1d: c04 clear gel diagonal wipe
+    tl.fromTo(
+      "#w-p1d",
+      { clipPath: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)", scale: 1.02 },
+      { clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", scale: 1.16, duration: 0.24, ease: "power4.out" },
+      3.281
+    );
+    showTxt("#t-p1", 1.92, 3.74, { x: -46, y: 10 }, "expo.out");
+
+    // ---------- PASO 02: ACTIVOS & MÁSCARAS (3.750 - 5.625s) ----------
+    stepText("02 / 06", 3.750);
+    // p2a: c05 golden mask
+    tl.fromTo("#w-p2a", { scale: 1.24, y: -30 }, { scale: 1.04, y: 0, duration: 0.32, ease: "expo.out" }, 3.750);
+    tl.fromTo("#w-p2a", { scale: 1.04 }, { scale: 1.19, duration: 0.45, ease: "power1.in", immediateRender: false }, 4.070);
+    flash("#flash-gold", 3.750, 0.62, 0.26);
+
+    // p2b: c06 Dermaglos clear jar whip-right
+    tl.fromTo("#w-p2b", { x: -220, scale: 1.22 }, { x: 0, scale: 1.04, duration: 0.28, ease: "expo.out" }, 4.453);
+    speedBurst(4.453, 0.16);
+
+    // p2c: c08 LED azul + mate playful pulse
+    tl.fromTo(
+      "#w-p2c",
+      { clipPath: "circle(8% at 50% 55%)", scale: 1.22 },
+      { clipPath: "circle(100% at 50% 55%)", scale: 1.04, duration: 0.26, ease: "expo.out" },
+      4.922
+    );
+    flash("#flash-blue", 4.922, 0.52, 0.22);
+    showTxt("#t-p2", 3.80, 5.60, { y: 42, scale: 0.94 }, "expo.out");
+
+    // ---------- PASO 03: FOTOTERAPIA LED (5.625 - 7.500s) ----------
+    stepText("03 / 06", 5.625);
+    // p3a: c07 crimson LED hero
+    tl.fromTo("#w-p3a", { scale: 1.32, y: 40 }, { scale: 1.04, y: 0, duration: 0.36, ease: "expo.out" }, 5.625);
+    tl.fromTo("#w-p3a", { scale: 1.04 }, { scale: 1.22, duration: 0.62, ease: "power2.in", immediateRender: false }, 5.985);
+    flash("#flash-red", 5.625, 0.82, 0.32);
+    pulseRing(5.63, "rgba(255,51,85,0.95)", 0.44);
+
+    // p3b: c09 laser blue build-up (tension push toward DROP!)
+    tl.fromTo(
+      "#w-p3b",
+      { clipPath: "polygon(0% 100%, 100% 80%, 100% 100%, 0% 100%)", scale: 1.04 },
+      { clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", scale: 1.12, duration: 0.24, ease: "power4.out" },
+      6.563
+    );
+    tl.fromTo("#w-p3b", { scale: 1.12 }, { scale: 1.32, duration: 0.69, ease: "power3.in", immediateRender: false }, 6.803);
+    flash("#flash-blue", 6.563, 0.68, 0.24);
+    showTxt("#t-p3", 5.68, 7.46, { x: -48 }, "expo.out");
+
+    // ---------- PASO 04: HOLLYWOOD PEEL BASS DROP!! (7.500 - 9.375s) ----------
+    stepText("04 / 06", 7.500);
+    // p4a: HUGE DROP on c09!
+    tl.fromTo("#w-p4a", { scale: 1.42, x: 0, y: -32 }, { scale: 1.08, y: -32, duration: 0.96, ease: "expo.out" }, 7.500);
+    tl.fromTo("#w-p4a", { x: -16, y: -24 }, { x: 14, y: -38, duration: 0.05, ease: "none", immediateRender: false }, 7.500);
+    tl.fromTo("#w-p4a", { x: 14, y: -38 }, { x: -9, y: -27, duration: 0.05, ease: "none", immediateRender: false }, 7.550);
+    tl.fromTo("#w-p4a", { x: -9, y: -27 }, { x: 0, y: -32, duration: 0.08, ease: "power2.out", immediateRender: false }, 7.600);
+    flash("#flash-white", 7.500, 0.95, 0.30);
+    pulseRing(7.50, "rgba(125,226,255,1)", 0.50);
+    tl.fromTo(".hud-bracket", { scale: 1.14 }, { scale: 1, duration: 0.28, ease: "expo.out", immediateRender: false }, 7.500);
+
+    // p4b: c10 black carbon mask + wand
+    tl.fromTo("#w-p4b", { y: -220, scale: 1.24 }, { y: 0, scale: 1.05, duration: 0.30, ease: "expo.out" }, 8.438);
+    tl.fromTo("#w-p4b", { scale: 1.05 }, { scale: 1.20, duration: 0.68, ease: "power1.in", immediateRender: false }, 8.738);
+    flash("#flash-blue", 8.438, 0.58, 0.22);
+    speedBurst(8.438, 0.18);
+    showTxt("#t-p4", 7.54, 9.35, { scale: 1.32, y: 24 }, "expo.out");
+
+    // ---------- PASO 05: ESPÁTULA ULTRASÓNICA TRIPLET (9.375 - 11.250s) ----------
+    stepText("05 / 06", 9.375);
+    // p5a: c11 upright rotated scrubber
+    tl.fromTo("#w-p5a", { scale: 1.28, x: 40 }, { scale: 1.04, x: 0, duration: 0.26, ease: "expo.out" }, 9.375);
+    speedBurst(9.375, 0.16);
+    // p5b: c12 rapid half-beat punch
+    tl.fromTo("#w-p5b", { scale: 1.34, x: -30 }, { scale: 1.06, x: 0, duration: 0.22, ease: "expo.out" }, 9.844);
+    flash("#flash-white", 9.844, 0.42, 0.12);
+    // p5c: c13 rapid half-beat punch
+    tl.fromTo("#w-p5c", { scale: 1.34, x: 26 }, { scale: 1.08, x: 0, duration: 0.22, ease: "expo.out" }, 10.078);
+    flash("#flash-white", 10.078, 0.46, 0.12);
+    // p5d: c14 vertical hero scrubber iris
+    tl.fromTo(
+      "#w-p5d",
+      { clipPath: "circle(0% at 50% 48%)", scale: 1.18 },
+      { clipPath: "circle(100% at 50% 48%)", scale: 1.04, duration: 0.26, ease: "expo.out" },
+      10.313
+    );
+    tl.fromTo("#w-p5d", { scale: 1.04 }, { scale: 1.18, duration: 0.72, ease: "power1.in", immediateRender: false }, 10.573);
+    showTxt("#t-p5", 9.42, 11.22, { y: 40, scale: 0.95 }, "expo.out");
+
+    // ---------- PASO 06: EXOSOMAS + UV DEFENDER (11.250 - 13.359s) ----------
+    stepText("06 / 06", 11.250);
+    // p6a: c15 EXO ACTIVE ampoule (shift up slightly so bottle label breathes cleanly above text)
+    tl.fromTo("#w-p6a", { scale: 1.32, y: -56, rotation: 2.5 }, { scale: 1.12, y: -56, rotation: 0, duration: 0.34, ease: "expo.out" }, 11.250);
+    flash("#flash-violet", 11.250, 0.76, 0.26);
+    pulseRing(11.25, "rgba(182,138,255,0.95)", 0.40);
+    showTxt("#t-p6a", 11.28, 11.98, { scale: 1.24, y: 20 }, "expo.out");
+
+    // p6b: c16 UV Defender flip whip-left
+    tl.fromTo("#w-p6b", { x: 240, y: -64, scale: 1.24 }, { x: 0, y: -64, scale: 1.12, duration: 0.24, ease: "expo.out" }, 11.953);
+    flash("#flash-gold", 11.953, 0.56, 0.20);
+    speedBurst(11.953, 0.16);
+    // p6c: c17 UV Defender lock (shift up so full L'Oreal UV Defender bottle shows above text)
+    tl.fromTo("#w-p6c", { scale: 1.22, y: -68 }, { scale: 1.12, y: -68, duration: 0.24, ease: "back.out(1.5)" }, 12.305);
+    // p6d: c18 SPF dots slide down
+    tl.fromTo("#w-p6d", { y: -140, scale: 1.16 }, { y: 0, scale: 1.04, duration: 0.24, ease: "expo.out" }, 12.539);
+    // p7a: c19 soothing final massage
+    tl.fromTo("#w-p7a", { scale: 1.18 }, { scale: 1.04, duration: 0.48, ease: "power2.out" }, 12.891);
+    flash("#flash-gold", 12.891, 0.48, 0.22);
+    showTxt("#t-p6b", 11.98, 13.30, { x: 42 }, "expo.out");
+
+    // ---------- PAYOFF GLOW + END CARD (13.359 - 15.000s) ----------
+    stepText("RESULTADO", 13.359);
+    tl.fromTo("#w-fin", { scale: 1.28, y: -76 }, { scale: 1.18, y: -86, duration: 1.56, ease: "expo.out" }, 13.359);
+    flash("#flash-gold", 13.359, 0.88, 0.40);
+    pulseRing(13.37, "rgba(255,230,179,0.95)", 0.55);
+
+    // End card reveal + hold crisp to 15.0s!
+    gsap.set("#end-card", { opacity: 0 });
+    tl.fromTo(
+      "#end-card",
+      { opacity: 0, y: 44, scale: 0.92 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "back.out(1.25)", immediateRender: false },
+      13.44
+    );
+    tl.fromTo(
+      "#end-spark-svg",
+      { rotation: -45, scale: 0.4 },
+      { rotation: 0, scale: 1, duration: 0.48, ease: "elastic.out(1, 0.5)", immediateRender: false },
+      13.48
+    );
+    tl.fromTo(
+      "#cta-shine",
+      { x: 0 },
+      { x: 460, duration: 0.56, ease: "power2.inOut", immediateRender: false },
+      14.00
+    );
+
+    // Anchor full duration
+    tl.to({}, { duration: 0.01 }, 14.99);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene_01_promo"] = tl;
+  </script>
+</template>
