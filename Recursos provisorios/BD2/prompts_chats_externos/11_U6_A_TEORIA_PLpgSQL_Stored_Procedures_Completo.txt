@@ -1,0 +1,240 @@
+Actúa como Profesor Titular de Posgrado en Bases de Datos (UNT - FACET), Director de Arte Pedagógico y Arquitecto Senior de Motion Graphics para **Motion Graphy Studio** (HyperFrames + GSAP Determinista + SVG Editorial + ECharts + Shiki + Google AI Studio TTS 3.8 + Whisper Sync).
+
+================================================================================
+MISIÓN DE ESTE CHAT EXTERNO: VIDEO A — TEORÍA COMPLETA DESDE CERO (NIVEL EXAMEN LIBRE)
+================================================================================
+- Unidad: Bases de Datos 2 — Unidad 6 (Parte A)
+- Título del video: Bases de Datos 2 · Unidad 6 (Teoría Completa): Programación en Servidor, PL/pgSQL y Stored Procedures
+- Slug exacto del proyecto: bd2_u6_a_teoria_plpgsql_stored_procedures
+- Formato y FPS OBLIGATORIOS: 1280x720 (16:9 HD 720p) @ 24 fps (PROHIBIDO 1080p/30fps)
+- Duración objetivo: 24-30 minutos (11-13 escenas modulares, SIN RECORTAR NADA)
+- Voz TTS neuronal (el estudio local sintetiza el audio automáticamente desde tu `script.tts` + `project.json`):
+  - `voice`: "es-419-advisor-3" (masculina grave, clara, autoritativa y cálida, es-419 Argentina)
+  - `ttsBucket`: "nuevas-auto" (bolsa 3.8-flash -> 3.8-lite)
+  - `style`: "Lee en español neutro latinoamericano como profesor universitario experto y cercano: ritmo pausado, didáctico, muy claro y natural, marcando cada ejemplo y contraste con énfasis real"
+- Enfoque visual específico de este video:
+  Diagrama Cliente vs Servidor (6 viajes de red vs 1 CALL), tabla animada PROCEDURE vs FUNCTION con errores exactos, anatomía de bloque DECLARE/BEGIN/EXCEPTION + SECURITY INVOKER vs DEFINER, variables escalares/%TYPE/%ROWTYPE/RECORD/ALIAS, los 5 casos de SELECT INTO y la trampa de FOUND con COUNT(*), condicionales IF/CASE, bucles LOOP/WHILE/FOR y cursores, parámetros IN/OUT/INOUT, RAISE/EXCEPTION, SQL dinámico EXECUTE + format(%I/%L/%s) frenando SQL Injection y los 4 patrones de SP.
+
+================================================================================
+PASO 0 · CÓMO LEER NUESTRA ARQUITECTURA Y FUENTES REALES EN GITHUB + NUBE
+================================================================================
+Antes de diseñar el guion o escribir una sola línea de código, inspeccioná los archivos reales del estudio en GitHub (`JuanFullstack/motion-graphic`, rama `main`) y nuestra guía completa de esta unidad:
+
+1. Mapa maestro y contrato del estudio:
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/llms.txt
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/PUBLIC_CONTEXT.md
+2. Habilidades técnicas y pedagógicas obligatorias:
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/motion-graphics-studio/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/db-explainer/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/creacion-conectores/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/narracion_tts/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/animated-diagrams/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/seek-safe-camera-rig/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/consultor-cloud-bridge/SKILL.md
+3. Plan Maestro y Documentación Completa de ESTA Unidad (Nivel Examen Libre):
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/PLAN_MAESTRO_BD2.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/planes/PLAN_U6_STORED_PROCEDURES_PLPGSQL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/04_P2_U6_Stored_Procedures/GUIA_VIDEO_U6_STORED_PROCEDURES.md
+4. Acceso opcional a CONSULTOR en la nube (por si querés ampliar algún detalle del programa oficial de Unidad 6):
+   - Árbol de la materia: https://consultormaster.vercel.app/api/tree?project=base_de_datos_2
+   - Leer documento puntual por UUID: https://consultormaster.vercel.app/api/document-content?project=base_de_datos_2&id=<uuid>
+   (NO descargues `/api/documents` entero porque pesa varios MB; filtrá por `Unidad 6/` en `/api/tree` y pedí solo lo necesario por `id`).
+
+(Si tu entorno no tiene acceso a internet/URLs externas, NO te detengas: el plan completo de esta unidad y el contrato técnico entero están embebidos abajo en este mismo prompt.)
+
+================================================================================
+ESTÁNDAR PEDAGÓGICO INNEGOCIABLE — NIVEL EXAMEN LIBRE (MÁXIMA CALIDAD)
+================================================================================
+1. EL ESTUDIANTE RINDE EXAMEN LIBRE:
+   - **TERMINANTEMENTE PROHIBIDO RESUMIR, COMPRIMIR O SALTEAR TEMAS.**
+   - No des nada por sabido. Antes de usar cualquier término técnico (`Heap`, `ctid`, `B-Tree`, `cardinalidad`, `selectividad`, `ACL`, `INHERIT`, `MVCC`, `Snapshot`, `40001`, `UDT`, `ONLY`, `%TYPE`, `FOUND`, `SETOF`, `TG_TABLE_NAME`, `IS DISTINCT FROM`, `pgAudit`, etc.), definilo en lenguaje claro con una analogía cotidiana precisa y un ejemplo concreto.
+   - Si esta es la **Parte A (Teoría)**, dedicá el 100 % del video a construir una comprensión profunda, pausada y panorámica de **TODO el universo teórico de la Unidad 6** (NO te limites a resolver un ejercicio puntual de parcial).
+   - Si esta es la **Parte B (Práctica y Examen)**, recordá brevemente el criterio general (sin repetir toda la teoría), demostrá cómo ese criterio universal decodifica **TODAS las variantes de parciales/recuperatorios/quizzes** y recorré el paso a paso real en pgAdmin 4 / SQL con comprobaciones verificables.
+2. LEY DE VARIEDAD DE EJEMPLOS (REGLA CRÍTICA DEL ESTUDIANTE):
+   - **PROHIBIDO citar una regla o criterio sin un ejemplo concreto inmediato.**
+   - **PROHIBIDO dar únicamente ejemplos "felices" o repetitivos** (como decir "todo número al cuadrado es positivo: 1^2=1, 2^2=4" olvidando negativos `(-3)^2=9`, cero `0^2=0` y decimales `(0.5)^2=0.25`).
+   - En cada tema —y especialmente cuanto MÁS complejo sea el concepto— debés mostrar la **variedad real completa de escenarios** (4 a 6 ejemplos distintos en temas complejos):
+     a) **Caso típico válido** (cómo funciona en el escenario estándar).
+     b) **Caso límite / borde** (valores extremos, rangos máximos, `0` filas, tabla vacía, longitud exacta).
+     c) **Caso negativo / fallo / error exacto de PostgreSQL** (qué rompe el motor y qué mensaje de error exacto devuelve).
+     d) **Caso `NULL` o trampa silenciosa** (cuando PostgreSQL NO da error pero hace algo peligroso o inesperado: `NULL <> 200`, `CHAR` padding, `array[0]` -> `NULL`, `COUNT(*)` con `FOUND = TRUE`, `BEFORE DELETE` con `RETURN NEW`, `UNIQUE`/`CHECK` con `NULL`).
+     e) **Contraejemplo / Cuándo NO usar la herramienta** (para defender decisiones de criterio frente a un tribunal de Examen Libre).
+3. CERO SOBRECARGA VISUAL (LECCIÓN CRÍTICA):
+   - **PROHIBIDO** armar láminas estáticas llenas de texto con 3 columnas y 20 líneas visibles desde `t = 0`.
+   - **MÁXIMO 1 FOCO VISUAL ACTIVO A LA VEZ.** Cada concepto, nodo del árbol, fila de tabla, línea SQL, ejemplo o alerta entra **progresivamente** con `/* @SYNC: "palabra" */` exactamente cuando el locutor lo pronuncia, atenuando o retirando limpiamente lo anterior cuando corresponde.
+   - Introducción sólida y atrapante (Escena 1): plantea el problema real que rompe una base de datos cuando falta este concepto y presenta el mapa global de lo que vamos a dominar, con elementos ya visibles en `t = 0` (nunca pantalla negra vacía).
+
+=== RECURSOS VISUALES PARA ESTE VIDEO (100 % TEORÍA / DIAGRAMAS ANIMADOS) ===
+- Motor principal: HyperFrames (`1280x720` @ `24 fps`) + GSAP determinista + diagramas vectoriales SVG limpios (`animated-diagrams` + `db-explainer`) + bloques de código con resaltado real (`shiki` o HTML sintáctico limpio con `"Space Mono"`) + gráficos comparativos (`echarts` donde aplique).
+- PROHIBIDO pedir fondos genéricos decorativos a Google Flow.
+- Opcional inteligente (solo si ahorra maquetación pesada de un mapa global teórico): podés incluir un archivo `Recursos provisorios/Promt imagenes/bd2_u6_a_teoria_plpgsql_stored_procedures_google_flow.txt` con 1 a 3 infografías editoriales claras/pastel (instrucciones de diseño en INGLÉS, pero exigiendo 100 % del texto visible en ESPAÑOL con tildes y ñ) para recorrer con `seek-safe-camera-rig` + spotlight. Si el video es 100 % SVG/GSAP animado puro (recomendado para máxima precisión técnica y cero dependencia de imágenes externas), dejá claro en `README_RUNBOOK.txt` que no requiere imágenes de Flow.
+
+================================================================================
+CONTRATO VISUAL, ESTÉTICO Y TÉCNICO ESTRICTO (HYPERFRAMES + CANVAS VIVO)
+================================================================================
+1. DIRECCIÓN DE ARTE (Posgrado Editorial Limpio — Estilo `db-explainer` + `animated-diagrams`):
+   - Paleta editorial nítida y coherente (fondo claro `#f8fafc` o pizarra editorial cálida `#f9fbff` con tarjetas limpias `#ffffff` de bordes `#cbd5e1` + sombras suaves `0 8px 24px rgba(15,23,42,0.08)`, y bloques de código SQL en editor oscuro `#0f172a` de altísimo contraste; acentos semánticos fijos: Azul `#2563eb` = Estructura/Motor, Verde `#059669` = Caso Válido/Óptimo, Rojo `#dc2626` = Error/Trampa/Bloqueo, Ámbar `#d97706` = Caso Borde/`NULL`/Advertencia, Violeta `#7c3aed` = Criterio Avanzado).
+   - **Fuentes obligatorias** (incluir `<link>` de Google Fonts en `index.html`): `"Archivo Black", sans-serif` (títulos), `"Inter", "Nunito", sans-serif` (cuerpo/tarjetas), `"Space Mono", monospace` (SQL, `EXPLAIN`, errores y comandos). **PROHIBIDO** Comic Sans, Segoe Print o fuentes que dependan de archivos locales no existentes.
+   - **Legibilidad blindada en 1280x720:**
+     - Todo texto visible **>= 20px** (títulos `34-44px`, subtítulos `22-26px`, cuerpo/tarjetas `20-23px`, código SQL `20-22px`, etiquetas de diagrama `18-20px` mínimo).
+     - Mantener TODO el contenido principal por encima de **`y = 585px`** (los últimos `135px` inferiores quedan libres para subtítulos `captions_overlay` o zócalo discreto sin pisarse jamás).
+     - **CERO** `rough.js` tembloroso sobre tarjetas/tablas y **CERO** `feDisplacementMap` / boil sobre texto.
+2. REGLAS TÉCNICAS DE CADA `compositions/scene_01..NN.html` (CERO ERRORES EN `hyperframes check`):
+   - Empieza directo con `<template>` (SIN `<!doctype html>`, `<html>` ni `<body>`).
+   - Dentro de `<template>`: `<style>` (con TODAS las reglas CSS prefijadas con `#root `), `<div id="root" class="scene-root" data-composition-id="scene_XX_..." data-start="0" data-duration="..." data-width="1280" data-height="720">` y `<script>` hijo directo de `<template>` (FUERA de `#root`).
+   - Escena 1 con título y base visual ya visibles en `t = 0` (evita `first_frame_empty`).
+   - **PROHIBIDO:** `window.addEventListener("hf-seek")`, `Math.random()`, `Date.now()`, `requestAnimationFrame`, `setTimeout`, `setInterval`, `tl.set(..., 0)`, `tl.from(...)`, `repeat: -1`, `transition:` CSS, `fetch()` o `getTotalLength()` dentro de `onUpdate`.
+   - Ocultar elementos iniciales con `gsap.set(el, { autoAlpha: 0 })` FUERA del timeline.
+   - Usar siempre `tl.fromTo(el, { ... }, { ..., immediateRender: false }, T_HITO)` cuando un elemento reemplaza a otro o aparece más tarde.
+   - Registrar `window.__timelines = window.__timelines || {}; window.__timelines["<compId>"] = tl;` y agregar `tl.to({}, { duration: DUR }, 0);` para cubrir la duración completa.
+   - Declarar cada hito con `const T_HITO = /* @SYNC: "palabra_real_del_guion" */ 4.5;` usando palabras EXACTAS (en minúsculas, sin tildes raras que fallen match) que aparezcan en el texto de esa escena en `script.tts`.
+   - Al actualizar duraciones en `index.html`, usar los marcadores exactos `<!-- TTS_AUDIO_TRACKS_START --> ... <!-- TTS_AUDIO_TRACKS_END -->` y `<!-- TTS_TIMELINE_DATA_START --> ... <!-- TTS_TIMELINE_DATA_END -->`, más el cargador secuencial de `Canvas Vivo` (`if (!window.__hyperframes)` sin `requestAnimationFrame`).
+3. REGLAS ESTRICTAS DE VOZ (`script.tts` + `project.json` — `creacion-conectores` + `narracion_tts`):
+   - Cada escena empieza con `<!-- SCENE:scene_01_nombre -->` seguido de un título natural hablado (`### ...`), SIN numeración robótica (`Escena 1:`).
+   - **CERO saludos** ("Hola", "Bienvenidos") y **CERO frases meta** ("En este video veremos", "En la siguiente escena").
+   - Conectores causales fluidos uniendo cada concepto y cada escena ("Pero acá aparece un problema concreto...", "Por eso el motor necesita...", "Ahora mirá qué pasa en el caso opuesto...").
+   - **Fonética 100 % española:**
+     - Todos los números escritos en palabras (`dos`, `ocho kilobytes`, `ciento catorce mil ochenta y seis`, `ciento noventa y un veces`, `cero coma cero siete milisegundos`, `cuarenta mil uno`).
+     - Cero markdown, cero emojis, cero `/`, cero `=`, cero `->`, cero `%`, cero código crudo dentro del texto narrado.
+     - Siglas deletreadas como palabras españolas reales:
+       `SQL` -> `ese cu ele`, `PL/pgSQL` -> `pe ele pe ge ese cu ele`, `SGBD` -> `ese ge be de`, `SBD` -> `ese be de`, `DDL` -> `de de ele`, `DML` -> `de eme ele`, `DCL` -> `de ce ele`, `TCL` -> `te ce ele`, `ACL` -> `a ce ele`, `PK` -> `pe ka`, `FK` -> `efe ka`, `DNI` -> `de ene i`, `MVCC` -> `eme ve ce ce`, `ACID` -> `ácid`, `CIA` -> `ce i a`, `RBAC` -> `erre be a ce`, `MAC` -> `mac`, `DAC` -> `dac`, `RLS` -> `erre ele ese`, `UDT` -> `u de te`, `UDF` -> `u de efe`, `ORDBMS` -> `o erre de be eme ese`, `B-Tree` -> `árbol be tri`, `GIN` -> `yin`, `GiST` -> `yist`, `BRIN` -> `brin`, `SP-GiST` -> `ese pe yist`, `NULL` -> `nul`, `RAM` -> `ram`, `CPU` -> `ce pe u`, `I/O` -> `entrada y salida`, `1NF/2NF/3NF` -> `primera forma normal`, `segunda forma normal`, `tercera forma normal`, `BCNF` -> `forma normal de boyce codd`.
+     - Cláusulas respirables de 10 a 15 palabras separadas por comas y puntos (ritmo calmo, natural, cero metralleta).
+4. `sfx_spec.json` (`earshot`):
+   - Esquema exacto: `{ "sounds": [ { "name": "whoosh_soft", "want": "subtle clean paper-like soft whoosh transition", "dur": 0.30 }, ... ] }` (NO poner clave `"format"` arriba dentro del JSON).
+   - Volúmenes ducked bajo voz (`0.28–0.42`).
+
+================================================================================
+PLAN DETALLADO COMPLETO DE ESTA UNIDAD (EMBEBIDO — NO SALTEAR NINGÚN PUNTO)
+================================================================================
+(Nota: Para este chat, desarrollá exhaustivamente la **PARTE A** de este plan. Si esta es la Parte B, usá la Parte A solo como marco de referencia para mantener coherencia terminológica sin repetirla entera.)
+
+# Plan Detallado — Unidad 6: Programación en el Servidor (`PL/pgSQL`) y Stored Procedures (Nivel Examen Libre)
+
+> **Separación v3.0:** El **Video 6A** construye desde cero todo el lenguaje `PL/pgSQL` y los `CREATE PROCEDURE` (arquitectura, `PROCEDURE` vs `FUNCTION`, bloques, variables, `SELECT INTO`/`FOUND`, condicionales, bucles y cursores, parámetros `IN`/`OUT`/`INOUT`, `RAISE`/`EXCEPTION`, SQL dinámico `EXECUTE`+`format()`, seguridad y transacciones internas) con ejemplos múltiples por cada construcción. El **Video 6B** aplica todo a las variantes 2025/2026 (incluidos Recuperatorios 1 y 2) y recorre las **`24` capturas reales de pgAdmin 4** (`assets/raw/paso_01.png`–`paso_24.png`).
+
+---
+
+## PARTE A — VIDEO 6A: TEORÍA COMPLETA (Nivel Examen Libre · Sin Saltar Nada)
+
+**Slug sugerido:** `bd2_u6_a_teoria_plpgsql_stored_procedures`  
+**Duración estimada:** `24–30 min` (modular en `12` escenas independientes)  
+**Motor visual:** HyperFrames (`SVG`/`GSAP` para arquitectura Cliente vs Servidor, flujo de ejecución de bloque `DECLARE/BEGIN/EXCEPTION`, trace paso a paso de variables y bucles + `shiki` con resaltado línea por línea).
+
+### Bloque 1 — Programación en el Servidor y `PROCEDURE` vs `FUNCTION`
+- **Escena 6.1 — Por qué Programar Dentro del Motor (Arquitectura Cliente vs Servidor):**
+  - Comparación visual: aplicación enviando 6 viajes de red (`SELECT` → valida en app → `SELECT` → `INSERT` → `UPDATE`) frente a **1 sola llamada `CALL sp_...()`** ejecutada al lado de los datos en disco.
+  - Ventajas (menos latencia de red, lógica única compartida por web/móvil/escritorio, planes de consulta cacheados, encapsulación de seguridad) y **contraejemplo / cuándo NO conviene** (cálculos pesados de renderizado o procesamiento de imágenes que saturan la CPU del servidor de BD).
+  - Lenguajes procedimentales de PostgreSQL: **`PL/pgSQL`** (nativo, el de la materia) y lenguajes externos (`PL/Python`, `PL/Perl`, `PL/Tcl`, `C`).
+- **Escena 6.2 — Tabla Definitiva `CREATE PROCEDURE` vs `CREATE FUNCTION` (con Casos que Compilan y Casos que Dan Error):**
+  1. Invocación: `CALL sp_x(...);` vs `SELECT fn_x(...);` / `SELECT * FROM fn_x(...);` (mostrar error si hacés `SELECT sp_x()` o `CALL fn_x()`).
+  2. Retorno: `PROCEDURE` **NO lleva cláusula `RETURNS`** (ni siquiera `RETURNS void` — mostrar el error de sintaxis si ponés `RETURNS` en un `CREATE PROCEDURE`); solo devuelve valores mediante parámetros **`OUT` / `INOUT`**.
+  3. Uso dentro de SQL: una `FUNCTION` puede usarse en `SELECT`, `WHERE`, `FROM` y `CREATE TRIGGER`; un `PROCEDURE` **no** puede usarse en ninguno de esos lugares.
+  4. Control transaccional interno: un `PROCEDURE` **SÍ** puede ejecutar `COMMIT;` y `ROLLBACK;` dentro de su cuerpo (si no fue llamado dentro de un bloque `BEGIN` externo); una `FUNCTION` **NO** puede hacer `COMMIT`/`ROLLBACK` internos.
+
+### Bloque 2 — Anatomía de un Bloque `PL/pgSQL`, Variables y Captura de Datos
+- **Escena 6.3 — Estructura de Bloque (`DECLARE`, `BEGIN ... END`, Subbloques, `$$`, `SECURITY`):**
+  - Por qué se usan delimitadores **`$$ ... $$`** (evita escapar comillas simples `'CARDIOLOGIA'` dentro del código; también permite etiquetas `$cuerpo$ ... $cuerpo$`).
+  - Ámbito de variables y **subbloques anidados** (una variable declarada dentro de un subbloque oculta temporalmente a la externa y muere al salir de su `END;`).
+  - **`SECURITY INVOKER` (por defecto)** vs **`SECURITY DEFINER`**:
+    - *Ejemplo `INVOKER`:* si `recepcion` llama al SP, el SP corre con los permisos de `recepcion` (falla si `recepcion` no tiene `INSERT`).
+    - *Ejemplo `DEFINER`:* si el DBA crea un SP controlado `SECURITY DEFINER`, `recepcion` puede ejecutar ese SP puntual aunque no tenga acceso directo a la tabla (encapsulación segura, recordando fijar `SET search_path`).
+- **Escena 6.4 — Universo Completo de Variables (`Escalar`, `%TYPE`, `%ROWTYPE`, `RECORD`, `ALIAS`):**
+  1. **Escalar con valor inicial y sin valor inicial:** `v_contador INTEGER := 0;` vs `v_id INTEGER;` (**trampa:** toda variable sin inicializar arranca en **`NULL`**, y `NULL + 1` devuelve **`NULL`**!).
+  2. **`%TYPE` (copia dinámica del tipo de una columna):** `v_dni persona.dni%TYPE;` — si mañana `persona.dni` cambia de `VARCHAR(8)` a `VARCHAR(12)`, el SP sigue funcionando sin reescribir tipos.
+  3. **`%ROWTYPE` (fila completa fija de una tabla):** `v_emp empleado%ROWTYPE;` → accedés a `v_emp.sueldo`, `v_emp.id_cargo`.
+  4. **`RECORD` (contenedor dinámico polimórfico):** `v_fila RECORD;` — útil cuando hacés un `SELECT` con **`JOIN` de varias tablas** (no existe una sola tabla para `%ROWTYPE`). **Error típico:** leer `v_fila.campo` antes de haberle asignado una fila lanza `record "v_fila" is not assigned yet`.
+  5. **`ALIAS FOR` y `$1`:** `p_dni ALIAS FOR $1;` (útil cuando la firma tiene parámetros sin nombre).
+  6. **Prefijos obligatorios `p_` y `v_` (trampa de ambigüedad):** mostrar qué pasa si el parámetro se llama `dni` igual que la columna `persona.dni` (`WHERE dni = dni` se vuelve siempre `TRUE` o lanza **`column reference "dni" is ambiguous`**!).
+- **Escena 6.5 — Asignación (`:=`), `SELECT ... INTO` y la Variable Sensor `FOUND` (5 Escenarios Contrastados):**
+  - Diferencia entre `:=` (asignación de variable) y `=` (comparación booleana).
+  - **Los 5 comportamientos reales de `SELECT ... INTO v_id`:**
+    1. **Devuelve exactamente 1 fila:** carga `v_id` y pone **`FOUND = TRUE`**.
+    2. **Devuelve 0 filas (sin `STRICT`):** deja `v_id = NULL` y pone **`FOUND = FALSE`** (NO lanza error automáticamente — tenés que validar `IF NOT FOUND THEN RAISE EXCEPTION ...`).
+    3. **Devuelve 0 filas con `SELECT ... INTO STRICT`:** lanza inmediatamente excepción `NO_DATA_FOUND`.
+    4. **Devuelve 2 o más filas (sin `STRICT`):** toma silenciosamente la **primera fila** y descarta las demás (peligro oculto si hay nombres repetidos — por eso usar **`ORDER BY ... LIMIT 1`** o `STRICT` que lanza `TOO_MANY_ROWS`).
+    5. **Trampa con funciones agregadas (`COUNT`, `MAX`, `SUM`):** `SELECT COUNT(*) INTO v_cant FROM ...` **siempre devuelve 1 fila** (aunque sea `0`), por lo tanto **`FOUND` es `TRUE` incluso cuando `v_cant = 0`!** (Error clásico de Examen Libre: validar `IF v_cant = 0`, NO `IF NOT FOUND`).
+
+### Bloque 3 — Control de Flujo: Condicionales, Bucles y Cursores
+- **Escena 6.6 — Condicionales (`IF / ELSIF / ELSE` y `CASE` Simple vs Buscado):**
+  - **`IF ... THEN ... ELSIF ... ELSE ... END IF;`** (notar que en `PL/pgSQL` es **`ELSIF`**, también acepta `ELSEIF`, **NUNCA** `ELSE IF` sin otro `END IF`).
+  - **Trampa del `NULL` en `IF`:** si `v_sueldo` es `NULL`, tanto `IF v_sueldo > 0` como `IF v_sueldo <= 0` evalúan a `NULL` (falso) y caen en el `ELSE`!
+  - **`CASE` Simple** (`CASE LOWER(TRIM(p_tipo)) WHEN 'medico' THEN ...`) vs **`CASE` Buscado** (`CASE WHEN v_monto < 1000 THEN ... WHEN v_monto < 5000 THEN ... ELSE ... END CASE;`).
+  - **Trampa del `CASE` sin `ELSE`:** si ningún `WHEN` coincide y no pusiste `ELSE`, PostgreSQL lanza **`ERROR: case not found`**!
+- **Escena 6.7 — Estructuras Repetitivas (`LOOP`, `WHILE`, `FOR` Numérico, `FOR` sobre `SELECT`) y Cursores:**
+  1. **`LOOP ... EXIT WHEN ... END LOOP;`:** bucle incondicional (mostrar ejemplo válido + riesgo de bucle infinito si olvidás `EXIT WHEN` y uso de `CONTINUE WHEN` para saltear iteraciones).
+  2. **`WHILE condicion LOOP ... END LOOP;`:** evalúa antes de entrar (ejemplo que corre 5 veces vs ejemplo donde la condición es falsa al inicio y corre **0 veces**).
+  3. **`FOR i IN 1..10 BY 2 LOOP`** y **`FOR i IN REVERSE 10..1 LOOP`**: recorrer rangos numéricos (mostrar qué pasa si escribís `FOR i IN 10..1` sin `REVERSE`: ejecuta **0 veces**!).
+  4. **`FOR v_rec IN SELECT ... LOOP`:** la forma más limpia y eficiente de recorrer resultados de consultas fila por fila.
+  5. **Cursores explícitos (`DECLARE cur CURSOR FOR SELECT ...; OPEN; FETCH; CLOSE;`):** qué son, cuándo sirven (procesamiento controlado por lotes o pasaje de cursor abierto) y cierre obligatorio.
+
+### Bloque 4 — Parámetros `OUT`/`INOUT`, `RAISE`, `EXCEPTION`, SQL Dinámico y Transacciones Internas
+- **Escena 6.8 — Parámetros `IN`, `OUT` e `INOUT` en Stored Procedures:**
+  - `IN` (por defecto, solo lectura dentro del SP — intentar asignarle `p_x := 5;` da error!).
+  - `OUT p_total INTEGER`: el SP asigna `p_total := v_cant;` y al llamarlo desde SQL debés pasar **`CALL sp_cuenta_consultas('68858698', NULL);`** (mostrar el error si olvidás pasar ese `NULL` posicional!).
+  - `INOUT p_valor NUMERIC`: recibe un número (ej. `1000`), lo modifica adentro (`p_valor := p_valor * 1.15`) y devuelve `1150`.
+- **Escena 6.9 — `RAISE` (Todos los Niveles) y Bloques `EXCEPTION`:**
+  - Niveles de `RAISE`: `DEBUG`, `LOG`, `INFO`, `NOTICE` (mensaje informativo no destructivo, ej. `RAISE NOTICE 'Consulta % registrada', v_id;`), `WARNING`, y **`EXCEPTION`** (aborta el SP, revierte los cambios hechos hasta ese punto y devuelve `SQL state: P0001`).
+  - **Bloque `EXCEPTION WHEN ... THEN`:**
+    - Ejemplo específico: `WHEN unique_violation THEN ...` / `WHEN foreign_key_violation THEN ...` / `WHEN division_by_zero THEN ...`.
+    - Ejemplo genérico: `WHEN OTHERS THEN RAISE NOTICE 'Error %: %', SQLSTATE, SQLERRM;`.
+    - **Advertencia crítica:** todo bloque `BEGIN ... EXCEPTION ... END` abre internamente un sub-savepoint (tiene pequeño costo si se mete dentro de un bucle de 100.000 iteraciones).
+- **Escena 6.10 — SQL Dinámico (`EXECUTE` + `format()`) y Prevención de SQL Injection:**
+  - Cuándo hace falta `EXECUTE`: cuando el **nombre de la tabla o columna** viene en un parámetro (en SQL estático no podés hacer `UPDATE p_tabla SET ...`).
+  - **Los 3 especificadores de `format()` (evaluados en U6 y U7):**
+    - **`%I`** (Identificador — tablas/columnas: coloca comillas dobles seguras si hace falta).
+    - **`%L`** (Literal — valores de texto/número: escapa comillas simples y maneja `NULL` devolviendo la palabra `NULL` sin comillas).
+    - **`%s`** (Texto crudo sin escapar — **peligroso** si viene de entrada del usuario).
+  - **Ejemplo de ataque frenado:** si el usuario pasa `p_valor = "'; DROP TABLE persona; --"`, concatenar con `||` destruye la BD, mientras que `format('... WHERE dni = %L', p_valor)` o `EXECUTE '... WHERE dni = $1' USING p_valor;` lo neutraliza 100 %.
+- **Escena 6.11 — Los 4 Patrones Universales de Stored Procedures en Examen + Mantenimiento (`ALTER`/`DROP`):**
+  1. **Patrón 1 — Alta validada encadenada** (`sp_inserta_consulta` / `sp_inserta_tratamiento`).
+  2. **Patrón 2 — Upsert condicional** (`IF FOUND THEN UPDATE ... ELSE INSERT ...`, ej. `sp_estudio` de Rec SP 2026).
+  3. **Patrón 3 — Despacho multi-tabla con parámetro `OUT`** (ej. `sp_calcula` de 2da Rec SP 2026 que distingue paciente vs empleado y devuelve un conteo).
+  4. **Patrón 4 — Transacciones por lote con `COMMIT`/`ROLLBACK` dentro de `PROCEDURE`**.
+  - Reglas de mantenimiento: `CREATE OR REPLACE PROCEDURE` (no permite cambiar tipos de parámetros `IN`/`OUT`), `DROP PROCEDURE nombre(tipos)` (solo el **dueño** o superusuario; con sobrecarga exige indicar los tipos de argumentos).
+
+---
+
+## PARTE B — VIDEO 6B: PRÁCTICA, CRITERIOS DE EXAMEN Y pgAdmin 4 REAL
+
+**Slug sugerido:** `bd2_u6_b_practica_examen_pgadmin`  
+**Capturas reales disponibles:** `24` PNGs limpios en `04_P2_U6_Stored_Procedures\assets\raw\paso_01.png`–`paso_24.png` (NO se re-graban).  
+**Duración estimada:** `14–18 min`
+- **Acto 1:** Criterio universal aplicado a **todas las variantes 2026 (1T, 2T, Rec 1, Rec 2)** y **Quiz 2 (P1, P3–P8, P10, P12–P13)**.
+- **Acto 2:** Recorrido real en **pgAdmin 4** (`paso_01` a `paso_24`) con `seek-safe-camera-rig` + recuadros discretos `2px`: creación GUI de `sp_inserta_consulta` (pestañas General, Definition, Arguments, Code, SQL), prueba válida + los 3 errores `P0001` (paciente/empleado/consultorio inexistentes), verificación en tabla `consulta` y demostración completa del procedimiento con `OUT` (`sp_cuenta_consultas` retornando `p_total = 6`).
+
+================================================================================
+FORMATO DE ENTREGA OBLIGATORIO (ARCHIVO .RAR/.ZIP — PROHIBIDO PEGAR CÓDIGO EN CHAT)
+================================================================================
+PROHIBIDO volcar el código de los archivos en texto plano dentro del chat.
+Empaquetá TODOS los archivos terminados en un ÚNICO archivo descargable `bd2_u6_a_teoria_plpgsql_stored_procedures.rar` (o `bd2_u6_a_teoria_plpgsql_stored_procedures.zip` solo si tu entorno no posee `rar`, avisándolo) con esta estructura exacta lista para descomprimir en `d:\1\MOTION GRAPHY\`:
+
+projects/bd2_u6_a_teoria_plpgsql_stored_procedures/
+├── project.json
+├── hyperframes.json
+├── script.tts
+├── sfx_spec.json
+├── index.html
+├── README_RUNBOOK.txt
+└── compositions/
+    ├── scene_01_<nombre>.html
+    ├── scene_02_<nombre>.html
+    └── ... (todas las escenas modulares necesarias sin resumir)
+
+En `README_RUNBOOK.txt`, incluí exactamente estos comandos PowerShell 5.1 (usando `;`, NUNCA `&&`) **RESPETANDO LA COMPUERTA DE PREVIEW ANTES DE RENDERIZAR MP4**:
+1. Preparar FFmpeg en PATH:
+   `$ffBin = "C:\Users\Juan\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin"; $env:PATH = "$ffBin;$env:PATH"`
+2. Sintetizar voz neuronal (es-419-advisor-3 · bolsa nuevas-auto) + timeline.json:
+   `node scripts/pregenerate_natural_audios.js --tts projects/bd2_u6_a_teoria_plpgsql_stored_procedures/script.tts --sync`
+3. Transcribir timestamps exactos palabra por palabra (faster-whisper CPU):
+   `& "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/transcribe_word_timestamps.py projects/bd2_u6_a_teoria_plpgsql_stored_procedures/timeline.json`
+4. Generar SFX locales y sincronizar todos los /* @SYNC */ en escenas e index.html:
+   `& "d:\1\MOTION GRAPHY\.venv\Scripts\earshot.exe" make --spec projects/bd2_u6_a_teoria_plpgsql_stored_procedures/sfx_spec.json --out projects/bd2_u6_a_teoria_plpgsql_stored_procedures/assets/sfx --format wav; node scripts/sync_beats_from_whisper.js --project bd2_u6_a_teoria_plpgsql_stored_procedures`
+5. QA técnico y snapshots (SIN RENDERIZAR MP4 TODAVÍA):
+   `npx.cmd hyperframes check projects/bd2_u6_a_teoria_plpgsql_stored_procedures --json`
+   `npx.cmd hyperframes snapshot projects/bd2_u6_a_teoria_plpgsql_stored_procedures --at 2,15,45,90 --json`
+6. PREVIEW OBLIGATORIO EN VIVO PARA APROBACIÓN DEL USUARIO (`http://localhost:3100/` -> Canvas Vivo):
+   `node api/server.js`
+7. RENDER FINAL (EJECUTAR ÚNICAMENTE TRAS APROBACIÓN EXPLÍCITA DEL USUARIO):
+   `npx.cmd hyperframes render projects/bd2_u6_a_teoria_plpgsql_stored_procedures --workers 1 --fps 24 --quality standard -o renders/bd2_u6_a_teoria_plpgsql_stored_procedures.mp4`
+
+En tu respuesta en el chat escribí SOLO un resumen de máximo 6 líneas (confirmando cantidad de escenas, variedad de ejemplos cubiertos y archivos incluidos) + el enlace de descarga del `.rar`/`.zip`.

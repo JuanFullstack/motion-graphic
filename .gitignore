@@ -13,7 +13,9 @@ audio_cache/
 renders/
 scratch/
 .hyperframes/
-Recursos provisorios/
+Recursos provisorios/*
+!Recursos provisorios/BD2/
+Recursos provisorios/BD2/**/assets/anotadas/
 recursos/
 projects/**/assets/**/*.mp4
 projects/**/assets/**/*.mov

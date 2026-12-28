@@ -1,0 +1,39 @@
+================================================================================
+ÍNDICE DE PROMPTS INDEPENDIENTES PARA CHATS EXTERNOS — BASES DE DATOS 2 (LIBRE)
+================================================================================
+
+Cada archivo .txt es 100 % independiente y autocontenido: podés abrir varios
+chats externos en paralelo (Gemini Web / Gems / Claude / ChatGPT), copiar y
+pegar UN .txt en cada chat, y cada chat te entregará un .rar/.zip listo para
+descomprimir en D:\1\MOTION GRAPHY\.
+
+ESTRUCTURA POR UNIDAD (16 VIDEOS TOTALES = 8 TEORÍA + 8 PRÁCTICA):
+- Video A (TEORÍA COMPLETA): nivel Examen Libre, cero resúmenes, variedad de
+  ejemplos por cada concepto (típico + borde + negativo/error + NULL + contraejemplo).
+- Video B (PRÁCTICA / pgAdmin 4): criterios universales de parcial/recuperatorio/quiz
+  + recorrido sobre las 125 capturas limpias assets/raw/ con zoom seek-safe-camera-rig
+  y recuadros finos 2px (SIN flechas rojas gruesas).
+
+LISTADO COMPLETO DE LOS 16 ARCHIVOS .TXT:
+
+01. 01_U1_A_TEORIA_Fundamentos_ER_Relacional_Normalizacion.txt  -->  slug: bd2_u1_a_teoria_fundamentos_er_normalizacion  (30,875 chars)
+02. 02_U1_B_PRACTICA_Modelado_SQL_Examen.txt  -->  slug: bd2_u1_b_practica_modelado_sql_examen  (30,701 chars)
+03. 03_U2_A_TEORIA_Tipos_Heap_BTree_Indices_ExplainAnalyze.txt  -->  slug: bd2_u2_a_teoria_tipos_indices_explain  (32,773 chars)
+04. 04_U2_B_PRACTICA_Examen_pgAdmin_Tipos_Indices.txt  -->  slug: bd2_u2_b_practica_examen_pgadmin  (33,612 chars)
+05. 05_U3_A_TEORIA_Seguridad_CIA_Roles_Esquemas_ACL_Offboarding.txt  -->  slug: bd2_u3_a_teoria_seguridad_roles_permisos  (29,834 chars)
+06. 06_U3_B_PRACTICA_Examen_pgAdmin_Usuarios_Permisos.txt  -->  slug: bd2_u3_b_practica_examen_pgadmin  (30,682 chars)
+07. 07_U4_A_TEORIA_Transacciones_ACID_MVCC_Anomalias_Aislamiento.txt  -->  slug: bd2_u4_a_teoria_transacciones_mvcc_aislamiento  (29,276 chars)
+08. 08_U4_B_PRACTICA_Examen_pgAdmin_Transacciones_Savepoint.txt  -->  slug: bd2_u4_b_practica_examen_pgadmin  (30,008 chars)
+09. 09_U5_A_TEORIA_ObjetoRelacional_UDT_Herencia_Particionamiento.txt  -->  slug: bd2_u5_a_teoria_objeto_relacional_udt_herencia  (27,337 chars)
+10. 10_U5_B_PRACTICA_TP5_UDT_Herencia_Particionamiento.txt  -->  slug: bd2_u5_b_practica_tp5_examen  (26,892 chars)
+11. 11_U6_A_TEORIA_PLpgSQL_Stored_Procedures_Completo.txt  -->  slug: bd2_u6_a_teoria_plpgsql_stored_procedures  (29,836 chars)
+12. 12_U6_B_PRACTICA_Examen_pgAdmin_Stored_Procedures.txt  -->  slug: bd2_u6_b_practica_examen_pgadmin  (30,593 chars)
+13. 13_U7_A_TEORIA_Functions_ReturnsTable_Sobrecarga_UDFs.txt  -->  slug: bd2_u7_a_teoria_functions_returns_table  (28,570 chars)
+14. 14_U7_B_PRACTICA_Examen_pgAdmin_Functions.txt  -->  slug: bd2_u7_b_practica_examen_pgadmin  (29,359 chars)
+15. 15_U8_A_TEORIA_Triggers_EventTriggers_Auditorias_Completo.txt  -->  slug: bd2_u8_a_teoria_triggers_event_triggers_auditorias  (31,594 chars)
+16. 16_U8_B_PRACTICA_Examen_pgAdmin_Triggers_Auditorias.txt  -->  slug: bd2_u8_b_practica_examen_pgadmin  (32,138 chars)
+
+REGLA IMPORTANTE AL RECIBIR CADA .RAR / .ZIP:
+1. Descomprimir en la raíz D:\1\MOTION GRAPHY\
+2. Seguir pasos 0 a 6 del README_RUNBOOK.txt incluido (voz + Whisper + @SYNC + QA + Canvas Vivo)
+3. Revisar primero en Canvas Vivo (http://localhost:3100/) antes de correr el Paso 7 (render MP4).

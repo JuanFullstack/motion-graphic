@@ -35,7 +35,8 @@ Antes de diseñar o escribir código, inspecciona la arquitectura pública del e
 - Formato y FPS: [720x1280 (9:16 Reels/TikTok) | 1280x720 (16:9 YouTube/Clase)] @ 24 fps
 - Duración objetivo: [ej. 35-55 segundos en 3-4 escenas | o clase completa sin recortar]
 - Voz TTS neuronal (el estudio genera el audio localmente desde tu script.tts + project.json):
-  - Voz: [Puck (ágil tech) | Fenrir (enérgica comercial) | Charon (didáctica masculina) | Kore (didáctica femenina) | Aoede (cálida natural)]
+  - 1ª opción por defecto (bolsa `nuevas-auto` · `3.8-flash` → `3.8-lite`, endpoint `POST /v1beta/interactions` con `annotations: [{ type: "speech_metadata", style }]`): **`es-419-advisor-3`** (*Authoritative Advisor 3*, masculina grave/gruesa, 44 años, `es-419` Argentina Spanish, tono seguro y claro)
+  - Otras opciones: [en modelos `3.1` (`3.1-flash`): Charon (didáctica masculina) | Kore (didáctica femenina) | Puck (ágil tech) | Fenrir (enérgica comercial) | Aoede (cálida natural)]
   - Estilo actoral: [ej. "Lee en español neutro latinoamericano con ritmo ágil, cercano y entusiasta, enfatizando cada beneficio clave"]
 - Paleta sobre cuaderno: Papel `#f9fbff`, cuadrícula `#dbeafe`, margen `#f87171`, tinta `#111827`, acento 1 `#2563eb`, acento 2 `#f97316` (o ajustar al tema).
 

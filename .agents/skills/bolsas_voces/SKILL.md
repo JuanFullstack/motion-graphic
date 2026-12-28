@@ -7,6 +7,8 @@ description: "Guía operativa de las bolsas de cuota TTS separadas en 2 categor�
 
 El sistema TTS de Google AI Studio separa **cada modelo en su propia bolsa de cuota** (RPM, TPM y RPD independientes por modelo y por proyecto) dentro de **2 categorías aisladas** para que la producción común no queme la cuota de voces especiales `3.8`, y viceversa.
 
+> **Preferencia por defecto del estudio:** Primera opción siempre **`es-419-advisor-3`** (*Authoritative Advisor 3*, masculina grave/gruesa, `es-419` Argentina, 44 años, tono seguro y claro) en bolsa **`nuevas-auto`** (`gemini-3.8-flash-tts` → `gemini-3.8-flash-lite-tts` vía `POST /v1beta/interactions` con `annotations: [{ type: "speech_metadata", style }]`; también se puede fijar `3.8-flash` o `3.8-lite`). Solo cuando se trabaje con modelos **`3.1` (`3.1-flash` / `viejas-auto`)**, usar **`Charon`** como voz principal.
+
 ---
 
 ## 1. Mapa de Categorías y Bolsas
@@ -49,6 +51,9 @@ node scripts/pregenerate_natural_audios.js --tts projects/<slug>/script.tts --bu
 
 # Usar la segunda bolsa 3.8 independiente (3.8 Lite)
 node scripts/pregenerate_natural_audios.js --tts projects/<slug>/script.tts --bucket 3.8-lite --voice es-419-assistant-11 --sync
+
+# Controlar paralelismo multi-clave (por defecto es automático = 1 worker por clave lista; pasar --concurrency 1 para forzar secuencial)
+node scripts/pregenerate_natural_audios.js --tts projects/<slug>/script.tts --concurrency 4 --sync
 ```
 
 ### B. Fijo por proyecto (`projects/<slug>/project.json`)
@@ -82,3 +87,4 @@ Si omitís `ttsBucket`, el proyecto usa `"3.1-flash"`.
    * `3.1-flash` y `viejas-auto` con voces clásicas conservan el formato de hash histórico (100% compatible con todo lo ya cacheado).
    * El resto de bolsas (`2.5-flash`, `live-2.5`, `3.8-flash`, `3.8-lite`, `nuevas-auto`) etiquetan sus archivos con `__b<bolsa>__` (ej. `__b38flash__`), permitiendo comparar la misma frase en `Charon` entre `3.1` y `3.8` sin colisiones.
 4. **Cooldowns separados por `(api:modelo::key)`:** Un `429` por RPM enfría solo esa combinación ~65 s y rota a las demás keys de la misma bolsa; un `429` diario (RPD) marca esa combinación por 60 min para no reintentarla en vano.
+5. **Generación en paralelo multi-clave (`keyLease` + `buildProjectTimeline`):** Tanto CLI (`pregenerate_natural_audios.js`, `sync_timeline.js`) como API/Studio generan las pistas faltantes en paralelo usando automáticamente hasta 1 worker por cada API key disponible (máx. 12). `api/services/tts/keyLease.js` garantiza exclusividad en vuelo (1 request activo por clave a la vez) para evitar colisiones RPM, y al finalizar arma el `timeline.json` estrictamente en orden `0..N-1`. Podés sobrescribirlo con `--concurrency N` (o `concurrency` en el body de la API).

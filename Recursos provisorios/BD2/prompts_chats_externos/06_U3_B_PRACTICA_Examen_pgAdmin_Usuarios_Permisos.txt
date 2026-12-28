@@ -1,0 +1,255 @@
+Actúa como Profesor Titular de Posgrado en Bases de Datos (UNT - FACET), Director de Arte Pedagógico y Arquitecto Senior de Motion Graphics para **Motion Graphy Studio** (HyperFrames + GSAP Determinista + SVG Editorial + ECharts + Shiki + Google AI Studio TTS 3.8 + Whisper Sync).
+
+================================================================================
+MISIÓN DE ESTE CHAT EXTERNO: VIDEO B — PRÁCTICA, CRITERIOS DE EXAMEN Y pgAdmin 4 REAL
+================================================================================
+- Unidad: Bases de Datos 2 — Unidad 3 (Parte B)
+- Título del video: Bases de Datos 2 · Unidad 3 (Práctica y pgAdmin 4): Permisos Mínimos, Quiz 1 y Ejecución Real
+- Slug exacto del proyecto: bd2_u3_b_practica_examen_pgadmin
+- Formato y FPS OBLIGATORIOS: 1280x720 (16:9 HD 720p) @ 24 fps (PROHIBIDO 1080p/30fps)
+- Duración objetivo: 14-18 minutos (8-10 escenas modulares)
+- Voz TTS neuronal (el estudio local sintetiza el audio automáticamente desde tu `script.tts` + `project.json`):
+  - `voice`: "es-419-advisor-3" (masculina grave, clara, autoritativa y cálida, es-419 Argentina)
+  - `ttsBucket`: "nuevas-auto" (bolsa 3.8-flash -> 3.8-lite)
+  - `style`: "Lee en español neutro latinoamericano como profesor universitario experto y cercano: ritmo pausado, didáctico, muy claro y natural, marcando cada ejemplo y contraste con énfasis real"
+- Enfoque visual específico de este video:
+  Algoritmo de 4 pasos + regla individual vs grupal sobre las 5 variantes 2025/2026 + Quiz 1 (P2-P6) + recorrido animado sobre las 22 capturas reales limpias ./assets/raw/paso_01.png..paso_22.png con seek-safe-camera-rig y recuadros finos translúcidos 2px (PROHIBIDO flechas rojas gruesas).
+
+================================================================================
+PASO 0 · CÓMO LEER NUESTRA ARQUITECTURA Y FUENTES REALES EN GITHUB + NUBE
+================================================================================
+Antes de diseñar el guion o escribir una sola línea de código, inspeccioná los archivos reales del estudio en GitHub (`JuanFullstack/motion-graphic`, rama `main`) y nuestra guía completa de esta unidad:
+
+1. Mapa maestro y contrato del estudio:
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/llms.txt
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/PUBLIC_CONTEXT.md
+2. Habilidades técnicas y pedagógicas obligatorias:
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/motion-graphics-studio/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/db-explainer/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/creacion-conectores/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/narracion_tts/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/animated-diagrams/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/seek-safe-camera-rig/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/consultor-cloud-bridge/SKILL.md
+3. Plan Maestro y Documentación Completa de ESTA Unidad (Nivel Examen Libre):
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/PLAN_MAESTRO_BD2.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/planes/PLAN_U3_SEGURIDAD_ROLES_PERMISOS_ESQUEMAS.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/02_P1_U3_Usuarios_Roles_y_Permisos/GUIA_VIDEO_U3_USUARIOS_PERMISOS.md
+4. Acceso opcional a CONSULTOR en la nube (por si querés ampliar algún detalle del programa oficial de Unidad 3):
+   - Árbol de la materia: https://consultormaster.vercel.app/api/tree?project=base_de_datos_2
+   - Leer documento puntual por UUID: https://consultormaster.vercel.app/api/document-content?project=base_de_datos_2&id=<uuid>
+   (NO descargues `/api/documents` entero porque pesa varios MB; filtrá por `Unidad 3/` en `/api/tree` y pedí solo lo necesario por `id`).
+
+(Si tu entorno no tiene acceso a internet/URLs externas, NO te detengas: el plan completo de esta unidad y el contrato técnico entero están embebidos abajo en este mismo prompt.)
+
+================================================================================
+ESTÁNDAR PEDAGÓGICO INNEGOCIABLE — NIVEL EXAMEN LIBRE (MÁXIMA CALIDAD)
+================================================================================
+1. EL ESTUDIANTE RINDE EXAMEN LIBRE:
+   - **TERMINANTEMENTE PROHIBIDO RESUMIR, COMPRIMIR O SALTEAR TEMAS.**
+   - No des nada por sabido. Antes de usar cualquier término técnico (`Heap`, `ctid`, `B-Tree`, `cardinalidad`, `selectividad`, `ACL`, `INHERIT`, `MVCC`, `Snapshot`, `40001`, `UDT`, `ONLY`, `%TYPE`, `FOUND`, `SETOF`, `TG_TABLE_NAME`, `IS DISTINCT FROM`, `pgAudit`, etc.), definilo en lenguaje claro con una analogía cotidiana precisa y un ejemplo concreto.
+   - Si esta es la **Parte A (Teoría)**, dedicá el 100 % del video a construir una comprensión profunda, pausada y panorámica de **TODO el universo teórico de la Unidad 3** (NO te limites a resolver un ejercicio puntual de parcial).
+   - Si esta es la **Parte B (Práctica y Examen)**, recordá brevemente el criterio general (sin repetir toda la teoría), demostrá cómo ese criterio universal decodifica **TODAS las variantes de parciales/recuperatorios/quizzes** y recorré el paso a paso real en pgAdmin 4 / SQL con comprobaciones verificables.
+2. LEY DE VARIEDAD DE EJEMPLOS (REGLA CRÍTICA DEL ESTUDIANTE):
+   - **PROHIBIDO citar una regla o criterio sin un ejemplo concreto inmediato.**
+   - **PROHIBIDO dar únicamente ejemplos "felices" o repetitivos** (como decir "todo número al cuadrado es positivo: 1^2=1, 2^2=4" olvidando negativos `(-3)^2=9`, cero `0^2=0` y decimales `(0.5)^2=0.25`).
+   - En cada tema —y especialmente cuanto MÁS complejo sea el concepto— debés mostrar la **variedad real completa de escenarios** (4 a 6 ejemplos distintos en temas complejos):
+     a) **Caso típico válido** (cómo funciona en el escenario estándar).
+     b) **Caso límite / borde** (valores extremos, rangos máximos, `0` filas, tabla vacía, longitud exacta).
+     c) **Caso negativo / fallo / error exacto de PostgreSQL** (qué rompe el motor y qué mensaje de error exacto devuelve).
+     d) **Caso `NULL` o trampa silenciosa** (cuando PostgreSQL NO da error pero hace algo peligroso o inesperado: `NULL <> 200`, `CHAR` padding, `array[0]` -> `NULL`, `COUNT(*)` con `FOUND = TRUE`, `BEFORE DELETE` con `RETURN NEW`, `UNIQUE`/`CHECK` con `NULL`).
+     e) **Contraejemplo / Cuándo NO usar la herramienta** (para defender decisiones de criterio frente a un tribunal de Examen Libre).
+3. CERO SOBRECARGA VISUAL (LECCIÓN CRÍTICA):
+   - **PROHIBIDO** armar láminas estáticas llenas de texto con 3 columnas y 20 líneas visibles desde `t = 0`.
+   - **MÁXIMO 1 FOCO VISUAL ACTIVO A LA VEZ.** Cada concepto, nodo del árbol, fila de tabla, línea SQL, ejemplo o alerta entra **progresivamente** con `/* @SYNC: "palabra" */` exactamente cuando el locutor lo pronuncia, atenuando o retirando limpiamente lo anterior cuando corresponde.
+   - Introducción sólida y atrapante (Escena 1): plantea el problema real que rompe una base de datos cuando falta este concepto y presenta el mapa global de lo que vamos a dominar, con elementos ya visibles en `t = 0` (nunca pantalla negra vacía).
+
+=== CAPTURAS REALES DE pgAdmin 4 YA EXISTENTES (NO SIMULAR CON IA NI USAR anotadas/) ===
+- Cantidad disponible: 22 capturas 100 % reales en resolución 1024x640 (`paso_01.png` hasta `paso_22.png`).
+- Ruta relativa en el proyecto HyperFrames: `./assets/raw/paso_01.png` ... `./assets/raw/paso_22.png`
+  (El runbook local copia automáticamente la carpeta `assets/raw/` desde `Recursos provisorios/BD2/02_P1_U3_Usuarios_Roles_y_Permisos/assets/raw` a `projects/bd2_u3_b_practica_examen_pgadmin/assets/raw/` — NO incluyas los PNGs pesados dentro del `.rar`, solo referencialos como `./assets/raw/paso_XX.png`).
+- URLs públicas en GitHub para que las inspecciones si tenés acceso web:
+  - Desde: https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/02_P1_U3_Usuarios_Roles_y_Permisos/assets/raw/paso_01.png
+  - Hasta: https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/02_P1_U3_Usuarios_Roles_y_Permisos/assets/raw/paso_22.png
+  (mismo patrón `paso_01.png` .. `paso_22.png` en esa carpeta).
+- REGLA VISUAL ABSOLUTA SOBRE CAPTURAS DE pgAdmin 4:
+  1. PROHIBIDO usar `./assets/anotadas/` y PROHIBIDO dibujar flechas rojas gruesas ni bloques opacos que tapen letras o botones.
+  2. Usá SIEMPRE `seek-safe-camera-rig` (estructura `#viewport -> #camera -> #world -> #hud`, zoom suave `1.15x` a `1.65x` hacia el panel o resultado exacto) + recuadros finos translúcidos (`border: 2px solid #2563eb` o `#059669` + `background: rgba(37,99,235,0.08)` + `border-radius: 6px`) rodeando el área exacta SIN pisar texto + máscara spotlight suave (`rgba(15,23,42,0.38)` atenuando solo el resto cuando corresponda) + micro-etiqueta discreta (`14-16px`) en una zona libre fuera del texto.
+  3. JAMÁS pidas a Google Flow que genere capturas falsas de pgAdmin 4 o SQL falso.
+
+================================================================================
+CONTRATO VISUAL, ESTÉTICO Y TÉCNICO ESTRICTO (HYPERFRAMES + CANVAS VIVO)
+================================================================================
+1. DIRECCIÓN DE ARTE (Posgrado Editorial Limpio — Estilo `db-explainer` + `animated-diagrams`):
+   - Paleta editorial nítida y coherente (fondo claro `#f8fafc` o pizarra editorial cálida `#f9fbff` con tarjetas limpias `#ffffff` de bordes `#cbd5e1` + sombras suaves `0 8px 24px rgba(15,23,42,0.08)`, y bloques de código SQL en editor oscuro `#0f172a` de altísimo contraste; acentos semánticos fijos: Azul `#2563eb` = Estructura/Motor, Verde `#059669` = Caso Válido/Óptimo, Rojo `#dc2626` = Error/Trampa/Bloqueo, Ámbar `#d97706` = Caso Borde/`NULL`/Advertencia, Violeta `#7c3aed` = Criterio Avanzado).
+   - **Fuentes obligatorias** (incluir `<link>` de Google Fonts en `index.html`): `"Archivo Black", sans-serif` (títulos), `"Inter", "Nunito", sans-serif` (cuerpo/tarjetas), `"Space Mono", monospace` (SQL, `EXPLAIN`, errores y comandos). **PROHIBIDO** Comic Sans, Segoe Print o fuentes que dependan de archivos locales no existentes.
+   - **Legibilidad blindada en 1280x720:**
+     - Todo texto visible **>= 20px** (títulos `34-44px`, subtítulos `22-26px`, cuerpo/tarjetas `20-23px`, código SQL `20-22px`, etiquetas de diagrama `18-20px` mínimo).
+     - Mantener TODO el contenido principal por encima de **`y = 585px`** (los últimos `135px` inferiores quedan libres para subtítulos `captions_overlay` o zócalo discreto sin pisarse jamás).
+     - **CERO** `rough.js` tembloroso sobre tarjetas/tablas y **CERO** `feDisplacementMap` / boil sobre texto.
+2. REGLAS TÉCNICAS DE CADA `compositions/scene_01..NN.html` (CERO ERRORES EN `hyperframes check`):
+   - Empieza directo con `<template>` (SIN `<!doctype html>`, `<html>` ni `<body>`).
+   - Dentro de `<template>`: `<style>` (con TODAS las reglas CSS prefijadas con `#root `), `<div id="root" class="scene-root" data-composition-id="scene_XX_..." data-start="0" data-duration="..." data-width="1280" data-height="720">` y `<script>` hijo directo de `<template>` (FUERA de `#root`).
+   - Escena 1 con título y base visual ya visibles en `t = 0` (evita `first_frame_empty`).
+   - **PROHIBIDO:** `window.addEventListener("hf-seek")`, `Math.random()`, `Date.now()`, `requestAnimationFrame`, `setTimeout`, `setInterval`, `tl.set(..., 0)`, `tl.from(...)`, `repeat: -1`, `transition:` CSS, `fetch()` o `getTotalLength()` dentro de `onUpdate`.
+   - Ocultar elementos iniciales con `gsap.set(el, { autoAlpha: 0 })` FUERA del timeline.
+   - Usar siempre `tl.fromTo(el, { ... }, { ..., immediateRender: false }, T_HITO)` cuando un elemento reemplaza a otro o aparece más tarde.
+   - Registrar `window.__timelines = window.__timelines || {}; window.__timelines["<compId>"] = tl;` y agregar `tl.to({}, { duration: DUR }, 0);` para cubrir la duración completa.
+   - Declarar cada hito con `const T_HITO = /* @SYNC: "palabra_real_del_guion" */ 4.5;` usando palabras EXACTAS (en minúsculas, sin tildes raras que fallen match) que aparezcan en el texto de esa escena en `script.tts`.
+   - Al actualizar duraciones en `index.html`, usar los marcadores exactos `<!-- TTS_AUDIO_TRACKS_START --> ... <!-- TTS_AUDIO_TRACKS_END -->` y `<!-- TTS_TIMELINE_DATA_START --> ... <!-- TTS_TIMELINE_DATA_END -->`, más el cargador secuencial de `Canvas Vivo` (`if (!window.__hyperframes)` sin `requestAnimationFrame`).
+3. REGLAS ESTRICTAS DE VOZ (`script.tts` + `project.json` — `creacion-conectores` + `narracion_tts`):
+   - Cada escena empieza con `<!-- SCENE:scene_01_nombre -->` seguido de un título natural hablado (`### ...`), SIN numeración robótica (`Escena 1:`).
+   - **CERO saludos** ("Hola", "Bienvenidos") y **CERO frases meta** ("En este video veremos", "En la siguiente escena").
+   - Conectores causales fluidos uniendo cada concepto y cada escena ("Pero acá aparece un problema concreto...", "Por eso el motor necesita...", "Ahora mirá qué pasa en el caso opuesto...").
+   - **Fonética 100 % española:**
+     - Todos los números escritos en palabras (`dos`, `ocho kilobytes`, `ciento catorce mil ochenta y seis`, `ciento noventa y un veces`, `cero coma cero siete milisegundos`, `cuarenta mil uno`).
+     - Cero markdown, cero emojis, cero `/`, cero `=`, cero `->`, cero `%`, cero código crudo dentro del texto narrado.
+     - Siglas deletreadas como palabras españolas reales:
+       `SQL` -> `ese cu ele`, `PL/pgSQL` -> `pe ele pe ge ese cu ele`, `SGBD` -> `ese ge be de`, `SBD` -> `ese be de`, `DDL` -> `de de ele`, `DML` -> `de eme ele`, `DCL` -> `de ce ele`, `TCL` -> `te ce ele`, `ACL` -> `a ce ele`, `PK` -> `pe ka`, `FK` -> `efe ka`, `DNI` -> `de ene i`, `MVCC` -> `eme ve ce ce`, `ACID` -> `ácid`, `CIA` -> `ce i a`, `RBAC` -> `erre be a ce`, `MAC` -> `mac`, `DAC` -> `dac`, `RLS` -> `erre ele ese`, `UDT` -> `u de te`, `UDF` -> `u de efe`, `ORDBMS` -> `o erre de be eme ese`, `B-Tree` -> `árbol be tri`, `GIN` -> `yin`, `GiST` -> `yist`, `BRIN` -> `brin`, `SP-GiST` -> `ese pe yist`, `NULL` -> `nul`, `RAM` -> `ram`, `CPU` -> `ce pe u`, `I/O` -> `entrada y salida`, `1NF/2NF/3NF` -> `primera forma normal`, `segunda forma normal`, `tercera forma normal`, `BCNF` -> `forma normal de boyce codd`.
+     - Cláusulas respirables de 10 a 15 palabras separadas por comas y puntos (ritmo calmo, natural, cero metralleta).
+4. `sfx_spec.json` (`earshot`):
+   - Esquema exacto: `{ "sounds": [ { "name": "whoosh_soft", "want": "subtle clean paper-like soft whoosh transition", "dur": 0.30 }, ... ] }` (NO poner clave `"format"` arriba dentro del JSON).
+   - Volúmenes ducked bajo voz (`0.28–0.42`).
+
+================================================================================
+PLAN DETALLADO COMPLETO DE ESTA UNIDAD (EMBEBIDO — NO SALTEAR NINGÚN PUNTO)
+================================================================================
+(Nota: Para este chat, desarrollá exhaustivamente la **PARTE B** de este plan. Si esta es la Parte B, usá la Parte A solo como marco de referencia para mantener coherencia terminológica sin repetirla entera.)
+
+# Plan Detallado — Unidad 3: Seguridad, Roles, Grupos, Esquemas y Permisos Mínimos (Nivel Examen Libre)
+
+> **Separación v3.0:** El **Video 3A** enseña toda la teoría de seguridad de bases de datos, modelos de control de acceso, arquitectura interna de roles/herencia/esquemas en PostgreSQL, permisos ACL, vistas/columnas, offboarding y auditoría — con casos válidos, errores exactos y contraejemplos en cada tema. El **Video 3B** baja todo a las variantes de examen y recorre las **`22` capturas reales de pgAdmin 4** (`assets/raw/paso_01.png`–`paso_22.png`).
+
+---
+
+## PARTE A — VIDEO 3A: TEORÍA COMPLETA (Nivel Examen Libre · Sin Saltar Nada)
+
+**Slug sugerido:** `bd2_u3_a_teoria_seguridad_roles_permisos`  
+**Duración estimada:** `22–28 min` (modular en `11` escenas independientes)  
+**Motor visual:** HyperFrames (`SVG`/`GSAP` para tríada CIA, árboles de herencia `ROLE`/`INHERIT`, Cadena de Confianza de 4 eslabones, matriz ACL + código `shiki`).
+
+### Bloque 1 — Seguridad en Bases de Datos: Activos, Tríada CIA, Amenazas y Modelos de Acceso
+- **Escena 3.1 — Clasificación de Datos y Tríada CIA + Niveles de Protección + Ley 25.326:**
+  - Diferencia exacta entre datos **Críticos** (si se pierden se frena el negocio), **Valiosos** (secretos comerciales/financieros) y **Sensibles** (historia clínica, DNI, sueldo — protegidos por **Ley 25.326 de Protección de Datos Personales**).
+  - **Tríada CIA** con 1 falla real concreta para cada pilar:
+    1. **Confidencialidad:** un recepcionista logra hacer `SELECT sueldo FROM empleado` (filtración).
+    2. **Integridad:** un usuario no autorizado altera `UPDATE internacion SET costo = 1` (dato corrupto sin autorización).
+    3. **Disponibilidad:** un usuario sin `CONNECTION LIMIT` abre 500 conexiones o corre un `DROP TABLE` dejando el sistema caído.
+  - Niveles de seguridad: **Físico** (servidores/acceso al rack), **Sistema Operativo** (usuarios Linux/Windows, firewall, cifrado de disco) y **SGBD** (roles, ACL, vistas, auditoría).
+- **Escena 3.2 — Las 9 Amenazas Oficiales de la Cátedra (Clase 2) con Ejemplos Concretos:**
+  - Contraste indispensable que toman en Quiz/Libre:
+    1. **Privilegios excesivos** (ej. un pasante tiene `SUPERUSER` o `DELETE` sobre facturación cuando solo debe leer) vs **Abuso de privilegios legítimos** (ej. un administrativo que SÍ tiene permiso de lectura sobre pacientes exporta el padrón para venderlo — los privilegios estaban bien, falló la auditoría).
+    2. **Inyección SQL (`SQL Injection`):** ejemplo concreto `' OR '1'='1` en un login sin parámetros sanitizados.
+    3. **Exposición de backups sin cifrar**, **Auditorías débiles**, **Denegación de servicio (DoS)**, **Vulnerabilidades de plataforma sin parchear**, **Abuso de privilegios de administración**, **Comunicación sin cifrar (TLS)**.
+- **Escena 3.3 — Los 3 Modelos de Control de Acceso (`MAC`, `DAC`, `RBAC`):**
+  - Comparativa con 1 ejemplo real y 1 limitación por modelo:
+    1. **`DAC` (Discrecional):** el dueño (`OWNER`) de un archivo o tabla decide libremente a quién darle permiso (`GRANT ... WITH GRANT OPTION`). **Riesgo:** un usuario puede re-compartir datos confidenciales sin control central.
+    2. **`MAC` (Mandatorio / Obligatorio):** etiquetas rígidas fijadas por el sistema (ej. `Confidencial`, `Secreto`, `Alto Secreto` en entornos militares/inteligencia); ni siquiera el creador puede bajar la clasificación de un dato.
+    3. **`RBAC` (Basado en Roles):** permisos asignados a **roles funcionales** (`g_enfermeria`, `g_facturacion`, `g_mantenimiento`), no a personas sueltas; aplica **Menor Privilegio** y **División de Responsabilidades** (quien carga pagos no es el mismo que audita pagos).
+
+### Bloque 2 — Arquitectura de Roles, Atributos `WITH`, Herencia y Esquemas en PostgreSQL
+- **Escena 3.4 — En PostgreSQL "Todo es un `ROLE`": Usuarios (`LOGIN`) vs Grupos (`NOLOGIN`) y Cláusula `WITH`:**
+  - Por qué `CREATE USER` y `CREATE GROUP` son solo sinónimos históricos de `CREATE ROLE` (`USER` agrega `LOGIN` por defecto; `GROUP` agrega `NOLOGIN`).
+  - Desglose de **todos** los atributos `WITH` con ejemplo válido y caso límite/peligroso:
+    1. `LOGIN` vs `NOLOGIN` (intentar conectarse con un grupo `NOLOGIN` falla inmediatamente con `role is not permitted to log in`).
+    2. `SUPERUSER` vs `NOSUPERUSER` (el `SUPERUSER` **ignora todos los `REVOKE`** — nunca probar permisos como `postgres`).
+    3. `CREATEDB` y `CREATEROLE` (delegación controlada vs riesgo de escalamiento).
+    4. `PASSWORD '...'`, `VALID UNTIL '2026-12-31'` (qué pasa el `2027-01-01`: acceso bloqueado automáticamente) y `CONNECTION LIMIT 3` (qué pasa al abrir la 4.ª conexión: error `too many connections for role`).
+    5. `INHERIT` (por defecto) vs **`NOINHERIT`**:
+       - **Con `INHERIT`:** `lionelm` es miembro de `gmantenimiento` → usa los permisos de `gmantenimiento` de inmediato sin hacer nada extra.
+       - **Con `NOINHERIT`:** `lionelm` es miembro de `gmantenimiento`, pero al hacer `SELECT` recibe **`permission denied`** hasta que ejecute explícitamente `SET ROLE gmantenimiento;`.
+    6. **`WITH ADMIN OPTION`** (en membresía de roles: permite agregar/quitar otros miembros del grupo) vs **`WITH GRANT OPTION`** (en privilegios de tabla: permite re-otorgar ese permiso a terceros).
+- **Escena 3.5 — Roles Predefinidos de PostgreSQL y Riesgos de Seguridad:**
+  - Ejemplo concreto de cada rol integrado moderno: `pg_read_all_data` (solo lectura global, ideal para auditor/BI), `pg_write_all_data`, `pg_monitor` (métricas sin ver datos sensibles), `pg_maintain`, `pg_signal_backend` y la **alerta crítica de `pg_execute_server_program`** (ejecutar comandos del SO en el servidor equivale casi a `SUPERUSER`).
+- **Escena 3.6 — Esquemas (`SCHEMA`) como Fronteras de Seguridad y `search_path`:**
+  - Estructura `Base de Datos → Esquema → Objetos (Tablas/Vistas/Funciones)`.
+  - Ejemplo concreto de dos tablas con el mismo nombre conviviendo sin chocar: `public.empleado` vs `rrhh.empleado`.
+  - Cómo resuelve PostgreSQL un nombre sin prefijo usando `SHOW search_path;` (`"$user", public`).
+
+### Bloque 3 — La Cadena de Confianza, Mapa Completo de Permisos `ACL` y Escenarios Finos
+- **Escena 3.7 — La Cadena de Confianza de 4 Eslabones (y el Error Exacto Cuando Falta Cada Uno):**
+  - Eslabón 1: **`CONNECT ON DATABASE`** (sin esto no puede entrar a `hospital`).
+  - Eslabón 2: **`USAGE ON SCHEMA`** (sin esto, aunque tenga `GRANT SELECT ON rrhh.empleado`, PostgreSQL responde **`ERROR: permission denied for schema rrhh`**).
+  - Eslabón 3: **Permiso `ACL` en el objeto** (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `REFERENCES`, `CREATE` — sin esto responde **`ERROR: permission denied for table ...`**).
+  - Eslabón 4: **Políticas `RLS` (Row-Level Security)** (cuando además se filtran filas por usuario).
+- **Escena 3.8 — Mapa Completo de Permisos `ACL` (1 Ejemplo SQL por Cada Privilegio + Errores):**
+  1. `SELECT`: leer filas (`SELECT ... FROM`). **Caso oculto:** un `UPDATE persona SET ... WHERE dni = '...'` o `DELETE ... WHERE ...` **también exige `SELECT`** sobre la columna del `WHERE` (si solo das `UPDATE` sin `SELECT`, falla en cuanto hay `WHERE`!).
+  2. `INSERT` + **trampa de secuencias (`SERIAL`)**: si una tabla tiene `SERIAL` y das `GRANT INSERT ON tabla`, fallará al insertar sin ID manual si falta **`USAGE, SELECT ON SEQUENCE`**.
+  3. `UPDATE`: modificar filas existentes (con o sin restricción de columnas).
+  4. `DELETE` + **trampa de `DELETE ... CASCADE`** (Quiz 1 P6): si `A` tiene hija `B` con `ON DELETE CASCADE`, qué permisos necesita el usuario y cómo influye la integridad referencial.
+  5. **`REFERENCES`**: necesario para crear una **`FOREIGN KEY`** hacia una tabla ajena (sin `REFERENCES` falla el `CREATE TABLE` con `permission denied for table`).
+  6. **`CREATE ON SCHEMA`** vs **`CREATE ON DATABASE`**: crear tablas dentro de `mantenimiento` exige `CREATE ON SCHEMA mantenimiento`, mientras que crear un esquema nuevo exige `CREATE ON DATABASE`.
+  7. `TRUNCATE` y `TRIGGER`: separados de `DELETE` y `UPDATE` (tener `DELETE` NO te da permiso para `TRUNCATE`).
+- **Escena 3.9 — Los 5 Escenarios Clave de Asignación, Restricción y Bajas:**
+  1. **Escenario Individual vs Grupal (la trampa de los 20 integrantes):**
+     - Frase *"pertenece a `gmantenimiento` pero NINGUNO de los otros 20 integrantes debe poder"* → `GRANT` **exclusivamente a `lionelm`**, `0` grants al grupo.
+     - Frase **"hay 15 usuarios más del área que también deben hacer esto"** → `GRANT` al **grupo** (heredado vía `INHERIT`).
+  2. **Escenario Dueño (`OWNER`) y `ALTER DEFAULT PRIVILEGES`:**
+     - Quien crea una tabla es su `OWNER` y tiene todos los permisos sobre ella aunque no tenga `GRANT` explícito.
+     - **Trampa de tablas futuras:** `GRANT SELECT ON ALL TABLES IN SCHEMA rrhh TO g_lectura;` solo afecta a las tablas que **existen hoy**; para las tablas que se creen mañana hace falta `ALTER DEFAULT PRIVILEGES IN SCHEMA rrhh GRANT SELECT ON TABLES TO g_lectura;`.
+  3. **Escenario Seguridad a Nivel de Columna vs Vistas (`VIEW`):**
+     - Columna: `GRANT SELECT (id_persona, apellido, nombre) ON persona TO recepcion;` → `SELECT * FROM persona;` **FALLA** (`permission denied`) mientras que `SELECT apellido, nombre FROM persona;` **FUNCIONA**.
+     - Vista: crear `CREATE VIEW v_empleados_publico AS SELECT apellido, nombre, cargo FROM empleado;` y dar `GRANT SELECT ON v_empleados_publico TO recepcion;` **sin dar acceso a `empleado`** (se ejecuta con permisos del dueño de la vista).
+  4. **Escenario Offboarding / Bajas de Empleados (Clase 2):**
+     - Paso 1 (bloqueo inmediato): `ALTER ROLE ex_empleado NOLOGIN;`.
+     - Diferencia crítica entre 3 comandos que se confunden siempre:
+       - **`REVOKE ...`**: quita privilegios otorgados, pero **no** puede borrar un rol que es dueño de tablas.
+       - **`REASSIGN OWNED BY viejo TO nuevo;`**: transfiere todas sus tablas/esquemas a otro dueño sin perder datos (indispensable antes de `DROP ROLE`).
+       - **`DROP OWNED BY viejo;`**: revoca sus permisos y **destruye** los objetos que posee (peligroso si poseía tablas de producción!).
+  5. **Escenario Trampa del Rol `PUBLIC`:**
+     - Todo rol nuevo hereda automáticamente de `PUBLIC` (ej. `CONNECT` en la BD y, en versiones viejas de PostgreSQL < 15, `CREATE` en `public`). Explicar `REVOKE ALL ON SCHEMA public FROM PUBLIC;` y qué pasa si olvidás revocar permisos otorgados a `PUBLIC`.
+
+### Bloque 4 — Auditoría y Pruebas Reales de Permisos del DBA
+- **Escena 3.10 — Cómo Comprobar Permisos de Verdad (`SET ROLE` + Catálogos):**
+  - Por qué probar conectado como `postgres` **miente** (un superusuario jamás recibe `permission denied`).
+  - Flujo real: `SET ROLE lionelm;` → ejecutar operación permitida (**debe pasar**) + operación prohibida (**debe fallar con `permission denied`**) → `RESET ROLE;`.
+  - Consultas de inspección del DBA: `pg_roles`, `pg_auth_members` (quién pertenece a qué grupo), `information_schema.role_table_grants` y **`has_table_privilege('lionelm', 'public.equipo', 'REFERENCES')`** (ejemplos devolviendo `true` y `false`).
+
+---
+
+## PARTE B — VIDEO 3B: PRÁCTICA, CRITERIOS DE EXAMEN Y pgAdmin 4 REAL
+
+**Slug sugerido:** `bd2_u3_b_practica_examen_pgadmin`  
+**Capturas reales disponibles:** `22` PNGs limpios en `02_P1_U3_Usuarios_Roles_y_Permisos\assets\raw\paso_01.png`–`paso_22.png` (NO se re-graban).  
+**Duración estimada:** `12–16 min`
+- **Acto 1:** Algoritmo de 4 pasos (Acción → Privacidad/Objeto → Conexiones/FKs → Alcance Individual vs Grupal) aplicado a **las 5 variantes 2025/2026** y **Quiz 1 (P2–P6)**.
+- **Acto 2:** Recorrido real en **pgAdmin 4** (`paso_01` a `paso_22`) con `seek-safe-camera-rig` + recuadros discretos `2px`: creación de `gmantenimiento` (`NOLOGIN`), `lionelm` (`LOGIN`, miembro del grupo), permisos mínimos exactos solo sobre `lionelm`, prueba en vivo con `SET ROLE lionelm;` creando `mantenimiento.historico_equipos`, verificación de `0` privilegios para `gmantenimiento` y matriz booleana `has_table_privilege` (`true | true | false | false`).
+
+================================================================================
+FORMATO DE ENTREGA OBLIGATORIO (ARCHIVO .RAR/.ZIP — PROHIBIDO PEGAR CÓDIGO EN CHAT)
+================================================================================
+PROHIBIDO volcar el código de los archivos en texto plano dentro del chat.
+Empaquetá TODOS los archivos terminados en un ÚNICO archivo descargable `bd2_u3_b_practica_examen_pgadmin.rar` (o `bd2_u3_b_practica_examen_pgadmin.zip` solo si tu entorno no posee `rar`, avisándolo) con esta estructura exacta lista para descomprimir en `d:\1\MOTION GRAPHY\`:
+
+projects/bd2_u3_b_practica_examen_pgadmin/
+├── project.json
+├── hyperframes.json
+├── script.tts
+├── sfx_spec.json
+├── index.html
+├── README_RUNBOOK.txt
+└── compositions/
+    ├── scene_01_<nombre>.html
+    ├── scene_02_<nombre>.html
+    └── ... (todas las escenas modulares necesarias sin resumir)
+
+En `README_RUNBOOK.txt`, incluí exactamente estos comandos PowerShell 5.1 (usando `;`, NUNCA `&&`) **RESPETANDO LA COMPUERTA DE PREVIEW ANTES DE RENDERIZAR MP4**:
+0. Copiar capturas reales limpias de pgAdmin 4:
+   New-Item -ItemType Directory -Force "projects\bd2_u3_b_practica_examen_pgadmin\assets\raw" | Out-Null; Copy-Item "D:\1\MOTION GRAPHY\Recursos provisorios\BD2\02_P1_U3_Usuarios_Roles_y_Permisos\assets\raw\*.png" "projects\bd2_u3_b_practica_examen_pgadmin\assets\raw\"
+1. Preparar FFmpeg en PATH:
+   `$ffBin = "C:\Users\Juan\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin"; $env:PATH = "$ffBin;$env:PATH"`
+2. Sintetizar voz neuronal (es-419-advisor-3 · bolsa nuevas-auto) + timeline.json:
+   `node scripts/pregenerate_natural_audios.js --tts projects/bd2_u3_b_practica_examen_pgadmin/script.tts --sync`
+3. Transcribir timestamps exactos palabra por palabra (faster-whisper CPU):
+   `& "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/transcribe_word_timestamps.py projects/bd2_u3_b_practica_examen_pgadmin/timeline.json`
+4. Generar SFX locales y sincronizar todos los /* @SYNC */ en escenas e index.html:
+   `& "d:\1\MOTION GRAPHY\.venv\Scripts\earshot.exe" make --spec projects/bd2_u3_b_practica_examen_pgadmin/sfx_spec.json --out projects/bd2_u3_b_practica_examen_pgadmin/assets/sfx --format wav; node scripts/sync_beats_from_whisper.js --project bd2_u3_b_practica_examen_pgadmin`
+5. QA técnico y snapshots (SIN RENDERIZAR MP4 TODAVÍA):
+   `npx.cmd hyperframes check projects/bd2_u3_b_practica_examen_pgadmin --json`
+   `npx.cmd hyperframes snapshot projects/bd2_u3_b_practica_examen_pgadmin --at 2,15,45,90 --json`
+6. PREVIEW OBLIGATORIO EN VIVO PARA APROBACIÓN DEL USUARIO (`http://localhost:3100/` -> Canvas Vivo):
+   `node api/server.js`
+7. RENDER FINAL (EJECUTAR ÚNICAMENTE TRAS APROBACIÓN EXPLÍCITA DEL USUARIO):
+   `npx.cmd hyperframes render projects/bd2_u3_b_practica_examen_pgadmin --workers 1 --fps 24 --quality standard -o renders/bd2_u3_b_practica_examen_pgadmin.mp4`
+
+En tu respuesta en el chat escribí SOLO un resumen de máximo 6 líneas (confirmando cantidad de escenas, variedad de ejemplos cubiertos y archivos incluidos) + el enlace de descarga del `.rar`/`.zip`.

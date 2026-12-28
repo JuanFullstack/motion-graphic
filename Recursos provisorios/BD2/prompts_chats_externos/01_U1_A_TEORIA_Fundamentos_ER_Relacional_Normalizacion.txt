@@ -1,0 +1,259 @@
+Actúa como Profesor Titular de Posgrado en Bases de Datos (UNT - FACET), Director de Arte Pedagógico y Arquitecto Senior de Motion Graphics para **Motion Graphy Studio** (HyperFrames + GSAP Determinista + SVG Editorial + ECharts + Shiki + Google AI Studio TTS 3.8 + Whisper Sync).
+
+================================================================================
+MISIÓN DE ESTE CHAT EXTERNO: VIDEO A — TEORÍA COMPLETA DESDE CERO (NIVEL EXAMEN LIBRE)
+================================================================================
+- Unidad: Bases de Datos 2 — Unidad 1 (Parte A)
+- Título del video: Bases de Datos 2 · Unidad 1 (Teoría Completa): Fundamentos SBD, E-R, Modelo Relacional y Normalización
+- Slug exacto del proyecto: bd2_u1_a_teoria_fundamentos_er_normalizacion
+- Formato y FPS OBLIGATORIOS: 1280x720 (16:9 HD 720p) @ 24 fps (PROHIBIDO 1080p/30fps)
+- Duración objetivo: 20-26 minutos (10-12 escenas modulares, SIN RECORTAR NADA)
+- Voz TTS neuronal (el estudio local sintetiza el audio automáticamente desde tu `script.tts` + `project.json`):
+  - `voice`: "es-419-advisor-3" (masculina grave, clara, autoritativa y cálida, es-419 Argentina)
+  - `ttsBucket`: "nuevas-auto" (bolsa 3.8-flash -> 3.8-lite)
+  - `style`: "Lee en español neutro latinoamericano como profesor universitario experto y cercano: ritmo pausado, didáctico, muy claro y natural, marcando cada ejemplo y contraste con énfasis real"
+- Enfoque visual específico de este video:
+  Diagramas SVG animados paso a paso (E-R de Peter Chen, entidades débiles, jerarquías d/o + total/parcial, pasaje 7 pasos a tablas relacionales, flechas de dependencias funcionales y transformación animada 0NF -> 1NF -> 2NF -> 3NF -> BCNF) + tablas HTML animadas para Álgebra Relacional y anomalías + código SQL con shiki.
+
+================================================================================
+PASO 0 · CÓMO LEER NUESTRA ARQUITECTURA Y FUENTES REALES EN GITHUB + NUBE
+================================================================================
+Antes de diseñar el guion o escribir una sola línea de código, inspeccioná los archivos reales del estudio en GitHub (`JuanFullstack/motion-graphic`, rama `main`) y nuestra guía completa de esta unidad:
+
+1. Mapa maestro y contrato del estudio:
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/llms.txt
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/PUBLIC_CONTEXT.md
+2. Habilidades técnicas y pedagógicas obligatorias:
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/motion-graphics-studio/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/db-explainer/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/creacion-conectores/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/narracion_tts/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/animated-diagrams/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/seek-safe-camera-rig/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/consultor-cloud-bridge/SKILL.md
+3. Plan Maestro y Documentación Completa de ESTA Unidad (Nivel Examen Libre):
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/PLAN_MAESTRO_BD2.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/planes/PLAN_U1_FUNDAMENTOS_ER_RELACIONAL_NORMALIZACION.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/00_U1_Fundamentos_ER_Relacional_Normalizacion/GUIA_VIDEO_U1_FUNDAMENTOS_ER_NORMALIZACION.md
+4. Acceso opcional a CONSULTOR en la nube (por si querés ampliar algún detalle del programa oficial de Unidad 1):
+   - Árbol de la materia: https://consultormaster.vercel.app/api/tree?project=base_de_datos_2
+   - Leer documento puntual por UUID: https://consultormaster.vercel.app/api/document-content?project=base_de_datos_2&id=<uuid>
+   (NO descargues `/api/documents` entero porque pesa varios MB; filtrá por `Unidad 1/` en `/api/tree` y pedí solo lo necesario por `id`).
+
+(Si tu entorno no tiene acceso a internet/URLs externas, NO te detengas: el plan completo de esta unidad y el contrato técnico entero están embebidos abajo en este mismo prompt.)
+
+================================================================================
+ESTÁNDAR PEDAGÓGICO INNEGOCIABLE — NIVEL EXAMEN LIBRE (MÁXIMA CALIDAD)
+================================================================================
+1. EL ESTUDIANTE RINDE EXAMEN LIBRE:
+   - **TERMINANTEMENTE PROHIBIDO RESUMIR, COMPRIMIR O SALTEAR TEMAS.**
+   - No des nada por sabido. Antes de usar cualquier término técnico (`Heap`, `ctid`, `B-Tree`, `cardinalidad`, `selectividad`, `ACL`, `INHERIT`, `MVCC`, `Snapshot`, `40001`, `UDT`, `ONLY`, `%TYPE`, `FOUND`, `SETOF`, `TG_TABLE_NAME`, `IS DISTINCT FROM`, `pgAudit`, etc.), definilo en lenguaje claro con una analogía cotidiana precisa y un ejemplo concreto.
+   - Si esta es la **Parte A (Teoría)**, dedicá el 100 % del video a construir una comprensión profunda, pausada y panorámica de **TODO el universo teórico de la Unidad 1** (NO te limites a resolver un ejercicio puntual de parcial).
+   - Si esta es la **Parte B (Práctica y Examen)**, recordá brevemente el criterio general (sin repetir toda la teoría), demostrá cómo ese criterio universal decodifica **TODAS las variantes de parciales/recuperatorios/quizzes** y recorré el paso a paso real en pgAdmin 4 / SQL con comprobaciones verificables.
+2. LEY DE VARIEDAD DE EJEMPLOS (REGLA CRÍTICA DEL ESTUDIANTE):
+   - **PROHIBIDO citar una regla o criterio sin un ejemplo concreto inmediato.**
+   - **PROHIBIDO dar únicamente ejemplos "felices" o repetitivos** (como decir "todo número al cuadrado es positivo: 1^2=1, 2^2=4" olvidando negativos `(-3)^2=9`, cero `0^2=0` y decimales `(0.5)^2=0.25`).
+   - En cada tema —y especialmente cuanto MÁS complejo sea el concepto— debés mostrar la **variedad real completa de escenarios** (4 a 6 ejemplos distintos en temas complejos):
+     a) **Caso típico válido** (cómo funciona en el escenario estándar).
+     b) **Caso límite / borde** (valores extremos, rangos máximos, `0` filas, tabla vacía, longitud exacta).
+     c) **Caso negativo / fallo / error exacto de PostgreSQL** (qué rompe el motor y qué mensaje de error exacto devuelve).
+     d) **Caso `NULL` o trampa silenciosa** (cuando PostgreSQL NO da error pero hace algo peligroso o inesperado: `NULL <> 200`, `CHAR` padding, `array[0]` -> `NULL`, `COUNT(*)` con `FOUND = TRUE`, `BEFORE DELETE` con `RETURN NEW`, `UNIQUE`/`CHECK` con `NULL`).
+     e) **Contraejemplo / Cuándo NO usar la herramienta** (para defender decisiones de criterio frente a un tribunal de Examen Libre).
+3. CERO SOBRECARGA VISUAL (LECCIÓN CRÍTICA):
+   - **PROHIBIDO** armar láminas estáticas llenas de texto con 3 columnas y 20 líneas visibles desde `t = 0`.
+   - **MÁXIMO 1 FOCO VISUAL ACTIVO A LA VEZ.** Cada concepto, nodo del árbol, fila de tabla, línea SQL, ejemplo o alerta entra **progresivamente** con `/* @SYNC: "palabra" */` exactamente cuando el locutor lo pronuncia, atenuando o retirando limpiamente lo anterior cuando corresponde.
+   - Introducción sólida y atrapante (Escena 1): plantea el problema real que rompe una base de datos cuando falta este concepto y presenta el mapa global de lo que vamos a dominar, con elementos ya visibles en `t = 0` (nunca pantalla negra vacía).
+
+=== RECURSOS VISUALES PARA ESTE VIDEO (100 % TEORÍA / DIAGRAMAS ANIMADOS) ===
+- Motor principal: HyperFrames (`1280x720` @ `24 fps`) + GSAP determinista + diagramas vectoriales SVG limpios (`animated-diagrams` + `db-explainer`) + bloques de código con resaltado real (`shiki` o HTML sintáctico limpio con `"Space Mono"`) + gráficos comparativos (`echarts` donde aplique).
+- PROHIBIDO pedir fondos genéricos decorativos a Google Flow.
+- Opcional inteligente (solo si ahorra maquetación pesada de un mapa global teórico): podés incluir un archivo `Recursos provisorios/Promt imagenes/bd2_u1_a_teoria_fundamentos_er_normalizacion_google_flow.txt` con 1 a 3 infografías editoriales claras/pastel (instrucciones de diseño en INGLÉS, pero exigiendo 100 % del texto visible en ESPAÑOL con tildes y ñ) para recorrer con `seek-safe-camera-rig` + spotlight. Si el video es 100 % SVG/GSAP animado puro (recomendado para máxima precisión técnica y cero dependencia de imágenes externas), dejá claro en `README_RUNBOOK.txt` que no requiere imágenes de Flow.
+
+================================================================================
+CONTRATO VISUAL, ESTÉTICO Y TÉCNICO ESTRICTO (HYPERFRAMES + CANVAS VIVO)
+================================================================================
+1. DIRECCIÓN DE ARTE (Posgrado Editorial Limpio — Estilo `db-explainer` + `animated-diagrams`):
+   - Paleta editorial nítida y coherente (fondo claro `#f8fafc` o pizarra editorial cálida `#f9fbff` con tarjetas limpias `#ffffff` de bordes `#cbd5e1` + sombras suaves `0 8px 24px rgba(15,23,42,0.08)`, y bloques de código SQL en editor oscuro `#0f172a` de altísimo contraste; acentos semánticos fijos: Azul `#2563eb` = Estructura/Motor, Verde `#059669` = Caso Válido/Óptimo, Rojo `#dc2626` = Error/Trampa/Bloqueo, Ámbar `#d97706` = Caso Borde/`NULL`/Advertencia, Violeta `#7c3aed` = Criterio Avanzado).
+   - **Fuentes obligatorias** (incluir `<link>` de Google Fonts en `index.html`): `"Archivo Black", sans-serif` (títulos), `"Inter", "Nunito", sans-serif` (cuerpo/tarjetas), `"Space Mono", monospace` (SQL, `EXPLAIN`, errores y comandos). **PROHIBIDO** Comic Sans, Segoe Print o fuentes que dependan de archivos locales no existentes.
+   - **Legibilidad blindada en 1280x720:**
+     - Todo texto visible **>= 20px** (títulos `34-44px`, subtítulos `22-26px`, cuerpo/tarjetas `20-23px`, código SQL `20-22px`, etiquetas de diagrama `18-20px` mínimo).
+     - Mantener TODO el contenido principal por encima de **`y = 585px`** (los últimos `135px` inferiores quedan libres para subtítulos `captions_overlay` o zócalo discreto sin pisarse jamás).
+     - **CERO** `rough.js` tembloroso sobre tarjetas/tablas y **CERO** `feDisplacementMap` / boil sobre texto.
+2. REGLAS TÉCNICAS DE CADA `compositions/scene_01..NN.html` (CERO ERRORES EN `hyperframes check`):
+   - Empieza directo con `<template>` (SIN `<!doctype html>`, `<html>` ni `<body>`).
+   - Dentro de `<template>`: `<style>` (con TODAS las reglas CSS prefijadas con `#root `), `<div id="root" class="scene-root" data-composition-id="scene_XX_..." data-start="0" data-duration="..." data-width="1280" data-height="720">` y `<script>` hijo directo de `<template>` (FUERA de `#root`).
+   - Escena 1 con título y base visual ya visibles en `t = 0` (evita `first_frame_empty`).
+   - **PROHIBIDO:** `window.addEventListener("hf-seek")`, `Math.random()`, `Date.now()`, `requestAnimationFrame`, `setTimeout`, `setInterval`, `tl.set(..., 0)`, `tl.from(...)`, `repeat: -1`, `transition:` CSS, `fetch()` o `getTotalLength()` dentro de `onUpdate`.
+   - Ocultar elementos iniciales con `gsap.set(el, { autoAlpha: 0 })` FUERA del timeline.
+   - Usar siempre `tl.fromTo(el, { ... }, { ..., immediateRender: false }, T_HITO)` cuando un elemento reemplaza a otro o aparece más tarde.
+   - Registrar `window.__timelines = window.__timelines || {}; window.__timelines["<compId>"] = tl;` y agregar `tl.to({}, { duration: DUR }, 0);` para cubrir la duración completa.
+   - Declarar cada hito con `const T_HITO = /* @SYNC: "palabra_real_del_guion" */ 4.5;` usando palabras EXACTAS (en minúsculas, sin tildes raras que fallen match) que aparezcan en el texto de esa escena en `script.tts`.
+   - Al actualizar duraciones en `index.html`, usar los marcadores exactos `<!-- TTS_AUDIO_TRACKS_START --> ... <!-- TTS_AUDIO_TRACKS_END -->` y `<!-- TTS_TIMELINE_DATA_START --> ... <!-- TTS_TIMELINE_DATA_END -->`, más el cargador secuencial de `Canvas Vivo` (`if (!window.__hyperframes)` sin `requestAnimationFrame`).
+3. REGLAS ESTRICTAS DE VOZ (`script.tts` + `project.json` — `creacion-conectores` + `narracion_tts`):
+   - Cada escena empieza con `<!-- SCENE:scene_01_nombre -->` seguido de un título natural hablado (`### ...`), SIN numeración robótica (`Escena 1:`).
+   - **CERO saludos** ("Hola", "Bienvenidos") y **CERO frases meta** ("En este video veremos", "En la siguiente escena").
+   - Conectores causales fluidos uniendo cada concepto y cada escena ("Pero acá aparece un problema concreto...", "Por eso el motor necesita...", "Ahora mirá qué pasa en el caso opuesto...").
+   - **Fonética 100 % española:**
+     - Todos los números escritos en palabras (`dos`, `ocho kilobytes`, `ciento catorce mil ochenta y seis`, `ciento noventa y un veces`, `cero coma cero siete milisegundos`, `cuarenta mil uno`).
+     - Cero markdown, cero emojis, cero `/`, cero `=`, cero `->`, cero `%`, cero código crudo dentro del texto narrado.
+     - Siglas deletreadas como palabras españolas reales:
+       `SQL` -> `ese cu ele`, `PL/pgSQL` -> `pe ele pe ge ese cu ele`, `SGBD` -> `ese ge be de`, `SBD` -> `ese be de`, `DDL` -> `de de ele`, `DML` -> `de eme ele`, `DCL` -> `de ce ele`, `TCL` -> `te ce ele`, `ACL` -> `a ce ele`, `PK` -> `pe ka`, `FK` -> `efe ka`, `DNI` -> `de ene i`, `MVCC` -> `eme ve ce ce`, `ACID` -> `ácid`, `CIA` -> `ce i a`, `RBAC` -> `erre be a ce`, `MAC` -> `mac`, `DAC` -> `dac`, `RLS` -> `erre ele ese`, `UDT` -> `u de te`, `UDF` -> `u de efe`, `ORDBMS` -> `o erre de be eme ese`, `B-Tree` -> `árbol be tri`, `GIN` -> `yin`, `GiST` -> `yist`, `BRIN` -> `brin`, `SP-GiST` -> `ese pe yist`, `NULL` -> `nul`, `RAM` -> `ram`, `CPU` -> `ce pe u`, `I/O` -> `entrada y salida`, `1NF/2NF/3NF` -> `primera forma normal`, `segunda forma normal`, `tercera forma normal`, `BCNF` -> `forma normal de boyce codd`.
+     - Cláusulas respirables de 10 a 15 palabras separadas por comas y puntos (ritmo calmo, natural, cero metralleta).
+4. `sfx_spec.json` (`earshot`):
+   - Esquema exacto: `{ "sounds": [ { "name": "whoosh_soft", "want": "subtle clean paper-like soft whoosh transition", "dur": 0.30 }, ... ] }` (NO poner clave `"format"` arriba dentro del JSON).
+   - Volúmenes ducked bajo voz (`0.28–0.42`).
+
+================================================================================
+PLAN DETALLADO COMPLETO DE ESTA UNIDAD (EMBEBIDO — NO SALTEAR NINGÚN PUNTO)
+================================================================================
+(Nota: Para este chat, desarrollá exhaustivamente la **PARTE A** de este plan. Si esta es la Parte B, usá la Parte A solo como marco de referencia para mantener coherencia terminológica sin repetirla entera.)
+
+# Plan Detallado — Unidad 1: Fundamentos de BD, Modelo E-R, Relacional y Normalización (Nivel Examen Libre)
+
+> **Por qué es crítica en Examen Libre:** En los parciales regulares la Unidad 1 suele darse por sabida como base, pero en **Examen Libre** el tribunal evalúa definiciones formales, pasaje E-R a tablas (incluyendo jerarquías y relaciones N:M / 1:1 / débiles), integridad referencial (`NO ACTION` vs `CASCADE` vs `SET NULL`), Álgebra/Cálculo Relacional y Normalización (`1NF`, `2NF`, `3NF`, `BCNF`).
+
+---
+
+## PARTE A — VIDEO 1A: TEORÍA COMPLETA (Nivel Examen Libre · Sin Saltar Nada)
+
+**Slug sugerido:** `bd2_u1_a_teoria_fundamentos_er_normalizacion`  
+**Duración estimada:** `20–26 min` (modular en `11` escenas independientes)  
+**Motor visual:** HyperFrames (`SVG`/`GSAP` para diagramas E-R, pasaje de tablas y flechas de dependencias funcionales + `shiki` para SQL + matrices comparativas progresivas).
+
+### Bloque 1 — Paradigma de Datos y Arquitectura de un SBD
+- **Escena 1.1 — Qué es una Base de Datos, un SGBD y un SBD (desde cero):**
+  - Diferencia exacta entre **Dato**, **Información**, **Base de Datos** (soporte secundario no volátil + redundancia controlada), **SGBD/DBMS** (software que implanta, mantiene y protege) y **SBD** (SGBD + Datos + Usuarios + Aplicaciones).
+  - **Variedad de ejemplos obligatorios:**
+    1. **Caso típico:** Hospital con tabla `persona` única compartida por turnos, farmacia y facturación (redundancia controlada).
+    2. **Contraejemplo (Sistema de archivos tradicional):** 3 archivos Excel separados (`pacientes_turnos.xlsx`, `pacientes_farmacia.xlsx`, `pacientes_caja.xlsx`) donde un cambio de domicilio queda inconsistente en 2 archivos.
+    3. **Caso límite (Volatilidad):** Datos en memoria RAM sin soporte secundario vs persistencia en disco (qué pasa ante un corte de luz).
+- **Escena 1.2 — Las 4 Ventajas del Enfoque de BD y los 3 Niveles de Diseño:**
+  - **Naturaleza autodescriptiva** (catálogo de metadatos: `information_schema`), **Abstracción e independencia de datos** (independencia lógica vs independencia física), **Datos compartidos concurrentes** y **Múltiples vistas**.
+  - Los **3 niveles de diseño**: **Conceptual** (E-R de Peter Chen, independiente del motor) → **Lógico** (Modelo Relacional, tablas y claves) → **Físico** (archivos, páginas de 8 KB, índices en el SGBD).
+  - **Variedad de ejemplos obligatorios:**
+    1. **Independencia física:** Crear un índice B-Tree o mover la tabla de disco **sin cambiar una sola línea** del `SELECT` de la aplicación.
+    2. **Independencia lógica:** Agregar una columna nueva `email` a `persona` sin romper una vista de enfermería que solo lee `(apellido, nombre, dni)`.
+    3. **Múltiples vistas sobre los mismos datos:** Recepción ve teléfono y obra social; RRHH ve sueldo y legajo; Médico ve historia clínica — todos sobre la misma BD sin duplicar tablas.
+
+### Bloque 2 — Modelo Entidad-Relación (E-R) y E-R Extendido (EER)
+- **Escena 1.3 — Entidades, Atributos y Relaciones (con TODOS los tipos de atributos):**
+  - Entidad fuerte vs **Entidad débil** (dependencia de existencia e identificación), Relaciones (grado: unaria/recursiva, binaria, ternaria), **Dominios**, **Identificadores** y **Cardinalidades** (`1:1`, `1:N`, `N:M`) + **Participación** (total obligatoria vs parcial opcional).
+  - **Todos los tipos de atributos** con ejemplo real cada uno:
+    1. **Simple/Atómico:** `dni = '30123456'` (no se subdivide).
+    2. **Compuesto:** `domicilio = (calle, numero, piso, ciudad)`.
+    3. **Multivaluado:** `telefonos = {'381-4111111', '381-5222222'}` (una persona tiene 0, 1 o varios).
+    4. **Derivado/Calculado:** `edad` calculada a partir de `fecha_nac` (no conviene guardarla fija porque vence cada año).
+    5. **Opcional (`NULL`):** `fecha_baja` en un empleado activo vs `fecha_ingreso` obligatorio.
+    6. **Caso especial (Relación recursiva):** `empleado` → `supervisa` → `empleado` (un jefe supervisa N empleados; el director general tiene `id_jefe = NULL`).
+    7. **Entidad débil:** `familiar_a_cargo` que no existe sin su `empleado` y se identifica por `(id_empleado, nombre_familiar)`.
+- **Escena 1.4 — E-R Extendido (Generalización, Especialización, Agregación y Ciclos Redundantes):**
+  - **Generalización** (bottom-up: unir `MEDICO` + `ENFERMERO` en `EMPLEADO`) vs **Especialización** (top-down: dividir `PERSONA` en `PACIENTE` y `EMPLEADO`).
+  - Restricciones de jerarquía: **Disyunción** (disjunta `d` vs solapada `o`) y **Completitud** (total doble línea vs parcial línea simple).
+  - **Agregación:** relación sobre una relación (ej. `MEDICO` atiende `PACIENTE` y esa relación `ATENCION` requiere un `EQUIPO`).
+  - **Control de redundancias y ciclos:** cuándo un ciclo en el E-R es redundante (se puede deducir por otro camino) y cuándo **NO** es redundante porque representa un hecho distinto.
+  - **Variedad de ejemplos obligatorios:**
+    1. **Disjunta y total:** `FACTURA` es `CONTADO` o `CREDITO` (no puede ser ambas ni ninguna).
+    2. **Solapada y parcial:** `PERSONA` puede ser `PACIENTE` y `EMPLEADO` a la vez (un médico que se interna en el hospital) o ninguno de los dos (proveedor).
+    3. **Ciclo redundante vs NO redundante:** `EMPLEADO → PERTENECE → DEPARTAMENTO → PERTENECE → SUCURSAL` más `EMPLEADO → TRABAJA_EN → SUCURSAL` (redundante si siempre coincide con su departamento) vs `MEDICO → ATIENDE → PACIENTE` y `MEDICO → ES_MEDICO_CABECERA → PACIENTE` (NO redundante: el médico de guardia puede ser otro distinto al de cabecera).
+
+### Bloque 3 — Modelo Relacional, Integridad y Pasaje E-R → Relacional
+- **Escena 1.5 — Modelo Relacional (Codd) y Claves (Superclave, Candidata, Primaria, Alternativa, Ajena):**
+  - Relación (tabla), Tupla (fila, sin orden), Atributo (columna), Dominio, Grado (cantidad de columnas) y Cardinalidad (cantidad de filas).
+  - **Variedad de ejemplos obligatorios de Claves:**
+    1. **Superclave:** `{id_persona, dni, apellido}` (identifica pero tiene atributos de más).
+    2. **Claves candidatas:** `{id_persona}` y `{dni}` (mínimas e irreducibles).
+    3. **Clave Primaria (`PK`) vs Alternativa (`UNIQUE`):** elegimos `id_persona` como `PK`, y `dni` queda como alternativa `UNIQUE`.
+    4. **Clave compuesta:** `detalle_factura(id_factura, nro_linea)` — ni `id_factura` sola ni `nro_linea` sola alcanzan.
+    5. **Clave Ajena (`FK`) con caso `NULL` y caso error:** `persona.id_ciudad` apuntando a `ciudad.id_ciudad` (válido si coincide con un `id_ciudad` existente o si es `NULL` cuando es opcional; **falla** si insertás `id_ciudad = 9999` inexistente).
+- **Escena 1.6 — Restricciones de Integridad (Inherentes, Semánticas y de Negocio) + Acciones Referenciales:**
+  - **Integridad de Entidad:** ningún atributo de la `PK` puede ser `NULL` (ni siquiera parte de una `PK` compuesta).
+  - **Integridad Referencial (`ON DELETE` / `ON UPDATE`):** comparación animada de las 4 acciones sobre `habitacion(90)` con `internacion` asociada:
+    1. **`NO ACTION` / `RESTRICT`:** rechaza `DELETE FROM habitacion WHERE id = 90` con error de FK.
+    2. **`CASCADE`:** borra la habitación 90 y **destruye automáticamente todas las internaciones históricas** (peligroso en auditoría médica).
+    3. **`SET NULL`:** borra la habitación 90 y deja `id_habitacion = NULL` en `internacion` (solo funciona si la columna acepta `NULL` — si tiene `NOT NULL`, falla).
+    4. **`SET DEFAULT`:** reasigna a una habitación genérica por defecto (ej. `0`).
+- **Escena 1.7 — Algoritmo de los 7 Pasos (E-R → Relacional) + Las 3 Formas de Transformar Jerarquías:**
+  - Recorrido completo paso a paso con ejemplos reales de cada uno:
+    1. Entidades fuertes → tabla con atributos simples (compuestos se aplanan en columnas).
+    2. Entidades débiles → tabla propia incluyendo la `PK` de la fuerte como parte de su `PK` y `FK`.
+    3. Relación `1:1` → migración de `FK` hacia el lado de participación total (o fusión si ambos son totales).
+    4. Relación `1:N` → la `PK` del lado `1` migra como `FK` al lado `N` (mostrar el error clásico de ponerla al revés).
+    5. Relación `N:M` → tabla intermedia nueva con ambas `FK`s formando `PK` compuesta + atributos propios de la relación (ej. `fecha`, `dosis`).
+    6. Atributos multivaluados → tabla nueva `(PK_entidad, valor)` con `PK` compuesta.
+    7. Relaciones n-arias (`>= 3`) → tabla intermedia con las `n` claves foráneas.
+  - **Las 3 estrategias para transformar Jerarquías (con pros, contras y ejemplo cada una):**
+    1. **Una sola tabla** (superclase con muchos `NULL`s — simple pero desperdicia y pierde `NOT NULL` en hijos).
+    2. **Una tabla por cada subclase** (repite columnas del padre — falla si la jerarquía es solapada o parcial).
+    3. **Tabla padre + tablas hijas vinculadas por `PK/FK`** (la más limpia y fiel, requiere `JOIN` al consultar).
+
+### Bloque 4 — Componente Dinámica (Álgebra Relacional, Cálculo Relacional y SQL)
+- **Escena 1.8 — Álgebra Relacional (Procedural) vs Cálculo Relacional (Declarativo) y SQL:**
+  - Operaciones fundamentales del Álgebra Relacional con ejemplo concreto de tabla de entrada y salida en cada una:
+    1. **Selección (`sigma`):** filtra filas (`WHERE`).
+    2. **Proyección (`pi`):** elige columnas y elimina duplicados (`SELECT DISTINCT`).
+    3. **Producto Cartesiano (`x`) vs Join Natural / Theta-Join:** por qué un producto cartesiano sin condición explota (`1000 x 500 = 500.000` filas basura).
+    4. **Unión (`U`), Intersección, Diferencia (`-`):** requisito estricto de **compatibilidad de unión** (mismo número de columnas y dominios compatibles — ejemplo que funciona y ejemplo que falla por tipos incompatibles).
+    5. **División:** ejemplo clásico ("pacientes que tomaron **todos** los medicamentos del tratamiento X").
+  - **Cálculo Relacional** (tuplas vs dominios: especificar **qué** quiero sin decir **cómo** recorrerlo) y puente directo a **SQL** (`LDD` = `CREATE/ALTER/DROP`, `LMD` = `SELECT/INSERT/UPDATE/DELETE`, `LDV` = `CREATE VIEW`, `DCL` = `GRANT/REVOKE`, `TCL` = `BEGIN/COMMIT/ROLLBACK`).
+
+### Bloque 5 — Normalización y Dependencias Funcionales (De 0NF hasta BCNF / Panorama 4NF–6NF)
+- **Escena 1.9 — Anomalías de Diseño y Dependencias Funcionales (el motor de la normalización):**
+  - **Las 3 Anomalías demostradas sobre una tabla mal diseñada `turnos_crudos(id_turno, dni_pac, nombre_pac, mat_med, nombre_med, especialidad)`:**
+    1. **Anomalía de Inserción:** no podés registrar un médico nuevo hasta que atienda a su primer paciente.
+    2. **Anomalía de Modificación:** un médico cambia de especialidad y tenés que actualizar 500 filas (si te olvidás una, hay contradicción).
+    3. **Anomalía de Eliminación:** al borrar el último turno de un paciente, desaparece el registro del paciente de la BD.
+  - **Dependencia Funcional (`X -> Y`):** dependencia plena vs **dependencia parcial** vs **dependencia transitiva**, con verificación positiva y contraejemplo (`nombre -> dni` es FALSO porque dos personas pueden llamarse Juan Pérez).
+- **Escena 1.10 — Formas Normales Paso a Paso (1NF, 2NF, 3NF, BCNF + Panorama 4NF–5NF):**
+  - Transformación animada de la **misma tabla real** desde desnormalizada hasta `BCNF`, mostrando en cada nivel qué problema resuelve y un **ejemplo que cumple la forma anterior pero viola la siguiente**:
+    1. **1NF (Atomicidad):** eliminar celdas con listas `'381-111, 381-222'` y grupos repetitivos `tel1, tel2, tel3`.
+    2. **2NF (Sin dependencias parciales):** solo aplica cuando la `PK` es **compuesta** (ej. `(id_factura, id_producto) -> nombre_producto` depende solo de `id_producto`). **Contraejemplo clave:** si la `PK` es simple (1 sola columna) y está en `1NF`, **ya está automáticamente en `2NF`**.
+    3. **3NF (Sin dependencias transitivas entre no-primos):** `id_empleado -> id_depto -> nombre_depto` (descomponer `departamento`).
+    4. **BCNF (Todo determinante debe ser superclave):** caso famoso donde una tabla está en `3NF` pero **viola `BCNF`** (ej. `(alumno, materia) -> profesor` y `profesor -> materia`, donde `profesor` determina parte de la clave pero no es superclave).
+    5. **Panorama 4NF (Dependencias multivaluadas independientes) y 5NF (Dependencias de reunión):** qué son y cuándo aparecen, más **desnormalización controlada** (cuándo sacrificar `3NF` a propósito por rendimiento).
+
+---
+
+## PARTE B — VIDEO 1B: PRÁCTICA, SQL BASE Y CASOS DE EXAMEN DE UNIDAD 1
+
+**Slug sugerido:** `bd2_u1_b_practica_modelado_sql_examen`  
+**Duración estimada:** `10–14 min`
+- **Escena B.1:** Caso completo de pasaje de un enunciado hospitalario a **E-R → Relacional → Normalización hasta 3NF/BCNF**.
+- **Escena B.2:** Resolución razonada de los problemas tipo de `Unidad 1/Examen.md`: eliminación segura de la `habitacion 90` (integridad referencial), análisis de la tabla `Inventario` (anomalías y normalización) y cardinalidad `MEDICO`–`ESPECIALIDAD`.
+- **Escena B.3:** Repaso práctico de consultas SQL esenciales (`SELECT/FROM/WHERE`, `INNER` vs `LEFT` vs `RIGHT JOIN` con filas sin pareja en `NULL`, y `GROUP BY` vs `HAVING` — mostrando por qué `WHERE COUNT(*) > 5` da error y debe ir en `HAVING`).
+
+================================================================================
+FORMATO DE ENTREGA OBLIGATORIO (ARCHIVO .RAR/.ZIP — PROHIBIDO PEGAR CÓDIGO EN CHAT)
+================================================================================
+PROHIBIDO volcar el código de los archivos en texto plano dentro del chat.
+Empaquetá TODOS los archivos terminados en un ÚNICO archivo descargable `bd2_u1_a_teoria_fundamentos_er_normalizacion.rar` (o `bd2_u1_a_teoria_fundamentos_er_normalizacion.zip` solo si tu entorno no posee `rar`, avisándolo) con esta estructura exacta lista para descomprimir en `d:\1\MOTION GRAPHY\`:
+
+projects/bd2_u1_a_teoria_fundamentos_er_normalizacion/
+├── project.json
+├── hyperframes.json
+├── script.tts
+├── sfx_spec.json
+├── index.html
+├── README_RUNBOOK.txt
+└── compositions/
+    ├── scene_01_<nombre>.html
+    ├── scene_02_<nombre>.html
+    └── ... (todas las escenas modulares necesarias sin resumir)
+
+En `README_RUNBOOK.txt`, incluí exactamente estos comandos PowerShell 5.1 (usando `;`, NUNCA `&&`) **RESPETANDO LA COMPUERTA DE PREVIEW ANTES DE RENDERIZAR MP4**:
+1. Preparar FFmpeg en PATH:
+   `$ffBin = "C:\Users\Juan\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin"; $env:PATH = "$ffBin;$env:PATH"`
+2. Sintetizar voz neuronal (es-419-advisor-3 · bolsa nuevas-auto) + timeline.json:
+   `node scripts/pregenerate_natural_audios.js --tts projects/bd2_u1_a_teoria_fundamentos_er_normalizacion/script.tts --sync`
+3. Transcribir timestamps exactos palabra por palabra (faster-whisper CPU):
+   `& "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/transcribe_word_timestamps.py projects/bd2_u1_a_teoria_fundamentos_er_normalizacion/timeline.json`
+4. Generar SFX locales y sincronizar todos los /* @SYNC */ en escenas e index.html:
+   `& "d:\1\MOTION GRAPHY\.venv\Scripts\earshot.exe" make --spec projects/bd2_u1_a_teoria_fundamentos_er_normalizacion/sfx_spec.json --out projects/bd2_u1_a_teoria_fundamentos_er_normalizacion/assets/sfx --format wav; node scripts/sync_beats_from_whisper.js --project bd2_u1_a_teoria_fundamentos_er_normalizacion`
+5. QA técnico y snapshots (SIN RENDERIZAR MP4 TODAVÍA):
+   `npx.cmd hyperframes check projects/bd2_u1_a_teoria_fundamentos_er_normalizacion --json`
+   `npx.cmd hyperframes snapshot projects/bd2_u1_a_teoria_fundamentos_er_normalizacion --at 2,15,45,90 --json`
+6. PREVIEW OBLIGATORIO EN VIVO PARA APROBACIÓN DEL USUARIO (`http://localhost:3100/` -> Canvas Vivo):
+   `node api/server.js`
+7. RENDER FINAL (EJECUTAR ÚNICAMENTE TRAS APROBACIÓN EXPLÍCITA DEL USUARIO):
+   `npx.cmd hyperframes render projects/bd2_u1_a_teoria_fundamentos_er_normalizacion --workers 1 --fps 24 --quality standard -o renders/bd2_u1_a_teoria_fundamentos_er_normalizacion.mp4`
+
+En tu respuesta en el chat escribí SOLO un resumen de máximo 6 líneas (confirmando cantidad de escenas, variedad de ejemplos cubiertos y archivos incluidos) + el enlace de descarga del `.rar`/`.zip`.

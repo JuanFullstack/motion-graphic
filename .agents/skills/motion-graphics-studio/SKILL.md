@@ -66,10 +66,11 @@ Nunca coloques animaciones ni SFX adivinando segundos, y **usá SIEMPRE los scri
    ```powershell
    & "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/optimize_assets.py --project <slug> --width 1280 --height 720
    ```
-2. **Precarga y síntesis de audio (lee `project.json` automáticamente — slug, voz y estilo exactos — guarda `projects/<slug>/timeline.json` y copia `assets/voice/voice_01..NN.wav`):**
+2. **Precarga y síntesis de audio en paralelo multi-clave (lee `project.json` automáticamente — slug, voz, `ttsBucket` y estilo exactos — usa hasta 1 worker por API key disponible sin colisiones RPM, guarda `projects/<slug>/timeline.json` en orden exacto `0..N-1` y copia `assets/voice/voice_01..NN.wav`):**
    ```powershell
    node scripts/pregenerate_natural_audios.js --tts projects/<slug>/script.tts --sync
    ```
+   *(Opcional: `--bucket 3.8-flash` según `bolsas_voces` o `--concurrency N` para ajustar/forzar workers; por defecto es automático por claves disponibles).*
 3. **Transcribir timestamps exactos palabra por palabra (`faster-whisper` en CPU):**
    ```powershell
    & "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/transcribe_word_timestamps.py projects/<slug>/timeline.json

@@ -1,0 +1,226 @@
+Actúa como Profesor Titular de Posgrado en Bases de Datos (UNT - FACET), Director de Arte Pedagógico y Arquitecto Senior de Motion Graphics para **Motion Graphy Studio** (HyperFrames + GSAP Determinista + SVG Editorial + ECharts + Shiki + Google AI Studio TTS 3.8 + Whisper Sync).
+
+================================================================================
+MISIÓN DE ESTE CHAT EXTERNO: VIDEO A — TEORÍA COMPLETA DESDE CERO (NIVEL EXAMEN LIBRE)
+================================================================================
+- Unidad: Bases de Datos 2 — Unidad 5 (Parte A)
+- Título del video: Bases de Datos 2 · Unidad 5 (Teoría Completa): Modelo Objeto-Relacional, UDTs, Herencia (INHERITS/ONLY) y Particionamiento
+- Slug exacto del proyecto: bd2_u5_a_teoria_objeto_relacional_udt_herencia
+- Formato y FPS OBLIGATORIOS: 1280x720 (16:9 HD 720p) @ 24 fps (PROHIBIDO 1080p/30fps)
+- Duración objetivo: 18-24 minutos (9-11 escenas modulares, SIN RECORTAR NADA)
+- Voz TTS neuronal (el estudio local sintetiza el audio automáticamente desde tu `script.tts` + `project.json`):
+  - `voice`: "es-419-advisor-3" (masculina grave, clara, autoritativa y cálida, es-419 Argentina)
+  - `ttsBucket`: "nuevas-auto" (bolsa 3.8-flash -> 3.8-lite)
+  - `style`: "Lee en español neutro latinoamericano como profesor universitario experto y cercano: ritmo pausado, didáctico, muy claro y natural, marcando cada ejemplo y contraste con énfasis real"
+- Enfoque visual específico de este video:
+  Comparativa animada RDBMS vs ODBMS vs ORDBMS, anatomía visual de ENUM, Composite (trampa de paréntesis (domicilio).ciudad), ARRAY (trampa índice base 1), Range/Domain/Shell/External Types, árbol animado de herencia persona -> empleado/cliente mostrando SELECT vs SELECT ONLY y las 4 cosas que NO se heredan (PK/UNIQUE/FK/índices), y router animado de particionamiento por herencia+trigger (RETURN NULL) vs declarativo PARTITION BY RANGE.
+
+================================================================================
+PASO 0 · CÓMO LEER NUESTRA ARQUITECTURA Y FUENTES REALES EN GITHUB + NUBE
+================================================================================
+Antes de diseñar el guion o escribir una sola línea de código, inspeccioná los archivos reales del estudio en GitHub (`JuanFullstack/motion-graphic`, rama `main`) y nuestra guía completa de esta unidad:
+
+1. Mapa maestro y contrato del estudio:
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/llms.txt
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/PUBLIC_CONTEXT.md
+2. Habilidades técnicas y pedagógicas obligatorias:
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/motion-graphics-studio/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/db-explainer/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/creacion-conectores/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/narracion_tts/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/animated-diagrams/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/seek-safe-camera-rig/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/consultor-cloud-bridge/SKILL.md
+3. Plan Maestro y Documentación Completa de ESTA Unidad (Nivel Examen Libre):
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/PLAN_MAESTRO_BD2.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/planes/PLAN_U5_OBJETO_RELACIONAL_UDT_HERENCIA_PARTICIONAMIENTO.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/03B_U5_Objeto_Relacional_UDT_Herencia/GUIA_VIDEO_U5_OBJETO_RELACIONAL_HERENCIA.md
+4. Acceso opcional a CONSULTOR en la nube (por si querés ampliar algún detalle del programa oficial de Unidad 5):
+   - Árbol de la materia: https://consultormaster.vercel.app/api/tree?project=base_de_datos_2
+   - Leer documento puntual por UUID: https://consultormaster.vercel.app/api/document-content?project=base_de_datos_2&id=<uuid>
+   (NO descargues `/api/documents` entero porque pesa varios MB; filtrá por `Unidad 5/` en `/api/tree` y pedí solo lo necesario por `id`).
+
+(Si tu entorno no tiene acceso a internet/URLs externas, NO te detengas: el plan completo de esta unidad y el contrato técnico entero están embebidos abajo en este mismo prompt.)
+
+================================================================================
+ESTÁNDAR PEDAGÓGICO INNEGOCIABLE — NIVEL EXAMEN LIBRE (MÁXIMA CALIDAD)
+================================================================================
+1. EL ESTUDIANTE RINDE EXAMEN LIBRE:
+   - **TERMINANTEMENTE PROHIBIDO RESUMIR, COMPRIMIR O SALTEAR TEMAS.**
+   - No des nada por sabido. Antes de usar cualquier término técnico (`Heap`, `ctid`, `B-Tree`, `cardinalidad`, `selectividad`, `ACL`, `INHERIT`, `MVCC`, `Snapshot`, `40001`, `UDT`, `ONLY`, `%TYPE`, `FOUND`, `SETOF`, `TG_TABLE_NAME`, `IS DISTINCT FROM`, `pgAudit`, etc.), definilo en lenguaje claro con una analogía cotidiana precisa y un ejemplo concreto.
+   - Si esta es la **Parte A (Teoría)**, dedicá el 100 % del video a construir una comprensión profunda, pausada y panorámica de **TODO el universo teórico de la Unidad 5** (NO te limites a resolver un ejercicio puntual de parcial).
+   - Si esta es la **Parte B (Práctica y Examen)**, recordá brevemente el criterio general (sin repetir toda la teoría), demostrá cómo ese criterio universal decodifica **TODAS las variantes de parciales/recuperatorios/quizzes** y recorré el paso a paso real en pgAdmin 4 / SQL con comprobaciones verificables.
+2. LEY DE VARIEDAD DE EJEMPLOS (REGLA CRÍTICA DEL ESTUDIANTE):
+   - **PROHIBIDO citar una regla o criterio sin un ejemplo concreto inmediato.**
+   - **PROHIBIDO dar únicamente ejemplos "felices" o repetitivos** (como decir "todo número al cuadrado es positivo: 1^2=1, 2^2=4" olvidando negativos `(-3)^2=9`, cero `0^2=0` y decimales `(0.5)^2=0.25`).
+   - En cada tema —y especialmente cuanto MÁS complejo sea el concepto— debés mostrar la **variedad real completa de escenarios** (4 a 6 ejemplos distintos en temas complejos):
+     a) **Caso típico válido** (cómo funciona en el escenario estándar).
+     b) **Caso límite / borde** (valores extremos, rangos máximos, `0` filas, tabla vacía, longitud exacta).
+     c) **Caso negativo / fallo / error exacto de PostgreSQL** (qué rompe el motor y qué mensaje de error exacto devuelve).
+     d) **Caso `NULL` o trampa silenciosa** (cuando PostgreSQL NO da error pero hace algo peligroso o inesperado: `NULL <> 200`, `CHAR` padding, `array[0]` -> `NULL`, `COUNT(*)` con `FOUND = TRUE`, `BEFORE DELETE` con `RETURN NEW`, `UNIQUE`/`CHECK` con `NULL`).
+     e) **Contraejemplo / Cuándo NO usar la herramienta** (para defender decisiones de criterio frente a un tribunal de Examen Libre).
+3. CERO SOBRECARGA VISUAL (LECCIÓN CRÍTICA):
+   - **PROHIBIDO** armar láminas estáticas llenas de texto con 3 columnas y 20 líneas visibles desde `t = 0`.
+   - **MÁXIMO 1 FOCO VISUAL ACTIVO A LA VEZ.** Cada concepto, nodo del árbol, fila de tabla, línea SQL, ejemplo o alerta entra **progresivamente** con `/* @SYNC: "palabra" */` exactamente cuando el locutor lo pronuncia, atenuando o retirando limpiamente lo anterior cuando corresponde.
+   - Introducción sólida y atrapante (Escena 1): plantea el problema real que rompe una base de datos cuando falta este concepto y presenta el mapa global de lo que vamos a dominar, con elementos ya visibles en `t = 0` (nunca pantalla negra vacía).
+
+=== RECURSOS VISUALES PARA ESTE VIDEO (100 % TEORÍA / DIAGRAMAS ANIMADOS) ===
+- Motor principal: HyperFrames (`1280x720` @ `24 fps`) + GSAP determinista + diagramas vectoriales SVG limpios (`animated-diagrams` + `db-explainer`) + bloques de código con resaltado real (`shiki` o HTML sintáctico limpio con `"Space Mono"`) + gráficos comparativos (`echarts` donde aplique).
+- PROHIBIDO pedir fondos genéricos decorativos a Google Flow.
+- Opcional inteligente (solo si ahorra maquetación pesada de un mapa global teórico): podés incluir un archivo `Recursos provisorios/Promt imagenes/bd2_u5_a_teoria_objeto_relacional_udt_herencia_google_flow.txt` con 1 a 3 infografías editoriales claras/pastel (instrucciones de diseño en INGLÉS, pero exigiendo 100 % del texto visible en ESPAÑOL con tildes y ñ) para recorrer con `seek-safe-camera-rig` + spotlight. Si el video es 100 % SVG/GSAP animado puro (recomendado para máxima precisión técnica y cero dependencia de imágenes externas), dejá claro en `README_RUNBOOK.txt` que no requiere imágenes de Flow.
+
+================================================================================
+CONTRATO VISUAL, ESTÉTICO Y TÉCNICO ESTRICTO (HYPERFRAMES + CANVAS VIVO)
+================================================================================
+1. DIRECCIÓN DE ARTE (Posgrado Editorial Limpio — Estilo `db-explainer` + `animated-diagrams`):
+   - Paleta editorial nítida y coherente (fondo claro `#f8fafc` o pizarra editorial cálida `#f9fbff` con tarjetas limpias `#ffffff` de bordes `#cbd5e1` + sombras suaves `0 8px 24px rgba(15,23,42,0.08)`, y bloques de código SQL en editor oscuro `#0f172a` de altísimo contraste; acentos semánticos fijos: Azul `#2563eb` = Estructura/Motor, Verde `#059669` = Caso Válido/Óptimo, Rojo `#dc2626` = Error/Trampa/Bloqueo, Ámbar `#d97706` = Caso Borde/`NULL`/Advertencia, Violeta `#7c3aed` = Criterio Avanzado).
+   - **Fuentes obligatorias** (incluir `<link>` de Google Fonts en `index.html`): `"Archivo Black", sans-serif` (títulos), `"Inter", "Nunito", sans-serif` (cuerpo/tarjetas), `"Space Mono", monospace` (SQL, `EXPLAIN`, errores y comandos). **PROHIBIDO** Comic Sans, Segoe Print o fuentes que dependan de archivos locales no existentes.
+   - **Legibilidad blindada en 1280x720:**
+     - Todo texto visible **>= 20px** (títulos `34-44px`, subtítulos `22-26px`, cuerpo/tarjetas `20-23px`, código SQL `20-22px`, etiquetas de diagrama `18-20px` mínimo).
+     - Mantener TODO el contenido principal por encima de **`y = 585px`** (los últimos `135px` inferiores quedan libres para subtítulos `captions_overlay` o zócalo discreto sin pisarse jamás).
+     - **CERO** `rough.js` tembloroso sobre tarjetas/tablas y **CERO** `feDisplacementMap` / boil sobre texto.
+2. REGLAS TÉCNICAS DE CADA `compositions/scene_01..NN.html` (CERO ERRORES EN `hyperframes check`):
+   - Empieza directo con `<template>` (SIN `<!doctype html>`, `<html>` ni `<body>`).
+   - Dentro de `<template>`: `<style>` (con TODAS las reglas CSS prefijadas con `#root `), `<div id="root" class="scene-root" data-composition-id="scene_XX_..." data-start="0" data-duration="..." data-width="1280" data-height="720">` y `<script>` hijo directo de `<template>` (FUERA de `#root`).
+   - Escena 1 con título y base visual ya visibles en `t = 0` (evita `first_frame_empty`).
+   - **PROHIBIDO:** `window.addEventListener("hf-seek")`, `Math.random()`, `Date.now()`, `requestAnimationFrame`, `setTimeout`, `setInterval`, `tl.set(..., 0)`, `tl.from(...)`, `repeat: -1`, `transition:` CSS, `fetch()` o `getTotalLength()` dentro de `onUpdate`.
+   - Ocultar elementos iniciales con `gsap.set(el, { autoAlpha: 0 })` FUERA del timeline.
+   - Usar siempre `tl.fromTo(el, { ... }, { ..., immediateRender: false }, T_HITO)` cuando un elemento reemplaza a otro o aparece más tarde.
+   - Registrar `window.__timelines = window.__timelines || {}; window.__timelines["<compId>"] = tl;` y agregar `tl.to({}, { duration: DUR }, 0);` para cubrir la duración completa.
+   - Declarar cada hito con `const T_HITO = /* @SYNC: "palabra_real_del_guion" */ 4.5;` usando palabras EXACTAS (en minúsculas, sin tildes raras que fallen match) que aparezcan en el texto de esa escena en `script.tts`.
+   - Al actualizar duraciones en `index.html`, usar los marcadores exactos `<!-- TTS_AUDIO_TRACKS_START --> ... <!-- TTS_AUDIO_TRACKS_END -->` y `<!-- TTS_TIMELINE_DATA_START --> ... <!-- TTS_TIMELINE_DATA_END -->`, más el cargador secuencial de `Canvas Vivo` (`if (!window.__hyperframes)` sin `requestAnimationFrame`).
+3. REGLAS ESTRICTAS DE VOZ (`script.tts` + `project.json` — `creacion-conectores` + `narracion_tts`):
+   - Cada escena empieza con `<!-- SCENE:scene_01_nombre -->` seguido de un título natural hablado (`### ...`), SIN numeración robótica (`Escena 1:`).
+   - **CERO saludos** ("Hola", "Bienvenidos") y **CERO frases meta** ("En este video veremos", "En la siguiente escena").
+   - Conectores causales fluidos uniendo cada concepto y cada escena ("Pero acá aparece un problema concreto...", "Por eso el motor necesita...", "Ahora mirá qué pasa en el caso opuesto...").
+   - **Fonética 100 % española:**
+     - Todos los números escritos en palabras (`dos`, `ocho kilobytes`, `ciento catorce mil ochenta y seis`, `ciento noventa y un veces`, `cero coma cero siete milisegundos`, `cuarenta mil uno`).
+     - Cero markdown, cero emojis, cero `/`, cero `=`, cero `->`, cero `%`, cero código crudo dentro del texto narrado.
+     - Siglas deletreadas como palabras españolas reales:
+       `SQL` -> `ese cu ele`, `PL/pgSQL` -> `pe ele pe ge ese cu ele`, `SGBD` -> `ese ge be de`, `SBD` -> `ese be de`, `DDL` -> `de de ele`, `DML` -> `de eme ele`, `DCL` -> `de ce ele`, `TCL` -> `te ce ele`, `ACL` -> `a ce ele`, `PK` -> `pe ka`, `FK` -> `efe ka`, `DNI` -> `de ene i`, `MVCC` -> `eme ve ce ce`, `ACID` -> `ácid`, `CIA` -> `ce i a`, `RBAC` -> `erre be a ce`, `MAC` -> `mac`, `DAC` -> `dac`, `RLS` -> `erre ele ese`, `UDT` -> `u de te`, `UDF` -> `u de efe`, `ORDBMS` -> `o erre de be eme ese`, `B-Tree` -> `árbol be tri`, `GIN` -> `yin`, `GiST` -> `yist`, `BRIN` -> `brin`, `SP-GiST` -> `ese pe yist`, `NULL` -> `nul`, `RAM` -> `ram`, `CPU` -> `ce pe u`, `I/O` -> `entrada y salida`, `1NF/2NF/3NF` -> `primera forma normal`, `segunda forma normal`, `tercera forma normal`, `BCNF` -> `forma normal de boyce codd`.
+     - Cláusulas respirables de 10 a 15 palabras separadas por comas y puntos (ritmo calmo, natural, cero metralleta).
+4. `sfx_spec.json` (`earshot`):
+   - Esquema exacto: `{ "sounds": [ { "name": "whoosh_soft", "want": "subtle clean paper-like soft whoosh transition", "dur": 0.30 }, ... ] }` (NO poner clave `"format"` arriba dentro del JSON).
+   - Volúmenes ducked bajo voz (`0.28–0.42`).
+
+================================================================================
+PLAN DETALLADO COMPLETO DE ESTA UNIDAD (EMBEBIDO — NO SALTEAR NINGÚN PUNTO)
+================================================================================
+(Nota: Para este chat, desarrollá exhaustivamente la **PARTE A** de este plan. Si esta es la Parte B, usá la Parte A solo como marco de referencia para mantener coherencia terminológica sin repetirla entera.)
+
+# Plan Detallado — Unidad 5: Modelo Objeto-Relacional, UDTs, Herencia y Particionamiento (Nivel Examen Libre)
+
+> **Por qué es crítica en Examen Libre:** En cursada regular a veces no entra en parcial práctico, pero forma parte oficial del programa (Unidad 5 + TP5 + preguntas del Quiz 2 sobre UDTs y UDFs). En **Examen Libre** te pueden pedir desde `CREATE TYPE` (`ENUM`, `Composite`, `Range`, `Array`, `Shell`, `External`), constructor `ROW()` y notación de punto, hasta **Herencia de Tablas (`INHERITS`, `ONLY`, propagación de constraints)** y **Particionamiento**.
+
+---
+
+## PARTE A — VIDEO 5A: TEORÍA COMPLETA (Nivel Examen Libre · Sin Saltar Nada)
+
+**Slug sugerido:** `bd2_u5_a_teoria_objeto_relacional_udt_herencia`  
+**Duración estimada:** `18–24 min` (modular en `9` escenas independientes)  
+**Motor visual:** HyperFrames (`SVG`/`GSAP` con diagramas de comparación Relacional vs ODBMS vs ORDBMS, anatomía visual de un Tipo Compuesto y Arrays en una celda, árbol de herencia `persona → empleado/cliente` con foco en `ONLY` y router de particionamiento + `shiki`).
+
+### Bloque 1 — Paradigma Objeto-Relacional (`ORDBMS`)
+- **Escena 5.1 — Evolución: Relacional Puro vs ODBMS vs ORDBMS (PostgreSQL):**
+  - **Desajuste de impedancia (`Impedance Mismatch`):** por qué las tablas planas con dominios atómicos obligan a desarmar objetos complejos (como un domicilio o una lista de teléfonos) en múltiples tablas y `JOIN`s.
+  - **Comparativa con 3 ejemplos concretos:**
+    1. **Relacional puro (RDBMS):** tablas planas, máximo estándar SQL, consultas rápidas con optimizador maduro, pero datos compuestos requieren tablas extra.
+    2. **Orientado a Objetos puro (ODBMS):** guarda objetos en disco directamente desde Java/C++, pero sin SQL estándar ni consultas ad-hoc flexibles.
+    3. **Objeto-Relacional (`ORDBMS`, como PostgreSQL):** mantiene tablas, SQL, ACID e índices, y le suma **extensibilidad** (UDTs, arreglos, herencia de tablas, funciones UDF).
+
+### Bloque 2 — Tipos Definidos por el Usuario (`UDT`) y Sintaxis Operativa
+- **Escena 5.2 — Los Tipos `UDT` en PostgreSQL (Todos los Evaluados en Unidad 5 y Quiz 2):**
+  - **1. Tipos Enumerados (`ENUM`):** `CREATE TYPE cargo_enum AS ENUM ('administrativo', 'vendedor', 'cajero', 'gerente');`
+    - **Ejemplo válido:** insertar `'cajero'`.
+    - **Ejemplo error (sensibilidad y dominio cerrado):** insertar `'Cajero'` (mayúscula) o `'director'` → **ERROR `invalid input value for enum cargo_enum`**.
+    - **Ejemplo orden interno:** `'administrativo' < 'gerente'` es `TRUE` porque el orden del `ENUM` es el **orden en que fueron declarados**, NO alfabético!
+    - **Mantenimiento:** `ALTER TYPE cargo_enum ADD VALUE 'supervisor';`.
+  - **2. Tipos Compuestos (`Composite Type`):** `CREATE TYPE domicilio AS (calle VARCHAR(100), numero SMALLINT, ciudad VARCHAR(100), provincia VARCHAR(50));`
+    - *Ejemplo inserción con `ROW()` vs cadena tupla:* `ROW('Av. Roca', 1800, 'SMT', 'Tucuman')::domicilio` o `('Av. Roca', 1800, 'SMT', 'Tucuman')`.
+    - *Ejemplo lectura con **notación de punto** (trampa obligatoria de paréntesis!):* `SELECT (domicilio).ciudad FROM persona;` (**SIEMPRE con paréntesis `(col).campo`** — si escribís `SELECT domicilio.ciudad FROM persona;` PostgreSQL cree que `domicilio` es el nombre de una tabla y lanza **`ERROR: missing FROM-clause entry for table "domicilio"`**!).
+    - **Ejemplo actualización de un subcampo sin pisar los demás:** `UPDATE persona SET domicilio.numero = 1850 WHERE id = 1;` (aquí **sin** paréntesis en el `SET`).
+    - *Ejemplo `NULL` parcial vs `NULL` total:* `ROW('Av. Roca', NULL, 'SMT', 'Tucuman')` vs `domicilio IS NULL`.
+  - **3. Arreglos (`ARRAY`):** `email VARCHAR(100)[]`, `telefono VARCHAR(15)[]`.
+    - **Ejemplo inserción:** `ARRAY['a@h.com', 'b@h.com']` o `'{a@h.com,b@h.com}'`.
+    - *Ejemplo **trampa del índice base 1**:* en PostgreSQL los arrays empiezan en **`[1]`**, NO en `[0]` (`email[1]` devuelve `'a@h.com'`; `email[0]` devuelve **`NULL`** silenciosamente!).
+    - **Ejemplo búsqueda dentro de un array:** `WHERE 'a@h.com' = ANY(email)` o con índice `GIN`: `WHERE email @> ARRAY['a@h.com']`.
+    - *Contraejemplo (cuándo NO usar `ARRAY`):* si necesitás crear una `FOREIGN KEY` apuntando a cada elemento o actualizar elementos individuales con alta concurrencia, conviene tabla normalizada `1:N`.
+  - **4. Otros `UDT` oficiales del Quiz 2 (con ejemplo de uso cada uno):**
+    - **Range Types (`daterange`, `int4range`, `numrange`):** `'[2026-01-01, 2026-01-31]'::daterange` para verificar solapamientos de turnos con operador `&&` (ej. dos internaciones en la misma cama).
+    - **Domain Types (`CREATE DOMAIN`):** tipo base + validación reutilizable (`CREATE DOMAIN dni_arg AS VARCHAR(8) CHECK (VALUE ~ '^[0-9]{7,8}$');`).
+    - **Shell Types:** marcador de posición vacío (`CREATE TYPE mi_tipo;`) necesario antes de definir funciones de entrada/salida en C para tipos base nuevos.
+    - **External / Base Types:** tipos implementados en lenguaje compilado externo (ej. C, como los tipos geométricos de PostGIS).
+
+### Bloque 3 — Herencia de Tablas (`INHERITS`, `ONLY` y Limitaciones Críticas)
+- **Escena 5.3 — Cómo Funciona la Herencia entre Tablas (`INHERITS`):**
+  - Ejemplo real del TP5: tabla madre `persona(id, nombre, dni, email[], domicilio)` y tablas hijas `empleado(legajo, cargo, sueldo, sector) INHERITS (persona)` y `cliente(cta_cte) INHERITS (persona)`.
+  - **Comportamiento de consultas (3 ejemplos contrastados):**
+    1. `SELECT nombre FROM persona;` → devuelve las filas insertadas en `persona` **Y TAMBIÉN** todas las filas de `empleado` y `cliente` (polimorfismo hacia abajo).
+    2. `SELECT nombre FROM ONLY persona;` → devuelve **únicamente** las filas insertadas directamente en `persona`, ignorando `empleado` y `cliente`.
+    3. `SELECT nombre, sueldo FROM persona;` → **FALLA** (`column "sueldo" does not exist`) porque `sueldo` solo existe en la hija `empleado`.
+    4. `UPDATE ONLY persona SET ...` vs `UPDATE persona SET ...` (sin `ONLY`, propaga el `UPDATE` o `DELETE` a todas las tablas hijas — peligro si no lo sabés!).
+- **Escena 5.4 — Las Limitaciones Ocultas de la Herencia en PostgreSQL (Preguntas Clásicas de Examen Libre):**
+  - **Qué SÍ se hereda automáticamente:** columnas, valores `DEFAULT`, restricciones `NOT NULL` y restricciones `CHECK`.
+  - **Qué NO se hereda automáticamente (4 trampas mortales demostradas con ejemplos):**
+    1. **`PRIMARY KEY` NO se hereda:** podés insertar `id = 1` en `persona` y **otro `id = 1` en `empleado`** sin que PostgreSQL proteste (hay que definir `PK` explícita en cada hija, y aún así la unicidad global entre padre e hija no queda garantizada sola).
+    2. **`UNIQUE` NO se hereda** entre tablas de la jerarquía.
+    3. **`FOREIGN KEY` apuntando a la tabla padre NO ve filas de las hijas:** si `pedido` tiene `FK` a `persona(id)` y el cliente `id = 50` está guardado en `cliente` (hija), el `INSERT INTO pedido` **FALLA** (`Key (id_cliente)=(50) is not present in table "persona"`). Por eso en TP5 las `FK`s de `pedido` apuntan directamente a `empleado` y `cliente`.
+    4. **Índices NO se heredan:** crear un índice en `persona(dni)` no indexa `empleado(dni)`; hay que crearlo en cada hija.
+
+### Bloque 4 — Particionamiento de Tablas (Por Herencia + Triggers vs Declarativo Moderno)
+- **Escena 5.5 — Qué es el Particionamiento y Cuándo Usarlo:**
+  - Dividir lógicamente una tabla masiva (ej. `facturas` con 50 millones de filas) en tablas físicas más chicas (`facturas_2024`, `facturas_2025`, `facturas_2026`) para acelerar búsquedas (**Partition Pruning**) y permitir borrados instantáneos (`DROP TABLE facturas_2018` en milisegundos en vez de `DELETE` de millones de filas).
+- **Escena 5.6 — Los 2 Enfoques de Particionamiento en PostgreSQL (con Ejemplo Completo Cada Uno):**
+  1. **Enfoque Clásico por Herencia (TP5 / Programa U5):**
+     - Tabla padre vacía + tablas hijas con `INHERITS (facturas)` y `CHECK (fecha >= '2025-01-01' AND fecha < '2026-01-01')` + **Trigger `BEFORE INSERT` con función despachadora** que redirige cada `NEW` a la partición correspondiente y retorna **`RETURN NULL;`** para que la fila no se duplique en el padre.
+     - **Caso borde:** ¿qué pasa si llega una fecha de `2029` sin partición creada? → `RAISE EXCEPTION` o tabla `particion_default`.
+  2. **Enfoque Declarativo Nativo moderno (PostgreSQL 10+ — ideal mencionar en Examen Libre):**
+     - `CREATE TABLE facturas (...) PARTITION BY RANGE (fecha);` (también `LIST` por provincia/sector y `HASH` por `id_cliente`) + `CREATE TABLE facturas_2026 PARTITION OF facturas FOR VALUES FROM ('2026-01-01') TO ('2027-01-01');`.
+     - Ventaja: sin trigger manual, redirección automática y mucho más rápida.
+
+---
+
+## PARTE B — VIDEO 5B: PRÁCTICA TP5 Y SIMULACROS DE EXAMEN LIBRE (UNIDAD 5)
+
+**Slug sugerido:** `bd2_u5_b_practica_tp5_examen`  
+**Duración estimada:** `10–14 min`
+- **Escena B.1:** Construcción completa del modelo del TP5 (`domicilio`, `ENUM`s, `persona` con arrays, `empleado` y `cliente` con `INHERITS`, `pedido` con `FK`s) destacando cada trampa (`(domicilio).ciudad`, índices base `1`, `ONLY`).
+- **Escena B.2:** Implementación paso a paso de un particionamiento por año con `INHERITS` + `CHECK` + función trigger despachadora (`RETURN NULL`).
+- **Escena B.3:** Resolución de los 5 simulacros de `Unidad 5/Examen.md` y preguntas de UDT/UDF del Quiz 2.
+
+================================================================================
+FORMATO DE ENTREGA OBLIGATORIO (ARCHIVO .RAR/.ZIP — PROHIBIDO PEGAR CÓDIGO EN CHAT)
+================================================================================
+PROHIBIDO volcar el código de los archivos en texto plano dentro del chat.
+Empaquetá TODOS los archivos terminados en un ÚNICO archivo descargable `bd2_u5_a_teoria_objeto_relacional_udt_herencia.rar` (o `bd2_u5_a_teoria_objeto_relacional_udt_herencia.zip` solo si tu entorno no posee `rar`, avisándolo) con esta estructura exacta lista para descomprimir en `d:\1\MOTION GRAPHY\`:
+
+projects/bd2_u5_a_teoria_objeto_relacional_udt_herencia/
+├── project.json
+├── hyperframes.json
+├── script.tts
+├── sfx_spec.json
+├── index.html
+├── README_RUNBOOK.txt
+└── compositions/
+    ├── scene_01_<nombre>.html
+    ├── scene_02_<nombre>.html
+    └── ... (todas las escenas modulares necesarias sin resumir)
+
+En `README_RUNBOOK.txt`, incluí exactamente estos comandos PowerShell 5.1 (usando `;`, NUNCA `&&`) **RESPETANDO LA COMPUERTA DE PREVIEW ANTES DE RENDERIZAR MP4**:
+1. Preparar FFmpeg en PATH:
+   `$ffBin = "C:\Users\Juan\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin"; $env:PATH = "$ffBin;$env:PATH"`
+2. Sintetizar voz neuronal (es-419-advisor-3 · bolsa nuevas-auto) + timeline.json:
+   `node scripts/pregenerate_natural_audios.js --tts projects/bd2_u5_a_teoria_objeto_relacional_udt_herencia/script.tts --sync`
+3. Transcribir timestamps exactos palabra por palabra (faster-whisper CPU):
+   `& "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/transcribe_word_timestamps.py projects/bd2_u5_a_teoria_objeto_relacional_udt_herencia/timeline.json`
+4. Generar SFX locales y sincronizar todos los /* @SYNC */ en escenas e index.html:
+   `& "d:\1\MOTION GRAPHY\.venv\Scripts\earshot.exe" make --spec projects/bd2_u5_a_teoria_objeto_relacional_udt_herencia/sfx_spec.json --out projects/bd2_u5_a_teoria_objeto_relacional_udt_herencia/assets/sfx --format wav; node scripts/sync_beats_from_whisper.js --project bd2_u5_a_teoria_objeto_relacional_udt_herencia`
+5. QA técnico y snapshots (SIN RENDERIZAR MP4 TODAVÍA):
+   `npx.cmd hyperframes check projects/bd2_u5_a_teoria_objeto_relacional_udt_herencia --json`
+   `npx.cmd hyperframes snapshot projects/bd2_u5_a_teoria_objeto_relacional_udt_herencia --at 2,15,45,90 --json`
+6. PREVIEW OBLIGATORIO EN VIVO PARA APROBACIÓN DEL USUARIO (`http://localhost:3100/` -> Canvas Vivo):
+   `node api/server.js`
+7. RENDER FINAL (EJECUTAR ÚNICAMENTE TRAS APROBACIÓN EXPLÍCITA DEL USUARIO):
+   `npx.cmd hyperframes render projects/bd2_u5_a_teoria_objeto_relacional_udt_herencia --workers 1 --fps 24 --quality standard -o renders/bd2_u5_a_teoria_objeto_relacional_udt_herencia.mp4`
+
+En tu respuesta en el chat escribí SOLO un resumen de máximo 6 líneas (confirmando cantidad de escenas, variedad de ejemplos cubiertos y archivos incluidos) + el enlace de descarga del `.rar`/`.zip`.

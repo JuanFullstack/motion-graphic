@@ -1,0 +1,226 @@
+Actúa como Profesor Titular de Posgrado en Bases de Datos (UNT - FACET), Director de Arte Pedagógico y Arquitecto Senior de Motion Graphics para **Motion Graphy Studio** (HyperFrames + GSAP Determinista + SVG Editorial + ECharts + Shiki + Google AI Studio TTS 3.8 + Whisper Sync).
+
+================================================================================
+MISIÓN DE ESTE CHAT EXTERNO: VIDEO A — TEORÍA COMPLETA DESDE CERO (NIVEL EXAMEN LIBRE)
+================================================================================
+- Unidad: Bases de Datos 2 — Unidad 4 (Parte A)
+- Título del video: Bases de Datos 2 · Unidad 4 (Teoría Completa): Transacciones, ACID, Locks vs MVCC, Anomalías, Aislamiento y SAVEPOINT
+- Slug exacto del proyecto: bd2_u4_a_teoria_transacciones_mvcc_aislamiento
+- Formato y FPS OBLIGATORIOS: 1280x720 (16:9 HD 720p) @ 24 fps (PROHIBIDO 1080p/30fps)
+- Duración objetivo: 22-28 minutos (10-12 escenas modulares, SIN RECORTAR NADA)
+- Voz TTS neuronal (el estudio local sintetiza el audio automáticamente desde tu `script.tts` + `project.json`):
+  - `voice`: "es-419-advisor-3" (masculina grave, clara, autoritativa y cálida, es-419 Argentina)
+  - `ttsBucket`: "nuevas-auto" (bolsa 3.8-flash -> 3.8-lite)
+  - `style`: "Lee en español neutro latinoamericano como profesor universitario experto y cercano: ritmo pausado, didáctico, muy claro y natural, marcando cada ejemplo y contraste con énfasis real"
+- Enfoque visual específico de este video:
+  Diagrama animado de transferencia bancaria con/sin transacción, 4 pilares ACID, grafo de ciclo de estados, animación de Deadlock (T1/T2) vs versiones MVCC (xmin/xmax + Snapshot), carriles paralelos T1 vs T2 paso a paso para Dirty Read, Non-Repeatable Read, Phantom Read y Caso Trampa 'Ninguna Anomalía', matriz de 4 niveles de aislamiento (SQL vs PostgreSQL y error 40001), línea temporal de SAVEPOINT/ROLLBACK TO, copiar vs mover esquemas y grafo FK Padre->Hijo->Nieto.
+
+================================================================================
+PASO 0 · CÓMO LEER NUESTRA ARQUITECTURA Y FUENTES REALES EN GITHUB + NUBE
+================================================================================
+Antes de diseñar el guion o escribir una sola línea de código, inspeccioná los archivos reales del estudio en GitHub (`JuanFullstack/motion-graphic`, rama `main`) y nuestra guía completa de esta unidad:
+
+1. Mapa maestro y contrato del estudio:
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/llms.txt
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/PUBLIC_CONTEXT.md
+2. Habilidades técnicas y pedagógicas obligatorias:
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/motion-graphics-studio/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/db-explainer/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/creacion-conectores/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/narracion_tts/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/animated-diagrams/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/seek-safe-camera-rig/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/consultor-cloud-bridge/SKILL.md
+3. Plan Maestro y Documentación Completa de ESTA Unidad (Nivel Examen Libre):
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/PLAN_MAESTRO_BD2.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/planes/PLAN_U4_TRANSACCIONES_CONCURRENCIA_MVCC_SAVEPOINT.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/03_P1_U4_Transacciones_y_Savepoint/GUIA_VIDEO_U4_TRANSACCIONES.md
+4. Acceso opcional a CONSULTOR en la nube (por si querés ampliar algún detalle del programa oficial de Unidad 4):
+   - Árbol de la materia: https://consultormaster.vercel.app/api/tree?project=base_de_datos_2
+   - Leer documento puntual por UUID: https://consultormaster.vercel.app/api/document-content?project=base_de_datos_2&id=<uuid>
+   (NO descargues `/api/documents` entero porque pesa varios MB; filtrá por `Unidad 4/` en `/api/tree` y pedí solo lo necesario por `id`).
+
+(Si tu entorno no tiene acceso a internet/URLs externas, NO te detengas: el plan completo de esta unidad y el contrato técnico entero están embebidos abajo en este mismo prompt.)
+
+================================================================================
+ESTÁNDAR PEDAGÓGICO INNEGOCIABLE — NIVEL EXAMEN LIBRE (MÁXIMA CALIDAD)
+================================================================================
+1. EL ESTUDIANTE RINDE EXAMEN LIBRE:
+   - **TERMINANTEMENTE PROHIBIDO RESUMIR, COMPRIMIR O SALTEAR TEMAS.**
+   - No des nada por sabido. Antes de usar cualquier término técnico (`Heap`, `ctid`, `B-Tree`, `cardinalidad`, `selectividad`, `ACL`, `INHERIT`, `MVCC`, `Snapshot`, `40001`, `UDT`, `ONLY`, `%TYPE`, `FOUND`, `SETOF`, `TG_TABLE_NAME`, `IS DISTINCT FROM`, `pgAudit`, etc.), definilo en lenguaje claro con una analogía cotidiana precisa y un ejemplo concreto.
+   - Si esta es la **Parte A (Teoría)**, dedicá el 100 % del video a construir una comprensión profunda, pausada y panorámica de **TODO el universo teórico de la Unidad 4** (NO te limites a resolver un ejercicio puntual de parcial).
+   - Si esta es la **Parte B (Práctica y Examen)**, recordá brevemente el criterio general (sin repetir toda la teoría), demostrá cómo ese criterio universal decodifica **TODAS las variantes de parciales/recuperatorios/quizzes** y recorré el paso a paso real en pgAdmin 4 / SQL con comprobaciones verificables.
+2. LEY DE VARIEDAD DE EJEMPLOS (REGLA CRÍTICA DEL ESTUDIANTE):
+   - **PROHIBIDO citar una regla o criterio sin un ejemplo concreto inmediato.**
+   - **PROHIBIDO dar únicamente ejemplos "felices" o repetitivos** (como decir "todo número al cuadrado es positivo: 1^2=1, 2^2=4" olvidando negativos `(-3)^2=9`, cero `0^2=0` y decimales `(0.5)^2=0.25`).
+   - En cada tema —y especialmente cuanto MÁS complejo sea el concepto— debés mostrar la **variedad real completa de escenarios** (4 a 6 ejemplos distintos en temas complejos):
+     a) **Caso típico válido** (cómo funciona en el escenario estándar).
+     b) **Caso límite / borde** (valores extremos, rangos máximos, `0` filas, tabla vacía, longitud exacta).
+     c) **Caso negativo / fallo / error exacto de PostgreSQL** (qué rompe el motor y qué mensaje de error exacto devuelve).
+     d) **Caso `NULL` o trampa silenciosa** (cuando PostgreSQL NO da error pero hace algo peligroso o inesperado: `NULL <> 200`, `CHAR` padding, `array[0]` -> `NULL`, `COUNT(*)` con `FOUND = TRUE`, `BEFORE DELETE` con `RETURN NEW`, `UNIQUE`/`CHECK` con `NULL`).
+     e) **Contraejemplo / Cuándo NO usar la herramienta** (para defender decisiones de criterio frente a un tribunal de Examen Libre).
+3. CERO SOBRECARGA VISUAL (LECCIÓN CRÍTICA):
+   - **PROHIBIDO** armar láminas estáticas llenas de texto con 3 columnas y 20 líneas visibles desde `t = 0`.
+   - **MÁXIMO 1 FOCO VISUAL ACTIVO A LA VEZ.** Cada concepto, nodo del árbol, fila de tabla, línea SQL, ejemplo o alerta entra **progresivamente** con `/* @SYNC: "palabra" */` exactamente cuando el locutor lo pronuncia, atenuando o retirando limpiamente lo anterior cuando corresponde.
+   - Introducción sólida y atrapante (Escena 1): plantea el problema real que rompe una base de datos cuando falta este concepto y presenta el mapa global de lo que vamos a dominar, con elementos ya visibles en `t = 0` (nunca pantalla negra vacía).
+
+=== RECURSOS VISUALES PARA ESTE VIDEO (100 % TEORÍA / DIAGRAMAS ANIMADOS) ===
+- Motor principal: HyperFrames (`1280x720` @ `24 fps`) + GSAP determinista + diagramas vectoriales SVG limpios (`animated-diagrams` + `db-explainer`) + bloques de código con resaltado real (`shiki` o HTML sintáctico limpio con `"Space Mono"`) + gráficos comparativos (`echarts` donde aplique).
+- PROHIBIDO pedir fondos genéricos decorativos a Google Flow.
+- Opcional inteligente (solo si ahorra maquetación pesada de un mapa global teórico): podés incluir un archivo `Recursos provisorios/Promt imagenes/bd2_u4_a_teoria_transacciones_mvcc_aislamiento_google_flow.txt` con 1 a 3 infografías editoriales claras/pastel (instrucciones de diseño en INGLÉS, pero exigiendo 100 % del texto visible en ESPAÑOL con tildes y ñ) para recorrer con `seek-safe-camera-rig` + spotlight. Si el video es 100 % SVG/GSAP animado puro (recomendado para máxima precisión técnica y cero dependencia de imágenes externas), dejá claro en `README_RUNBOOK.txt` que no requiere imágenes de Flow.
+
+================================================================================
+CONTRATO VISUAL, ESTÉTICO Y TÉCNICO ESTRICTO (HYPERFRAMES + CANVAS VIVO)
+================================================================================
+1. DIRECCIÓN DE ARTE (Posgrado Editorial Limpio — Estilo `db-explainer` + `animated-diagrams`):
+   - Paleta editorial nítida y coherente (fondo claro `#f8fafc` o pizarra editorial cálida `#f9fbff` con tarjetas limpias `#ffffff` de bordes `#cbd5e1` + sombras suaves `0 8px 24px rgba(15,23,42,0.08)`, y bloques de código SQL en editor oscuro `#0f172a` de altísimo contraste; acentos semánticos fijos: Azul `#2563eb` = Estructura/Motor, Verde `#059669` = Caso Válido/Óptimo, Rojo `#dc2626` = Error/Trampa/Bloqueo, Ámbar `#d97706` = Caso Borde/`NULL`/Advertencia, Violeta `#7c3aed` = Criterio Avanzado).
+   - **Fuentes obligatorias** (incluir `<link>` de Google Fonts en `index.html`): `"Archivo Black", sans-serif` (títulos), `"Inter", "Nunito", sans-serif` (cuerpo/tarjetas), `"Space Mono", monospace` (SQL, `EXPLAIN`, errores y comandos). **PROHIBIDO** Comic Sans, Segoe Print o fuentes que dependan de archivos locales no existentes.
+   - **Legibilidad blindada en 1280x720:**
+     - Todo texto visible **>= 20px** (títulos `34-44px`, subtítulos `22-26px`, cuerpo/tarjetas `20-23px`, código SQL `20-22px`, etiquetas de diagrama `18-20px` mínimo).
+     - Mantener TODO el contenido principal por encima de **`y = 585px`** (los últimos `135px` inferiores quedan libres para subtítulos `captions_overlay` o zócalo discreto sin pisarse jamás).
+     - **CERO** `rough.js` tembloroso sobre tarjetas/tablas y **CERO** `feDisplacementMap` / boil sobre texto.
+2. REGLAS TÉCNICAS DE CADA `compositions/scene_01..NN.html` (CERO ERRORES EN `hyperframes check`):
+   - Empieza directo con `<template>` (SIN `<!doctype html>`, `<html>` ni `<body>`).
+   - Dentro de `<template>`: `<style>` (con TODAS las reglas CSS prefijadas con `#root `), `<div id="root" class="scene-root" data-composition-id="scene_XX_..." data-start="0" data-duration="..." data-width="1280" data-height="720">` y `<script>` hijo directo de `<template>` (FUERA de `#root`).
+   - Escena 1 con título y base visual ya visibles en `t = 0` (evita `first_frame_empty`).
+   - **PROHIBIDO:** `window.addEventListener("hf-seek")`, `Math.random()`, `Date.now()`, `requestAnimationFrame`, `setTimeout`, `setInterval`, `tl.set(..., 0)`, `tl.from(...)`, `repeat: -1`, `transition:` CSS, `fetch()` o `getTotalLength()` dentro de `onUpdate`.
+   - Ocultar elementos iniciales con `gsap.set(el, { autoAlpha: 0 })` FUERA del timeline.
+   - Usar siempre `tl.fromTo(el, { ... }, { ..., immediateRender: false }, T_HITO)` cuando un elemento reemplaza a otro o aparece más tarde.
+   - Registrar `window.__timelines = window.__timelines || {}; window.__timelines["<compId>"] = tl;` y agregar `tl.to({}, { duration: DUR }, 0);` para cubrir la duración completa.
+   - Declarar cada hito con `const T_HITO = /* @SYNC: "palabra_real_del_guion" */ 4.5;` usando palabras EXACTAS (en minúsculas, sin tildes raras que fallen match) que aparezcan en el texto de esa escena en `script.tts`.
+   - Al actualizar duraciones en `index.html`, usar los marcadores exactos `<!-- TTS_AUDIO_TRACKS_START --> ... <!-- TTS_AUDIO_TRACKS_END -->` y `<!-- TTS_TIMELINE_DATA_START --> ... <!-- TTS_TIMELINE_DATA_END -->`, más el cargador secuencial de `Canvas Vivo` (`if (!window.__hyperframes)` sin `requestAnimationFrame`).
+3. REGLAS ESTRICTAS DE VOZ (`script.tts` + `project.json` — `creacion-conectores` + `narracion_tts`):
+   - Cada escena empieza con `<!-- SCENE:scene_01_nombre -->` seguido de un título natural hablado (`### ...`), SIN numeración robótica (`Escena 1:`).
+   - **CERO saludos** ("Hola", "Bienvenidos") y **CERO frases meta** ("En este video veremos", "En la siguiente escena").
+   - Conectores causales fluidos uniendo cada concepto y cada escena ("Pero acá aparece un problema concreto...", "Por eso el motor necesita...", "Ahora mirá qué pasa en el caso opuesto...").
+   - **Fonética 100 % española:**
+     - Todos los números escritos en palabras (`dos`, `ocho kilobytes`, `ciento catorce mil ochenta y seis`, `ciento noventa y un veces`, `cero coma cero siete milisegundos`, `cuarenta mil uno`).
+     - Cero markdown, cero emojis, cero `/`, cero `=`, cero `->`, cero `%`, cero código crudo dentro del texto narrado.
+     - Siglas deletreadas como palabras españolas reales:
+       `SQL` -> `ese cu ele`, `PL/pgSQL` -> `pe ele pe ge ese cu ele`, `SGBD` -> `ese ge be de`, `SBD` -> `ese be de`, `DDL` -> `de de ele`, `DML` -> `de eme ele`, `DCL` -> `de ce ele`, `TCL` -> `te ce ele`, `ACL` -> `a ce ele`, `PK` -> `pe ka`, `FK` -> `efe ka`, `DNI` -> `de ene i`, `MVCC` -> `eme ve ce ce`, `ACID` -> `ácid`, `CIA` -> `ce i a`, `RBAC` -> `erre be a ce`, `MAC` -> `mac`, `DAC` -> `dac`, `RLS` -> `erre ele ese`, `UDT` -> `u de te`, `UDF` -> `u de efe`, `ORDBMS` -> `o erre de be eme ese`, `B-Tree` -> `árbol be tri`, `GIN` -> `yin`, `GiST` -> `yist`, `BRIN` -> `brin`, `SP-GiST` -> `ese pe yist`, `NULL` -> `nul`, `RAM` -> `ram`, `CPU` -> `ce pe u`, `I/O` -> `entrada y salida`, `1NF/2NF/3NF` -> `primera forma normal`, `segunda forma normal`, `tercera forma normal`, `BCNF` -> `forma normal de boyce codd`.
+     - Cláusulas respirables de 10 a 15 palabras separadas por comas y puntos (ritmo calmo, natural, cero metralleta).
+4. `sfx_spec.json` (`earshot`):
+   - Esquema exacto: `{ "sounds": [ { "name": "whoosh_soft", "want": "subtle clean paper-like soft whoosh transition", "dur": 0.30 }, ... ] }` (NO poner clave `"format"` arriba dentro del JSON).
+   - Volúmenes ducked bajo voz (`0.28–0.42`).
+
+================================================================================
+PLAN DETALLADO COMPLETO DE ESTA UNIDAD (EMBEBIDO — NO SALTEAR NINGÚN PUNTO)
+================================================================================
+(Nota: Para este chat, desarrollá exhaustivamente la **PARTE A** de este plan. Si esta es la Parte B, usá la Parte A solo como marco de referencia para mantener coherencia terminológica sin repetirla entera.)
+
+# Plan Detallado — Unidad 4: Transacciones, Concurrencia (`MVCC`), Aislamiento y `SAVEPOINT` (Nivel Examen Libre)
+
+> **Separación v3.0:** El **Video 4A** explica desde cero el modelo transaccional, `ACID`, estados, bloqueos vs `MVCC`, las 3 anomalías + el caso trampa "ninguna anomalía", los 4 niveles de aislamiento (SQL estándar vs PostgreSQL), `SAVEPOINT`, copia/movimiento entre esquemas y dependencias FK, siempre con múltiples ejemplos contrastados. El **Video 4B** aplica el criterio a todas las variantes de parcial/quiz y recorre las **`14` capturas reales de pgAdmin 4** (`assets/raw/paso_01.png`–`paso_14.png`).
+
+---
+
+## PARTE A — VIDEO 4A: TEORÍA COMPLETA (Nivel Examen Libre · Sin Saltar Nada)
+
+**Slug sugerido:** `bd2_u4_a_teoria_transacciones_mvcc_aislamiento`  
+**Duración estimada:** `22–28 min` (modular en `11` escenas independientes)  
+**Motor visual:** HyperFrames (`SVG`/`GSAP` con diagrama animado del ciclo de estados, carriles temporales paralelos `T1`/`T2` para las anomalías y niveles de aislamiento, grafo de dependencias FK y `shiki`).
+
+### Bloque 1 — Fundamentos, `ACID`, Auto-Commit y Ciclo de Vida
+- **Escena 4.1 — Qué es una Transacción y Qué Pasa Cuando NO la Usás:**
+  - **Ejemplo 1 (Fallo sin transacción / con Auto-Commit encendido):** transferencia bancaria de \$50.000 (`UPDATE cuenta A - 50000` se graba solo; se corta la luz antes de `UPDATE cuenta B + 50000` → el dinero desapareció del universo).
+  - **Ejemplo 2 (Mismo caso dentro de `BEGIN ... COMMIT`):** si ocurre el corte o un error en el paso 2, el SGBD deshace el paso 1 automáticamente (**unidad lógica "todo o nada"**).
+  - **Ejemplo 3 (Auto-Commit en pgAdmin 4):** qué significa tener el botón **Auto-Commit** encendido (cada sentencia suelta hace su propio `COMMIT` instantáneo) vs apagado o usando `BEGIN;` explícito.
+- **Escena 4.2 — Las 4 Propiedades `ACID` (con Ejemplo Real de Éxito y de Violación en Cada Una):**
+  1. **Atomicidad (`A`):** o se insertan `persona`, `empleado` y `trabajan` juntas, o no queda ninguna huérfana (responsabilidad del subsistema de recuperación).
+  2. **Consistencia (`C`):** la BD pasa de un estado válido a otro estado válido respetando `PK`, `FK`, `CHECK` y reglas de negocio (si falla un `CHECK (sueldo > 0)` en la 3.ª sentencia, todo revierte al estado válido previo).
+  3. **Aislamiento (`I`):** mientras `T1` está a medio camino insertando un empleado, `T2` no ve datos a medias ni corruptos.
+  4. **Durabilidad (`D`):** una vez confirmado el `COMMIT` (escrito en el WAL / registro de transacciones en disco), aunque se desenchufe el servidor 1 milisegundo después, los datos sobreviven.
+- **Escena 4.3 — Ciclo de Vida (Estados) y Modos de Acceso (`READ ONLY` vs `READ WRITE`):**
+  - Animación paso a paso de los estados: **Activa** → **Parcialmente confirmada** (ejecutó la última sentencia pero aún graba a disco) → **Confirmada (`COMMIT`)** → **Finalizada**; o desde Activa/Parcialmente confirmada → **Fallida** → **Abortada/Anulada (`ROLLBACK`)** → **Finalizada**.
+  - **Modos de acceso:** `BEGIN TRANSACTION READ WRITE;` (permite lecturas y escrituras) vs `BEGIN TRANSACTION READ ONLY;` (ejemplo: un reporte contable que lanza error `cannot execute UPDATE in a read-only transaction` si intenta modificar algo por accidente).
+
+### Bloque 2 — Control de Concurrencia: Bloqueos, Deadlocks, Marcas de Tiempo y `MVCC`
+- **Escena 4.4 — Enfoque Pesimista (Bloqueos / Locks) y Deadlocks:**
+  - **Read-locks (Compartido / `S`):** varias transacciones leen la misma fila en simultáneo, pero nadie puede escribirla.
+  - **Bloqueo de Actualización (`U`):** reserva intención de modificar para evitar choques entre dos lectores que quieren escalar a escritura.
+  - **Write-locks (Exclusivo / `X`):** bloquea lecturas y escrituras ajenas hasta el `COMMIT`/`ROLLBACK`.
+  - **Ejemplo de Deadlock (Abrazo Mortal):** `T1` bloquea fila `10` y pide fila `20`; `T2` bloquea fila `20` y pide fila `10` → el detector de deadlocks de PostgreSQL mata una de las dos con `ERROR: deadlock detected` para destrabar el sistema.
+  - **Marcas de Tiempo (`Timestamps`):** ordenamiento cronológico por sello temporal de inicio.
+- **Escena 4.5 — Enfoque de PostgreSQL: `MVCC` (Control de Concurrencia Multiversión):**
+  - Cómo funciona por dentro: cada `UPDATE` no sobrescribe en el lugar; crea una **nueva versión de la tupla** etiquetada con su ID de transacción (`xmin`/`xmax`) y cada transacción ve su propia **instantánea (`Snapshot`)**.
+  - **Regla de oro demostrada visualmente:** **"Los lectores nunca bloquean a los escritores, y los escritores nunca bloquean a los lectores"** (pero **dos escritores sobre la misma fila SÍ se esperan**).
+  - **Ejemplo positivo:** `T1` actualiza `persona id = 5` sin `COMMIT`; `T2` hace `SELECT` de `id = 5` y obtiene al instante la versión anterior confirmada sin quedar congelada.
+  - **Ejemplo de espera real:** `T1` hace `UPDATE persona SET ... WHERE id = 5;` sin `COMMIT`; `T2` hace `UPDATE persona SET ... WHERE id = 5;` → `T2` queda bloqueada esperando a que `T1` haga `COMMIT` o `ROLLBACK`.
+
+### Bloque 3 — Las 3 Anomalías de Concurrencia + El Caso Trampa + Los 4 Niveles de Aislamiento
+- **Escena 4.6 — Carriles Animados `T1` vs `T2`: Las 3 Anomalías y el Caso Trampa "Ninguna Anomalía":**
+  - **Ejemplo 1 — Lectura Sucia (`Dirty Read`):** `T1` cambia el sueldo de `100` a `999` (sin `COMMIT`), `T2` lee `999` y emite un recibo, luego `T1` hace `ROLLBACK` → `T2` trabajó con un dato que jamás existió.
+  - **Ejemplo 2 — Lectura No Repetible (`Non-Repeatable Read`):** `T1` lee `SELECT sueldo FROM emp WHERE id = 5;` → obtiene `100`. En el medio `T2` hace `UPDATE emp SET sueldo = 150 WHERE id = 5; COMMIT;`. Luego `T1` repite exactamente el mismo `SELECT` → ahora obtiene `150` (dos respuestas distintas dentro de la misma transacción!).
+  - **Ejemplo 3 — Lectura Fantasma (`Phantom Read`):** `T1` ejecuta `SELECT COUNT(*) FROM emp WHERE id_cargo = 2;` → obtiene `10`. En el medio `T2` hace `INSERT INTO emp ... (id_cargo = 2); COMMIT;`. `T1` repite la consulta de rango → ahora aparecen `11` filas (apareció una fila "fantasma").
+  - **Ejemplo 4 — Caso Trampa "Ninguna Anomalía" (muy tomado en Quiz 1):**
+    - `T1` consulta `WHERE id < 154` y `T2` inserta/modifica `id = 200` (rangos disjuntos → **0 anomalías**).
+    - `T1` lee antes de `T2` y nunca vuelve a leer, o `T2` todavía no hizo `COMMIT` en PostgreSQL → **0 anomalías**.
+- **Escena 4.7 — Los 4 Niveles de Aislamiento (Estándar SQL vs Comportamiento Real de PostgreSQL):**
+  - Matriz animada fila por fila + ejemplo concreto de qué pasa con `T1`/`T2` en cada nivel:
+    1. **`READ UNCOMMITTED`:** en estándar SQL permite las 3 anomalías; **en PostgreSQL funciona igual que `READ COMMITTED`** (PostgreSQL **NUNCA permite Dirty Read**).
+    2. **`READ COMMITTED` (por defecto en PostgreSQL):** cada sentencia ve un snapshot nuevo de todo lo confirmado hasta ese instante → evita `Dirty Read`, pero **permite `Non-Repeatable Read` y `Phantom Read`**.
+    3. **`REPEATABLE READ`:** el snapshot se congela al inicio de la primera sentencia de la transacción → evita `Dirty Read`, `Non-Repeatable Read` **y también `Phantom Read` en PostgreSQL**.
+       - **Caso error crítico (`SQL state 40001`):** si `T1` y `T2` están en `REPEATABLE READ` y ambas intentan modificar la **misma fila** tras el `COMMIT` de la primera, PostgreSQL aborta la segunda con **`ERROR: could not serialize access due to concurrent update (40001)`**.
+    4. **`SERIALIZABLE`:** garantiza que el resultado equivalga a alguna ejecución en serie, evitando incluso anomalías cruzadas (**Write Skew** — ejemplo de 2 médicos de guardia que verifican al mismo tiempo si queda al menos 1 de guardia y ambos se dan de baja).
+
+### Bloque 4 — `SAVEPOINT`, Copiar vs Mover Esquemas y Carga Encadenada por Claves Foráneas
+- **Escena 4.8 — Puntos de Control (`SAVEPOINT`, `ROLLBACK TO SAVEPOINT`, `RELEASE SAVEPOINT`):**
+  - **Ejemplo 1 (El problema sin `SAVEPOINT`):** en PostgreSQL, si en un `BEGIN` de 10 pasos falla el paso 6 (por ej. un `UNIQUE` duplicado), la transacción entera entra en estado **`ERROR: current transaction is aborted, commands ignored until end of transaction block`** — no podés seguir sin hacer `ROLLBACK` total y perder los pasos 1–5.
+  - **Ejemplo 2 (Con `SAVEPOINT`):** creás `SAVEPOINT sp_paso5;` antes del paso 6 → si falla el paso 6, corrés `ROLLBACK TO SAVEPOINT sp_paso5;`, el estado se limpia, los pasos 1–5 siguen intactos, corregís el paso 6 y hacés `COMMIT;`.
+  - **Ejemplo 3 (`RELEASE SAVEPOINT`):** elimina la marca intermedia manteniendo los cambios (libera memoria).
+  - **Ejemplo 4 (Error fatal de parcial):** poner `ROLLBACK;` y `COMMIT;` juntos al final del script, o intentar hacer `ROLLBACK TO SAVEPOINT` **después** de un `COMMIT;` (ya no existe ninguna transacción abierta).
+- **Escena 4.9 — Copiar vs Mover Tablas entre Esquemas (3 Comandos y Sus Diferencias Ocultas):**
+  1. **Copiar datos rápido:** `CREATE TABLE rrhh.cargo AS SELECT * FROM public.cargo;` → copia columnas y filas, pero **NO copia `PK`, `FK`, `DEFAULT` ni índices** (si una tabla hija necesita apuntar a `rrhh.cargo`, **fallará** hasta que agregues `ALTER TABLE rrhh.cargo ADD PRIMARY KEY (id_cargo);`).
+  2. **Copiar estructura completa sin datos:** `CREATE TABLE rrhh.cargo (LIKE public.cargo INCLUDING ALL);` (sí copia `PK`, índices, `DEFAULT`, `CHECK`; luego cargás con `INSERT INTO ... SELECT *`).
+  3. **Mover físicamente (sin duplicar):** `ALTER TABLE public.persona SET SCHEMA rrhh;` → **desaparece de `public`** y se traslada íntegra a `rrhh` conservando todos sus datos, índices y constraints.
+- **Escena 4.10 — Grafo de Inserción y Eliminación por Claves Foráneas + Subconsultas Dinámicas:**
+  - **Inserción encadenada (de Padre → Hijo → Nieto):** aunque el enunciado nombre primero `trabajan`, después `empleado` y último `persona`, el orden real obligatorio es `1. persona → 2. empleado → 3. trabajan` (mostrar el error exacto `violates foreign key constraint` si lo hacés al revés).
+  - **Eliminación encadenada (exactamente al revés: de Nieto → Hijo → Padre):** primero `trabajan`, después `empleado`, último `persona`.
+  - **Cero IDs hardcodeados:** uso de `(SELECT COALESCE(MAX(id_persona), 0) + 1 FROM ...)` (explicar por qué `COALESCE` evita el bug `NULL + 1 = NULL` en tabla vacía!) y subconsultas escalares `WHERE dni = '...'` / `UPPER(cargo) = 'MEDICO'`.
+
+---
+
+## PARTE B — VIDEO 4B: PRÁCTICA, CRITERIOS DE EXAMEN Y pgAdmin 4 REAL
+
+**Slug sugerido:** `bd2_u4_b_practica_examen_pgadmin`  
+**Capturas reales disponibles:** `14` PNGs limpios en `03_P1_U4_Transacciones_y_Savepoint\assets\raw\paso_01.png`–`paso_14.png` (NO se re-graban).  
+**Duración estimada:** `10–14 min`
+- **Acto 1:** Criterio universal aplicado a **las 5 variantes 2025/2026** y **Quiz 1 (P7–P12)** (anomalías, `40001`, transacciones y esquemas).
+- **Acto 2:** Recorrido real en **pgAdmin 4** (`paso_01` a `paso_14`) con `seek-safe-camera-rig` + recuadros discretos `2px`: copia de `cargo`/`especialidad` (`420`/`50` en ambos esquemas), traslado de `persona`/`empleado`/`trabajan` a `recursos_humanos`, demostración en vivo de error controlado + **`ROLLBACK TO SAVEPOINT sp_persona;`**, alta completa de Franco Colapinto y verificación final con `information_schema.tables` + `JOIN` multi-tabla.
+
+================================================================================
+FORMATO DE ENTREGA OBLIGATORIO (ARCHIVO .RAR/.ZIP — PROHIBIDO PEGAR CÓDIGO EN CHAT)
+================================================================================
+PROHIBIDO volcar el código de los archivos en texto plano dentro del chat.
+Empaquetá TODOS los archivos terminados en un ÚNICO archivo descargable `bd2_u4_a_teoria_transacciones_mvcc_aislamiento.rar` (o `bd2_u4_a_teoria_transacciones_mvcc_aislamiento.zip` solo si tu entorno no posee `rar`, avisándolo) con esta estructura exacta lista para descomprimir en `d:\1\MOTION GRAPHY\`:
+
+projects/bd2_u4_a_teoria_transacciones_mvcc_aislamiento/
+├── project.json
+├── hyperframes.json
+├── script.tts
+├── sfx_spec.json
+├── index.html
+├── README_RUNBOOK.txt
+└── compositions/
+    ├── scene_01_<nombre>.html
+    ├── scene_02_<nombre>.html
+    └── ... (todas las escenas modulares necesarias sin resumir)
+
+En `README_RUNBOOK.txt`, incluí exactamente estos comandos PowerShell 5.1 (usando `;`, NUNCA `&&`) **RESPETANDO LA COMPUERTA DE PREVIEW ANTES DE RENDERIZAR MP4**:
+1. Preparar FFmpeg en PATH:
+   `$ffBin = "C:\Users\Juan\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin"; $env:PATH = "$ffBin;$env:PATH"`
+2. Sintetizar voz neuronal (es-419-advisor-3 · bolsa nuevas-auto) + timeline.json:
+   `node scripts/pregenerate_natural_audios.js --tts projects/bd2_u4_a_teoria_transacciones_mvcc_aislamiento/script.tts --sync`
+3. Transcribir timestamps exactos palabra por palabra (faster-whisper CPU):
+   `& "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/transcribe_word_timestamps.py projects/bd2_u4_a_teoria_transacciones_mvcc_aislamiento/timeline.json`
+4. Generar SFX locales y sincronizar todos los /* @SYNC */ en escenas e index.html:
+   `& "d:\1\MOTION GRAPHY\.venv\Scripts\earshot.exe" make --spec projects/bd2_u4_a_teoria_transacciones_mvcc_aislamiento/sfx_spec.json --out projects/bd2_u4_a_teoria_transacciones_mvcc_aislamiento/assets/sfx --format wav; node scripts/sync_beats_from_whisper.js --project bd2_u4_a_teoria_transacciones_mvcc_aislamiento`
+5. QA técnico y snapshots (SIN RENDERIZAR MP4 TODAVÍA):
+   `npx.cmd hyperframes check projects/bd2_u4_a_teoria_transacciones_mvcc_aislamiento --json`
+   `npx.cmd hyperframes snapshot projects/bd2_u4_a_teoria_transacciones_mvcc_aislamiento --at 2,15,45,90 --json`
+6. PREVIEW OBLIGATORIO EN VIVO PARA APROBACIÓN DEL USUARIO (`http://localhost:3100/` -> Canvas Vivo):
+   `node api/server.js`
+7. RENDER FINAL (EJECUTAR ÚNICAMENTE TRAS APROBACIÓN EXPLÍCITA DEL USUARIO):
+   `npx.cmd hyperframes render projects/bd2_u4_a_teoria_transacciones_mvcc_aislamiento --workers 1 --fps 24 --quality standard -o renders/bd2_u4_a_teoria_transacciones_mvcc_aislamiento.mp4`
+
+En tu respuesta en el chat escribí SOLO un resumen de máximo 6 líneas (confirmando cantidad de escenas, variedad de ejemplos cubiertos y archivos incluidos) + el enlace de descarga del `.rar`/`.zip`.

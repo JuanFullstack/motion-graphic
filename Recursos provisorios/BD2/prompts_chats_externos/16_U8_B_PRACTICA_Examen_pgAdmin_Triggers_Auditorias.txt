@@ -1,0 +1,258 @@
+Actúa como Profesor Titular de Posgrado en Bases de Datos (UNT - FACET), Director de Arte Pedagógico y Arquitecto Senior de Motion Graphics para **Motion Graphy Studio** (HyperFrames + GSAP Determinista + SVG Editorial + ECharts + Shiki + Google AI Studio TTS 3.8 + Whisper Sync).
+
+================================================================================
+MISIÓN DE ESTE CHAT EXTERNO: VIDEO B — PRÁCTICA, CRITERIOS DE EXAMEN Y pgAdmin 4 REAL
+================================================================================
+- Unidad: Bases de Datos 2 — Unidad 8 (Parte B)
+- Título del video: Bases de Datos 2 · Unidad 8 (Práctica y pgAdmin 4): Triggers, Auditorías, Quiz 3 y Ejecución Real
+- Slug exacto del proyecto: bd2_u8_b_practica_examen_pgadmin
+- Formato y FPS OBLIGATORIOS: 1280x720 (16:9 HD 720p) @ 24 fps (PROHIBIDO 1080p/30fps)
+- Duración objetivo: 14-18 minutos (8-10 escenas modulares)
+- Voz TTS neuronal (el estudio local sintetiza el audio automáticamente desde tu `script.tts` + `project.json`):
+  - `voice`: "es-419-advisor-3" (masculina grave, clara, autoritativa y cálida, es-419 Argentina)
+  - `ttsBucket`: "nuevas-auto" (bolsa 3.8-flash -> 3.8-lite)
+  - `style`: "Lee en español neutro latinoamericano como profesor universitario experto y cercano: ritmo pausado, didáctico, muy claro y natural, marcando cada ejemplo y contraste con énfasis real"
+- Enfoque visual específico de este video:
+  Criterio universal aplicado a todas las variantes 2026 (1T, 2T, Rec 1 pais_borrado + fn_stock TG_TABLE_NAME, Rec 2 GRUNENTHAL + comision_estudios) + Quiz 3 (P1-P14) + recorrido animado sobre las 20 capturas reales limpias ./assets/raw/paso_01.png..paso_20.png con seek-safe-camera-rig y recuadros finos translúcidos 2px (PROHIBIDO flechas rojas gruesas).
+
+================================================================================
+PASO 0 · CÓMO LEER NUESTRA ARQUITECTURA Y FUENTES REALES EN GITHUB + NUBE
+================================================================================
+Antes de diseñar el guion o escribir una sola línea de código, inspeccioná los archivos reales del estudio en GitHub (`JuanFullstack/motion-graphic`, rama `main`) y nuestra guía completa de esta unidad:
+
+1. Mapa maestro y contrato del estudio:
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/llms.txt
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/PUBLIC_CONTEXT.md
+2. Habilidades técnicas y pedagógicas obligatorias:
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/motion-graphics-studio/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/db-explainer/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/creacion-conectores/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/narracion_tts/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/animated-diagrams/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/seek-safe-camera-rig/SKILL.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/.agents/skills/consultor-cloud-bridge/SKILL.md
+3. Plan Maestro y Documentación Completa de ESTA Unidad (Nivel Examen Libre):
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/PLAN_MAESTRO_BD2.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/planes/PLAN_U8_TRIGGERS_EVENT_TRIGGERS_AUDITORIAS.md
+   - https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/06_P2_U8_Triggers_y_Auditorias/GUIA_VIDEO_U8_TRIGGERS_AUDITORIAS.md
+4. Acceso opcional a CONSULTOR en la nube (por si querés ampliar algún detalle del programa oficial de Unidad 8):
+   - Árbol de la materia: https://consultormaster.vercel.app/api/tree?project=base_de_datos_2
+   - Leer documento puntual por UUID: https://consultormaster.vercel.app/api/document-content?project=base_de_datos_2&id=<uuid>
+   (NO descargues `/api/documents` entero porque pesa varios MB; filtrá por `Unidad 8/` en `/api/tree` y pedí solo lo necesario por `id`).
+
+(Si tu entorno no tiene acceso a internet/URLs externas, NO te detengas: el plan completo de esta unidad y el contrato técnico entero están embebidos abajo en este mismo prompt.)
+
+================================================================================
+ESTÁNDAR PEDAGÓGICO INNEGOCIABLE — NIVEL EXAMEN LIBRE (MÁXIMA CALIDAD)
+================================================================================
+1. EL ESTUDIANTE RINDE EXAMEN LIBRE:
+   - **TERMINANTEMENTE PROHIBIDO RESUMIR, COMPRIMIR O SALTEAR TEMAS.**
+   - No des nada por sabido. Antes de usar cualquier término técnico (`Heap`, `ctid`, `B-Tree`, `cardinalidad`, `selectividad`, `ACL`, `INHERIT`, `MVCC`, `Snapshot`, `40001`, `UDT`, `ONLY`, `%TYPE`, `FOUND`, `SETOF`, `TG_TABLE_NAME`, `IS DISTINCT FROM`, `pgAudit`, etc.), definilo en lenguaje claro con una analogía cotidiana precisa y un ejemplo concreto.
+   - Si esta es la **Parte A (Teoría)**, dedicá el 100 % del video a construir una comprensión profunda, pausada y panorámica de **TODO el universo teórico de la Unidad 8** (NO te limites a resolver un ejercicio puntual de parcial).
+   - Si esta es la **Parte B (Práctica y Examen)**, recordá brevemente el criterio general (sin repetir toda la teoría), demostrá cómo ese criterio universal decodifica **TODAS las variantes de parciales/recuperatorios/quizzes** y recorré el paso a paso real en pgAdmin 4 / SQL con comprobaciones verificables.
+2. LEY DE VARIEDAD DE EJEMPLOS (REGLA CRÍTICA DEL ESTUDIANTE):
+   - **PROHIBIDO citar una regla o criterio sin un ejemplo concreto inmediato.**
+   - **PROHIBIDO dar únicamente ejemplos "felices" o repetitivos** (como decir "todo número al cuadrado es positivo: 1^2=1, 2^2=4" olvidando negativos `(-3)^2=9`, cero `0^2=0` y decimales `(0.5)^2=0.25`).
+   - En cada tema —y especialmente cuanto MÁS complejo sea el concepto— debés mostrar la **variedad real completa de escenarios** (4 a 6 ejemplos distintos en temas complejos):
+     a) **Caso típico válido** (cómo funciona en el escenario estándar).
+     b) **Caso límite / borde** (valores extremos, rangos máximos, `0` filas, tabla vacía, longitud exacta).
+     c) **Caso negativo / fallo / error exacto de PostgreSQL** (qué rompe el motor y qué mensaje de error exacto devuelve).
+     d) **Caso `NULL` o trampa silenciosa** (cuando PostgreSQL NO da error pero hace algo peligroso o inesperado: `NULL <> 200`, `CHAR` padding, `array[0]` -> `NULL`, `COUNT(*)` con `FOUND = TRUE`, `BEFORE DELETE` con `RETURN NEW`, `UNIQUE`/`CHECK` con `NULL`).
+     e) **Contraejemplo / Cuándo NO usar la herramienta** (para defender decisiones de criterio frente a un tribunal de Examen Libre).
+3. CERO SOBRECARGA VISUAL (LECCIÓN CRÍTICA):
+   - **PROHIBIDO** armar láminas estáticas llenas de texto con 3 columnas y 20 líneas visibles desde `t = 0`.
+   - **MÁXIMO 1 FOCO VISUAL ACTIVO A LA VEZ.** Cada concepto, nodo del árbol, fila de tabla, línea SQL, ejemplo o alerta entra **progresivamente** con `/* @SYNC: "palabra" */` exactamente cuando el locutor lo pronuncia, atenuando o retirando limpiamente lo anterior cuando corresponde.
+   - Introducción sólida y atrapante (Escena 1): plantea el problema real que rompe una base de datos cuando falta este concepto y presenta el mapa global de lo que vamos a dominar, con elementos ya visibles en `t = 0` (nunca pantalla negra vacía).
+
+=== CAPTURAS REALES DE pgAdmin 4 YA EXISTENTES (NO SIMULAR CON IA NI USAR anotadas/) ===
+- Cantidad disponible: 20 capturas 100 % reales en resolución 1024x640 (`paso_01.png` hasta `paso_20.png`).
+- Ruta relativa en el proyecto HyperFrames: `./assets/raw/paso_01.png` ... `./assets/raw/paso_20.png`
+  (El runbook local copia automáticamente la carpeta `assets/raw/` desde `Recursos provisorios/BD2/06_P2_U8_Triggers_y_Auditorias/assets/raw` a `projects/bd2_u8_b_practica_examen_pgadmin/assets/raw/` — NO incluyas los PNGs pesados dentro del `.rar`, solo referencialos como `./assets/raw/paso_XX.png`).
+- URLs públicas en GitHub para que las inspecciones si tenés acceso web:
+  - Desde: https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/06_P2_U8_Triggers_y_Auditorias/assets/raw/paso_01.png
+  - Hasta: https://raw.githubusercontent.com/JuanFullstack/motion-graphic/main/Recursos%20provisorios/BD2/06_P2_U8_Triggers_y_Auditorias/assets/raw/paso_20.png
+  (mismo patrón `paso_01.png` .. `paso_20.png` en esa carpeta).
+- REGLA VISUAL ABSOLUTA SOBRE CAPTURAS DE pgAdmin 4:
+  1. PROHIBIDO usar `./assets/anotadas/` y PROHIBIDO dibujar flechas rojas gruesas ni bloques opacos que tapen letras o botones.
+  2. Usá SIEMPRE `seek-safe-camera-rig` (estructura `#viewport -> #camera -> #world -> #hud`, zoom suave `1.15x` a `1.65x` hacia el panel o resultado exacto) + recuadros finos translúcidos (`border: 2px solid #2563eb` o `#059669` + `background: rgba(37,99,235,0.08)` + `border-radius: 6px`) rodeando el área exacta SIN pisar texto + máscara spotlight suave (`rgba(15,23,42,0.38)` atenuando solo el resto cuando corresponda) + micro-etiqueta discreta (`14-16px`) en una zona libre fuera del texto.
+  3. JAMÁS pidas a Google Flow que genere capturas falsas de pgAdmin 4 o SQL falso.
+
+================================================================================
+CONTRATO VISUAL, ESTÉTICO Y TÉCNICO ESTRICTO (HYPERFRAMES + CANVAS VIVO)
+================================================================================
+1. DIRECCIÓN DE ARTE (Posgrado Editorial Limpio — Estilo `db-explainer` + `animated-diagrams`):
+   - Paleta editorial nítida y coherente (fondo claro `#f8fafc` o pizarra editorial cálida `#f9fbff` con tarjetas limpias `#ffffff` de bordes `#cbd5e1` + sombras suaves `0 8px 24px rgba(15,23,42,0.08)`, y bloques de código SQL en editor oscuro `#0f172a` de altísimo contraste; acentos semánticos fijos: Azul `#2563eb` = Estructura/Motor, Verde `#059669` = Caso Válido/Óptimo, Rojo `#dc2626` = Error/Trampa/Bloqueo, Ámbar `#d97706` = Caso Borde/`NULL`/Advertencia, Violeta `#7c3aed` = Criterio Avanzado).
+   - **Fuentes obligatorias** (incluir `<link>` de Google Fonts en `index.html`): `"Archivo Black", sans-serif` (títulos), `"Inter", "Nunito", sans-serif` (cuerpo/tarjetas), `"Space Mono", monospace` (SQL, `EXPLAIN`, errores y comandos). **PROHIBIDO** Comic Sans, Segoe Print o fuentes que dependan de archivos locales no existentes.
+   - **Legibilidad blindada en 1280x720:**
+     - Todo texto visible **>= 20px** (títulos `34-44px`, subtítulos `22-26px`, cuerpo/tarjetas `20-23px`, código SQL `20-22px`, etiquetas de diagrama `18-20px` mínimo).
+     - Mantener TODO el contenido principal por encima de **`y = 585px`** (los últimos `135px` inferiores quedan libres para subtítulos `captions_overlay` o zócalo discreto sin pisarse jamás).
+     - **CERO** `rough.js` tembloroso sobre tarjetas/tablas y **CERO** `feDisplacementMap` / boil sobre texto.
+2. REGLAS TÉCNICAS DE CADA `compositions/scene_01..NN.html` (CERO ERRORES EN `hyperframes check`):
+   - Empieza directo con `<template>` (SIN `<!doctype html>`, `<html>` ni `<body>`).
+   - Dentro de `<template>`: `<style>` (con TODAS las reglas CSS prefijadas con `#root `), `<div id="root" class="scene-root" data-composition-id="scene_XX_..." data-start="0" data-duration="..." data-width="1280" data-height="720">` y `<script>` hijo directo de `<template>` (FUERA de `#root`).
+   - Escena 1 con título y base visual ya visibles en `t = 0` (evita `first_frame_empty`).
+   - **PROHIBIDO:** `window.addEventListener("hf-seek")`, `Math.random()`, `Date.now()`, `requestAnimationFrame`, `setTimeout`, `setInterval`, `tl.set(..., 0)`, `tl.from(...)`, `repeat: -1`, `transition:` CSS, `fetch()` o `getTotalLength()` dentro de `onUpdate`.
+   - Ocultar elementos iniciales con `gsap.set(el, { autoAlpha: 0 })` FUERA del timeline.
+   - Usar siempre `tl.fromTo(el, { ... }, { ..., immediateRender: false }, T_HITO)` cuando un elemento reemplaza a otro o aparece más tarde.
+   - Registrar `window.__timelines = window.__timelines || {}; window.__timelines["<compId>"] = tl;` y agregar `tl.to({}, { duration: DUR }, 0);` para cubrir la duración completa.
+   - Declarar cada hito con `const T_HITO = /* @SYNC: "palabra_real_del_guion" */ 4.5;` usando palabras EXACTAS (en minúsculas, sin tildes raras que fallen match) que aparezcan en el texto de esa escena en `script.tts`.
+   - Al actualizar duraciones en `index.html`, usar los marcadores exactos `<!-- TTS_AUDIO_TRACKS_START --> ... <!-- TTS_AUDIO_TRACKS_END -->` y `<!-- TTS_TIMELINE_DATA_START --> ... <!-- TTS_TIMELINE_DATA_END -->`, más el cargador secuencial de `Canvas Vivo` (`if (!window.__hyperframes)` sin `requestAnimationFrame`).
+3. REGLAS ESTRICTAS DE VOZ (`script.tts` + `project.json` — `creacion-conectores` + `narracion_tts`):
+   - Cada escena empieza con `<!-- SCENE:scene_01_nombre -->` seguido de un título natural hablado (`### ...`), SIN numeración robótica (`Escena 1:`).
+   - **CERO saludos** ("Hola", "Bienvenidos") y **CERO frases meta** ("En este video veremos", "En la siguiente escena").
+   - Conectores causales fluidos uniendo cada concepto y cada escena ("Pero acá aparece un problema concreto...", "Por eso el motor necesita...", "Ahora mirá qué pasa en el caso opuesto...").
+   - **Fonética 100 % española:**
+     - Todos los números escritos en palabras (`dos`, `ocho kilobytes`, `ciento catorce mil ochenta y seis`, `ciento noventa y un veces`, `cero coma cero siete milisegundos`, `cuarenta mil uno`).
+     - Cero markdown, cero emojis, cero `/`, cero `=`, cero `->`, cero `%`, cero código crudo dentro del texto narrado.
+     - Siglas deletreadas como palabras españolas reales:
+       `SQL` -> `ese cu ele`, `PL/pgSQL` -> `pe ele pe ge ese cu ele`, `SGBD` -> `ese ge be de`, `SBD` -> `ese be de`, `DDL` -> `de de ele`, `DML` -> `de eme ele`, `DCL` -> `de ce ele`, `TCL` -> `te ce ele`, `ACL` -> `a ce ele`, `PK` -> `pe ka`, `FK` -> `efe ka`, `DNI` -> `de ene i`, `MVCC` -> `eme ve ce ce`, `ACID` -> `ácid`, `CIA` -> `ce i a`, `RBAC` -> `erre be a ce`, `MAC` -> `mac`, `DAC` -> `dac`, `RLS` -> `erre ele ese`, `UDT` -> `u de te`, `UDF` -> `u de efe`, `ORDBMS` -> `o erre de be eme ese`, `B-Tree` -> `árbol be tri`, `GIN` -> `yin`, `GiST` -> `yist`, `BRIN` -> `brin`, `SP-GiST` -> `ese pe yist`, `NULL` -> `nul`, `RAM` -> `ram`, `CPU` -> `ce pe u`, `I/O` -> `entrada y salida`, `1NF/2NF/3NF` -> `primera forma normal`, `segunda forma normal`, `tercera forma normal`, `BCNF` -> `forma normal de boyce codd`.
+     - Cláusulas respirables de 10 a 15 palabras separadas por comas y puntos (ritmo calmo, natural, cero metralleta).
+4. `sfx_spec.json` (`earshot`):
+   - Esquema exacto: `{ "sounds": [ { "name": "whoosh_soft", "want": "subtle clean paper-like soft whoosh transition", "dur": 0.30 }, ... ] }` (NO poner clave `"format"` arriba dentro del JSON).
+   - Volúmenes ducked bajo voz (`0.28–0.42`).
+
+================================================================================
+PLAN DETALLADO COMPLETO DE ESTA UNIDAD (EMBEBIDO — NO SALTEAR NINGÚN PUNTO)
+================================================================================
+(Nota: Para este chat, desarrollá exhaustivamente la **PARTE B** de este plan. Si esta es la Parte B, usá la Parte A solo como marco de referencia para mantener coherencia terminológica sin repetirla entera.)
+
+# Plan Detallado — Unidad 8: Triggers, Event Triggers y Auditorías de Bases de Datos (Nivel Examen Libre)
+
+> **Separación v3.0:** El **Video 8A** cubre con profundidad de Examen Libre toda la teoría de disparadores DML (`BEFORE`/`AFTER`/`INSTEAD OF`, `ROW`/`STATEMENT`, tabla completa de retornos, `NEW`/`OLD` y todas las variables `TG_*`, `UPDATE OF` + `IS DISTINCT FROM` vs `<>`, `CHECK` vs Triggers, recursividad y rendimiento), Event Triggers DDL (`TG_TAG`), **los 4 mecanismos oficiales de auditoría en PostgreSQL** (`Triggers DML`, `Event Triggers`, `Logs`, `pgAudit`), Auditoría por Aplicación vs por Triggers, Planificación y Metodologías — con múltiples ejemplos variados por cada concepto. El **Video 8B** baja todo a los 6 escenarios de examen 2026, el Quiz 3 completo y las **`20` capturas reales de pgAdmin 4** (`assets/raw/paso_01.png`–`paso_20.png`).
+
+---
+
+## PARTE A — VIDEO 8A: TEORÍA COMPLETA (Nivel Examen Libre · Sin Saltar Nada)
+
+**Slug sugerido:** `bd2_u8_a_teoria_triggers_event_triggers_auditorias`  
+**Duración estimada:** `24–30 min` (modular en `12` escenas independientes)  
+**Motor visual:** HyperFrames (`SVG`/`GSAP` con línea temporal animada `SQL → BEFORE → Disco → AFTER`, matriz booleana `<>` vs `IS DISTINCT FROM` con `NULL`, comparador de los 4 mecanismos de auditoría y diagrama de 1 función compartida por 2 tablas vía `TG_TABLE_NAME` + `shiki`).
+
+### Bloque 1 — Arquitectura de Triggers DML en PostgreSQL (Sin Saltear un Detalle)
+- **Escena 8.1 — Qué es un Trigger y el Modelo ECA (`Evento → Condición → Acción`):**
+  - Por qué un `PROCEDURE` o una validación en el frontend no garantizan reglas inviolables (alguien puede entrar por `psql` o pgAdmin y hacer un `UPDATE` directo saltándose la app).
+  - Separación obligatoria en **2 pasos en PostgreSQL**:
+    1. Crear la **función trigger** (`CREATE FUNCTION fn_...() RETURNS TRIGGER AS $$ ... $$ LANGUAGE plpgsql;` — **siempre sin parámetros en los paréntesis**, los argumentos extra llegan por `TG_ARGV[]`).
+    2. Asociarla a una tabla con **`CREATE TRIGGER tgr_... BEFORE|AFTER evento ON tabla FOR EACH ROW|STATEMENT EXECUTE FUNCTION fn_...();`** (mencionar equivalencia histórica `EXECUTE PROCEDURE` en versiones previas a PG 11).
+  - **Eventos DML soportados:** `INSERT`, `UPDATE`, `UPDATE OF col1, col2`, `DELETE`, `TRUNCATE`.
+- **Escena 8.2 — Momentos (`BEFORE`, `AFTER`, `INSTEAD OF`) y Granularidad (`FOR EACH ROW` vs `FOR EACH STATEMENT`):**
+  - **1. `BEFORE`:** corre **antes** de escribir en disco → sirve para **validar** (`RAISE EXCEPTION`), **normalizar/modificar `NEW`** (ej. `NEW.apellido := UPPER(TRIM(NEW.apellido));`) o **cancelar silenciosamente** (`RETURN NULL;`).
+  - **2. `AFTER`:** corre **después** de que la fila ya fue grabada y pasó todas las `PK`/`FK`/`CHECK` → sirve para **auditoría** (jamás auditar en `BEFORE` porque si luego falla una `FK` o `CHECK`, o si otro trigger cambia `NEW`, auditarías datos falsos!) y para **actualizar tablas derivadas** (`stock`, `comisiones`).
+    - **Contraejemplo clave:** modificar `NEW.sueldo := 999;` dentro de un trigger **`AFTER`** **no surte ningún efecto** (la fila ya está en disco!).
+  - **3. `INSTEAD OF`:** exclusivo para **Vistas (`VIEW`)** que no son actualizables directamente (`FOR EACH ROW`) — reemplaza el `INSERT`/`UPDATE`/`DELETE` sobre la vista por operaciones sobre las tablas base.
+  - **4. Granularidad `FOR EACH ROW` vs `FOR EACH STATEMENT` (por defecto):**
+    - **Ejemplo comparativo:** un `UPDATE empleado SET sueldo = sueldo * 1.10 WHERE id_cargo = 3;` que afecta a **13 filas**:
+      - Con `FOR EACH ROW`: el trigger se ejecuta **13 veces** (con `NEW` y `OLD` de cada fila).
+      - Con `FOR EACH STATEMENT`: el trigger se ejecuta **1 sola vez** (no existen `NEW` ni `OLD`, pero es la **única** granularidad permitida para **`TRUNCATE`** y para registrar eventos globales masivos).
+    - *Caso límite `0 filas`:* un `UPDATE ... WHERE id = -999` que afecta `0` filas ejecuta un trigger `FOR EACH ROW` **0 veces**, pero ejecuta un trigger `FOR EACH STATEMENT` **1 vez**!
+- **Escena 8.3 — La Tabla Completa de Retornos y Disponibilidad de `NEW` / `OLD` (Foco Crítico de Examen Libre):**
+  - **Disponibilidad exacta de `NEW` y `OLD`:**
+    - `INSERT`: existe `NEW`, **`OLD` es `NULL`** (leer `OLD.sueldo` en `INSERT` o usar un `IF` sin chequear `TG_OP` falla!).
+    - `UPDATE`: existen **ambos** (`OLD` = antes, `NEW` = después).
+    - `DELETE`: existe `OLD`, **`NEW` es `NULL`** (error mortal de parcial: hacer `RETURN NEW;` en un `BEFORE DELETE` equivale a `RETURN NULL;` y **cancela silenciosamente el borrado sin dar error**!).
+  - **Matriz completa de retornos con consecuencia real:**
+    1. `BEFORE INSERT / UPDATE` + `RETURN NEW;` → continúa y guarda `NEW` (con cualquier modificación que le hayas hecho).
+    2. `BEFORE DELETE` + `RETURN OLD;` → continúa y borra la fila.
+    3. `BEFORE (cualquier DML)` + **`RETURN NULL;`** → **cancela la operación sobre esa fila en silencio** (sin lanzar error — útil en particionamiento por herencia, peligroso si fue por accidente).
+    4. `AFTER (cualquier DML)` + `RETURN NULL;` → el valor de retorno se ignora (por convención se escribe `RETURN NULL;`).
+    5. `RAISE EXCEPTION '...'` en `BEFORE` o `AFTER` → aborta **toda la sentencia y revierte la transacción actual**.
+- **Escena 8.4 — Mapa Completo de Variables Especiales `TG_*` (con 1 Ejemplo Real Cada Una):**
+  - `TG_OP` (`'INSERT'`, `'UPDATE'`, `'DELETE'`, `'TRUNCATE'`).
+  - `TG_TABLE_NAME` / `TG_RELNAME` (nombre de la tabla que disparó — permite reutilizar **1 sola función en 2 tablas distintas**, ej. `compra` y `tratamiento`).
+  - `TG_WHEN` (`'BEFORE'`, `'AFTER'`, `'INSTEAD OF'`).
+  - `TG_LEVEL` (`'ROW'`, `'STATEMENT'`).
+  - `TG_NAME` (nombre del trigger activo), `TG_TABLE_SCHEMA` (esquema), `TG_NARGS` y `TG_ARGV[0]` (parámetros opcionales pasados en `CREATE TRIGGER ... EXECUTE FUNCTION fn('arg')`).
+  - `TG_TAG` (exclusiva de **Event Triggers DDL**: `'CREATE TABLE'`, `'ALTER TABLE'`, `'DROP TABLE'`).
+- **Escena 8.5 — Trampa del `NULL`: `IS DISTINCT FROM` vs `<>` + `UPDATE OF col` + Cláusula `WHEN`:**
+  - Demostración con los **5 casos posibles de comparación de sueldos** (`OLD.sueldo` vs `NEW.sueldo`):
+    1. `100` vs `200` → `<>` da `TRUE` | `IS DISTINCT FROM` da `TRUE`.
+    2. `100` vs `100` → `<>` da `FALSE` | `IS DISTINCT FROM` da `FALSE`.
+    3. **`NULL` vs `200` (el bug silencioso!)** → `NULL <> 200` da **`NULL`** (el `IF` lo trata como **FALSO** y **NO audita el cambio!!**) | `NULL IS DISTINCT FROM 200` da **`TRUE`** (audita perfecto!).
+    4. **`200` vs `NULL`** → `200 <> NULL` da **`NULL`** (falla) | `200 IS DISTINCT FROM NULL` da **`TRUE`** (funciona!).
+    5. **`NULL` vs `NULL`** → `NULL IS DISTINCT FROM NULL` da **`FALSE`** (no hubo cambio real, no dispara auditoría basura).
+  - Diferencia entre **`AFTER UPDATE OF sueldo`** (ni siquiera llama al trigger si actualizás `id_cargo`, pero **sí** lo llama si hacés `UPDATE empleado SET sueldo = sueldo;` con el mismo valor!) y combinarlo con `WHEN (OLD.sueldo IS DISTINCT FROM NEW.sueldo)` o `IF OLD.sueldo IS DISTINCT FROM NEW.sueldo` adentro.
+- **Escena 8.6 — `CHECK` vs Triggers, Recursividad Infinita, Orden de Disparo y Costo de Rendimiento:**
+  - **Prioridad de diseño (`CHECK` vs Trigger):**
+    - Regla que solo mira columnas de la misma fila (`costo > 0`) → **`CHECK` es más rápido y declarativo**.
+    - Regla que necesita **consultar otra tabla** (`JOIN` con `laboratorio`), usar `CURRENT_DATE` dinámico, comparar `OLD` vs `NEW` o escribir auditoría → **obligatoriamente Trigger**.
+  - **Recursividad infinita:** un trigger `AFTER UPDATE` sobre `empleado` que vuelve a hacer `UPDATE empleado ...` se llama a sí mismo hasta romper la pila (`stack depth limit exceeded`) — cómo cortarla usando `pg_trigger_depth() < 1` o cambiando a `BEFORE` asignando `NEW.col := ...`.
+  - **Orden alfabético:** si hay varios triggers del mismo momento (`BEFORE`) en una misma tabla, PostgreSQL los ejecuta en **orden alfabético por nombre** (`tgr_01_...` antes que `tgr_02_...`).
+  - **Comandos de gestión:** `ALTER TRIGGER ... RENAME TO ...`, `ALTER TABLE ... DISABLE/ENABLE TRIGGER ...`, `DROP TRIGGER IF EXISTS ... ON tabla;`.
+
+### Bloque 2 — Event Triggers (DDL) y Universo Completo de Auditorías de Bases de Datos
+- **Escena 8.7 — Event Triggers (Auditoría y Control de DDL):**
+  - Diferencia con Triggers DML: no están atados a una tabla sino a **toda la base de datos** (`CREATE EVENT TRIGGER ... ON ddl_command_end` / `ddl_command_start` / `sql_drop`).
+  - La función devuelve **`RETURNS event_trigger`** y usa `TG_TAG` + `pg_event_trigger_ddl_commands()`.
+  - **Ejemplo 1:** auditar quién ejecutó `CREATE TABLE`, `ALTER TABLE` o `DROP TABLE` grabando `CURRENT_USER`, `NOW()`, `TG_TAG`.
+  - **Ejemplo 2:** bloquear `DROP TABLE` en horario laboral lanzando `RAISE EXCEPTION`.
+- **Escena 8.8 — Los 4 Mecanismos Oficiales de Auditoría en PostgreSQL (Cuadro Comparativo Completo del Quiz 3):**
+  - Comparación progresiva en 5 dimensiones (**qué captura**, **si captura `SELECT`**, **si tiene `OLD`/`NEW`**, **facilidad de consulta por SQL**, **si modifica la BD**) con 1 caso de uso ideal para cada uno:
+    1. **Triggers DML:** captura `INSERT`/`UPDATE`/`DELETE`/`TRUNCATE` con valores exactos `OLD`/`NEW`, consultable con `SELECT` sobre `audita_*`, **NO captura `SELECT`** ni DDL, modifica la estructura de la BD.
+    2. **Event Triggers:** captura **DDL** (`CREATE`/`ALTER`/`DROP`), consultable por SQL, NO captura DML ni `SELECT`.
+    3. **Logs nativos del motor (`postgresql.conf` → `log_statement = 'all' / 'ddl' / 'mod'`):** captura todo (incluso `SELECT` y conexiones) sin tocar tablas de la BD, pero se guarda en archivos de texto plano (difícil de consultar por SQL y sin `OLD`/`NEW`).
+    4. **`pgAudit` (extensión oficial):** auditoría de cumplimiento empresarial detallada a nivel de sesión u objeto (incluyendo `SELECT` sobre tablas sensibles como historia clínica), granular, sin disparadores manuales en cada tabla.
+- **Escena 8.9 — Auditoría por Aplicación vs por Triggers + Planificación y Metodologías de Auditoría:**
+  - **Auditoría por Aplicación** (control en el backend/SPs — falla si alguien entra por consola SQL) vs **Auditoría por Triggers** (vive dentro del motor, imposible de saltear).
+  - **Objetivos de control:** Integridad de datos, Mitigación de riesgos (ej. `SQL Injection`, `Buffer Overflow`, accesos indebidos) y Seguridad/Trazabilidad legal.
+  - **Las 4 Etapas de Planificación de una Auditoría** + **2 Metodologías Oficiales:**
+    - **Metodología Tradicional:** basada en listas de control (**checklists**) fijas predefinidas.
+    - **Metodología de Evaluación de Riesgos:** prioriza objetivos de control según probabilidad e impacto en activos críticos/sensibles.
+  - **Los 3 Focos de Recopilación de Evidencia:** **Sentencias SQL** (qué se ejecutó), **Privilegios** (quién puede hacer qué) y **Objetos** (cambios de estructura/esquema).
+
+### Bloque 3 — Los 6 Escenarios Universales de Triggers en Examen (1 Ejemplo Completo Cada Uno)
+- **Escena 8.10 — Los 6 Patrones Maestros de Triggers:**
+  1. **Escenario 1 — Validación `BEFORE` simple y con `JOIN` externo:** bloquear `costo <= 0`, fechas futuras (`> CURRENT_DATE`) o compras al laboratorio prohibido `'GRUNENTHAL S.A.'` (SP 1T, 2T, 2da Rec 2026).
+  2. **Escenario 2 — `BEFORE DELETE` en cascada manual y desvinculación (`SET NULL`):** respaldar en `pais_borrado`, actualizar `persona SET id_ciudad = NULL` sin perder personas, borrar ciudades/provincias hijas antes del país padre y cerrar con **`RETURN OLD;`** (Rec SP 2026 y `fn_borrar()` Quiz 3).
+  3. **Escenario 3 — Auditoría `AFTER` con `UPDATE OF`, `IS DISTINCT FROM` y doble fila (`antes`/`después`):** grabar `registro insertado`, par `antes update`/`después update` solo si el sueldo realmente cambió, y `registro borrado` (SP 1T y SP 2T).
+  4. **Escenario 4 — `AFTER` acumulador con `UPSERT` y auto-borrado:** comisión `5%` en `comision_estudios` — si existe suma, si no inserta, al borrar resta y si el saldo llega a `<= 0` elimina la fila (2da Rec SP 2026).
+  5. **Escenario 5 — Una sola función compartida por 2 tablas (`TG_TABLE_NAME`):** `fn_stock()` disparada por `compra` (`+cantidad` / `±diferencia`) y por `tratamiento` (`-dosis::int` / `+dosis::int`) actualizando `medicamento.stock` (Rec SP 2026).
+  6. **Escenario 6 — `TRUNCATE` (`FOR EACH STATEMENT`) + Event Trigger DDL (`TG_TAG`):** `aud_eventos_criticos` (Quiz 3 P8).
+
+---
+
+## PARTE B — VIDEO 8B: PRÁCTICA, CRITERIOS DE EXAMEN Y pgAdmin 4 REAL
+
+**Slug sugerido:** `bd2_u8_b_practica_examen_pgadmin`  
+**Capturas reales disponibles:** `20` PNGs limpios en `06_P2_U8_Triggers_y_Auditorias\assets\raw\paso_01.png`–`paso_20.png` (NO se re-graban).  
+**Duración estimada:** `14–18 min`
+- **Acto 1:** Criterio universal aplicado a **todas las variantes 2026 (1T, 2T, Rec 1, Rec 2)** y **Quiz 3 (P1–P14 completas)**.
+- **Acto 2:** Recorrido real en **pgAdmin 4** (`paso_01` a `paso_20`) con `seek-safe-camera-rig` + recuadros discretos `2px`: `tgr_valida_internacion` (`BEFORE`, bloqueando `costo = 0` y fecha futura `'2027-10-31'` y habilitando casos válidos), `tgr_audita_empleado` (`AFTER`, `IS DISTINCT FROM`), matriz completa de pruebas (`INSERT`, **2 controles NO-disparo**, `UPDATE` real de sueldo, `DELETE`), exactas `4` filas verificadas en `public.audita_emp` y consulta a `information_schema.triggers`.
+
+================================================================================
+FORMATO DE ENTREGA OBLIGATORIO (ARCHIVO .RAR/.ZIP — PROHIBIDO PEGAR CÓDIGO EN CHAT)
+================================================================================
+PROHIBIDO volcar el código de los archivos en texto plano dentro del chat.
+Empaquetá TODOS los archivos terminados en un ÚNICO archivo descargable `bd2_u8_b_practica_examen_pgadmin.rar` (o `bd2_u8_b_practica_examen_pgadmin.zip` solo si tu entorno no posee `rar`, avisándolo) con esta estructura exacta lista para descomprimir en `d:\1\MOTION GRAPHY\`:
+
+projects/bd2_u8_b_practica_examen_pgadmin/
+├── project.json
+├── hyperframes.json
+├── script.tts
+├── sfx_spec.json
+├── index.html
+├── README_RUNBOOK.txt
+└── compositions/
+    ├── scene_01_<nombre>.html
+    ├── scene_02_<nombre>.html
+    └── ... (todas las escenas modulares necesarias sin resumir)
+
+En `README_RUNBOOK.txt`, incluí exactamente estos comandos PowerShell 5.1 (usando `;`, NUNCA `&&`) **RESPETANDO LA COMPUERTA DE PREVIEW ANTES DE RENDERIZAR MP4**:
+0. Copiar capturas reales limpias de pgAdmin 4:
+   New-Item -ItemType Directory -Force "projects\bd2_u8_b_practica_examen_pgadmin\assets\raw" | Out-Null; Copy-Item "D:\1\MOTION GRAPHY\Recursos provisorios\BD2\06_P2_U8_Triggers_y_Auditorias\assets\raw\*.png" "projects\bd2_u8_b_practica_examen_pgadmin\assets\raw\"
+1. Preparar FFmpeg en PATH:
+   `$ffBin = "C:\Users\Juan\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin"; $env:PATH = "$ffBin;$env:PATH"`
+2. Sintetizar voz neuronal (es-419-advisor-3 · bolsa nuevas-auto) + timeline.json:
+   `node scripts/pregenerate_natural_audios.js --tts projects/bd2_u8_b_practica_examen_pgadmin/script.tts --sync`
+3. Transcribir timestamps exactos palabra por palabra (faster-whisper CPU):
+   `& "d:\1\MOTION GRAPHY\.venv\Scripts\python.exe" scripts/transcribe_word_timestamps.py projects/bd2_u8_b_practica_examen_pgadmin/timeline.json`
+4. Generar SFX locales y sincronizar todos los /* @SYNC */ en escenas e index.html:
+   `& "d:\1\MOTION GRAPHY\.venv\Scripts\earshot.exe" make --spec projects/bd2_u8_b_practica_examen_pgadmin/sfx_spec.json --out projects/bd2_u8_b_practica_examen_pgadmin/assets/sfx --format wav; node scripts/sync_beats_from_whisper.js --project bd2_u8_b_practica_examen_pgadmin`
+5. QA técnico y snapshots (SIN RENDERIZAR MP4 TODAVÍA):
+   `npx.cmd hyperframes check projects/bd2_u8_b_practica_examen_pgadmin --json`
+   `npx.cmd hyperframes snapshot projects/bd2_u8_b_practica_examen_pgadmin --at 2,15,45,90 --json`
+6. PREVIEW OBLIGATORIO EN VIVO PARA APROBACIÓN DEL USUARIO (`http://localhost:3100/` -> Canvas Vivo):
+   `node api/server.js`
+7. RENDER FINAL (EJECUTAR ÚNICAMENTE TRAS APROBACIÓN EXPLÍCITA DEL USUARIO):
+   `npx.cmd hyperframes render projects/bd2_u8_b_practica_examen_pgadmin --workers 1 --fps 24 --quality standard -o renders/bd2_u8_b_practica_examen_pgadmin.mp4`
+
+En tu respuesta en el chat escribí SOLO un resumen de máximo 6 líneas (confirmando cantidad de escenas, variedad de ejemplos cubiertos y archivos incluidos) + el enlace de descarga del `.rar`/`.zip`.

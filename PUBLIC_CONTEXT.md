@@ -37,7 +37,8 @@ MOTION GRAPHY/
   "width": 1280,
   "height": 720,
   "fps": 24,
-  "voice": "Charon",
+  "voice": "es-419-advisor-3",
+  "ttsBucket": "nuevas-auto",
   "style": "Instrucción actoral en español neutro latinoamericano",
   "mode": "tts",
   "introPadSec": 0.08,
@@ -49,15 +50,19 @@ MOTION GRAPHY/
 ```
 
 ### Selección Obligatoria de Voz y Estilo según Tipo de Video
+* **Primera opción por defecto (Bolsas Nuevas `3.8`):**
+  * `voice`: **`es-419-advisor-3`** (*Authoritative Advisor 3*, masculina grave/gruesa, 44 años, `es-419` Argentina Spanish, tono seguro y claro).
+  * `ttsBucket`: **`nuevas-auto`** (cascada `gemini-3.8-flash-tts` → `gemini-3.8-flash-lite-tts` en cuota aparte; o fija en `3.8-flash` / `3.8-lite`). Endpoint: `POST /v1beta/interactions` con `annotations: [{ type: "speech_metadata", style }]`.
+* **Respaldo en modelos `3.1` (`ttsBucket: "3.1-flash"` / `"viejas-auto"`):**
+  * **Facultad / Redes / Matemática (`1280×720` @ `24 fps`):**
+    * `voice`: **`Charon`** (serena/clara) o **`Kore`** (femenina docente clara).
+    * `style`: `"Lee en español neutro latinoamericano con ritmo claro y didáctico, marcando cada concepto clave con énfasis natural"`
 * **Publicidad / Reels (`720×1280`, `15–24s`):**
   * `voice`: **`Fenrir`** (masculina enérgica) o **`Puck`** (dinámica).
   * `style`: `"Lee en español neutro latinoamericano como locutor comercial de alto impacto: ritmo ágil, energía alta, tono vendedor y sin pausas largas"`
 * **Motion Graphics 3D / Tech Showcase (`1280×720` o `720×1280`):**
   * `voice`: **`Puck`**.
   * `style`: `"Lee en español neutro latinoamericano como locutor de tecnología moderno: ritmo ágil, vibrante, entusiasta y directo"`
-* **Facultad / Redes / Matemática (`1280×720` @ `24 fps`):**
-  * `voice`: **`Charon`** (serena/clara) o **`Kore`** (femenina docente clara).
-  * `style`: `"Lee en español neutro latinoamericano con ritmo claro y didáctico, marcando cada concepto clave con énfasis natural"`
 
 ---
 
